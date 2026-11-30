@@ -29,9 +29,11 @@
         /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
            gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
         .m-legal { margin-top: 18px !important; }
-        /* De velden van het zoekblok staan op een telefoon onder elkaar: het lijntje ernaast wordt
-           een streep erboven. */
-        .m-field { border-left: none !important; border-top: 1px solid #E5E5E5 !important; padding: 12px 0 0 !important; margin-top: 12px !important; }
+        /* Het zoekblok wordt op een telefoon een raster van twee bij twee: elke cel een halve breedte,
+           de onderste twee met een streep erboven in plaats van een lijntje ernaast. */
+        .m-half { display: inline-block !important; width: 50% !important; box-sizing: border-box !important; vertical-align: top !important; }
+        .m-noleft { border-left: none !important; padding-left: 0 !important; }
+        .m-top { border-top: 1px solid #E5E5E5 !important; padding-top: 14px !important; margin-top: 14px !important; }
       }
       @media only screen and (max-width: 640px) {
         .m-badge-cell { padding-right: 6px !important; }
@@ -137,7 +139,7 @@
                                       cellpadding="0"
                                       cellspacing="0"
                                       role="presentation"><tbody style="width:100%"><tr style="width:100%"><td
-                                            class="stack"
+                                            class="m-half"
                                             data-id="__react-email-column"
                                             style="width:25%;vertical-align:top;padding-left:0;padding-right:10px"><p
                                               class="d-muted"
@@ -152,7 +154,7 @@
                                               style="font-size:16px;line-height:1.4;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-weight:700;color:#141414;margin:4px 0 0;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
                                               Den Haag
                                             </p></td><td
-                                            class="stack m-field"
+                                            class="m-half"
                                             data-id="__react-email-column"
                                             style="width:25%;vertical-align:top;padding-left:14px;padding-right:10px;border-left:1px solid #E5E5E5"><p
                                               class="d-muted"
@@ -167,7 +169,7 @@
                                               style="font-size:16px;line-height:1.4;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-weight:700;color:#141414;margin:4px 0 0;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
                                               20 november
                                             </p></td><td
-                                            class="stack m-field"
+                                            class="m-half m-noleft m-top"
                                             data-id="__react-email-column"
                                             style="width:25%;vertical-align:top;padding-left:14px;padding-right:10px;border-left:1px solid #E5E5E5"><p
                                               class="d-muted"
@@ -182,7 +184,7 @@
                                               style="font-size:16px;line-height:1.4;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-weight:700;color:#141414;margin:4px 0 0;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
                                               2 nachten
                                             </p></td><td
-                                            class="stack m-field"
+                                            class="m-half m-top"
                                             data-id="__react-email-column"
                                             style="width:25%;vertical-align:top;padding-left:14px;padding-right:10px;border-left:1px solid #E5E5E5"><p
                                               class="d-muted"

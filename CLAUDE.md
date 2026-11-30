@@ -372,8 +372,10 @@ zoekblok is sinds 30-11-2026 de zoekbalk van de website als e-mail: dezelfde vie
 volgorde, naast elkaar met een dun lijntje ertussen, elk met het icoontje en het label erboven
 (10 px uppercase, grijs) en de waarde eronder (16 px vet): waarheen (bestemming, pin-icoon),
 wanneer (aankomstdatum), hoelang (aantal nachten), wie gaat er mee (personen). Het is één rij van
-vier cellen, dus in Klaviyo gewoon een tabel; op mobiel vallen ze onder elkaar en wordt het lijntje
-ernaast een streep erboven (`m-field`). De
+vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het een raster van twee bij twee
+(`m-half`: elke cel een halve breedte), waarbij de onderste twee een streep erboven krijgen in
+plaats van een lijntje ernaast (`m-top`, `m-noleft`); vier velden onder elkaar maakte de mail te
+lang. De
 serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") staat alleen in
 `tf021`, onder het hotelblok. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
 alternatieven en zoekresultaten op `DealList`. Verder gelden alle CRM-regels hierboven.

@@ -64,9 +64,11 @@ body { margin: 0 !important; padding: 0 !important; }
   /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
      gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
   .m-legal { margin-top: 18px !important; }
-  /* De velden van het zoekblok staan op een telefoon onder elkaar: het lijntje ernaast wordt
-     een streep erboven. */
-  .m-field { border-left: none !important; border-top: 1px solid #E5E5E5 !important; padding: 12px 0 0 !important; margin-top: 12px !important; }
+  /* Het zoekblok wordt op een telefoon een raster van twee bij twee: elke cel een halve breedte,
+     de onderste twee met een streep erboven in plaats van een lijntje ernaast. */
+  .m-half { display: inline-block !important; width: 50% !important; box-sizing: border-box !important; vertical-align: top !important; }
+  .m-noleft { border-left: none !important; padding-left: 0 !important; }
+  .m-top { border-top: 1px solid #E5E5E5 !important; padding-top: 14px !important; margin-top: 14px !important; }
 }
 @media only screen and (max-width: 640px) {
   .m-badge-cell { padding-right: 6px !important; }
@@ -417,7 +419,7 @@ export function SearchSection({ searchTerm, arrivalDate, nights, persons, result
     <Section className="d-card d-inv" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", padding: "18px 20px 22px" }}>
       <Row>
         {velden.map((v, i) => (
-          <Column key={v.label} className={`stack${i ? " m-field" : ""}`} style={{ width: `${100 / velden.length}%`, verticalAlign: "top", paddingLeft: i ? "14px" : 0, paddingRight: "10px", borderLeft: i ? "1px solid #E5E5E5" : undefined }}>
+          <Column key={v.label} className={`m-half${i === 2 ? " m-noleft" : ""}${i >= 2 ? " m-top" : ""}`} style={{ width: `${100 / velden.length}%`, verticalAlign: "top", paddingLeft: i ? "14px" : 0, paddingRight: "10px", borderLeft: i ? "1px solid #E5E5E5" : undefined }}>
             <Text className="d-muted" style={label}>
               <Img src={`${baseUrl}/images/mail/crm/${v.icon}.png`} alt="" width="12" height="12" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
               {v.label}
