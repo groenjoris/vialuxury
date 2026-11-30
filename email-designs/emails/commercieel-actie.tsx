@@ -92,7 +92,7 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
           </Section>
         </Container>
 
-        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} quote />
+        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} helpStacked quote />
       </Body>
     </Html>
   );
