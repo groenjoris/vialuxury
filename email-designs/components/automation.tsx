@@ -426,31 +426,13 @@ export function BrandSection({ children, greeting, link, top = "40px" }: { child
 }
 
 /** S15 Servicesectie: de regel uit de sheet, met de link naar de klantenservice. */
-export function ServiceSection({ text, links }: { /** Eigen regel; leeg → de regel van tf021. */ text?: string; /** Links onder de regel, gescheiden door een punt. */ links?: { href: string; label: string }[] } = {}) {
-  const link = { color: c.link, textDecoration: "underline" };
-  if (!text) {
-    return (
-      <Text className="d-text" style={{ ...s.title, margin: 0 }}>
-        Vragen over dit arrangement? Onze{" "}
-        <Link href="https://vialuxury.com/nl-NL/klantenservice" style={link}>klantenservice</Link>{" "}
-        helpt je graag.
-      </Text>
-    );
-  }
+export function ServiceSection() {
   return (
-    <>
-      <Text className="d-text" style={{ ...s.title, margin: 0 }}>{text}</Text>
-      {links && links.length > 0 && (
-        <Text className="d-text" style={{ ...s.title, margin: "4px 0 0" }}>
-          {links.map((l, i) => (
-            <React.Fragment key={l.href}>
-              {i > 0 && <span className="d-muted" style={{ color: c.muted }}> &middot; </span>}
-              <Link href={l.href} style={link}>{l.label}</Link>
-            </React.Fragment>
-          ))}
-        </Text>
-      )}
-    </>
+    <Text className="d-text" style={{ ...s.title, margin: 0 }}>
+      Vragen over dit arrangement? Onze{" "}
+      <Link href="https://vialuxury.com/nl-NL/klantenservice" style={{ color: c.link, textDecoration: "underline" }}>klantenservice</Link>{" "}
+      helpt je graag.
+    </Text>
   );
 }
 
