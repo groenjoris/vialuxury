@@ -2,7 +2,7 @@ import { Body, Container, Head, Heading, Html, Preview, Section } from "@react-e
 import * as React from "react";
 import CrmFooter from "../components/CrmFooter";
 import CrmHeader from "../components/CrmHeader";
-import { BeigeBand, CampaignOpening, QuickSearch, commercieelCss, crmCss, FeaturedDeal, Letter, type OpeningVariant, type RowDeal, s, SecondaryButton, site, TextLink } from "../components/crm";
+import { BeigeBand, CampaignOpening, DealRow, QuickSearch, commercieelCss, crmCss, FeaturedDeal, Letter, type OpeningVariant, type RowDeal, s, SecondaryButton, site, TextLink } from "../components/crm";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Commerciële mail 1: Content (Multi-deal). Meerdere deals rond één thema of selectie, hier
@@ -11,7 +11,7 @@ import { baseUrl, font, newsletter } from "../components/theme";
 // knop, in drie varianten (`CampaignOpening`: Native, Header-titel, Titel op foto; die
 // laatste met een ronde sticker met de vanafprijs). Daarna een korte brief (aanhef, één alinea) met de
 // tekstlink "Bekijk alle kersthotels" eronder, de titel van de lijst ("Hotels bij de mooiste kerstmarkten")
-// direct boven vier deals als gridview-kaart (foto boven, tekst eronder; geen listview), en onder de lijst de knop naar alle arrangementen van het thema. De
+// direct boven vier deals: de bovenste als grote kaart (foto boven de tekst), de drie eronder als dealrij met de foto links (in de mobiele versie blijft elke deal een grote kaart), en onder de lijst de knop naar alle arrangementen van het thema. De
 // arrangementen zijn de gewone arrangementen; alleen de dealtitel en de foto zijn geladen met de
 // kerstmarkt in de buurt.
 // Onderwerp: "Winter Wonderweken: slapen bij de mooiste kerstmarkten"
@@ -38,9 +38,12 @@ type Props = {
   /** Knop onder de lijst, naar alle arrangementen van het thema. */
   allLabel: string;
   deals: RowDeal[];
+  /** Mobiele versie van de preview: daar blijft elke deal een gridview-kaart, want een rij met
+   *  de foto links valt op die breedte uit elkaar. */
+  mobile?: boolean;
 };
 
-export default function CommercieelContentMultiDeal({ variant = "native", recipientEmail, firstName, hero, heroAlt, title, intro, introLink, listTitle, fromPrice, allLabel, deals }: Props) {
+export default function CommercieelContentMultiDeal({ variant = "native", recipientEmail, firstName, hero, heroAlt, title, intro, introLink, listTitle, fromPrice, allLabel, deals, mobile }: Props) {
   const c = newsletter.light;
   const ctaUrl = `${site}/first-release/search`;
   return (
@@ -67,9 +70,12 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
           {/* De titel van de lijst staat er direct boven; vier deals onder elkaar */}
           <Section className="m-pad" style={{ padding: "40px 32px 0" }}>
             <Heading as="h2" className="m-h1" style={s.h1}>{listTitle}</Heading>
-            {/* Gridview-kaarten onder elkaar (foto boven, tekst eronder), op desktop en mobiel */}
+            {/* De bovenste deal als grote kaart (foto boven de tekst), de rest als dealrij met de
+                foto links. Op mobiel valt elke rij vanzelf terug op foto boven tekst. */}
             {deals.map((d, i) => (
-              <Section key={d.url + i} style={{ marginTop: i ? "12px" : 0 }}><FeaturedDeal deal={d} /></Section>
+              <Section key={d.url + i} style={{ marginTop: i ? "12px" : 0 }}>
+                {i === 0 || mobile ? <FeaturedDeal deal={d} /> : <DealRow deal={d} top="0" />}
+              </Section>
             ))}
             {/* Onder de lijst: naar alle arrangementen van het thema */}
             <Section style={{ marginTop: "24px" }}>
