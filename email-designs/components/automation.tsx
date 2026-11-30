@@ -67,6 +67,8 @@ body { margin: 0 !important; padding: 0 !important; }
   /* Het zoekblok wordt op een telefoon een raster van twee bij twee: elke cel een halve breedte,
      de onderste twee met een streep erboven in plaats van een lijntje ernaast. */
   .m-half { display: inline-block !important; width: 50% !important; box-sizing: border-box !important; vertical-align: top !important; }
+  /* In een halve kolom mag een waarde wel afbreken. */
+  .m-half p { white-space: normal !important; }
   .m-noleft { border-left: none !important; padding-left: 0 !important; }
   .m-top { border-top: 1px solid #E5E5E5 !important; padding-top: 14px !important; margin-top: 14px !important; }
   .m-cta-block a { display: block !important; text-align: center !important; }
@@ -405,27 +407,24 @@ export function ServiceSection() {
 
 /** S18 Zoekopdracht: zoekterm, datum en personen in een wit, omlijnd blok met de knop. */
 export function SearchSection({ searchTerm, arrivalDate, nights, persons, resultsUrl }: { searchTerm?: string; arrivalDate?: string; nights?: number; persons?: number; resultsUrl: string }) {
-  /* De zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde volgorde, elk met het
-     icoontje en het label erboven en de waarde eronder, gescheiden door een dun lijntje. Eén rij
-     van vier cellen, dus in Klaviyo gewoon een tabel; op mobiel vallen de velden onder elkaar
-     (`stack`) en wordt het lijntje een streep erboven (`m-field`). */
-  const velden: { icon: string; label: string; value: string }[] = [
-    { icon: "pin-donker", label: "Waarheen?", value: searchTerm ?? "Jouw zoekopdracht" },
-    ...(arrivalDate ? [{ icon: "calendar-donker", label: "Wanneer?", value: arrivalDate }] : []),
-    ...(nights ? [{ icon: "clock-donker", label: "Hoelang?", value: `${nights} ${nights === 1 ? "nacht" : "nachten"}` }] : []),
-    ...(persons ? [{ icon: "users-donker", label: "Wie gaat er mee?", value: `${persons} ${persons === 1 ? "persoon" : "personen"}` }] : []),
+  /* De zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde volgorde, naast elkaar
+     met een dun lijntje ertussen. Alleen de waarden, zonder icoontje en zonder label. Eén rij van
+     vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het twee bij twee (`m-half`). */
+  const kamers = persons ? Math.ceil(persons / 2) : 0;
+  const velden: { value: string; width: string }[] = [
+    { value: searchTerm ?? "Jouw zoekopdracht", width: "22%" },
+    ...(arrivalDate ? [{ value: arrivalDate, width: "23%" }] : []),
+    ...(nights ? [{ value: `${nights} ${nights === 1 ? "nacht" : "nachten"}`, width: "17%" }] : []),
+    // Zoals de personenselector op de website: het aantal kamers plus het aantal personen.
+    ...(persons ? [{ value: `${kamers} ${kamers === 1 ? "kamer" : "kamers"} / ${persons} ${persons === 1 ? "persoon" : "personen"}`, width: "38%" }] : []),
   ];
-  const label = { fontFamily: font.body, fontSize: "10px", lineHeight: "14px", letterSpacing: "0.08em", textTransform: "uppercase" as const, color: c.muted, margin: 0, whiteSpace: "nowrap" as const };
   return (
     <Section className="d-card d-inv" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", padding: "18px 20px 22px" }}>
       <Row>
         {velden.map((v, i) => (
-          <Column key={v.label} className={`m-half${i === 2 ? " m-noleft" : ""}${i >= 2 ? " m-top" : ""}`} style={{ width: `${100 / velden.length}%`, verticalAlign: "top", paddingLeft: i ? "14px" : 0, paddingRight: "10px", borderLeft: i ? "1px solid #E5E5E5" : undefined }}>
-            <Text className="d-muted" style={label}>
-              <Img src={`${baseUrl}/images/mail/crm/${v.icon}.png`} alt="" width="12" height="12" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
-              {v.label}
-            </Text>
-            <Text className="d-text" style={{ ...s.name, margin: "4px 0 0" }}>{v.value}</Text>
+          <Column key={v.value} className={`m-half${i === 2 ? " m-noleft" : ""}${i >= 2 ? " m-top" : ""}`} style={{ width: v.width, verticalAlign: "top", paddingLeft: i ? "12px" : 0, paddingRight: "8px", borderLeft: i ? "1px solid #E5E5E5" : undefined }}>
+            {/* De korte velden blijven op één regel; alleen de bestemming mag afbreken. */}
+            <Text className="d-text" style={{ ...s.name, margin: 0, ...(i ? { whiteSpace: "nowrap" as const } : {}) }}>{v.value}</Text>
           </Column>
         ))}
       </Row>

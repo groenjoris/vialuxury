@@ -369,9 +369,9 @@ Secties uit de sheet als bouwstenen in `email-designs/components/crm.tsx`. Besta
 `FeaturedDeal`/`DealRow`/`DealList` (S4) en `CrmFooter` (S13). Nieuw voor deze flows:
 `GuestRatingSection` (S21), `BrandSection` (S6), `SearchSection` (S18) en `ThemeSection` (S7). Het
 zoekblok is sinds 30-11-2026 de zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde
-volgorde, naast elkaar met een dun lijntje ertussen, elk met het icoontje en het label erboven
-(10 px uppercase, grijs) en de waarde eronder (16 px vet): waarheen (bestemming, pin-icoon),
-wanneer (aankomstdatum), hoelang (aantal nachten), wie gaat er mee (personen). Het is één rij van
+volgorde, naast elkaar met een dun lijntje ertussen, alleen de waarden (16 px vet), zonder icoontje
+en zonder label: de bestemming, de aankomstdatum, het aantal nachten en "1 kamer / 2 personen"
+(aantal kamers plus personen, zoals de personenselector op de site). Het is één rij van
 vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het een raster van twee bij twee
 (`m-half`: elke cel een halve breedte), waarbij de onderste twee een streep erboven krijgen in
 plaats van een lijntje ernaast (`m-top`, `m-noleft`); vier velden onder elkaar maakte de mail te
