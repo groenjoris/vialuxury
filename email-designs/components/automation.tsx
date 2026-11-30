@@ -4,6 +4,12 @@ import { type AutomationDeal } from "../lib/automationDeals";
 import { IconLine, type Pill, PillGrid, PrimaryButton, s, site, TextLink } from "./crm";
 import { baseUrl, font, newsletter } from "./theme";
 
+/** De dealkaart, gelijk aan de dealkaart op de website (en aan de CRM-mails, maar hier los
+ *  vastgelegd): wit, rand 1 px #F0F0F0, hoeken 6 px en de kaartschaduw. In de donkere modus zet
+ *  `.d-card` achtergrond en rand om; Outlook op Windows toont alleen de rand. */
+const dealCard = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F0", borderRadius: "6px", boxShadow: "0 2px 8px 0 rgba(0, 0, 0, 0.08)" };
+
+
 // Bouwstenen van de automationmails voor Klaviyo.
 //
 // Bewust los van `components/crm.tsx`: die hoort bij de CRM-mails van Joris en mag door dit werk
@@ -258,7 +264,7 @@ function CardText({ height, top, bottom }: { height?: string; top: React.ReactNo
 export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: AutomationDeal; cta?: string; top?: string }) {
   const rich = !!d.price || !!d.includes;
   return (
-    <Section className={`d-card${rich ? " m-auto-h" : ""}`} style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: top, overflow: "hidden", height: rich ? CARD_HEIGHT_ROW : undefined }}>
+    <Section className={`d-card${rich ? " m-auto-h" : ""}`} style={{ ...dealCard, marginTop: top, overflow: "hidden", height: rich ? CARD_HEIGHT_ROW : undefined }}>
       <Row>
         {d.secondImage ? (
           <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top" }}>
@@ -299,7 +305,7 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
 export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true }: { deal: AutomationDeal; cta?: string; priceRow?: boolean }) {
   const fixed = !!d.price && priceRow && !!d.includes?.length;
   return (
-    <Section className="d-card" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: "12px", overflow: "hidden" }}>
+    <Section className="d-card" style={{ ...dealCard, marginTop: "12px", overflow: "hidden" }}>
       <Link href={d.url}>
         <Img src={d.image} alt={d.packageTitle ?? d.hotelName ?? ""} width="560" height="315" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
       </Link>

@@ -310,7 +310,9 @@ Regels voor elke CRM-mail:
   wel. Hotelnaam, sterren, plaats, dealtitel en prijs staan daarom elk op een eigen regel.
 - Dealblokken: gelijk aan de dealkaart op de website (sinds 2026-11-30, `dealCard` in crm.tsx): wit, rand 1 px
   #F0F0F0, hoekafronding 6 px en de schaduw `0 2px 8px 0 rgba(0, 0, 0, 0.08)` (was: rand #E5E5E5, 8 px, geen schaduw).
-  Geldt voor de CRM- en de commerciële mails; de automationmails hebben hun eigen kaart. Foto tot aan de rand; suggesties als één groot blok + rijen
+  Geldt voor de CRM- en de commerciële mails, en ook voor de automationmails: die hebben dezelfde waarden, los
+  vastgelegd in hun eigen `dealCard` in `components/automation.tsx` (in de donkere modus zet `.d-card` achtergrond en
+  rand om). De Figma-versies in `public/figma/` zijn hier nog niet op bijgewerkt. Foto tot aan de rand; suggesties als één groot blok + rijen
   (`DealList`). Geen labels of stickers ("Populair"). De knop "Bekijk" in een dealkaart
   is altijd oranje, ook als de mail bovenaan al een oranje knop heeft.
 - Geen grijze vlakken; beige (#F4F1EC) alleen als echte highlight, altijd als band over de hele breedte van de mail
