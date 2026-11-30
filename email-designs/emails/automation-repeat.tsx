@@ -88,7 +88,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
             <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
               <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Jouw verblijf in {stay.deal.hotelName}</Heading>
               <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{stay.dates}</Text>
-              <AutomationFeaturedDeal deal={stay.deal} cta={`Bekijk ${stay.deal.hotelName}`} />
+              <AutomationFeaturedDeal deal={stay.deal} />
             </Section>
           )}
         </Container>
