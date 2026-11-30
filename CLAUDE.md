@@ -665,8 +665,11 @@ en browsemails is die bovenste kaart het achtergelaten of bekeken arrangement, d
 zijn rijen; in de zoekmails is het het eerste zoekresultaat.
 
 Twee breekpunten: onder 600 px stapelen de kolommen (`stack`) — een dealrij heeft dan de foto boven
-de tekst — en onder 640 px krimpt de prijsrij (`m-badge`, `m-badge-cell`, `m-price`, `m-price-big`,
-`m-cta`), want op 16 px vraagt die rij ruim 400 px en valt de knop buiten de kaart. De tekst van een
+de tekst — en onder 380 px krimpt de prijsrij (`m-badge`, `m-badge-cell`, `m-price`, `m-price-big`,
+`m-cta`), want op 16 px vraagt die rij ruim 380 px en valt de knop buiten de kaart. Dat breekpunt lag
+eerst op 640 px, waardoor de prijsrij op elke telefoon kleiner was dan op de kaarten van de CRM- en
+commerciële mails (30-11-2026); vanaf 380 px — vrijwel elke telefoon — houdt hij nu zijn eigen
+groottes. De tekst van een
 dealrij houdt daarbij zijn ruimte tot de rand (`m-cardtext`, met `box-sizing: border-box`, anders
 telt `stack`'s `width: 100%` de padding er nog bij op). Getest van 360 tot 900 px: niets steekt
 buiten een kaart en geen mail is breder dan het scherm. Op 320 px is de kop (logo 201 + Trustpilot
