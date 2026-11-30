@@ -433,7 +433,7 @@ lege sterren en de knop, op de beige band, want een keuzeblok staat altijd op be
 `SeasonSection` (S3: sfeerbeeld, kop en intro van het thema van de maand, met de drie deals van dat
 thema eronder). De themasectie (S7) is hier de compacte versie zoals de sheet hem noemt: witte
 snelfilterknoppen in een raster van twee met "Alle thema's" erbij, niet de beeldende tegels van
-`tf031`; `ServiceSection` kreeg een eigen tekst met links naar de veelgestelde vragen en de
+`tf031`, en de kop is daarbij 20 px in plaats van 32 (een afsluitend keuzeblok, geen hoofdblok); `ServiceSection` kreeg een eigen tekst met links naar de veelgestelde vragen en de
 klantenservice. Voorbeelddata: het vorige verblijf is Hotel Des Indes in Den Haag (korte reeks
 27 – 29 november 2026, jaarreeks 8 – 10 december 2025), de code is TERUG20-4XQ7 en het seizoensthema
 is "Spa kamers" uit het tabblad Seizoensthema's. Open punt: de slugs van `tf018` en `tf019` zeggen

@@ -559,7 +559,13 @@ export function ThemeSection({ title, note, items, cta = "Bekijk" }: { title: st
   const rows = Array.from({ length: Math.ceil(withImages.length / perRow) }, (_, i) => withImages.slice(i * perRow, (i + 1) * perRow));
   return (
     <>
-      <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "16px" }}>{title}</Heading>
+      {/* Met tegels is de themasectie het hoofdblok van de mail en is de kop 32 px; de compacte
+          versie met knoppen is een afsluitend keuzeblok, daar past 20 px bij. */}
+      {withImages.length === items.length ? (
+        <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "16px" }}>{title}</Heading>
+      ) : (
+        <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: "12px" }}>{title}</Heading>
+      )}
       {withImages.length === items.length ? (
         <Section>
           {rows.map((row, ri) => (
