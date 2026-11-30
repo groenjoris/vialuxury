@@ -416,6 +416,23 @@ content/Automations in kaart.xlsx`, tabblad **Automation per variant** — elke 
 leest van boven naar beneden als de volgorde van de secties (tabblad Secties geeft per S-nummer wat
 erin zit, Mergevelden de `[…]`-velden, Seizoensthema's welke thema's bij welke maand horen).
 
+Flow fl010 (herhaalboeking, sinds 30-11-2026) is de eerste reeks: elf mails, `tf010` t/m `tf020`,
+uit één component `email-designs/emails/automation-repeat.tsx`. De sheet koppelt elke mail aan een
+van drie ontwerpen — A1 Reviewmail (`tf010`), A2 Nagenietmail (`tf011`, `tf012`, `tf015`, `tf016`,
+`tf017`, `tf020`) en A3 Terugkomactie (`tf013`, `tf014`, `tf018`, `tf019`) — maar de secties staan
+in elke kolom in dezelfde volgorde, dus het is één template waarin per mail secties aan of uit
+staan: kop, intro, S14 Vorig verblijf, S16 Reviewsectie, S10 Codesectie met adviesregel,
+S3 Seizoensthemasectie, S4 Hoteldeals (drie), S15 Servicesectie, S7 Themasectie. Nieuwe bouwstenen
+in `components/automation.tsx`: `StaySection` (S14: foto van het hotel, naam met sterren, plaats,
+de data van het verblijf en een knop terug naar het hotel), `ReviewSection` (S16: de vraag met vijf
+lege sterren en de knop, op de beige band, want een keuzeblok staat altijd op beige) en
+`SeasonSection` (S3: sfeerbeeld, kop en intro van het thema van de maand, met de drie deals van dat
+thema eronder); `ServiceSection` kreeg een eigen tekst met links naar de veelgestelde vragen en de
+klantenservice. Voorbeelddata: het vorige verblijf is Hotel Des Indes in Den Haag (korte reeks
+27 – 29 november 2026, jaarreeks 8 – 10 december 2025), de code is TERUG20-4XQ7 en het seizoensthema
+is "Spa kamers" uit het tabblad Seizoensthema's. Open punt: de slugs van `tf018` en `tf019` zeggen
+`discount_25euro`, maar de copy in de sheet noemt €20; de mails volgen de copy.
+
 Fase 1 = de drie abandoned-flows, elf mails: `fl011` winkelmandje (4, waarvan `tf024` met een
 code van €10), `fl012` bekeken arrangement (3) en `fl013` zoekopdracht (4). Drie componenten, één per flow — `email-designs/emails/automation-
 {cart,browse,search}.tsx` — met per mail een export `…Props`. **De slug is exact de Klaviyo-naam**

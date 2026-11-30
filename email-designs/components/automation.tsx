@@ -417,13 +417,94 @@ export function BrandSection({ children, greeting, link, top = "40px" }: { child
 }
 
 /** S15 Servicesectie: de regel uit de sheet, met de link naar de klantenservice. */
-export function ServiceSection() {
+export function ServiceSection({ text, links }: { /** Eigen regel; leeg → de regel van tf021. */ text?: string; /** Links onder de regel, gescheiden door een punt. */ links?: { href: string; label: string }[] } = {}) {
+  const link = { color: c.link, textDecoration: "underline" };
+  if (!text) {
+    return (
+      <Text className="d-text" style={{ ...s.title, margin: 0 }}>
+        Vragen over dit arrangement? Onze{" "}
+        <Link href="https://vialuxury.com/nl-NL/klantenservice" style={link}>klantenservice</Link>{" "}
+        helpt je graag.
+      </Text>
+    );
+  }
   return (
-    <Text className="d-text" style={{ ...s.title, margin: 0 }}>
-      Vragen over dit arrangement? Onze{" "}
-      <Link href="https://vialuxury.com/nl-NL/klantenservice" style={{ color: c.link, textDecoration: "underline" }}>klantenservice</Link>{" "}
-      helpt je graag.
-    </Text>
+    <>
+      <Text className="d-text" style={{ ...s.title, margin: 0 }}>{text}</Text>
+      {links && links.length > 0 && (
+        <Text className="d-text" style={{ ...s.title, margin: "4px 0 0" }}>
+          {links.map((l, i) => (
+            <React.Fragment key={l.href}>
+              {i > 0 && <span className="d-muted" style={{ color: c.muted }}> &middot; </span>}
+              <Link href={l.href} style={link}>{l.label}</Link>
+            </React.Fragment>
+          ))}
+        </Text>
+      )}
+    </>
+  );
+}
+
+/** S14 Vorig verblijf: de foto van het hotel met de plaats en de data van het verblijf, en een
+ *  knop terug naar dat hotel. Zelfde kaartstijl als de dealkaarten. */
+export function StaySection({ hotelName, stars, place, dates, image, url, cta }: { hotelName: string; stars?: number; place: string; dates: string; image: string; url: string; cta: string }) {
+  return (
+    <Section className="d-card" style={{ ...cardStyle, overflow: "hidden" }}>
+      <Link href={url}>
+        <Img src={image} alt="" width="560" height="315" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
+      </Link>
+      <Section style={{ padding: "18px 20px 20px" }}>
+        <Text className="d-text" style={{ ...s.name, margin: 0 }}>
+          {hotelName}
+          {stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"\u2605".repeat(stars)}</span> : null}
+        </Text>
+        <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{place}</Text>
+        <Text className="d-text" style={{ ...s.title, margin: "2px 0 0" }}>{dates}</Text>
+        <Section style={{ marginTop: "16px" }}>
+          <PrimaryButton href={url}>{cta}</PrimaryButton>
+        </Section>
+      </Section>
+    </Section>
+  );
+}
+
+/** S16 Reviewsectie: de vraag met vijf lege sterren en de knop. Een keuzeblok staat altijd op de
+ *  beige band; lege sterren lezen als "vul mij in", gevulde als een score die er al staat. */
+export function ReviewSection({ question, cta, url, top = "40px" }: { question: string; cta: string; url: string; top?: string }) {
+  return (
+    <AutomationBand top={top}>
+      <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>{question}</Heading>
+      <Section style={{ marginTop: "14px" }}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <Link key={n} href={url}>
+            <Img src={`${baseUrl}/images/mail/crm/ster-leeg.png`} alt={`${n} sterren`} width="34" height="34" style={{ display: "inline-block", marginRight: "10px" }} />
+          </Link>
+        ))}
+      </Section>
+      <Row style={{ marginTop: "2px" }}>
+        <Column style={{ width: "220px", verticalAlign: "top" }}>
+          <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>Slecht</Text>
+        </Column>
+        <Column style={{ verticalAlign: "top" }}>
+          <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>Uitstekend</Text>
+        </Column>
+      </Row>
+      <Section style={{ marginTop: "18px" }}>
+        <PrimaryButton href={url}>{cta}</PrimaryButton>
+      </Section>
+    </AutomationBand>
+  );
+}
+
+/** S3 Seizoensthemasectie: sfeerbeeld, kop en intro van het thema van de maand; de drie
+ *  hoteldeals van dat thema staan er los onder. */
+export function SeasonSection({ image, title, intro }: { image: string; title: string; intro: string }) {
+  return (
+    <>
+      <Img src={image} alt="" width="586" height="330" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "6px" }} />
+      <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, margin: "18px 0 0" }}>{title}</Heading>
+      <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{intro}</Text>
+    </>
   );
 }
 

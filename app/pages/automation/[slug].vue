@@ -15,6 +15,7 @@ if (!entry.value) throw createError({ statusCode: 404, statusMessage: 'E-mail ni
 // De drie flows uit de briefing, in volgorde van prioriteit. De titel
 // "Winkelmandje 1 (1 uur na verlaten)" wordt gesplitst in naam en moment.
 const groups = [
+  { title: 'Herhaalboeking', flow: 'fl010' },
   { title: 'Achtergelaten winkelmandje', flow: 'fl011' },
   { title: 'Bekeken arrangement', flow: 'fl012' },
   { title: 'Zoekopdracht', flow: 'fl013' },

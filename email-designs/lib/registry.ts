@@ -20,6 +20,7 @@ import CommercieelTekst from "../emails/commercieel-tekst";
 import CommercieelCadeaukaart from "../emails/commercieel-cadeaukaart";
 import CommercieelDedicatedHotel from "../emails/commercieel-dedicated-hotel";
 import { incheckMails } from "./incheckMails";
+import AutomationRepeat, { repeat1Props, repeat2Props, repeat3Props, repeat4Props, repeat5Props, repeat6Props, repeat7Props, repeat8Props, repeat9Props, repeat10Props, repeat11Props } from "../emails/automation-repeat";
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
 import AutomationBrowse, { browse1Props, browse1ZonderNaamProps, browse2Props, browse3Props, browse3ZonderNaamProps } from "../emails/automation-browse";
 import AutomationSearch, { search1Props, search2Props, search2ZonderNaamProps, search3Props, search4Props } from "../emails/automation-search";
@@ -488,6 +489,119 @@ export const emails: EmailEntry[] = [
   // ── Automationmails (fase 1) ─────────────────────────────────────────────────────────────
   // Bron: "Automations in kaart.xlsx", tabblad Automation per variant. Elke kolom is één mail;
   // de secties staan in de volgorde waarin ze in de mail komen. De slug is de Klaviyo-naam.
+  // Flow fl010: herhaalboeking. De sheet koppelt elke mail aan een van drie ontwerpen
+  // (A1 Reviewmail, A2 Nagenietmail, A3 Terugkomactie); het is één template waarin per mail
+  // secties aan of uit staan.
+  {
+    slug: "v01_tf010_fl010_nl-NL_1_repeatbooking_short_review",
+    title: "Review (1 dag na vertrek)",
+    description: "Kop, intro, het vorige verblijf met de data en een knop terug naar het hotel, de reviewsectie met vijf sterren op de beige band en onderaan de serviceregel.",
+    section: "automation",
+    subject: "Hoe was je verblijf in Hotel Des Indes?",
+    preheader: "We horen graag hoe je het vond. Het kost je een minuut.",
+    Component: AutomationRepeat,
+    props: repeat1Props,
+  },
+  {
+    slug: "v01_tf011_fl010_nl-NL_2_repeatbooking_short_when_again",
+    title: "Nagenieten (3 dagen na vertrek)",
+    description: "Kop, intro, het vorige verblijf en de serviceregel. Geen deals en geen code.",
+    section: "automation",
+    subject: "Nog even nagenieten van Hotel Des Indes?",
+    preheader: "Fijn dat je met ons op pad ging.",
+    Component: AutomationRepeat,
+    props: repeat2Props,
+  },
+  {
+    slug: "v01_tf012_fl010_nl-NL_3_repeatbooking_short_memories",
+    title: "In dezelfde sfeer (7 dagen na vertrek)",
+    description: "Kop, intro en drie arrangementen in de sfeer van het vorige verblijf, met daaronder de themakiezer.",
+    section: "automation",
+    subject: "Dit past bij jouw smaak",
+    preheader: "Drie hotels in de sfeer van Hotel Des Indes.",
+    Component: AutomationRepeat,
+    props: repeat3Props,
+  },
+  {
+    slug: "v01_tf013_fl010_nl-NL_4_repeatbooking_short_discount_20euro",
+    title: "Terugkomactie €20 (14 dagen na vertrek)",
+    description: "Kop, intro, het vorige verblijf, de code van €20 met de adviesregel, drie arrangementen en de themakiezer.",
+    section: "automation",
+    subject: "Sanne, €20 cadeau voor je volgende verblijf",
+    preheader: "Omdat je met ons op pad ging. Geldig tot en met 31 december.",
+    Component: AutomationRepeat,
+    props: repeat4Props,
+  },
+  {
+    slug: "v01_tf014_fl010_nl-NL_5_repeatbooking_short_discount_20euro",
+    title: "Herinnering €20 (30 dagen na vertrek)",
+    description: "Zelfde opzet zonder het vorige verblijf: kop, intro, de code, drie arrangementen en de themakiezer.",
+    section: "automation",
+    subject: "Je €20 cadeau staat nog klaar",
+    preheader: "Nog geldig tot en met 31 december.",
+    Component: AutomationRepeat,
+    props: repeat5Props,
+  },
+  {
+    slug: "v01_tf015_fl010_nl-NL_6_repeatbooking_short_memories",
+    title: "Seizoensthema (60 dagen na vertrek)",
+    description: "Kop, intro, de seizoensthemasectie met sfeerbeeld, kop en intro, de drie arrangementen van dat thema en de themakiezer.",
+    section: "automation",
+    subject: "Tijd voor een volgend weekendje weg?",
+    preheader: "Inspiratie voor de komende weken.",
+    Component: AutomationRepeat,
+    props: repeat6Props,
+  },
+  {
+    slug: "v01_tf016_fl010_nl-NL_7_repeatbooking_short_memories",
+    title: "Waar heb je zin in? (90 dagen na vertrek)",
+    description: "Kop, intro, drie arrangementen en de themakiezer met de vraag als kop.",
+    section: "automation",
+    subject: "Waar heb jij nu zin in?",
+    preheader: "Kies je thema, dan sturen we je wat bij je past.",
+    Component: AutomationRepeat,
+    props: repeat7Props,
+  },
+  {
+    slug: "v01_tf017_fl010_nl-NL_8_repeatbooking_year_remember",
+    title: "Bijna een jaar geleden (10 maanden na vertrek)",
+    description: "Kop, intro, het vorige verblijf van vorig jaar, drie arrangementen en de themakiezer.",
+    section: "automation",
+    subject: "Weet je nog, Hotel Des Indes?",
+    preheader: "Bijna een jaar geleden. Zin om het opnieuw te beleven?",
+    Component: AutomationRepeat,
+    props: repeat8Props,
+  },
+  {
+    slug: "v01_tf018_fl010_nl-NL_9_repeatbooking_year_discount_25euro",
+    title: "Terugkomactie jaar (11 maanden na vertrek)",
+    description: "Kop, intro, het vorige verblijf, de code met de adviesregel, drie arrangementen en de themakiezer.",
+    section: "automation",
+    subject: "Een jaar later: €20 cadeau voor jou",
+    preheader: "Herbeleef je verblijf. Geldig tot en met 31 januari.",
+    Component: AutomationRepeat,
+    props: repeat9Props,
+  },
+  {
+    slug: "v01_tf019_fl010_nl-NL_10_repeatbooking_year_discount_25euro",
+    title: "Herinnering jaar (11,5 maand na vertrek)",
+    description: "Kop, intro, de code, drie arrangementen en de themakiezer. Zonder het vorige verblijf.",
+    section: "automation",
+    subject: "Nog twee weken: je €20 cadeau",
+    preheader: "Geldig tot en met 31 januari.",
+    Component: AutomationRepeat,
+    props: repeat10Props,
+  },
+  {
+    slug: "v01_tf020_fl010_nl-NL_11_repeatbooking_year_again",
+    title: "Precies een jaar geleden (1 jaar na aankomst)",
+    description: "Kop, intro, het vorige verblijf, de code als die nog geldig is, drie arrangementen en de themakiezer.",
+    section: "automation",
+    subject: "Vandaag precies een jaar geleden",
+    preheader: "Toen kwam je aan in Hotel Des Indes.",
+    Component: AutomationRepeat,
+    props: repeat11Props,
+  },
   // Flow fl011: achtergelaten winkelmandje.
   {
     slug: "v01_tf021_fl011_nl-NL_1_abandoned_cart",
