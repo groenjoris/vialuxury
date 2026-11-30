@@ -451,7 +451,12 @@ daarom hun eigen bestanden: `email-designs/components/automation.tsx` (eigen dea
 mobiele CSS en de S-secties) en `email-designs/lib/automationDeals.ts` (eigen voorbeelddeals, met
 `secondImage`). Uit `components/crm.tsx` komt alleen wat onveranderd blijft: de tekststijlen `s`, de
 knoppen, `IconLine`, `PillGrid`, `BeigeBand`, `CodeBlock` en `CrmHelp`. De export perst alleen de
-automationmails samen (`renderEmail`), zodat de andere mails hun opmaak houden.
+automationmails en de herhaalboekingflow samen (`renderEmail`), zodat de andere mails hun opmaak
+houden: de inspringing tussen de tags gaat eruit, de witruimte tússen de attributen van een tag
+wordt samengevouwen en de `<link rel="preload">`-regels die React Email per afbeelding toevoegt
+gaan weg (mailclients doen daar niets mee). Dat scheelt ongeveer de helft: Gmail knipt een mail af
+boven ongeveer 102 KB, en met de drie dealkaarten plus de themategels zat de herhaalboekingflow
+daar zonder die stappen overheen.
 
 De twee winkelmandjemails van het CRM (`crm-winkelmandje` en `crm-winkelmandje-2-dagen`) zijn
 leidend voor het ontwerp. De tien automationmails volgen die opzet. De opening hangt af van het soort
