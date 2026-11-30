@@ -375,7 +375,8 @@ wanneer (aankomstdatum), hoelang (aantal nachten), wie gaat er mee (personen). H
 vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het een raster van twee bij twee
 (`m-half`: elke cel een halve breedte), waarbij de onderste twee een streep erboven krijgen in
 plaats van een lijntje ernaast (`m-top`, `m-noleft`); vier velden onder elkaar maakte de mail te
-lang. De
+lang. De knop "Bekijk alle resultaten" staat rechts, zoals de zoekknop in de balk op de website, en
+op mobiel over de volle breedte (`m-cta-block`). De
 serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") staat alleen in
 `tf021`, onder het hotelblok. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
 alternatieven en zoekresultaten op `DealList`. Verder gelden alle CRM-regels hierboven.

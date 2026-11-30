@@ -69,6 +69,7 @@ body { margin: 0 !important; padding: 0 !important; }
   .m-half { display: inline-block !important; width: 50% !important; box-sizing: border-box !important; vertical-align: top !important; }
   .m-noleft { border-left: none !important; padding-left: 0 !important; }
   .m-top { border-top: 1px solid #E5E5E5 !important; padding-top: 14px !important; margin-top: 14px !important; }
+  .m-cta-block a { display: block !important; text-align: center !important; }
 }
 @media only screen and (max-width: 640px) {
   .m-badge-cell { padding-right: 6px !important; }
@@ -428,7 +429,9 @@ export function SearchSection({ searchTerm, arrivalDate, nights, persons, result
           </Column>
         ))}
       </Row>
-      <Section style={{ marginTop: "20px" }}>
+      {/* De knop staat rechts, zoals de zoekknop in de balk op de website; op een telefoon over de
+          volle breedte (`m-cta-block` zet de link op display: block). */}
+      <Section className="m-cta-block" style={{ marginTop: "20px", textAlign: "right" }}>
         <PrimaryButton href={resultsUrl}>Bekijk alle resultaten</PrimaryButton>
       </Section>
     </Section>
