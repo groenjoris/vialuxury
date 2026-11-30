@@ -64,6 +64,9 @@ body { margin: 0 !important; padding: 0 !important; }
   /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
      gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
   .m-legal { margin-top: 18px !important; }
+  /* De velden van het zoekblok staan op een telefoon onder elkaar: het lijntje ernaast wordt
+     een streep erboven. */
+  .m-field { border-left: none !important; border-top: 1px solid #E5E5E5 !important; padding: 12px 0 0 !important; margin-top: 12px !important; }
 }
 @media only screen and (max-width: 640px) {
   .m-badge-cell { padding-right: 6px !important; }
@@ -399,15 +402,31 @@ export function ServiceSection() {
 
 /** S18 Zoekopdracht: zoekterm, datum en personen in een wit, omlijnd blok met de knop. */
 export function SearchSection({ searchTerm, arrivalDate, nights, persons, resultsUrl }: { searchTerm?: string; arrivalDate?: string; nights?: number; persons?: number; resultsUrl: string }) {
+  /* De zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde volgorde, elk met het
+     icoontje en het label erboven en de waarde eronder, gescheiden door een dun lijntje. Eén rij
+     van vier cellen, dus in Klaviyo gewoon een tabel; op mobiel vallen de velden onder elkaar
+     (`stack`) en wordt het lijntje een streep erboven (`m-field`). */
+  const velden: { icon: string; label: string; value: string }[] = [
+    { icon: "pin-donker", label: "Waarheen?", value: searchTerm ?? "Jouw zoekopdracht" },
+    ...(arrivalDate ? [{ icon: "calendar-donker", label: "Wanneer?", value: arrivalDate }] : []),
+    ...(nights ? [{ icon: "clock-donker", label: "Hoelang?", value: `${nights} ${nights === 1 ? "nacht" : "nachten"}` }] : []),
+    ...(persons ? [{ icon: "users-donker", label: "Wie gaat er mee?", value: `${persons} ${persons === 1 ? "persoon" : "personen"}` }] : []),
+  ];
+  const label = { fontFamily: font.body, fontSize: "10px", lineHeight: "14px", letterSpacing: "0.08em", textTransform: "uppercase" as const, color: c.muted, margin: 0, whiteSpace: "nowrap" as const };
   return (
-    /* Dezelfde vier velden in dezelfde volgorde als de zoekbalk op de website: waarheen, wanneer,
-       hoelang, wie gaat er mee. */
-    <Section className="d-card d-inv d-box" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", padding: "14px 20px 22px" }}>
-      <IconLine icon="pin-donker" bold>{searchTerm ?? "Jouw zoekopdracht"}</IconLine>
-      {arrivalDate && <IconLine icon="calendar-donker">{arrivalDate}</IconLine>}
-      {nights && <IconLine icon="clock-donker">{nights} {nights === 1 ? "nacht" : "nachten"}</IconLine>}
-      {persons && <IconLine icon="users-donker">{persons} {persons === 1 ? "persoon" : "personen"}</IconLine>}
-      <Section style={{ marginTop: "18px" }}>
+    <Section className="d-card d-inv" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", padding: "18px 20px 22px" }}>
+      <Row>
+        {velden.map((v, i) => (
+          <Column key={v.label} className={`stack${i ? " m-field" : ""}`} style={{ width: `${100 / velden.length}%`, verticalAlign: "top", paddingLeft: i ? "14px" : 0, paddingRight: "10px", borderLeft: i ? "1px solid #E5E5E5" : undefined }}>
+            <Text className="d-muted" style={label}>
+              <Img src={`${baseUrl}/images/mail/crm/${v.icon}.png`} alt="" width="12" height="12" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "6px" }} />
+              {v.label}
+            </Text>
+            <Text className="d-text" style={{ ...s.name, margin: "4px 0 0" }}>{v.value}</Text>
+          </Column>
+        ))}
+      </Row>
+      <Section style={{ marginTop: "20px" }}>
         <PrimaryButton href={resultsUrl}>Bekijk alle resultaten</PrimaryButton>
       </Section>
     </Section>

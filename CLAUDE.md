@@ -368,9 +368,12 @@ export; verzenden gaat altijd met de tabelversie onder `public/emails/`.
 Secties uit de sheet als bouwstenen in `email-designs/components/crm.tsx`. Bestaand: `CrmHeader` (S1),
 `FeaturedDeal`/`DealRow`/`DealList` (S4) en `CrmFooter` (S13). Nieuw voor deze flows:
 `GuestRatingSection` (S21), `BrandSection` (S6), `SearchSection` (S18) en `ThemeSection` (S7). Het
-zoekblok toont sinds 30-11-2026 dezelfde vier velden in dezelfde volgorde als de zoekbalk op de
-website: waarheen (bestemming, pin-icoon), wanneer (aankomstdatum), hoelang (aantal nachten) en
-wie gaat er mee (personen). De
+zoekblok is sinds 30-11-2026 de zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde
+volgorde, naast elkaar met een dun lijntje ertussen, elk met het icoontje en het label erboven
+(10 px uppercase, grijs) en de waarde eronder (16 px vet): waarheen (bestemming, pin-icoon),
+wanneer (aankomstdatum), hoelang (aantal nachten), wie gaat er mee (personen). Het is één rij van
+vier cellen, dus in Klaviyo gewoon een tabel; op mobiel vallen ze onder elkaar en wordt het lijntje
+ernaast een streep erboven (`m-field`). De
 serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") staat alleen in
 `tf021`, onder het hotelblok. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
 alternatieven en zoekresultaten op `DealList`. Verder gelden alle CRM-regels hierboven.
