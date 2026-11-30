@@ -726,12 +726,12 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
       {variant === "native" && (
         <Section style={{ width: "100%", backgroundColor: "#F4F1EC" }}>
           <Container style={{ width: "100%", maxWidth: "626px" }}>
-            {/* Desktop links (gelijk met het logo), mobiel gecentreerd (klasse m-tcenter) */}
+            {/* Titel en knop staan links, gelijk met het logo — ook op mobiel (30-11-2026) */}
             <table role="presentation" cellPadding={0} cellSpacing={0} width="100%" style={{ width: "100%", borderCollapse: "collapse" }}>
               <tbody>
                 <tr>
-                  <td valign="middle" className="m-hero-left m-tcenter" style={{ padding: "22px 0 26px 32px", verticalAlign: "middle" }}>
-                    <Heading as="h1" className="m-h1 m-tcenter" style={{ ...s.h1, color: c.heading }}>{title}</Heading>
+                  <td valign="middle" className="m-hero-left" style={{ padding: "22px 0 26px 32px", verticalAlign: "middle" }}>
+                    <Heading as="h1" className="m-h1" style={{ ...s.h1, color: c.heading }}>{title}</Heading>
                     <div style={{ marginTop: "16px" }}>
                       <PrimaryButton href={href}>{cta}</PrimaryButton>
                     </div>
