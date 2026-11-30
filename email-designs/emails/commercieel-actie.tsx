@@ -38,13 +38,23 @@ type Props = {
   allDealsUrl: string;
 };
 
+/* Een dealrij (foto links) heeft op een smal scherm te weinig ruimte: de prijsrij valt dan buiten
+   de kaart. Onder 640 px tonen we daarom de verticale kaart (foto boven de tekst) in plaats van de
+   rij. Outlook kent mediaqueries niet en houdt de rij, dus daar verandert niets. */
+const rowCss = `
+@media only screen and (max-width: 640px) {
+  .c-row { display: none !important; }
+  .c-card { display: block !important; }
+}
+`;
+
 export default function CommercieelActie({ mobile, recipientEmail, firstName, hero, heroAlt, title, intro, gift, code, deadline, listTitle, listSubtitle, deals, allDealsUrl }: Props) {
   const c = newsletter.light;
   return (
     <Html lang="nl">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <style>{crmCss + commercieelCss}</style>
+        <style>{crmCss + commercieelCss + rowCss}</style>
       </Head>
       <Preview>Boek voor 7 december en hij is van jou.</Preview>
       <Body style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
@@ -64,7 +74,7 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
               <CodeBlock title={gift} code={code} label="Jouw actiecode" deadline={deadline} termsUrl="https://vialuxury.nl" />
             </Section>
             {/* Knop onder de code: naar alle aanbiedingen */}
-            <Section style={{ marginTop: "20px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "20px" }}>
               <SecondaryButton href={allDealsUrl} dark>Bekijk ons aanbod</SecondaryButton>
             </Section>
           </Section>
@@ -74,23 +84,28 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
           <Section className="m-pad" style={{ padding: "40px 32px 48px" }}>
             <Heading as="h2" className="m-h1" style={s.h1}>{listTitle}</Heading>
             <Text style={{ ...s.body, margin: "2px 0 0" }}>{listSubtitle}</Text>
+            {/* De bovenste deal als grote kaart, de rest als dealrij met de foto links. In de mobiele
+                versie blijft elke deal een grote kaart, want een rij valt op die breedte uit elkaar. */}
             {deals.map((d, i) =>
-              mobile ? (
-                <Section key={d.url} style={{ marginTop: i ? "4px" : 0 }}><FeaturedDeal deal={d} /></Section>
+              mobile || i === 0 ? (
+                <Section key={d.url} style={{ marginTop: i ? "4px" : "12px" }}><FeaturedDeal deal={d} /></Section>
               ) : (
-                <DealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
+                <React.Fragment key={d.url}>
+                  <Section className="c-row"><DealRow deal={d} top={cardGap} /></Section>
+                  <Section className="c-card" style={{ display: "none", marginTop: "4px" }}><FeaturedDeal deal={d} /></Section>
+                </React.Fragment>
               ),
             )}
 
             {/* Het cadeau geldt bij elke boeking: naar alle aanbiedingen */}
             <Text style={{ ...s.body, margin: "28px 0 0" }}>Liever iets anders? Boek een arrangement naar jouw keuze, gebruik de code en je ontvangt de Goodiebox.</Text>
-            <Section style={{ marginTop: "14px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "14px" }}>
               <SecondaryButton href={allDealsUrl} dark>Bekijk alle aanbiedingen</SecondaryButton>
             </Section>
           </Section>
         </Container>
 
-        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} quote />
+        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} helpStacked quote />
       </Body>
     </Html>
   );

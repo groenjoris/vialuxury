@@ -240,14 +240,18 @@ maken we per mail. Feedback van de opdrachtgever (2026-11-26) is verwerkt:
   en de foto is klikbaar; alle
   inhoud staat links gelijk met het logo, ook de tekst op de foto (32 px: de commerciële mails geven `CrmHeader` de prop
   `pad={32}`, de CRM-mails houden 24). Native: onder de foto een beige vlak (rechte hoeken) met een zwarte titel en
-  een oranje knop; op desktop links, op mobiel staan titel en knop gecentreerd. Rechts in het vlak staat de ronde
+  een oranje knop, links gelijk met het logo (op mobiel sinds 30-11-2026 ook links, eerst gecentreerd). Rechts in het vlak staat de ronde
   oranje sticker (vanafprijs of korting). De donkergroene versie (#00675F, witte
   titel, zwarte knop) was eerst "Native 1" en is vervallen.
   Header-titel: de titel staat in de header (`CrmHeader`-prop `title`: vierkant logo 76 × 60, titel
   32 px wit gecentreerd tussen logo en Trustpilot) en onder de foto staat een beige band over de
-  hele breedte met alleen de oranje knop (gewone grootte), gecentreerd. Titel op foto: gewone header, de titel groot (44 px, wit) linksboven op de foto, de zwarte
-  knop linksonder (met een chevron rechts van de tekst, zodat hij klikbaar oogt) en rechtsonder een ronde oranje sticker (vanafprijs of korting; 104 px, op mobiel 75% daarvan: 78 px); een donker verloop houdt de tekst
+  hele breedte met alleen de oranje knop (gewone grootte), gecentreerd. Titel op foto: gewone header, de titel groot (44 px, wit) linksboven op de foto, de oranje
+  knop linksonder (met een chevron rechts van de tekst, zodat hij klikbaar oogt; sinds 30-11-2026 oranje in plaats van zwart; op mobiel staat die knop niet op de foto maar eronder) en rechtsonder een ronde oranje sticker (vanafprijs of korting; 104 px, op mobiel 94 px — sinds 30-11-2026 groter dan de 78 px van eerst — en 8 graden tegen de klok in gedraaid, zoals een opgeplakte sticker; Outlook kent transform niet en zet hem recht); een donker verloop houdt de tekst
   leesbaar. Bewuste uitzondering op "geen tekst op een foto" en "geen stickers".
+- In de hulpband boven de footer staan bellen en WhatsApp elk op een eigen regel (`CrmFooter`-prop `helpStacked`,
+  30-11-2026); de CRM-mails houden hun eigen opmaak, waar ze op één regel staan.
+- Elke CTA-knop in een commerciële mail staat op een telefoon over de volle breedte (klasse `m-cta-block` om de
+  knop, 30-11-2026); de knoppen in de dealkaarten blijven zo breed als hun tekst.
 - Actiemails met een code (Actie, Tekst): de geldigheid van de code en de link "Bekijk de actievoorwaarden" staan in
   de coupon zelf, onder "Vul de code in bij het boeken" (`CodeBlock`-prop `termsUrl`). Eerst stonden ze in de footer;
   dat is op 2026-11-27 teruggedraaid, omdat het logo en de quote daar dan niet meer op één lijn stonden. De
@@ -259,9 +263,13 @@ Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
 `public/images/mail/commercieel/`. De voorbeelden worden per stuk gebriefd:
 1. `commercieel-content-multi-deal` ("Content (Multi-deal)"): meerdere deals rond een thema (kerstmarkten). Opening
    met de campagnetitel "Winter Wonderweken" en de knop "Bekijk aanbiedingen" (R1-zoekpagina), sticker "vanaf €239".
-   Daarna de brief (`Letter`) met de tekstlink "Bekijk alle kersthotels" eronder (directe CTA bovenin; geen tweede knop), de titel "Hotels bij de mooiste
-   kerstmarkten" boven vier deals als gridview-kaart onder elkaar (`FeaturedDeal`: foto boven, tekst eronder; sinds
-   2026-11-26 geen listview meer, ook niet op desktop) en onder de lijst de zwarte knop "Bekijk alle winterarrangementen".
+   Daarna de brief (`Letter`); de tekstlink "Bekijk alle kersthotels" eronder is er op 30-11-2026 uit gehaald (de knop onder de lijst blijft), de titel "Hotels bij de mooiste
+   kerstmarkten" boven vier deals: de bovenste als grote kaart (`FeaturedDeal`: foto boven, tekst eronder) en de drie
+   eronder als dealrij met de foto links (`DealRow`), zoals in de automationmails (30-11-2026); onder 640 px (en in de mobiele
+   versie van de preview, prop `mobile`) wordt elke rij weer de grote kaart, want een rij valt op die breedte uit
+   elkaar: de prijsrij past dan niet meer in de kaart. Beide versies staan in de mail, de mediaquery `rowCss`
+   (`.c-row` / `.c-card`) wisselt ze; Outlook kent die query niet en houdt de rij. Onder de lijst de
+   zwarte knop "Bekijk alle winterarrangementen".
    Het arrangement blijft hetzelfde; alleen dealtitel en foto verwijzen naar de kerstmarkt in de buurt. Alleen voco The
    Hague staat in `deals.json`; de andere drie hebben voorbeeldprijzen en linken naar de R1-zoekpagina.
 2. `commercieel-dedicated-hotel` ("Dedicated hotel"): één hotel. Opening met een sfeerfoto van de streek als hoofdfoto (`veluwe.jpg`: edelhert in het bos, aangeleverd) en kort de
@@ -279,7 +287,8 @@ Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
    geldt voor echte foto's zoals hotel- en sfeerbeelden, niet voor een aangeleverde actiegraphic/infographic), titel "Boek voor 7 december en ontvang onze Goodiebox", brief,
    de actiecode als coupon (`CodeBlock`, HERFSTGB372, t/m 6 december 23:59 uur), daaronder de zwarte knop "Bekijk ons aanbod"
    (zoekpagina), titel "Voor jou geselecteerde deals"
-   met subtitel boven vier dealrijen, en omdat het cadeau bij elke boeking geldt onderaan één regel met de zwarte knop
+   met subtitel boven vier deals (de bovenste als grote kaart, de drie eronder als dealrij, onder 640 px alle vier als
+   grote kaart, 30-11-2026), en omdat het cadeau bij elke boeking geldt onderaan één regel met de zwarte knop
    "Bekijk alle aanbiedingen" naar de R1-zoekpagina. Geen "Snel zoeken"; de link naar de actievoorwaarden staat in de coupon.
 4. `commercieel-tekst` ("Tekst (Zaterdagkorting)"): mail zonder deals. Actiegraphic over de hele breedte
    (`zaterdag-kortingsdag.jpg`: gouden coupon "€15 persoonlijke korting, alleen vandaag" met confetti op donkerblauw,

@@ -30,10 +30,10 @@
       @media only screen and (max-width: 480px) {
         .m-hero { height: 230px !important; }
         .m-hero-left { padding-left: 16px !important; }
-        .m-hero-right { padding-right: 16px !important; width: 86px !important; }
-        .m-sticker { width: 78px !important; height: 78px !important; }
-        .m-sticker-small { font-size: 11px !important; line-height: 12px !important; }
-        .m-sticker-big { font-size: 21px !important; line-height: 23px !important; }
+        .m-hero-right { padding-right: 16px !important; padding-left: 8px !important; width: 94px !important; }
+        .m-sticker { width: 94px !important; height: 94px !important; }
+        .m-sticker-small { font-size: 13px !important; line-height: 15px !important; }
+        .m-sticker-big { font-size: 26px !important; line-height: 28px !important; }
         .m-hero-title { font-size: 32px !important; }
         .m-head-title { font-size: 18px !important; }
         .m-head-cell { padding: 0 8px !important; }
@@ -45,6 +45,9 @@
         .m-reason { margin-top: 24px !important; }
         .m-small-print { margin-top: 4px !important; }
         .m-block { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+        /* Elke CTA-knop in een commerciële mail staat op een telefoon over de volle breedte; de
+           knoppen in de dealkaarten blijven zo breed als hun tekst. */
+        .m-cta-block a { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
       }
     </style>
   </head>
@@ -205,14 +208,16 @@
                                         <tr>
                                           <td
                                             valign="middle"
-                                            class="m-hero-left m-tcenter"
+                                            class="m-hero-left"
                                             style="padding:22px 0 26px 32px;vertical-align:middle">
                                             <h1
-                                              class="m-h1 m-tcenter"
+                                              class="m-h1"
                                               style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:32px;line-height:1.2;color:#141414;margin:0">
                                               2 nachten op de Veluwe voor €319
                                             </h1>
-                                            <div style="margin-top:16px">
+                                            <div
+                                              class="m-cta-block"
+                                              style="margin-top:16px">
                                               <a
                                                 href="https://vialuxury.vercel.app/first-release/deal/veluwe-hotel-de-beyaerd-een-oase-van-rust-en-ontspanning-midden-in-de-veluwse-natuur-incl-diner"
                                                 style="line-height:100%;text-decoration:none;display:inline-block;max-width:100%;mso-padding-alt:0px;background-color:#FB862C;color:#FFFFFF;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;border-radius:6px;padding:14px 28px;padding-top:14px;padding-right:28px;padding-bottom:14px;padding-left:28px"
@@ -250,7 +255,7 @@
                                               class="m-sticker"
                                               cellpadding="0"
                                               cellspacing="0"
-                                              style="width:104px;height:104px;border-collapse:separate">
+                                              style="width:104px;height:104px;border-collapse:separate;transform:rotate(-8deg)">
                                               <tbody>
                                                 <tr>
                                                   <td
@@ -744,7 +749,10 @@
                                                 target="_blank"
                                                 >+31 20 705 2222</a
                                               >
-                                              of WhatsApp
+                                            </p>
+                                            <p
+                                              style="font-size:16px;line-height:1.45;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;margin:0;color:#141414;margin-top:2px;margin-bottom:0;margin-left:0;margin-right:0">
+                                              WhatsApp
                                               <a
                                                 href="https://wa.me/31208088809"
                                                 style="color:#FB862C;text-decoration-line:none;text-decoration:underline;font-weight:700"

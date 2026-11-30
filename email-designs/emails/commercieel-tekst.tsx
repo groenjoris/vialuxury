@@ -62,7 +62,7 @@ export default function CommercieelTekst({ recipientEmail, firstName, hero, hero
               </Text>
             ))}
             {/* De ene knop, onder de stappen */}
-            <Section style={{ marginTop: "24px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "24px" }}>
               <PrimaryButton href={allDealsUrl}>Bekijk onze arrangementen</PrimaryButton>
             </Section>
           </Section>
@@ -74,7 +74,7 @@ export default function CommercieelTekst({ recipientEmail, firstName, hero, hero
           <QuickSearch />
         </BeigeBand>
 
-        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} quote />
+        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} helpStacked quote />
       </Body>
     </Html>
   );

@@ -39,6 +39,9 @@ type Props = {
   quote?: boolean;
   /** Hulpblok als band boven de footer, variant 0 t/m 3 (zie boven). Leeg → de gewone footer. */
   help?: FooterHelp;
+  /** Bellen en WhatsApp elk op een eigen regel, ook in een variant die ze normaal op één regel zet.
+   *  De commerciële mails gebruiken dit; de CRM-mails houden hun eigen opmaak. */
+  helpStacked?: boolean;
   recipientEmail: string;
   /** Afzenderreden die bij de trigger past, bijv. "omdat je bij ons boekte". */
   reason: string;
@@ -47,7 +50,7 @@ type Props = {
   mode?: EmailMode;
 };
 
-export default function CrmFooter({ recipientEmail, reason, transactional = false, mode = "light", help, quote }: Props) {
+export default function CrmFooter({ recipientEmail, reason, transactional = false, mode = "light", help, helpStacked, quote }: Props) {
   const hasHelp = help !== undefined;
   /** Variant 2 en 3: lagere hulpband en een footer van één rij, waarin de kolommen in elkaar schuiven. */
   const compact = help === 2 || help === 3;
@@ -77,8 +80,8 @@ export default function CrmFooter({ recipientEmail, reason, transactional = fals
   const helpLines = (
     <>
       <Text style={{ ...serif, color: c.heading }}>Hulp nodig?</Text>
-      {help === 0 ? (
-        // Variant 0: bellen en WhatsApp onder elkaar
+      {help === 0 || helpStacked ? (
+        // Variant 0 (en met `helpStacked`): bellen en WhatsApp onder elkaar
         <>
           <Text style={{ ...body16, color: c.text, marginTop: "2px" }}>
             Bel <Link href={TEL.href} style={orangeLink}>{TEL.label}</Link>

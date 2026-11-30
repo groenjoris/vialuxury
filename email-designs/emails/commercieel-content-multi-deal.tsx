@@ -2,7 +2,7 @@ import { Body, Container, Head, Heading, Html, Preview, Section } from "@react-e
 import * as React from "react";
 import CrmFooter from "../components/CrmFooter";
 import CrmHeader from "../components/CrmHeader";
-import { BeigeBand, CampaignOpening, QuickSearch, commercieelCss, crmCss, FeaturedDeal, Letter, type OpeningVariant, type RowDeal, s, SecondaryButton, site, TextLink } from "../components/crm";
+import { BeigeBand, CampaignOpening, DealRow, QuickSearch, commercieelCss, crmCss, FeaturedDeal, Letter, type OpeningVariant, type RowDeal, s, SecondaryButton, site } from "../components/crm";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Commerciële mail 1: Content (Multi-deal). Meerdere deals rond één thema of selectie, hier
@@ -11,7 +11,7 @@ import { baseUrl, font, newsletter } from "../components/theme";
 // knop, in drie varianten (`CampaignOpening`: Native, Header-titel, Titel op foto; die
 // laatste met een ronde sticker met de vanafprijs). Daarna een korte brief (aanhef, één alinea) met de
 // tekstlink "Bekijk alle kersthotels" eronder, de titel van de lijst ("Hotels bij de mooiste kerstmarkten")
-// direct boven vier deals als gridview-kaart (foto boven, tekst eronder; geen listview), en onder de lijst de knop naar alle arrangementen van het thema. De
+// direct boven vier deals: de bovenste als grote kaart (foto boven de tekst), de drie eronder als dealrij met de foto links (in de mobiele versie blijft elke deal een grote kaart), en onder de lijst de knop naar alle arrangementen van het thema. De
 // arrangementen zijn de gewone arrangementen; alleen de dealtitel en de foto zijn geladen met de
 // kerstmarkt in de buurt.
 // Onderwerp: "Winter Wonderweken: slapen bij de mooiste kerstmarkten"
@@ -29,8 +29,6 @@ type Props = {
   title: string;
   /** Alinea van de brief. */
   intro: string;
-  /** Tekstlink onder de brief, naar het thema. */
-  introLink: string;
   /** Titel direct boven de lijst. */
   listTitle: string;
   /** Laagste vanafprijs van de lijst, op de sticker van de variant "Titel op foto". */
@@ -38,16 +36,29 @@ type Props = {
   /** Knop onder de lijst, naar alle arrangementen van het thema. */
   allLabel: string;
   deals: RowDeal[];
+  /** Mobiele versie van de preview: daar blijft elke deal een gridview-kaart, want een rij met
+   *  de foto links valt op die breedte uit elkaar. */
+  mobile?: boolean;
 };
 
-export default function CommercieelContentMultiDeal({ variant = "native", recipientEmail, firstName, hero, heroAlt, title, intro, introLink, listTitle, fromPrice, allLabel, deals }: Props) {
+/* Een dealrij (foto links) heeft op een smal scherm te weinig ruimte: de prijsrij valt dan buiten
+   de kaart. Onder 640 px tonen we daarom de verticale kaart (foto boven de tekst) in plaats van de
+   rij. Outlook kent mediaqueries niet en houdt de rij, dus daar verandert niets. */
+const rowCss = `
+@media only screen and (max-width: 640px) {
+  .c-row { display: none !important; }
+  .c-card { display: block !important; }
+}
+`;
+
+export default function CommercieelContentMultiDeal({ variant = "native", recipientEmail, firstName, hero, heroAlt, title, intro, listTitle, fromPrice, allLabel, deals, mobile }: Props) {
   const c = newsletter.light;
   const ctaUrl = `${site}/first-release/search`;
   return (
     <Html lang="nl">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <style>{crmCss + commercieelCss}</style>
+        <style>{crmCss + commercieelCss + rowCss}</style>
       </Head>
       <Preview>Glühwein, lichtjes en een hotel om de hoek.</Preview>
       <Body style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
@@ -56,23 +67,29 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
         <CampaignOpening variant={variant} hero={hero} heroAlt={heroAlt} title={title} cta="Bekijk aanbiedingen" href={ctaUrl} sticker={{ small: "vanaf", big: fromPrice }} />
         <Container style={{ width: "100%", maxWidth: "626px" }}>
 
-          {/* De brief: aanhef, één alinea, en direct eronder een tekstlink naar het thema */}
+          {/* De brief: aanhef en één alinea. De tekstlink naar het thema is er op 30-11-2026 uit
+              gehaald; onder de lijst staat al de knop naar alle arrangementen. */}
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Letter firstName={firstName}>{intro}</Letter>
-            <Section style={{ marginTop: "6px" }}>
-              <TextLink href={ctaUrl}>{introLink}</TextLink>
-            </Section>
           </Section>
 
           {/* De titel van de lijst staat er direct boven; vier deals onder elkaar */}
           <Section className="m-pad" style={{ padding: "40px 32px 0" }}>
             <Heading as="h2" className="m-h1" style={s.h1}>{listTitle}</Heading>
-            {/* Gridview-kaarten onder elkaar (foto boven, tekst eronder), op desktop en mobiel */}
-            {deals.map((d, i) => (
-              <Section key={d.url + i} style={{ marginTop: i ? "12px" : 0 }}><FeaturedDeal deal={d} /></Section>
-            ))}
+            {/* De bovenste deal als grote kaart (foto boven de tekst), de rest als dealrij met de
+                foto links. Op mobiel valt elke rij vanzelf terug op foto boven tekst. */}
+            {deals.map((d, i) =>
+              i === 0 || mobile ? (
+                <Section key={d.url + i} style={{ marginTop: i ? "12px" : 0 }}><FeaturedDeal deal={d} /></Section>
+              ) : (
+                <React.Fragment key={d.url + i}>
+                  <Section className="c-row" style={{ marginTop: "12px" }}><DealRow deal={d} top="0" /></Section>
+                  <Section className="c-card" style={{ display: "none", marginTop: "12px" }}><FeaturedDeal deal={d} /></Section>
+                </React.Fragment>
+              ),
+            )}
             {/* Onder de lijst: naar alle arrangementen van het thema */}
-            <Section style={{ marginTop: "24px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "24px" }}>
               <SecondaryButton href={ctaUrl} dark>{allLabel}</SecondaryButton>
             </Section>
           </Section>
@@ -83,7 +100,7 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
           <QuickSearch />
         </BeigeBand>
 
-        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} quote />
+        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} helpStacked quote />
       </Body>
     </Html>
   );
@@ -102,7 +119,6 @@ CommercieelContentMultiDeal.PreviewProps = {
   title: "Winter Wonderweken",
   intro:
     "De dagen worden korter en de lichtjes gaan aan. Tijd voor glühwein, de geur van gebrande amandelen en slenteren langs de kraampjes tot je wangen rood zijn. En daarna niet meer naar huis rijden, maar een paar straten verderop je hotelkamer in. We zochten vier hotels uit bij de mooiste kerstmarkten van dit jaar.",
-  introLink: "Bekijk alle kersthotels",
   listTitle: "Hotels bij de mooiste kerstmarkten",
   fromPrice: "€239",
   allLabel: "Bekijk alle winterarrangementen",

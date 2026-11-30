@@ -46,10 +46,10 @@
       @media only screen and (max-width: 480px) {
         .m-hero { height: 230px !important; }
         .m-hero-left { padding-left: 16px !important; }
-        .m-hero-right { padding-right: 16px !important; width: 86px !important; }
-        .m-sticker { width: 78px !important; height: 78px !important; }
-        .m-sticker-small { font-size: 11px !important; line-height: 12px !important; }
-        .m-sticker-big { font-size: 21px !important; line-height: 23px !important; }
+        .m-hero-right { padding-right: 16px !important; padding-left: 8px !important; width: 94px !important; }
+        .m-sticker { width: 94px !important; height: 94px !important; }
+        .m-sticker-small { font-size: 13px !important; line-height: 15px !important; }
+        .m-sticker-big { font-size: 26px !important; line-height: 28px !important; }
         .m-hero-title { font-size: 32px !important; }
         .m-head-title { font-size: 18px !important; }
         .m-head-cell { padding: 0 8px !important; }
@@ -61,6 +61,14 @@
         .m-reason { margin-top: 24px !important; }
         .m-small-print { margin-top: 4px !important; }
         .m-block { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+        /* Elke CTA-knop in een commerciële mail staat op een telefoon over de volle breedte; de
+           knoppen in de dealkaarten blijven zo breed als hun tekst. */
+        .m-cta-block a { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+      }
+
+      @media only screen and (max-width: 640px) {
+        .c-row { display: none !important; }
+        .c-card { display: block !important; }
       }
     </style>
   </head>
@@ -300,6 +308,7 @@
                               cellpadding="0"
                               cellspacing="0"
                               role="presentation"
+                              class="m-cta-block"
                               style="margin-top:20px">
                               <tbody>
                                 <tr>
@@ -366,7 +375,7 @@
                               cellpadding="0"
                               cellspacing="0"
                               role="presentation"
-                              style="margin-top:0">
+                              style="margin-top:12px">
                               <tbody>
                                 <tr>
                                   <td>
@@ -1173,6 +1182,7 @@
                               cellpadding="0"
                               cellspacing="0"
                               role="presentation"
+                              class="m-cta-block"
                               style="margin-top:14px">
                               <tbody>
                                 <tr>
@@ -1297,7 +1307,10 @@
                                                 target="_blank"
                                                 >+31 20 705 2222</a
                                               >
-                                              of WhatsApp
+                                            </p>
+                                            <p
+                                              style="font-size:16px;line-height:1.45;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;margin:0;color:#141414;margin-top:2px;margin-bottom:0;margin-left:0;margin-right:0">
+                                              WhatsApp
                                               <a
                                                 href="https://wa.me/31208088809"
                                                 style="color:#FB862C;text-decoration-line:none;text-decoration:underline;font-weight:700"

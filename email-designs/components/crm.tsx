@@ -36,10 +36,10 @@ export const commercieelCss = `
 @media only screen and (max-width: 480px) {
   .m-hero { height: 230px !important; }
   .m-hero-left { padding-left: 16px !important; }
-  .m-hero-right { padding-right: 16px !important; width: 86px !important; }
-  .m-sticker { width: 78px !important; height: 78px !important; }
-  .m-sticker-small { font-size: 11px !important; line-height: 12px !important; }
-  .m-sticker-big { font-size: 21px !important; line-height: 23px !important; }
+  .m-hero-right { padding-right: 16px !important; padding-left: 8px !important; width: 94px !important; }
+  .m-sticker { width: 94px !important; height: 94px !important; }
+  .m-sticker-small { font-size: 13px !important; line-height: 15px !important; }
+  .m-sticker-big { font-size: 26px !important; line-height: 28px !important; }
   .m-hero-title { font-size: 32px !important; }
   .m-head-title { font-size: 18px !important; }
   .m-head-cell { padding: 0 8px !important; }
@@ -51,6 +51,9 @@ export const commercieelCss = `
   .m-reason { margin-top: 24px !important; }
   .m-small-print { margin-top: 4px !important; }
   .m-block { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+  /* Elke CTA-knop in een commerciële mail staat op een telefoon over de volle breedte; de
+     knoppen in de dealkaarten blijven zo breed als hun tekst. */
+  .m-cta-block a { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
 }
 `;
 
@@ -669,7 +672,9 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
   const inHeader = variant === "header-titel";
   // Ronde sticker: oranje, tekst in wit (op de foto bij foto-titel, rechts in het kleurvlak bij native)
   const stickerEl = sticker && (
-    <table role="presentation" className="m-sticker" cellPadding={0} cellSpacing={0} style={{ width: "104px", height: "104px", borderCollapse: "separate" }}>
+    /* Iets scheef (-8 graden), zoals een opgeplakte sticker. Outlook kent transform niet en zet
+       hem recht; dat mag. */
+    <table role="presentation" className="m-sticker" cellPadding={0} cellSpacing={0} style={{ width: "104px", height: "104px", borderCollapse: "separate", transform: "rotate(-8deg)" }}>
       <tbody>
         <tr>
           <td align="center" valign="middle" className="m-sticker" style={{ width: "104px", height: "104px", borderRadius: "52px", backgroundColor: c.cta, textAlign: "center", verticalAlign: "middle", boxShadow: variant === "foto-titel" ? "0 2px 10px rgba(0,0,0,0.25)" : undefined }}>
@@ -685,7 +690,8 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
   return (
     <Section style={{ width: "100%" }}>
       {variant === "foto-titel" ? (
-        // De foto als achtergrond over de hele breedte; titel, knop en sticker in de kolom van de mail
+        <>
+        {/* De foto als achtergrond over de hele breedte; titel, knop en sticker in de kolom van de mail */}
         <Section style={{ width: "100%", backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.45) 100%), url(${hero})`, backgroundSize: "cover", backgroundPosition: heroPosition }}>
         <Container style={{ width: "100%", maxWidth: "626px" }}>
         <table role="presentation" className="m-hero" cellPadding={0} cellSpacing={0} width="100%" style={{ width: "100%", height: "352px", borderCollapse: "collapse" }}>
@@ -698,12 +704,14 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
               </td>
             </tr>
             <tr>
-              <td valign="bottom" className="m-hero-left" style={{ padding: "0 0 24px 32px", verticalAlign: "bottom" }}>
-                {/* Chevron rechts van de tekst: de knop op de foto moet er klikbaar uitzien */}
-                <SecondaryButton href={href} dark>
+              {/* Oranje knop met een chevron rechts van de tekst, zodat hij op de foto opvalt
+                  en er klikbaar uitziet (30-11-2026; was zwart). Op mobiel staat hij niet op de
+                  foto maar eronder (`m-hide` hier, `m-only` onder de foto). */}
+              <td valign="bottom" className="m-hero-left m-hide" style={{ padding: "0 0 24px 32px", verticalAlign: "bottom" }}>
+                <PrimaryButton href={href}>
                   {cta}
                   <span style={{ marginLeft: "10px", fontSize: "20px", lineHeight: "16px" }}>›</span>
-                </SecondaryButton>
+                </PrimaryButton>
               </td>
               {sticker && (
                 <td valign="bottom" align="right" className="m-hero-right" style={{ padding: "0 32px 20px 0", verticalAlign: "bottom", width: "112px" }}>
@@ -715,6 +723,14 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
         </table>
         </Container>
         </Section>
+        {/* Alleen op mobiel: de knop onder de foto in plaats van erop */}
+        <Section className="m-only m-pad m-cta-block" style={{ display: "none", padding: "16px 32px 0" }}>
+          <PrimaryButton href={href}>
+            {cta}
+            <span style={{ marginLeft: "10px", fontSize: "20px", lineHeight: "16px" }}>›</span>
+          </PrimaryButton>
+        </Section>
+        </>
       ) : (
         <Link href={href}>
           <Img className="m-hero" src={hero} alt={heroAlt} width="700" height="352" style={{ display: "block", width: "100%", height: "352px", objectFit: "cover", objectPosition: heroPosition }} />
@@ -723,7 +739,7 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
       {inHeader && (
         // Titel staat al in de header: onder de foto een beige band met alleen de knop, gecentreerd
         <Section style={{ width: "100%", backgroundColor: "#F4F1EC" }}>
-          <div style={{ padding: "18px 16px", textAlign: "center" }}>
+          <div className="m-cta-block" style={{ padding: "18px 16px", textAlign: "center" }}>
             <PrimaryButton href={href}>{cta}</PrimaryButton>
           </div>
         </Section>
@@ -731,13 +747,13 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
       {variant === "native" && (
         <Section style={{ width: "100%", backgroundColor: "#F4F1EC" }}>
           <Container style={{ width: "100%", maxWidth: "626px" }}>
-            {/* Desktop links (gelijk met het logo), mobiel gecentreerd (klasse m-tcenter) */}
+            {/* Titel en knop staan links, gelijk met het logo — ook op mobiel (30-11-2026) */}
             <table role="presentation" cellPadding={0} cellSpacing={0} width="100%" style={{ width: "100%", borderCollapse: "collapse" }}>
               <tbody>
                 <tr>
-                  <td valign="middle" className="m-hero-left m-tcenter" style={{ padding: "22px 0 26px 32px", verticalAlign: "middle" }}>
-                    <Heading as="h1" className="m-h1 m-tcenter" style={{ ...s.h1, color: c.heading }}>{title}</Heading>
-                    <div style={{ marginTop: "16px" }}>
+                  <td valign="middle" className="m-hero-left" style={{ padding: "22px 0 26px 32px", verticalAlign: "middle" }}>
+                    <Heading as="h1" className="m-h1" style={{ ...s.h1, color: c.heading }}>{title}</Heading>
+                    <div className="m-cta-block" style={{ marginTop: "16px" }}>
                       <PrimaryButton href={href}>{cta}</PrimaryButton>
                     </div>
                   </td>
