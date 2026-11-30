@@ -176,6 +176,11 @@ export const cardGap = "24px";
 
 const checkIcon = `${baseUrl}/images/mail/crm/check-groen.png`;
 /** Kortingsblokje en knop in de prijsrij: zelfde hoogte en afronding. */
+/** De kaartstijl van de website: wit, een lichte rand en een zachte schaduw. Op de site verschijnt
+ *  die schaduw bij hover; in een mail bestaat hover niet, dus staat hij er vast op. Outlook kent
+ *  box-shadow niet en toont alleen de rand. */
+export const cardStyle = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F0", borderRadius: "6px", boxShadow: "0 10px 24px rgba(0, 0, 0, 0.16)" };
+
 const priceRowBox = { fontSize: "16px", fontWeight: 700, lineHeight: "20px", borderRadius: "6px", color: "#FFFFFF" };
 
 /** Tekstdeel van de kaart, t/m de inclusies. */
@@ -266,7 +271,7 @@ function CardText({ height, top, bottom }: { height?: string; top: React.ReactNo
 export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: AutomationDeal; cta?: string; top?: string }) {
   const rich = !!d.price || !!d.includes;
   return (
-    <Section className={`d-card${rich ? " m-auto-h" : ""}`} style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: top, overflow: "hidden", height: rich ? CARD_HEIGHT_ROW : undefined }}>
+    <Section className={`d-card${rich ? " m-auto-h" : ""}`} style={{ ...cardStyle, marginTop: top, overflow: "hidden", height: rich ? CARD_HEIGHT_ROW : undefined }}>
       <Row>
         {d.secondImage ? (
           <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top" }}>
@@ -307,7 +312,7 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
 export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true }: { deal: AutomationDeal; cta?: string; priceRow?: boolean }) {
   const fixed = !!d.price && priceRow && !!d.includes?.length;
   return (
-    <Section className="d-card" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: "12px", overflow: "hidden" }}>
+    <Section className="d-card" style={{ ...cardStyle, marginTop: "12px", overflow: "hidden" }}>
       <Link href={d.url}>
         <Img src={d.image} alt={d.packageTitle ?? d.hotelName ?? ""} width="560" height="315" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
       </Link>
@@ -419,7 +424,7 @@ export function SearchSection({ searchTerm, arrivalDate, nights, persons, result
     ...(persons ? [{ value: `${kamers} ${kamers === 1 ? "kamer" : "kamers"} / ${persons} ${persons === 1 ? "persoon" : "personen"}`, width: "38%" }] : []),
   ];
   return (
-    <Section className="d-card d-inv" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", padding: "18px 20px 22px" }}>
+    <Section className="d-card d-inv" style={{ ...cardStyle, padding: "18px 20px 22px" }}>
       <Row>
         {velden.map((v, i) => (
           <Column key={v.value} className={`m-half${i === 2 ? " m-noleft" : ""}${i >= 2 ? " m-top" : ""}`} style={{ width: v.width, verticalAlign: "top", paddingLeft: i ? "12px" : 0, paddingRight: "8px", borderLeft: i ? "1px solid #E5E5E5" : undefined }}>
@@ -480,7 +485,7 @@ export function ThemeSection({ title, note, items, cta = "Bekijk" }: { title: st
                 return (
                   <Column key={i} className="stack" style={{ width: `${100 / perRow}%`, verticalAlign: "top", paddingLeft: i ? "8px" : 0, paddingRight: i < perRow - 1 ? "8px" : 0 }}>
                     {t && (
-                      <Section className="d-card" style={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "4px", overflow: "hidden" }}>
+                      <Section className="d-card" style={{ ...cardStyle, overflow: "hidden" }}>
                         <Link href={t.href}>
                           <Img src={t.image} alt="" width="271" height="152" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
                         </Link>

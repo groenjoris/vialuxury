@@ -442,6 +442,12 @@ rand van dat vlak, zodat alles op dezelfde lijn staat als het logo. Daarvoor hee
 eigen `AutomationHeader` (kopie van `CrmHeader`), zodat de CRM-mails hun balk over de hele breedte
 houden.
 
+Kaartstijl in de automationmails (sinds 30-11-2026): elk blok (dealrij, grote dealkaart, zoekblok
+en themategel) heeft de kaartstijl van de website: wit, rand 1px #F0F0F0, hoeken 6 px en de schaduw
+`0 10px 24px rgba(0, 0, 0, 0.16)` (`cardStyle` in `components/automation.tsx`). Op de site komt die
+schaduw bij hover; in een mail bestaat hover niet, dus staat hij er vast op. Outlook kent box-shadow
+niet en toont alleen de rand.
+
 Koppen (sinds 26-11-2026): elke automationmail heeft precies één `h1`, de titel van de mail. Een kop
 boven een lijst arrangementen of een themablok is `h2`, een subtitel van 20 px boven één kaart of blok
 `h3` ("Nog steeds interesse in:", "Door jou bekeken", het merkblok, het bedrag van de coupon, "Hulp
