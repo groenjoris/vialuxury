@@ -138,7 +138,7 @@ ${automationDarkCss}
 export function AutomationBand({ children, top = "0" }: { children: React.ReactNode; top?: string }) {
   return (
     <Container style={{ width: "100%", maxWidth: "626px" }}>
-      <Section className="d-band m-pad" style={{ backgroundColor: "#F4F1EC", borderRadius: "6px", padding: "24px 20px 28px", marginTop: top }}>{children}</Section>
+      <Section className="d-band m-pad" style={{ backgroundColor: "#F4F1EC", padding: "24px 20px 28px", marginTop: top }}>{children}</Section>
     </Container>
   );
 }
