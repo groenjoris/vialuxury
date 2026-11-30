@@ -261,7 +261,7 @@ Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
 `public/images/mail/commercieel/`. De voorbeelden worden per stuk gebriefd:
 1. `commercieel-content-multi-deal` ("Content (Multi-deal)"): meerdere deals rond een thema (kerstmarkten). Opening
    met de campagnetitel "Winter Wonderweken" en de knop "Bekijk aanbiedingen" (R1-zoekpagina), sticker "vanaf €239".
-   Daarna de brief (`Letter`) met de tekstlink "Bekijk alle kersthotels" eronder (directe CTA bovenin; geen tweede knop), de titel "Hotels bij de mooiste
+   Daarna de brief (`Letter`); de tekstlink "Bekijk alle kersthotels" eronder is er op 30-11-2026 uit gehaald (de knop onder de lijst blijft), de titel "Hotels bij de mooiste
    kerstmarkten" boven vier deals: de bovenste als grote kaart (`FeaturedDeal`: foto boven, tekst eronder) en de drie
    eronder als dealrij met de foto links (`DealRow`), zoals in de automationmails (30-11-2026); onder 640 px (en in de mobiele
    versie van de preview, prop `mobile`) wordt elke rij weer de grote kaart, want een rij valt op die breedte uit

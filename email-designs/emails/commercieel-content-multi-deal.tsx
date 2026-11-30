@@ -2,7 +2,7 @@ import { Body, Container, Head, Heading, Html, Preview, Section } from "@react-e
 import * as React from "react";
 import CrmFooter from "../components/CrmFooter";
 import CrmHeader from "../components/CrmHeader";
-import { BeigeBand, CampaignOpening, DealRow, QuickSearch, commercieelCss, crmCss, FeaturedDeal, Letter, type OpeningVariant, type RowDeal, s, SecondaryButton, site, TextLink } from "../components/crm";
+import { BeigeBand, CampaignOpening, DealRow, QuickSearch, commercieelCss, crmCss, FeaturedDeal, Letter, type OpeningVariant, type RowDeal, s, SecondaryButton, site } from "../components/crm";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Commerciële mail 1: Content (Multi-deal). Meerdere deals rond één thema of selectie, hier
@@ -29,8 +29,6 @@ type Props = {
   title: string;
   /** Alinea van de brief. */
   intro: string;
-  /** Tekstlink onder de brief, naar het thema. */
-  introLink: string;
   /** Titel direct boven de lijst. */
   listTitle: string;
   /** Laagste vanafprijs van de lijst, op de sticker van de variant "Titel op foto". */
@@ -53,7 +51,7 @@ const rowCss = `
 }
 `;
 
-export default function CommercieelContentMultiDeal({ variant = "native", recipientEmail, firstName, hero, heroAlt, title, intro, introLink, listTitle, fromPrice, allLabel, deals, mobile }: Props) {
+export default function CommercieelContentMultiDeal({ variant = "native", recipientEmail, firstName, hero, heroAlt, title, intro, listTitle, fromPrice, allLabel, deals, mobile }: Props) {
   const c = newsletter.light;
   const ctaUrl = `${site}/first-release/search`;
   return (
@@ -69,12 +67,10 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
         <CampaignOpening variant={variant} hero={hero} heroAlt={heroAlt} title={title} cta="Bekijk aanbiedingen" href={ctaUrl} sticker={{ small: "vanaf", big: fromPrice }} />
         <Container style={{ width: "100%", maxWidth: "626px" }}>
 
-          {/* De brief: aanhef, één alinea, en direct eronder een tekstlink naar het thema */}
+          {/* De brief: aanhef en één alinea. De tekstlink naar het thema is er op 30-11-2026 uit
+              gehaald; onder de lijst staat al de knop naar alle arrangementen. */}
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Letter firstName={firstName}>{intro}</Letter>
-            <Section style={{ marginTop: "6px" }}>
-              <TextLink href={ctaUrl}>{introLink}</TextLink>
-            </Section>
           </Section>
 
           {/* De titel van de lijst staat er direct boven; vier deals onder elkaar */}
@@ -123,7 +119,6 @@ CommercieelContentMultiDeal.PreviewProps = {
   title: "Winter Wonderweken",
   intro:
     "De dagen worden korter en de lichtjes gaan aan. Tijd voor glühwein, de geur van gebrande amandelen en slenteren langs de kraampjes tot je wangen rood zijn. En daarna niet meer naar huis rijden, maar een paar straten verderop je hotelkamer in. We zochten vier hotels uit bij de mooiste kerstmarkten van dit jaar.",
-  introLink: "Bekijk alle kersthotels",
   listTitle: "Hotels bij de mooiste kerstmarkten",
   fromPrice: "€239",
   allLabel: "Bekijk alle winterarrangementen",
