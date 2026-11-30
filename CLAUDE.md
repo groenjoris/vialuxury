@@ -635,6 +635,12 @@ Open punten in de sheet zelf: de preheader van `tf027` zegt "Drie alternatieven"
 twee dealplekken heeft (rij 20 is leeg), en voor de themategel "Hotels met experiences" bestaat nog
 geen landingspagina, dus die staat niet in de themasectie van `tf031`.
 
+Klikbaar (sinds 30-11-2026): in een dealkaart linkt alles naar het arrangement, niet alleen de foto
+en de knop: hotelnaam, plaats, dealtitel, "Arrangement", de inclusies, de regel met personen en
+nachten, het kortingsblokje en de prijs (`CardLink`, in dezelfde kleur en zonder onderstreping). Een
+`<a>` om de hele tabel heen zou de witruimte ook klikbaar maken, maar werkt niet in elke mailclient
+en levert geneste links op.
+
 Kaarthoogte: elke dealkaart is op desktop even hoog — de dealrij 425 px (`CARD_HEIGHT_ROW`; 457 px voor de kaarten met de prijs na aftrek van de code, `CARD_HEIGHT_ROW_CODE`) en de
 grote kaart 696 px, gezet als 379 px tekstblok onder de foto (`CARD_TEXT_HEIGHT_FEATURED`; een vaste
 hoogte op de kaart zelf verdeelt de ruimte over de rijen en zet een witte strook boven de foto) — want in Klaviyo moet een herhalend blok één hoogte

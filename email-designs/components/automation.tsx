@@ -183,27 +183,38 @@ export const cardStyle = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F
 const priceRowBox = { fontSize: "16px", fontWeight: 700, lineHeight: "20px", borderRadius: "6px", color: "#FFFFFF" };
 
 /** Tekstdeel van de kaart, t/m de inclusies. */
+/** Tekst in een dealkaart die naar het arrangement linkt. De hele kaart moet klikbaar zijn, maar
+ *  een <a> om een tabel heen werkt niet in elke mailclient; daarom is elk tekstblok zelf een link,
+ *  in dezelfde kleur en zonder onderstreping. */
+function CardLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <Link href={href} style={{ color: "inherit", textDecoration: "none" }}>{children}</Link>;
+}
+
 function DealText({ d }: { d: AutomationDeal }) {
   return (
     <>
       {d.hotelName && (
         <Text className="d-text" style={{ ...s.name, margin: 0 }}>
-          {d.hotelName}
-          {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
+          <CardLink href={d.url}>
+            {d.hotelName}
+            {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
+          </CardLink>
         </Text>
       )}
-      {d.place && <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{d.place}</Text>}
+      {d.place && <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}><CardLink href={d.url}>{d.place}</CardLink></Text>}
       {(d.hotelName || d.place) && <Section className="d-line" style={{ borderTop: "1px solid #E5E5E5", marginTop: "12px", fontSize: "1px", lineHeight: "1px" }}>&nbsp;</Section>}
-      {d.packageTitle && <Heading as="h4" className="d-head" style={{ ...s.kop, fontSize: "18px", margin: d.hotelName || d.place ? "10px 0 0" : 0 }}>{d.packageTitle}</Heading>}
+      {d.packageTitle && <Heading as="h4" className="d-head" style={{ ...s.kop, fontSize: "18px", margin: d.hotelName || d.place ? "10px 0 0" : 0 }}><CardLink href={d.url}>{d.packageTitle}</CardLink></Heading>}
       {d.includes && d.includes.length > 0 && (
         <>
-          <Text style={{ fontFamily: font.heading, fontWeight: 600, fontSize: "16px", lineHeight: "1.4", color: c.cta, margin: "12px 0 2px" }}>Arrangement</Text>
+          <Text style={{ fontFamily: font.heading, fontWeight: 600, fontSize: "16px", lineHeight: "1.4", color: c.cta, margin: "12px 0 2px" }}><CardLink href={d.url}>Arrangement</CardLink></Text>
           {/* Hangende inspringing: een inclusie over twee regels lijnt op de tweede regel uit met
               de tekst erboven en niet met het vinkje. 22 px = vinkje (14) plus de ruimte (8). */}
           {d.includes.slice(0, 4).map((inc) => (
             <Text key={inc} className="d-muted" style={{ ...s.muted, margin: "4px 0 0", paddingLeft: "22px", textIndent: "-22px" }}>
-              <Img src={checkIcon} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
-              {inc}
+              <CardLink href={d.url}>
+                <Img src={checkIcon} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
+                {inc}
+              </CardLink>
             </Text>
           ))}
         </>
@@ -219,19 +230,21 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
   return (
     <>
       {d.lines?.map((l, i) => (
-        <Text key={l} className="d-text" style={{ ...s.title, margin: i ? "2px 0 0" : "14px 0 0" }}>{l}</Text>
+        <Text key={l} className="d-text" style={{ ...s.title, margin: i ? "2px 0 0" : "14px 0 0" }}><CardLink href={d.url}>{l}</CardLink></Text>
       ))}
-      {d.priceFor && <Text className="d-text" style={{ ...s.name, margin: "14px 0 0" }}>{d.priceFor}</Text>}
+      {d.priceFor && <Text className="d-text" style={{ ...s.name, margin: "14px 0 0" }}><CardLink href={d.url}>{d.priceFor}</CardLink></Text>}
       <Row style={{ marginTop: "8px" }}>
         {d.discount && (
           <Column className="m-badge-cell" style={{ verticalAlign: "middle", width: "1%", paddingRight: "12px" }}>
-            <span className="m-badge d-badge" style={{ ...priceRowBox, display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, fontFamily: font.body, padding: "11px 12px" }}>{d.discount}</span>
+            <span className="m-badge d-badge" style={{ ...priceRowBox, display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, fontFamily: font.body, padding: "11px 12px" }}><CardLink href={d.url}>{d.discount}</CardLink></span>
           </Column>
         )}
         <Column style={{ verticalAlign: "middle" }}>
           <Text className="m-price d-muted" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.muted, margin: 0, whiteSpace: "nowrap" }}>
-            Vanaf <span className="m-price-big d-text" style={{ fontSize: "20px", fontWeight: 700, color: c.text }}>{d.price}</span>
-            {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginLeft: "8px" }}>{d.original}</span>}
+            <CardLink href={d.url}>
+              Vanaf <span className="m-price-big d-text" style={{ fontSize: "20px", fontWeight: 700, color: c.text }}>{d.price}</span>
+              {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginLeft: "8px" }}>{d.original}</span>}
+            </CardLink>
           </Text>
         </Column>
         <Column style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
