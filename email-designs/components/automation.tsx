@@ -73,7 +73,10 @@ body { margin: 0 !important; padding: 0 !important; }
   .m-top { border-top: 1px solid #E5E5E5 !important; padding-top: 14px !important; margin-top: 14px !important; }
   .m-cta-block a { display: block !important; text-align: center !important; }
 }
-@media only screen and (max-width: 640px) {
+/* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
+   lazen als een andere kaart. Alleen op heel smalle schermen (onder 380 px) past die rij niet in de
+   kaart; daar krimpt hij alsnog. Vanaf 380 px — vrijwel elke telefoon — blijft hij vol formaat. */
+@media only screen and (max-width: 379px) {
   .m-badge-cell { padding-right: 6px !important; }
   .m-badge { font-size: 12px !important; padding: 9px 6px !important; }
   .m-price { font-size: 12px !important; }
@@ -426,31 +429,13 @@ export function BrandSection({ children, greeting, link, top = "40px" }: { child
 }
 
 /** S15 Servicesectie: de regel uit de sheet, met de link naar de klantenservice. */
-export function ServiceSection({ text, links }: { /** Eigen regel; leeg → de regel van tf021. */ text?: string; /** Links onder de regel, gescheiden door een punt. */ links?: { href: string; label: string }[] } = {}) {
-  const link = { color: c.link, textDecoration: "underline" };
-  if (!text) {
-    return (
-      <Text className="d-text" style={{ ...s.title, margin: 0 }}>
-        Vragen over dit arrangement? Onze{" "}
-        <Link href="https://vialuxury.com/nl-NL/klantenservice" style={link}>klantenservice</Link>{" "}
-        helpt je graag.
-      </Text>
-    );
-  }
+export function ServiceSection() {
   return (
-    <>
-      <Text className="d-text" style={{ ...s.title, margin: 0 }}>{text}</Text>
-      {links && links.length > 0 && (
-        <Text className="d-text" style={{ ...s.title, margin: "4px 0 0" }}>
-          {links.map((l, i) => (
-            <React.Fragment key={l.href}>
-              {i > 0 && <span className="d-muted" style={{ color: c.muted }}> &middot; </span>}
-              <Link href={l.href} style={link}>{l.label}</Link>
-            </React.Fragment>
-          ))}
-        </Text>
-      )}
-    </>
+    <Text className="d-text" style={{ ...s.title, margin: 0 }}>
+      Vragen over dit arrangement? Onze{" "}
+      <Link href="https://vialuxury.com/nl-NL/klantenservice" style={{ color: c.link, textDecoration: "underline" }}>klantenservice</Link>{" "}
+      helpt je graag.
+    </Text>
   );
 }
 

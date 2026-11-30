@@ -29,7 +29,10 @@
         .m-top { border-top: 1px solid #E5E5E5 !important; padding-top: 14px !important; margin-top: 14px !important; }
         .m-cta-block a { display: block !important; text-align: center !important; }
       }
-      @media only screen and (max-width: 640px) {
+      /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
+         lazen als een andere kaart. Alleen op heel smalle schermen (onder 380 px) past die rij niet in de
+         kaart; daar krimpt hij alsnog. Vanaf 380 px — vrijwel elke telefoon — blijft hij vol formaat. */
+      @media only screen and (max-width: 379px) {
         .m-badge-cell { padding-right: 6px !important; }
         .m-badge { font-size: 12px !important; padding: 9px 6px !important; }
         .m-price { font-size: 12px !important; }

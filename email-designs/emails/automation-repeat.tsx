@@ -12,7 +12,6 @@ import {
   cardGap,
   ReviewSection,
   SeasonSection,
-  ServiceSection,
   ThemeSection,
   type ThemeTile,
 } from "../components/automation";
@@ -27,8 +26,9 @@ import { font, newsletter } from "../components/theme";
 // staan in elke kolom in dezelfde volgorde, dus het is één template waarin per mail secties aan of
 // uit staan:
 //   S1 Header (logo) → Kop → Intro → S14 Vorig verblijf → S16 Reviewsectie → S10 Codesectie met
-//   adviesregel → S3 Seizoensthemasectie → S4 Hoteldeals (drie) → S15 Servicesectie →
-//   S7 Themasectie → S13 Footer.
+//   adviesregel → S3 Seizoensthemasectie → S4 Hoteldeals (drie) → S7 Themasectie → S13 Footer.
+// De servicesectie (S15) die de sheet bij tf010 en tf011 noemt staat er niet in (30-11-2026): de
+// hulpband boven de footer zegt hetzelfde.
 // Zoals in fase 1 begint elke mail met de kop en daaronder de intro, zonder aanhef; de naam staat
 // waar de sheet hem in de kop zet. Kaartvolgorde: de bovenste deal is de grote kaart, de twee
 // eronder zijn dealrijen. Mergevelden: [voornaam], [hotelnaam], [plaats], [code], [waarde] en
@@ -57,14 +57,14 @@ type Props = {
   deals?: AutomationDeal[];
   /** Titel boven de deals. Leeg → geen titel. */
   dealsTitle?: string;
-  /** S15 Servicesectie met de links eronder. */
-  service?: boolean;
   /** S7 Themasectie: kop, de thema's van de verzendmaand en de onderregel. */
   themeSection?: { title: string; note: string; items: ThemeTile[] };
 };
 
-export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, service, themeSection }: Props) {
+export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, themeSection }: Props) {
   const c = newsletter.light;
+  // Staat er na de reviewsectie niets meer, dan is die band het slot van de mail.
+  const eindigtOpBand = !!themeSection || (!!review && !code && !season && !deals?.length);
 
   return (
     <Html lang="nl">
@@ -88,7 +88,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
             <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
               <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Jouw verblijf in {stay.deal.hotelName}</Heading>
               <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{stay.dates}</Text>
-              <AutomationFeaturedDeal deal={stay.deal} cta={`Bekijk ${stay.deal.hotelName}`} />
+              <AutomationFeaturedDeal deal={stay.deal} />
             </Section>
           )}
         </Container>
@@ -125,18 +125,6 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
             </Section>
           )}
 
-          {/* S15 Servicesectie */}
-          {service && (
-            <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
-              <ServiceSection
-                text="Heb je nog vragen, of ging er iets niet zoals je had gehoopt? Laat het ons weten, we helpen je graag."
-                links={[
-                  { href: "https://vialuxury.com/nl-NL/veelgestelde-vragen", label: "Veelgestelde vragen" },
-                  { href: "https://vialuxury.com/nl-NL/klantenservice", label: "Klantenservice" },
-                ]}
-              />
-            </Section>
-          )}
         </Container>
 
         {/* S7 Themasectie op de beige band */}
@@ -147,8 +135,9 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
         )}
 
         <Container style={{ width: "100%", maxWidth: "626px" }}>
-          {/* Witruimte tussen de inhoud en de footer; eindigt de mail op een band, dan vervalt hij */}
-          {!themeSection && <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>}
+          {/* Witruimte tussen de inhoud en de footer; eindigt de mail op een band (de themakiezer of
+              de reviewsectie), dan vervalt hij en sluit die band aan op het klantenserviceblok. */}
+          {!eindigtOpBand && <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>}
         </Container>
         <AutomationFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor de nieuwsbrief van ViaLuxury" />
       </Body>
@@ -206,7 +195,6 @@ export const repeat1Props = {
     cta: "Schrijf je review",
     url: "https://nl.trustpilot.com/evaluate/vialuxury.com",
   },
-  service: true,
 } satisfies Props;
 
 /** tf011 — 3 dagen na vertrek: nagenieten. */
@@ -216,7 +204,6 @@ export const repeat2Props = {
   heading: "Dat was genieten",
   intro: `Een paar dagen geleden was je nog in ${HOTEL} in Den Haag. We hopen dat je met een fijn gevoel terugkijkt op je verblijf. Precies daarvoor doen we het.`,
   stay: stayShort,
-  service: true,
 } satisfies Props;
 
 /** tf012 — 7 dagen na vertrek: meer in dezelfde sfeer. */
