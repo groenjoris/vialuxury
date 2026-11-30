@@ -176,10 +176,9 @@ export const cardGap = "24px";
 
 const checkIcon = `${baseUrl}/images/mail/crm/check-groen.png`;
 /** Kortingsblokje en knop in de prijsrij: zelfde hoogte en afronding. */
-/** De kaartstijl van de website: wit, een lichte rand en een zachte schaduw. Op de site verschijnt
- *  die schaduw bij hover; in een mail bestaat hover niet, dus staat hij er vast op. Outlook kent
+/** De kaartstijl van de website: wit, een lichte rand en een zachte schaduw. Outlook kent
  *  box-shadow niet en toont alleen de rand. */
-export const cardStyle = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F0", borderRadius: "6px", boxShadow: "0 10px 24px rgba(0, 0, 0, 0.16)" };
+export const cardStyle = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F0", borderRadius: "6px", boxShadow: "0 2px 8px 0 rgba(0, 0, 0, 0.08)" };
 
 const priceRowBox = { fontSize: "16px", fontWeight: 700, lineHeight: "20px", borderRadius: "6px", color: "#FFFFFF" };
 
