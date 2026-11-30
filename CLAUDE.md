@@ -318,7 +318,7 @@ coupon (`AutomationCodeBlock`) staat gecentreerd, want een coupon is een ding op
 24-11-2026 niet meer onderin de mail zelf maar bij de footer (afstemming met Sven: templates die
 goed te managen zijn, geen dubbele content onder elkaar): een lichtoranje band
 direct boven de zwarte footer met het telefooncirkeltje links en daarnaast de kop en de regels (bellen
-en WhatsApp op een regel), en daaronder de footer in twee
+en WhatsApp elk op een eigen regel), en daaronder de footer in twee
 kolommen: links het logo met daaronder "Volg ons op", de social-icoontjes en de afzenderzin, rechts de
 gastquote "Dit moeten we vaker doen!" (afbeelding `gastquote-wit.png`, handgeschreven Caveat, 253 px)
 op dezelfde hoogte als het logo met daaronder de kleine letters en de links. De kolom met de
