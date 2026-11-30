@@ -1,14 +1,8 @@
-import { Button, Column, Container, Heading, Img, Link, Row, Section, Text } from "@react-email/components";
+import { Column, Container, Heading, Img, Link, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { type AutomationDeal } from "../lib/automationDeals";
 import { IconLine, type Pill, PillGrid, PrimaryButton, s, site, TextLink } from "./crm";
 import { baseUrl, font, newsletter } from "./theme";
-
-/** De dealkaart, gelijk aan de dealkaart op de website (en aan de CRM-mails, maar hier los
- *  vastgelegd): wit, rand 1 px #F0F0F0, hoeken 6 px en de kaartschaduw. In de donkere modus zet
- *  `.d-card` achtergrond en rand om; Outlook op Windows toont alleen de rand. */
-const dealCard = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F0", borderRadius: "6px", boxShadow: "0 2px 8px 0 rgba(0, 0, 0, 0.08)" };
-
 
 // Bouwstenen van de automationmails voor Klaviyo.
 //
@@ -70,6 +64,14 @@ body { margin: 0 !important; padding: 0 !important; }
   /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
      gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
   .m-legal { margin-top: 18px !important; }
+  /* Het zoekblok wordt op een telefoon een raster van twee bij twee: elke cel een halve breedte,
+     de onderste twee met een streep erboven in plaats van een lijntje ernaast. */
+  .m-half { display: inline-block !important; width: 50% !important; box-sizing: border-box !important; vertical-align: top !important; }
+  /* In een halve kolom mag een waarde wel afbreken. */
+  .m-half p { white-space: normal !important; }
+  .m-noleft { border-left: none !important; padding-left: 0 !important; }
+  .m-top { border-top: 1px solid #E5E5E5 !important; padding-top: 14px !important; margin-top: 14px !important; }
+  .m-cta-block a { display: block !important; text-align: center !important; }
 }
 @media only screen and (max-width: 640px) {
   .m-badge-cell { padding-right: 6px !important; }
@@ -174,16 +176,27 @@ export const cardGap = "24px";
 
 const checkIcon = `${baseUrl}/images/mail/crm/check-groen.png`;
 /** Kortingsblokje en knop in de prijsrij: zelfde hoogte en afronding. */
+/** De kaartstijl van de website: wit, een lichte rand en een zachte schaduw. Outlook kent
+ *  box-shadow niet en toont alleen de rand. */
+export const cardStyle = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F0", borderRadius: "6px", boxShadow: "0 2px 8px 0 rgba(0, 0, 0, 0.08)" };
+
 const priceRowBox = { fontSize: "16px", fontWeight: 700, lineHeight: "20px", borderRadius: "6px", color: "#FFFFFF" };
 
 /** Tekstdeel van de kaart, t/m de inclusies. */
+/** De hele tekstkolom van een dealkaart is één link naar het arrangement, zodat je overal in de
+ *  kaart kunt klikken en niet alleen op de foto of de knop. Daarom staat er binnen deze link geen
+ *  tweede link meer: de knop is een opgemaakte span. */
+function CardBlockLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <Link href={href} style={{ display: "block", color: "inherit", textDecoration: "none" }}>{children}</Link>;
+}
+
 function DealText({ d }: { d: AutomationDeal }) {
   return (
     <>
       {d.hotelName && (
         <Text className="d-text" style={{ ...s.name, margin: 0 }}>
           {d.hotelName}
-          {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
+            {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
         </Text>
       )}
       {d.place && <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{d.place}</Text>}
@@ -197,7 +210,7 @@ function DealText({ d }: { d: AutomationDeal }) {
           {d.includes.slice(0, 4).map((inc) => (
             <Text key={inc} className="d-muted" style={{ ...s.muted, margin: "4px 0 0", paddingLeft: "22px", textIndent: "-22px" }}>
               <Img src={checkIcon} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
-              {inc}
+                {inc}
             </Text>
           ))}
         </>
@@ -225,13 +238,11 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
         <Column style={{ verticalAlign: "middle" }}>
           <Text className="m-price d-muted" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.muted, margin: 0, whiteSpace: "nowrap" }}>
             Vanaf <span className="m-price-big d-text" style={{ fontSize: "20px", fontWeight: 700, color: c.text }}>{d.price}</span>
-            {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginLeft: "8px" }}>{d.original}</span>}
+              {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginLeft: "8px" }}>{d.original}</span>}
           </Text>
         </Column>
         <Column style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
-          <Button href={d.url} className="m-cta" style={{ ...priceRowBox, backgroundColor: c.cta, fontFamily: font.body, padding: "11px 20px", textDecoration: "none", whiteSpace: "nowrap" }}>
-            {cta}
-          </Button>
+          <span className="m-cta" style={{ ...priceRowBox, display: "inline-block", backgroundColor: c.cta, fontFamily: font.body, padding: "11px 20px", whiteSpace: "nowrap" }}>{cta}</span>
         </Column>
       </Row>
     </>
@@ -264,7 +275,7 @@ function CardText({ height, top, bottom }: { height?: string; top: React.ReactNo
 export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: AutomationDeal; cta?: string; top?: string }) {
   const rich = !!d.price || !!d.includes;
   return (
-    <Section className={`d-card${rich ? " m-auto-h" : ""}`} style={{ ...dealCard, marginTop: top, overflow: "hidden", height: rich ? CARD_HEIGHT_ROW : undefined }}>
+    <Section className={`d-card${rich ? " m-auto-h" : ""}`} style={{ ...cardStyle, marginTop: top, overflow: "hidden", height: rich ? CARD_HEIGHT_ROW : undefined }}>
       <Row>
         {d.secondImage ? (
           <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top" }}>
@@ -280,6 +291,7 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
           </Column>
         )}
         <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: rich ? "16px 18px 18px" : "16px 18px" }}>
+          <CardBlockLink href={d.url}>
           <CardText
             height={rich ? CARD_TEXT_INNER_ROW : undefined}
             top={<DealText d={d} />}
@@ -290,10 +302,11 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
                 {d.lines?.map((l, i) => (
                   <Text key={l} style={{ ...s.title, margin: i ? "2px 0 0" : "14px 0 0" }}>{l}</Text>
                 ))}
-                <TextLink href={d.url}>{cta ?? "Bekijk"}</TextLink>
+                <Text style={{ fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "1.4", color: c.link, textDecoration: "underline", margin: "12px 0 0" }}>{cta ?? "Bekijk"}</Text>
               </>
             )}
           />
+          </CardBlockLink>
         </Column>
       </Row>
     </Section>
@@ -305,16 +318,18 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
 export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true }: { deal: AutomationDeal; cta?: string; priceRow?: boolean }) {
   const fixed = !!d.price && priceRow && !!d.includes?.length;
   return (
-    <Section className="d-card" style={{ ...dealCard, marginTop: "12px", overflow: "hidden" }}>
+    <Section className="d-card" style={{ ...cardStyle, marginTop: "12px", overflow: "hidden" }}>
       <Link href={d.url}>
         <Img src={d.image} alt={d.packageTitle ?? d.hotelName ?? ""} width="560" height="315" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
       </Link>
       <Section className={fixed ? "m-auto-h" : undefined} style={{ padding: "16px 20px 20px", height: fixed ? CARD_TEXT_HEIGHT_FEATURED : undefined }}>
-        <CardText
-          height={fixed ? CARD_TEXT_INNER_FEATURED : undefined}
-          top={<DealText d={d} />}
-          bottom={d.price && priceRow ? <DealPrice d={d} cta={cta ?? "Bekijk"} /> : undefined}
-        />
+        <CardBlockLink href={d.url}>
+          <CardText
+            height={fixed ? CARD_TEXT_INNER_FEATURED : undefined}
+            top={<DealText d={d} />}
+            bottom={d.price && priceRow ? <DealPrice d={d} cta={cta ?? "Bekijk"} /> : undefined}
+          />
+        </CardBlockLink>
       </Section>
     </Section>
   );
@@ -368,49 +383,143 @@ export function GuestRatingSection({ rating }: { rating: GuestRating }) {
  *  toekomstige pay-off als kop. Beige band over de hele breedte met de kop, de merktekst, vier
  *  punten (het laatste met de Trustpilot-ster), de groet en een tekstlink. */
 export function BrandSection({ children, greeting, link, top = "40px" }: { children: React.ReactNode; greeting?: string; link?: { href: string; label: string }; top?: string }) {
-  const punten: { icon: string; lead: string; text: string }[] = [
-    { icon: checkIcon, lead: "Persoonlijk geselecteerd:", text: "we kennen onze hotels en kiezen alleen wat we zelf zouden boeken." },
-    { icon: checkIcon, lead: "Alles al geregeld:", text: "overnachting, ontbijt en extra’s zitten in één arrangement." },
-    { icon: checkIcon, lead: "Altijd een aanspreekpunt:", text: "vragen voor of na je boeking? Ons team helpt je graag." },
-    { icon: `${baseUrl}/images/mail/crm/trustpilot-ster-groen.png`, lead: "Trustpilot score:", text: "4.5/5 met 16.000+ reviews" },
+  /* Compacte versie van het blok "Waarom boeken bij ViaLuxury" op de website: dezelfde punten,
+     maar alleen de vette regel zonder de uitleg eronder. Alles staat onder elkaar op één lijn —
+     twee kolommen met regels van verschillende lengte naast elkaar oogde rommelig. De
+     Trustpilot-regel sluit het blok af, achter een dun lijntje en gedempt, als voetnoot (één los
+     groen sterretje las als een score van 1). */
+  const punten = [
+    "Compleet verzorgd arrangement",
+    "Scherpe pakketprijs",
+    "Persoonlijk samengesteld",
+    "Mensen aan de lijn",
+    "Alleen hotels die het waard zijn",
   ];
   return (
     <AutomationBand top={top}>
       <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Zorgvuldig samengestelde hotelervaringen</Heading>
-      <Text className="d-text" style={{ ...s.body, margin: "10px 0 0" }}>{children}</Text>
-      <Section style={{ marginTop: "14px" }}>
-        {punten.map((p) => (
-          <Text key={p.lead} className="d-text" style={{ ...s.body, margin: "8px 0 0", paddingLeft: "26px", textIndent: "-26px" }}>
-            <Img src={p.icon} alt="" width="16" height="16" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "10px" }} />
-            <strong>{p.lead}</strong> {p.text}
+      <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{children}</Text>
+      <Section style={{ marginTop: "12px" }}>
+        {punten.map((punt) => (
+          <Text key={punt} className="d-text" style={{ ...s.body, fontWeight: 700, margin: "6px 0 0", paddingLeft: "26px", textIndent: "-26px" }}>
+            <Img src={checkIcon} alt="" width="16" height="16" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "10px" }} />
+            {punt}
           </Text>
         ))}
       </Section>
-      {greeting && <Text className="d-text" style={{ ...s.body, margin: "18px 0 0" }}>{greeting}</Text>}
+      <Section className="d-line" style={{ borderTop: "1px solid #E3DED4", marginTop: "18px", fontSize: "1px", lineHeight: "1px" }}>&nbsp;</Section>
+      <Text className="d-muted" style={{ ...s.muted, margin: "14px 0 0" }}>
+        <Img src={`${baseUrl}/images/mail/crm/trustpilot-sterren-4-5.png`} alt="4,5 van 5 sterren" width="104" height="19" style={{ display: "inline-block", verticalAlign: "-3px", marginRight: "10px" }} />
+        4,5 op Trustpilot, 16.000+ gasten gingen je voor.
+      </Text>
+      {/* De groet staat op twee regels: "Groetjes," en daaronder "team ViaLuxury". */}
+      {greeting && (
+        <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>
+          {greeting.split("\n").map((regel, i) => (
+            <React.Fragment key={regel}>{i > 0 && <br />}{regel}</React.Fragment>
+          ))}
+        </Text>
+      )}
       {link && <TextLink href={link.href}>{link.label}</TextLink>}
     </AutomationBand>
   );
 }
 
 /** S15 Servicesectie: de regel uit de sheet, met de link naar de klantenservice. */
-export function ServiceSection() {
+export function ServiceSection({ text, links }: { /** Eigen regel; leeg → de regel van tf021. */ text?: string; /** Links onder de regel, gescheiden door een punt. */ links?: { href: string; label: string }[] } = {}) {
+  const link = { color: c.link, textDecoration: "underline" };
+  if (!text) {
+    return (
+      <Text className="d-text" style={{ ...s.title, margin: 0 }}>
+        Vragen over dit arrangement? Onze{" "}
+        <Link href="https://vialuxury.com/nl-NL/klantenservice" style={link}>klantenservice</Link>{" "}
+        helpt je graag.
+      </Text>
+    );
+  }
   return (
-    <Text className="d-text" style={{ ...s.title, margin: 0 }}>
-      Vragen over dit arrangement? Onze{" "}
-      <Link href="https://vialuxury.com/nl-NL/klantenservice" style={{ color: c.link, textDecoration: "underline" }}>klantenservice</Link>{" "}
-      helpt je graag.
-    </Text>
+    <>
+      <Text className="d-text" style={{ ...s.title, margin: 0 }}>{text}</Text>
+      {links && links.length > 0 && (
+        <Text className="d-text" style={{ ...s.title, margin: "4px 0 0" }}>
+          {links.map((l, i) => (
+            <React.Fragment key={l.href}>
+              {i > 0 && <span className="d-muted" style={{ color: c.muted }}> &middot; </span>}
+              <Link href={l.href} style={link}>{l.label}</Link>
+            </React.Fragment>
+          ))}
+        </Text>
+      )}
+    </>
+  );
+}
+
+/** S16 Reviewsectie: de vraag met vijf lege sterren en de knop. Een keuzeblok staat altijd op de
+ *  beige band; lege sterren lezen als "vul mij in", gevulde als een score die er al staat. */
+export function ReviewSection({ question, cta, url, top = "44px" }: { question: string; cta: string; url: string; top?: string }) {
+  return (
+    <AutomationBand top={top}>
+      <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>{question}</Heading>
+      <Section style={{ marginTop: "14px" }}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <Link key={n} href={url}>
+            <Img src={`${baseUrl}/images/mail/crm/ster-leeg.png`} alt={`${n} sterren`} width="34" height="34" style={{ display: "inline-block", marginRight: "10px" }} />
+          </Link>
+        ))}
+      </Section>
+      <Row style={{ marginTop: "2px" }}>
+        <Column style={{ width: "220px", verticalAlign: "top" }}>
+          <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>Slecht</Text>
+        </Column>
+        <Column style={{ verticalAlign: "top" }}>
+          <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>Uitstekend</Text>
+        </Column>
+      </Row>
+      <Section style={{ marginTop: "18px" }}>
+        <PrimaryButton href={url}>{cta}</PrimaryButton>
+      </Section>
+    </AutomationBand>
+  );
+}
+
+/** S3 Seizoensthemasectie: sfeerbeeld, kop en intro van het thema van de maand; de drie
+ *  hoteldeals van dat thema staan er los onder. */
+export function SeasonSection({ image, title, intro }: { image: string; title: string; intro: string }) {
+  return (
+    <>
+      <Img src={image} alt="" width="586" height="330" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "6px" }} />
+      <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, margin: "18px 0 0" }}>{title}</Heading>
+      <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{intro}</Text>
+    </>
   );
 }
 
 /** S18 Zoekopdracht: zoekterm, datum en personen in een wit, omlijnd blok met de knop. */
-export function SearchSection({ searchTerm, arrivalDate, persons, resultsUrl }: { searchTerm?: string; arrivalDate?: string; persons?: number; resultsUrl: string }) {
+export function SearchSection({ searchTerm, arrivalDate, nights, persons, resultsUrl }: { searchTerm?: string; arrivalDate?: string; nights?: number; persons?: number; resultsUrl: string }) {
+  /* De zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde volgorde, naast elkaar
+     met een dun lijntje ertussen. Alleen de waarden, zonder icoontje en zonder label. Eén rij van
+     vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het twee bij twee (`m-half`). */
+  const kamers = persons ? Math.ceil(persons / 2) : 0;
+  const velden: { value: string; width: string }[] = [
+    { value: searchTerm ?? "Jouw zoekopdracht", width: "22%" },
+    ...(arrivalDate ? [{ value: arrivalDate, width: "23%" }] : []),
+    ...(nights ? [{ value: `${nights} ${nights === 1 ? "nacht" : "nachten"}`, width: "17%" }] : []),
+    // Zoals de personenselector op de website: het aantal kamers plus het aantal personen.
+    ...(persons ? [{ value: `${kamers} ${kamers === 1 ? "kamer" : "kamers"} / ${persons} ${persons === 1 ? "persoon" : "personen"}`, width: "38%" }] : []),
+  ];
   return (
-    <Section className="d-card d-inv d-box" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", padding: "14px 20px 22px" }}>
-      <IconLine icon="magnifier-donker" bold>{searchTerm ?? "Jouw zoekopdracht"}</IconLine>
-      {arrivalDate && <IconLine icon="calendar-donker">{arrivalDate}</IconLine>}
-      {persons && <IconLine icon="users-donker">{persons} {persons === 1 ? "persoon" : "personen"}</IconLine>}
-      <Section style={{ marginTop: "18px" }}>
+    <Section className="d-card d-inv" style={{ ...cardStyle, padding: "18px 20px 22px" }}>
+      <Row>
+        {velden.map((v, i) => (
+          <Column key={v.value} className={`m-half${i === 2 ? " m-noleft" : ""}${i >= 2 ? " m-top" : ""}`} style={{ width: v.width, verticalAlign: "top", paddingLeft: i ? "12px" : 0, paddingRight: "8px", borderLeft: i ? "1px solid #E5E5E5" : undefined }}>
+            {/* De korte velden blijven op één regel; alleen de bestemming mag afbreken. */}
+            <Text className="d-text" style={{ ...s.name, margin: 0, ...(i ? { whiteSpace: "nowrap" as const } : {}) }}>{v.value}</Text>
+          </Column>
+        ))}
+      </Row>
+      {/* De knop staat rechts, zoals de zoekknop in de balk op de website; op een telefoon over de
+          volle breedte (`m-cta-block` zet de link op display: block). */}
+      <Section className="m-cta-block" style={{ marginTop: "20px", textAlign: "right" }}>
         <PrimaryButton href={resultsUrl}>Bekijk alle resultaten</PrimaryButton>
       </Section>
     </Section>
@@ -450,7 +559,13 @@ export function ThemeSection({ title, note, items, cta = "Bekijk" }: { title: st
   const rows = Array.from({ length: Math.ceil(withImages.length / perRow) }, (_, i) => withImages.slice(i * perRow, (i + 1) * perRow));
   return (
     <>
-      <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "16px" }}>{title}</Heading>
+      {/* Met tegels is de themasectie het hoofdblok van de mail en is de kop 32 px; de compacte
+          versie met knoppen is een afsluitend keuzeblok, daar past 20 px bij. */}
+      {withImages.length === items.length ? (
+        <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "16px" }}>{title}</Heading>
+      ) : (
+        <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: "12px" }}>{title}</Heading>
+      )}
       {withImages.length === items.length ? (
         <Section>
           {rows.map((row, ri) => (
@@ -460,7 +575,7 @@ export function ThemeSection({ title, note, items, cta = "Bekijk" }: { title: st
                 return (
                   <Column key={i} className="stack" style={{ width: `${100 / perRow}%`, verticalAlign: "top", paddingLeft: i ? "8px" : 0, paddingRight: i < perRow - 1 ? "8px" : 0 }}>
                     {t && (
-                      <Section className="d-card" style={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "4px", overflow: "hidden" }}>
+                      <Section className="d-card" style={{ ...cardStyle, overflow: "hidden" }}>
                         <Link href={t.href}>
                           <Img src={t.image} alt="" width="271" height="152" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
                         </Link>
@@ -520,8 +635,12 @@ export function AutomationFooter({ recipientEmail, reason }: { recipientEmail: s
             </Column>
             <Column style={{ verticalAlign: "middle" }}>
               <Heading as="h3" className="d-head" style={{ ...serif, color: c.heading }}>Hulp nodig?</Heading>
+              {/* Bellen en WhatsApp elk op een eigen regel */}
               <Text className="d-text" style={{ ...body16, color: c.text, marginTop: "2px" }}>
-                Bel <Link href="tel:+31207052222" style={orangeLink}>+31 20 705 2222</Link> of WhatsApp <Link href="https://wa.me/31208088809" style={orangeLink}>+31 20 808 8809</Link>
+                Bel <Link href="tel:+31207052222" style={orangeLink}>+31 20 705 2222</Link>
+              </Text>
+              <Text className="d-text" style={{ ...body16, color: c.text, marginTop: "2px" }}>
+                WhatsApp <Link href="https://wa.me/31208088809" style={orangeLink}>+31 20 808 8809</Link>
               </Text>
               <Text className="d-muted" style={{ ...body16, color: c.muted, marginTop: "2px" }}>Bereikbaar ma t/m vr 8:00 – 18:00</Text>
             </Column>

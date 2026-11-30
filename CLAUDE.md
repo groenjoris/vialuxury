@@ -420,13 +420,37 @@ content/Automations in kaart.xlsx`, tabblad **Automation per variant** — elke 
 leest van boven naar beneden als de volgorde van de secties (tabblad Secties geeft per S-nummer wat
 erin zit, Mergevelden de `[…]`-velden, Seizoensthema's welke thema's bij welke maand horen).
 
+Flow fl010 (herhaalboeking, sinds 30-11-2026) heeft een **eigen omgeving**, los van de
+automationpreview: registry-sectie `"repeat"`, lijst `app/data/repeat-emails.json`, preview
+`/repeat-booking/<slug>` (zelfde frame, paneel links in twee reeksen: Korte reeks en Na een jaar)
+en een eigen knop "Repeated booking" op het startscherm. Elf mails, `tf010` t/m `tf020`,
+uit één component `email-designs/emails/automation-repeat.tsx`. De sheet koppelt elke mail aan een
+van drie ontwerpen — A1 Reviewmail (`tf010`), A2 Nagenietmail (`tf011`, `tf012`, `tf015`, `tf016`,
+`tf017`, `tf020`) en A3 Terugkomactie (`tf013`, `tf014`, `tf018`, `tf019`) — maar de secties staan
+in elke kolom in dezelfde volgorde, dus het is één template waarin per mail secties aan of uit
+staan: kop, intro, S14 Vorig verblijf, S16 Reviewsectie, S10 Codesectie met adviesregel,
+S3 Seizoensthemasectie, S4 Hoteldeals (drie), S15 Servicesectie, S7 Themasectie. S14 Vorig verblijf is de gewone hotelkaart van dat arrangement (grote kaart met de inclusies en de
+prijsrij), met daarboven de kop "Jouw verblijf in [hotelnaam]" en de data van het verblijf; staat
+die kaart in de mail, dan zijn de drie arrangementen eronder alle drie dealrijen, want de bovenste
+kaart van een mail is altijd de grote. Nieuwe bouwstenen in `components/automation.tsx`: `ReviewSection` (S16: de vraag met vijf
+lege sterren en de knop, op de beige band, want een keuzeblok staat altijd op beige) en
+`SeasonSection` (S3: sfeerbeeld, kop en intro van het thema van de maand, met de drie deals van dat
+thema eronder). De themasectie (S7) is hier de compacte versie zoals de sheet hem noemt: witte
+snelfilterknoppen in een raster van twee met "Alle thema's" erbij, niet de beeldende tegels van
+`tf031`, en de kop is daarbij 20 px in plaats van 32 (een afsluitend keuzeblok, geen hoofdblok); `ServiceSection` kreeg een eigen tekst met links naar de veelgestelde vragen en de
+klantenservice. Voorbeelddata: het vorige verblijf is Hotel Des Indes in Den Haag (korte reeks
+27 – 29 november 2026, jaarreeks 8 – 10 december 2025), de code is TERUG20-4XQ7 en het seizoensthema
+is "Spa kamers" uit het tabblad Seizoensthema's. Open punt: de slugs van `tf018` en `tf019` zeggen
+`discount_25euro`, maar de copy in de sheet noemt €20; de mails volgen de copy.
+
 Fase 1 = de drie abandoned-flows, elf mails: `fl011` winkelmandje (4, waarvan `tf024` met een
 code van €10), `fl012` bekeken arrangement (3) en `fl013` zoekopdracht (4). Drie componenten, één per flow — `email-designs/emails/automation-
 {cart,browse,search}.tsx` — met per mail een export `…Props`. **De slug is exact de Klaviyo-naam**
 (`v01_tf021_fl011_nl-NL_1_abandoned_cart`), zodat `public/emails/<slug>.html` net zo heet als de
 template in Klaviyo; die naam staat ook onder de titel in de preview. Registry-sectie `"automation"`,
 lijst `app/data/automation-emails.json`, preview `/automation/<slug>` (zelfde frame als
-de CRM-preview, paneel links gegroepeerd per flow). Startscherm: knop "Automations" in het vak CRM.
+de CRM-preview, paneel links gegroepeerd per flow; in de kop de schakelaar "Desktop | Mobiel",
+die het frame op 390 px zet zodat de mail zichzelf omzet met zijn eigen mediaqueries). Startscherm: knop "Automations" in het vak CRM.
 
 **Regel: de automationmails staan los van de CRM-mails.** De CRM-mails worden door Joris beheerd en
 mogen hier nooit door veranderen, ook niet via een gedeelde bouwsteen. De automationmails hebben
@@ -434,7 +458,12 @@ daarom hun eigen bestanden: `email-designs/components/automation.tsx` (eigen dea
 mobiele CSS en de S-secties) en `email-designs/lib/automationDeals.ts` (eigen voorbeelddeals, met
 `secondImage`). Uit `components/crm.tsx` komt alleen wat onveranderd blijft: de tekststijlen `s`, de
 knoppen, `IconLine`, `PillGrid`, `BeigeBand`, `CodeBlock` en `CrmHelp`. De export perst alleen de
-automationmails samen (`renderEmail`), zodat de andere mails hun opmaak houden.
+automationmails en de herhaalboekingflow samen (`renderEmail`), zodat de andere mails hun opmaak
+houden: de inspringing tussen de tags gaat eruit, de witruimte tússen de attributen van een tag
+wordt samengevouwen en de `<link rel="preload">`-regels die React Email per afbeelding toevoegt
+gaan weg (mailclients doen daar niets mee). Dat scheelt ongeveer de helft: Gmail knipt een mail af
+boven ongeveer 102 KB, en met de drie dealkaarten plus de themategels zat de herhaalboekingflow
+daar zonder die stappen overheen.
 
 De twee winkelmandjemails van het CRM (`crm-winkelmandje` en `crm-winkelmandje-2-dagen`) zijn
 leidend voor het ontwerp. De tien automationmails volgen die opzet. De opening hangt af van het soort
@@ -451,7 +480,7 @@ coupon (`AutomationCodeBlock`) staat gecentreerd, want een coupon is een ding op
 24-11-2026 niet meer onderin de mail zelf maar bij de footer (afstemming met Sven: templates die
 goed te managen zijn, geen dubbele content onder elkaar): een lichtoranje band
 direct boven de zwarte footer met het telefooncirkeltje links en daarnaast de kop en de regels (bellen
-en WhatsApp op een regel), en daaronder de footer in twee
+en WhatsApp elk op een eigen regel), en daaronder de footer in twee
 kolommen: links het logo met daaronder "Volg ons op", de social-icoontjes en de afzenderzin, rechts de
 gastquote "Dit moeten we vaker doen!" (afbeelding `gastquote-wit.png`, handgeschreven Caveat, 253 px)
 op dezelfde hoogte als het logo met daaronder de kleine letters en de links. De kolom met de
@@ -501,7 +530,16 @@ export; verzenden gaat altijd met de tabelversie onder `public/emails/`.
 
 Secties uit de sheet als bouwstenen in `email-designs/components/crm.tsx`. Bestaand: `CrmHeader` (S1),
 `FeaturedDeal`/`DealRow`/`DealList` (S4) en `CrmFooter` (S13). Nieuw voor deze flows:
-`GuestRatingSection` (S21), `BrandSection` (S6), `SearchSection` (S18) en `ThemeSection` (S7). De
+`GuestRatingSection` (S21), `BrandSection` (S6), `SearchSection` (S18) en `ThemeSection` (S7). Het
+zoekblok is sinds 30-11-2026 de zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde
+volgorde, naast elkaar met een dun lijntje ertussen, alleen de waarden (16 px vet), zonder icoontje
+en zonder label: de bestemming, de aankomstdatum, het aantal nachten en "1 kamer / 2 personen"
+(aantal kamers plus personen, zoals de personenselector op de site). Het is één rij van
+vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het een raster van twee bij twee
+(`m-half`: elke cel een halve breedte), waarbij de onderste twee een streep erboven krijgen in
+plaats van een lijntje ernaast (`m-top`, `m-noleft`); vier velden onder elkaar maakte de mail te
+lang. De knop "Bekijk alle resultaten" staat rechts, zoals de zoekknop in de balk op de website, en
+op mobiel over de volle breedte (`m-cta-block`). De
 serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") staat alleen in
 `tf021`, onder het hotelblok. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
 alternatieven en zoekresultaten op `DealList`. Verder gelden alle CRM-regels hierboven.
@@ -548,9 +586,14 @@ alternatieven staat "Anderen bekeken ook".
 veel inbegrepen, dus jij hoeft alleen te genieten. Vragen? We denken graag mee."), boven het bekeken
 arrangement staat de subtitel "Door jou bekeken:", boven de alternatieven "Anderen bekeken ook", het
 merkblok (S6) staat op een beige band met de kop "Zorgvuldig samengestelde hotelervaringen" (de
-toekomstige pay-off), de merktekst, vier punten met een vinkje (de laatste met de Trustpilot-ster:
-4.5/5 met 16.000+ reviews), de groet "Groetjes, team ViaLuxury" en onderin de tekstlink "Ontdek onze
-hotelervaringen" (die link staat dus in het blok, niet eronder). Copy van Anoeska, 24-11-2026.
+toekomstige pay-off), de groet "Groetjes, team ViaLuxury" en onderin de tekstlink "Ontdek onze
+hotelervaringen" (die link staat dus in het blok, niet eronder). Copy van Anoeska, 24-11-2026. Sinds
+30-11-2026 is de inhoud een compacte versie van het blok "Waarom boeken bij ViaLuxury" op de
+website: de intro, daaronder de vijf punten van de site onder elkaar (alleen de vette regel,
+zonder de uitleg eronder; twee kolommen oogde rommelig) en achter een dun lijntje als voetnoot de
+Trustpilot-regel in grijs met de vijf sterren als afbeelding ("4,5 op Trustpilot, 16.000+ gasten
+gingen je voor"; het losse groene sterretje las als een score van 1). De groet staat op twee regels: "Groetjes," en daaronder "team ViaLuxury". De cijfers blijven 4,5 en 16.000+ zoals in de kopbalk van dezelfde mail; de site noemt 9.5
+en 15.000.
 
 `tf027` wijkt sinds 24-11-2026 af van de sheet: de kop is "[Voornaam], misschien past deze jou nog
 beter" met een variant zonder naam (`-naam-onbekend`), staat bovenaan met de intro eronder ("Gasten
@@ -565,6 +608,11 @@ zelf (626 px) en lopen dus niet door tot de rand van het scherm; de inhoud staat
 rand van dat vlak, zodat alles op dezelfde lijn staat als het logo. Daarvoor heeft de automation een
 eigen `AutomationHeader` (kopie van `CrmHeader`), zodat de CRM-mails hun balk over de hele breedte
 houden.
+
+Kaartstijl in de automationmails (sinds 30-11-2026): elk blok (dealrij, grote dealkaart, zoekblok
+en themategel) heeft de kaartstijl van de website: wit, rand 1px #F0F0F0, hoeken 6 px en de schaduw
+`0 2px 8px 0 rgba(0, 0, 0, 0.08)` (`cardStyle` in `components/automation.tsx`). Outlook kent
+box-shadow niet en toont alleen de rand.
 
 Koppen (sinds 26-11-2026): elke automationmail heeft precies één `h1`, de titel van de mail. Een kop
 boven een lijst arrangementen of een themablok is `h2`, een subtitel van 20 px boven één kaart of blok
@@ -593,6 +641,13 @@ als plaatsvervanger; de echte themafoto's volgen nog.
 Open punten in de sheet zelf: de preheader van `tf027` zegt "Drie alternatieven" terwijl de template
 twee dealplekken heeft (rij 20 is leeg), en voor de themategel "Hotels met experiences" bestaat nog
 geen landingspagina, dus die staat niet in de themasectie van `tf031`.
+
+Klikbaar (sinds 30-11-2026): de hele dealkaart linkt naar het arrangement. De fotokolom is één link
+en het hele tekstblok ernaast is er ook één (`CardBlockLink`: een `<a>` met `display: block` om de
+teksttabel, in dezelfde kleur en zonder onderstreping), dus ook de witruimte tussen de regels is
+klikbaar. Binnen die link mag geen tweede link staan, dus de knop "Bekijk" is een opgemaakte span
+en niet langer een `<a>`; hij werkt doordat de kaart zelf de link is. Alleen de padding van 18 px
+om het tekstblok valt erbuiten.
 
 Kaarthoogte: elke dealkaart is op desktop even hoog — de dealrij 425 px (`CARD_HEIGHT_ROW`; 457 px voor de kaarten met de prijs na aftrek van de code, `CARD_HEIGHT_ROW_CODE`) en de
 grote kaart 696 px, gezet als 379 px tekstblok onder de foto (`CARD_TEXT_HEIGHT_FEATURED`; een vaste

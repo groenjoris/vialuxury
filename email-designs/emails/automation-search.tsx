@@ -35,6 +35,7 @@ type Props = {
   /** S18 Zoekopdracht. Leeg → "jouw zoekopdracht". */
   searchTerm?: string;
   arrivalDate?: string;
+  nights?: number;
   persons?: number;
   resultsUrl: string;
   /** S4: drie zoekresultaten die passen bij de zoekopdracht. Mail 4 toont er geen. */
@@ -47,7 +48,7 @@ type Props = {
   footerCta?: { href: string; label: string };
 };
 
-export default function AutomationSearch({ recipientEmail, preheader, firstName, heading, topHeading, intro, searchTerm, arrivalDate, persons, resultsUrl, results, themeSection, footerLink, footerCta, darkMode }: Props) {
+export default function AutomationSearch({ recipientEmail, preheader, firstName, heading, topHeading, intro, searchTerm, arrivalDate, nights, persons, resultsUrl, results, themeSection, footerLink, footerCta, darkMode }: Props) {
   const c = newsletter.light;
 
   return (
@@ -75,7 +76,7 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
 
           {/* S18 Zoekopdracht, direct onder de ondertekening */}
           <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-            <SearchSection searchTerm={searchTerm} arrivalDate={arrivalDate} persons={persons} resultsUrl={resultsUrl} />
+            <SearchSection searchTerm={searchTerm} arrivalDate={arrivalDate} nights={nights} persons={persons} resultsUrl={resultsUrl} />
           </Section>
 
           {/* S4 Hoteldeals: de zoekresultaten, met de kop erboven */}
@@ -123,11 +124,11 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
 }
 
 // ── Voorbeelddata ──────────────────────────────────────────────────────────────────────────
-// Zoekopdracht: Den Haag, 20 november, 2 personen.
+// Zoekopdracht: Den Haag, 20 november, 2 nachten, 2 personen.
 const TERM = "Den Haag";
 const DATUM = "20 november";
 const resultsUrl = (campaign: string) => `${site}/first-release/search?utm_source=email&utm_medium=crm&utm_campaign=${campaign}`;
-const base = { recipientEmail: "sanne.devries@example.com", firstName: "Sanne", searchTerm: TERM, arrivalDate: DATUM, persons: 2 };
+const base = { recipientEmail: "sanne.devries@example.com", firstName: "Sanne", searchTerm: TERM, arrivalDate: DATUM, nights: 2, persons: 2 };
 
 /** De themategels van de verzendmaand, met naam en landingspagina uit het tabblad Themategels.
  *  November heeft volgens Seizoensthema's wellness, culinair wild en wijn, en experiences;

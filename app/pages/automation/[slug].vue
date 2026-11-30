@@ -37,6 +37,10 @@ const groups = [
 const dark = ref(false)
 const hasDark = computed(() => Boolean((entry.value as { dark?: boolean } | undefined)?.dark))
 
+/** Desktop of mobiel: het frame wordt 390 px breed, dus de mail zet zichzelf om met zijn eigen
+ *  mediaqueries. Eén en dezelfde HTML, net als in de inbox. */
+const mobile = ref(false)
+
 const baseSlug = computed(() => (entry.value as { variantOf?: string } | undefined)?.variantOf ?? slug.value)
 const variants = computed(() => {
   const list = emails.filter(e => e.slug === baseSlug.value || (e as { variantOf?: string }).variantOf === baseSlug.value)
@@ -87,6 +91,10 @@ useHead({ title: `${entry.value?.title ?? 'E-mail'} — ViaLuxury automations` }
           <button type="button" class="aut__variant" :class="{ 'aut__variant--on': !dark }" @click="dark = false">Light</button>
           <button type="button" class="aut__variant" :class="{ 'aut__variant--on': dark }" @click="dark = true">Dark</button>
         </div>
+        <div class="aut__variants" role="group" aria-label="Schermbreedte">
+          <button type="button" class="aut__variant" :class="{ 'aut__variant--on': !mobile }" @click="mobile = false">Desktop</button>
+          <button type="button" class="aut__variant" :class="{ 'aut__variant--on': mobile }" @click="mobile = true">Mobiel</button>
+        </div>
         <select class="aut__picker" :value="baseSlug" aria-label="Kies een mail" @change="onPick">
           <optgroup v-for="g in groups" :key="g.flow" :label="g.title">
             <option v-for="e in g.items" :key="e.slug" :value="e.slug" :selected="e.slug === baseSlug">
@@ -115,7 +123,7 @@ useHead({ title: `${entry.value?.title ?? 'E-mail'} — ViaLuxury automations` }
         <p class="aut__nav-hint">↑ ↓ om te bladeren</p>
       </nav>
       <div class="aut__center">
-        <div class="aut__mail">
+        <div class="aut__mail" :class="{ 'aut__mail--mobile': mobile }">
           <div class="aut__inbox">
             <span class="aut__avatar" aria-hidden="true">V</span>
             <div class="aut__meta">
@@ -171,5 +179,8 @@ useHead({ title: `${entry.value?.title ?? 'E-mail'} — ViaLuxury automations` }
 .aut__from .aut__time { margin-left: auto; font-size: 13px; }
 .aut__subject { margin: 4px 0 0; font-size: 17px; font-weight: 700; }
 .aut__preheader { margin: 2px 0 0; font-size: 14px; color: var(--color-text-secondary); }
+/* Mobiele weergave: het frame wordt zo breed als een telefoon, dan slaan de mediaqueries
+   in de mail zelf aan. */
+.aut__mail--mobile { width: 390px; }
 .aut__frame { display: block; width: 100%; height: calc(100vh - 200px); min-height: 640px; border: 0; }
 </style>

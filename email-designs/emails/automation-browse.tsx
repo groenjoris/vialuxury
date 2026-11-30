@@ -177,8 +177,8 @@ export const browse2Props = {
   intro: "Er is al veel inbegrepen, dus jij hoeft alleen te genieten. Vragen? We denken graag mee.",
   viewedTitle: "Door jou bekeken:",
   alternativesTitle: "Anderen bekeken ook",
-  brand: "Elk hotel kiezen we zelf uit, en elk arrangement stellen we met zorg samen. Zo weet je zeker dat je verblijf klopt, tot in de details.",
-  brandGreeting: "Groetjes, team ViaLuxury",
+  brand: "Een bijzondere ervaring begint vóór aankomst. Daarom stellen we elk arrangement persoonlijk samen, tot het laatste detail.",
+  brandGreeting: "Groetjes,\nteam ViaLuxury",
   footerLink: { href: "https://www.vialuxury.com/nl-NL/", label: "Ontdek onze hotelervaringen" },
 } satisfies Props;
 

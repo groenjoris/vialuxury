@@ -1,0 +1,328 @@
+import { Body, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
+import * as React from "react";
+import { s } from "../components/crm";
+import {
+  AutomationBand,
+  AutomationHeader,
+  AutomationCodeBlock,
+  AutomationDealRow,
+  AutomationFeaturedDeal,
+  AutomationFooter,
+  automationCss,
+  cardGap,
+  ReviewSection,
+  SeasonSection,
+  ServiceSection,
+  ThemeSection,
+  type ThemeTile,
+} from "../components/automation";
+import { type AutomationDeal } from "../lib/automationDeals";
+import { desIndes, fashionHotel, kurhaus, steenenburg, vanOys } from "../lib/automationDeals";
+import { font, newsletter } from "../components/theme";
+
+// Automationflow fl010 "repeat booking" — elf mails uit één component.
+// Bron: "Automations in kaart.xlsx", tabblad Automation per variant, kolommen B t/m L. De sheet
+// koppelt elke mail aan een van drie ontwerpen: A1 Reviewmail (tf010), A2 Nagenietmail (tf011,
+// tf012, tf015, tf016, tf017, tf020) en A3 Terugkomactie (tf013, tf014, tf018, tf019). De secties
+// staan in elke kolom in dezelfde volgorde, dus het is één template waarin per mail secties aan of
+// uit staan:
+//   S1 Header (logo) → Kop → Intro → S14 Vorig verblijf → S16 Reviewsectie → S10 Codesectie met
+//   adviesregel → S3 Seizoensthemasectie → S4 Hoteldeals (drie) → S15 Servicesectie →
+//   S7 Themasectie → S13 Footer.
+// Zoals in fase 1 begint elke mail met de kop en daaronder de intro, zonder aanhef; de naam staat
+// waar de sheet hem in de kop zet. Kaartvolgorde: de bovenste deal is de grote kaart, de twee
+// eronder zijn dealrijen. Mergevelden: [voornaam], [hotelnaam], [plaats], [code], [waarde] en
+// [deadline], hier ingevuld met voorbeelddata.
+
+/** Het vorige verblijf: de volledige hotelkaart van dat arrangement plus de data van het verblijf. */
+type Stay = { deal: AutomationDeal; dates: string };
+
+type Props = {
+  recipientEmail: string;
+  preheader: string;
+  /** Kop bovenaan de mail. */
+  heading: string;
+  /** Alinea onder de kop. */
+  intro: string;
+  /** S14 Vorig verblijf: de hotelkaart met de inclusies en de prijs, met de data erboven. Leeg →
+   *  de sectie staat uit. */
+  stay?: Stay;
+  /** S16 Reviewsectie (alleen tf010). */
+  review?: { question: string; cta: string; url: string };
+  /** S10 Codesectie met de adviesregel eronder. */
+  code?: { code: string; value: string; deadline: string; advice: string };
+  /** S3 Seizoensthemasectie (alleen tf015): sfeerbeeld, kop en intro van het thema van de maand. */
+  season?: { image: string; title: string; intro: string };
+  /** S4 Hoteldeals: drie arrangementen in de sfeer van het vorige verblijf. */
+  deals?: AutomationDeal[];
+  /** Titel boven de deals. Leeg → geen titel. */
+  dealsTitle?: string;
+  /** S15 Servicesectie met de links eronder. */
+  service?: boolean;
+  /** S7 Themasectie: kop, de thema's van de verzendmaand en de onderregel. */
+  themeSection?: { title: string; note: string; items: ThemeTile[] };
+};
+
+export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, service, themeSection }: Props) {
+  const c = newsletter.light;
+
+  return (
+    <Html lang="nl">
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>{automationCss}</style>
+      </Head>
+      <Preview>{preheader}</Preview>
+      <Body className="d-bg" style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
+        <AutomationHeader />
+        <Container style={{ width: "100%", maxWidth: "626px" }}>
+          {/* Kop en intro */}
+          <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
+            <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "16px" }}>{heading}</Heading>
+            <Text className="d-text" style={{ ...s.body, margin: 0 }}>{intro}</Text>
+          </Section>
+
+          {/* S14 Vorig verblijf: dezelfde hotelkaart als de arrangementen eronder, met de data van
+              het verblijf onder de kop */}
+          {stay && (
+            <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
+              <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Jouw verblijf in {stay.deal.hotelName}</Heading>
+              <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{stay.dates}</Text>
+              <AutomationFeaturedDeal deal={stay.deal} cta={`Bekijk ${stay.deal.hotelName}`} />
+            </Section>
+          )}
+        </Container>
+
+        {/* S16 Reviewsectie op de beige band */}
+        {review && <ReviewSection {...review} />}
+
+        <Container style={{ width: "100%", maxWidth: "626px" }}>
+          {/* S10 Codesectie met de adviesregel */}
+          {code && (
+            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+              <AutomationCodeBlock title={`${code.value} cadeau`} code={code.code} label="Jouw unieke code" deadline={code.deadline} />
+              <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{code.advice}</Text>
+            </Section>
+          )}
+
+          {/* S3 Seizoensthemasectie */}
+          {season && (
+            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+              <SeasonSection {...season} />
+            </Section>
+          )}
+
+          {/* S4 Hoteldeals: de bovenste als grote kaart, de rest als dealrij */}
+          {deals && deals.length > 0 && (
+            <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : "44px 20px 0" }}>
+              {dealsTitle && <Heading as="h2" className="m-h1 d-head" style={s.h1}>{dealsTitle}</Heading>}
+              {/* De bovenste kaart van een mail is de grote kaart. Staat het vorige verblijf er al
+                  boven, dan is dát de grote kaart en zijn deze alle drie dealrijen. */}
+              {!stay && <AutomationFeaturedDeal deal={deals[0]!} />}
+              {(stay ? deals : deals.slice(1)).map((d, i) => (
+                <AutomationDealRow key={d.url} deal={d} top={stay && i === 0 ? "0" : cardGap} />
+              ))}
+            </Section>
+          )}
+
+          {/* S15 Servicesectie */}
+          {service && (
+            <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
+              <ServiceSection
+                text="Heb je nog vragen, of ging er iets niet zoals je had gehoopt? Laat het ons weten, we helpen je graag."
+                links={[
+                  { href: "https://vialuxury.com/nl-NL/veelgestelde-vragen", label: "Veelgestelde vragen" },
+                  { href: "https://vialuxury.com/nl-NL/klantenservice", label: "Klantenservice" },
+                ]}
+              />
+            </Section>
+          )}
+        </Container>
+
+        {/* S7 Themasectie op de beige band */}
+        {themeSection && (
+          <AutomationBand top="44px">
+            <ThemeSection title={themeSection.title} note={themeSection.note} items={themeSection.items} />
+          </AutomationBand>
+        )}
+
+        <Container style={{ width: "100%", maxWidth: "626px" }}>
+          {/* Witruimte tussen de inhoud en de footer; eindigt de mail op een band, dan vervalt hij */}
+          {!themeSection && <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>}
+        </Container>
+        <AutomationFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor de nieuwsbrief van ViaLuxury" />
+      </Body>
+    </Html>
+  );
+}
+
+// ── Voorbeelddata ──────────────────────────────────────────────────────────────────────────
+// Het vorige verblijf: Hotel Des Indes in Den Haag. Voor de mails van de korte reeks ligt dat
+// verblijf net achter de rug; voor de jaarreeks bijna een jaar geleden.
+const HOTEL = "Hotel Des Indes";
+const stayShort: Stay = { deal: desIndes, dates: "27 – 29 november 2026" };
+const stayYear: Stay = { deal: desIndes, dates: "8 – 10 december 2025" };
+
+/** Drie arrangementen in de sfeer van het vorige verblijf. */
+const sfeerDeals = [vanOys, steenenburg, kurhaus];
+/** De drie arrangementen van het seizoensthema. */
+const seasonDeals = [fashionHotel, vanOys, kurhaus];
+
+const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path}`;
+/** De thema's van de verzendmaand. De sheet vraagt hier om de compacte versie van S7: witte
+ *  snelfilterknoppen in een raster van twee, met "Alle thema's" erbij, niet de beeldende tegels
+ *  van de zoekflow. Zonder `image` valt `ThemeSection` daar vanzelf op terug. */
+const themeTiles: ThemeTile[] = [
+  { label: "Wellness", href: theme("wellness") },
+  { label: "Bubbelbad op kamer", href: theme("bubbelbad-op-kamer") },
+  { label: "Hotels met zwembad", href: theme("hotels-met-zwembad") },
+  { label: "Culinaire experiences", href: theme("culinaire-experiences") },
+  { label: "Overnachting met diner", href: theme("overnachting-met-diner") },
+];
+const themeSection = {
+  title: "Niet jouw ding? Kies je thema.",
+  note: "Eén klik is genoeg, dan sturen we je voortaan wat je zoekt.",
+  items: themeTiles,
+};
+
+const base = { recipientEmail: "sanne.devries@example.com" };
+/** De codesectie van de terugkomacties. De sheet noemt in de copy steeds €20. */
+const codeBlock = (deadline: string) => ({
+  code: "TERUG20-4XQ7",
+  value: "€20",
+  deadline,
+  advice: "Je code staat klaar voor je volgende verblijf.",
+});
+
+/** tf010 — 1 dag na vertrek: review. */
+export const repeat1Props = {
+  ...base,
+  preheader: "We horen graag hoe je het vond. Het kost je een minuut.",
+  heading: "Welkom thuis, Sanne",
+  intro: `We hopen dat je hebt genoten van je verblijf in ${HOTEL}. Wil je ons laten weten hoe het was? Jouw review helpt andere gasten bij hun keuze, en ons om nog beter te worden.`,
+  stay: stayShort,
+  review: {
+    question: "Hoe beoordeel je je verblijf?",
+    cta: "Schrijf je review",
+    url: "https://nl.trustpilot.com/evaluate/vialuxury.com",
+  },
+  service: true,
+} satisfies Props;
+
+/** tf011 — 3 dagen na vertrek: nagenieten. */
+export const repeat2Props = {
+  ...base,
+  preheader: "Fijn dat je met ons op pad ging.",
+  heading: "Dat was genieten",
+  intro: `Een paar dagen geleden was je nog in ${HOTEL} in Den Haag. We hopen dat je met een fijn gevoel terugkijkt op je verblijf. Precies daarvoor doen we het.`,
+  stay: stayShort,
+  service: true,
+} satisfies Props;
+
+/** tf012 — 7 dagen na vertrek: meer in dezelfde sfeer. */
+export const repeat3Props = {
+  ...base,
+  preheader: `Drie hotels in de sfeer van ${HOTEL}.`,
+  heading: "Meer in dezelfde sfeer",
+  intro: `Je verblijf in ${HOTEL} smaakte hopelijk naar meer. Dit zijn drie arrangementen in dezelfde sfeer, voor als je alvast wilt dromen over de volgende keer.`,
+  deals: sfeerDeals,
+  themeSection,
+} satisfies Props;
+
+/** tf013 — 14 dagen na vertrek: €20 cadeau. */
+export const repeat4Props = {
+  ...base,
+  preheader: "Omdat je met ons op pad ging. Geldig tot en met 31 december 2026.",
+  heading: "Op naar de volgende keer",
+  intro: `We vonden het fijn dat je met ons naar ${HOTEL} ging. Daarom krijg je €20 cadeau op je volgende verblijf, met jouw unieke code.`,
+  stay: stayShort,
+  code: codeBlock("31 december 2026"),
+  deals: sfeerDeals,
+  themeSection,
+} satisfies Props;
+
+/** tf014 — 30 dagen na vertrek: herinnering aan de code. */
+export const repeat5Props = {
+  ...base,
+  preheader: "Nog geldig tot en met 31 december 2026.",
+  heading: "Nog even geldig",
+  intro: "Je cadeau van €20 staat nog voor je klaar. Misschien is dit het moment om je volgende weekendje weg te plannen.",
+  code: codeBlock("31 december 2026"),
+  deals: sfeerDeals,
+  themeSection,
+} satisfies Props;
+
+/** tf015 — 60 dagen na vertrek: het seizoensthema van de maand. */
+export const repeat6Props = {
+  ...base,
+  preheader: "Inspiratie voor de komende weken.",
+  heading: "Klaar voor de volgende?",
+  intro: `Een paar maanden geleden genoot je van ${HOTEL}. Misschien is het tijd voor een nieuw moment voor jezelf. Dit zijn onze tips voor de komende weken.`,
+  season: {
+    // Sfeerbeeld van het thema; een arrangementfoto als plaatsvervanger, en niet een van de drie
+    // foto's eronder, anders staat dezelfde foto twee keer in de mail.
+    image: desIndes.secondImage!,
+    title: "Je eigen spa, gewoon op je kamer",
+    intro: "Na de drukke feestdagen even helemaal bijkomen, met de spa op je eigen kamer.",
+  },
+  deals: seasonDeals,
+  themeSection,
+} satisfies Props;
+
+/** tf016 — 90 dagen na vertrek: waar heb je nu zin in? */
+export const repeat7Props = {
+  ...base,
+  preheader: "Kies je thema, dan sturen we je wat bij je past.",
+  heading: "Waar heb jij nu zin in?",
+  intro: "Je smaak verandert misschien met het seizoen. Laat ons weten waar je nu zin in hebt, dan sturen we je voortaan precies wat bij je past.",
+  deals: sfeerDeals,
+  themeSection: { ...themeSection, title: "Waar heb jij nu zin in? Kies je thema." },
+} satisfies Props;
+
+/** tf017 — 10 maanden na vertrek: bijna een jaar geleden. */
+export const repeat8Props = {
+  ...base,
+  preheader: "Bijna een jaar geleden. Zin om het opnieuw te beleven?",
+  heading: "Bijna een jaar geleden",
+  intro: `Bijna een jaar geleden was je in ${HOTEL}. Misschien wil je dat gevoel dit jaar weer beleven, in hetzelfde hotel of ergens in dezelfde sfeer. Plan op tijd, dan heb je de meeste keuze.`,
+  stay: stayYear,
+  deals: sfeerDeals,
+  themeSection,
+} satisfies Props;
+
+/** tf018 — 11 maanden na vertrek: €20 cadeau voor de herhaling. */
+export const repeat9Props = {
+  ...base,
+  preheader: "Herbeleef je verblijf. Geldig tot en met 31 januari 2027.",
+  heading: "Tijd om het opnieuw te beleven",
+  intro: `Bijna een jaar geleden was je in ${HOTEL}. Om dat gevoel terug te halen krijg je €20 cadeau op je volgende verblijf, ook als je weer voor ${HOTEL} kiest.`,
+  stay: stayYear,
+  code: codeBlock("31 januari 2027"),
+  deals: sfeerDeals,
+  themeSection,
+} satisfies Props;
+
+/** tf019 — 11,5 maand na vertrek: nog twee weken geldig. */
+export const repeat10Props = {
+  ...base,
+  preheader: "Geldig tot en met 31 januari 2027.",
+  heading: "Nog even geldig",
+  intro: `Je cadeau van €20 staat nog twee weken voor je klaar. Plan je volgende verblijf, of boek ${HOTEL} opnieuw voor dezelfde periode.`,
+  code: codeBlock("31 januari 2027"),
+  deals: sfeerDeals,
+  themeSection,
+} satisfies Props;
+
+/** tf020 — 1 jaar na aankomst: vandaag precies een jaar geleden. */
+export const repeat11Props = {
+  ...base,
+  preheader: `Toen kwam je aan in ${HOTEL}.`,
+  heading: "Een jaar geleden vandaag",
+  intro: `Precies een jaar geleden kwam je aan in ${HOTEL}. We hopen dat je er nog vaak aan terugdenkt. Zin om er een traditie van te maken?`,
+  stay: stayYear,
+  code: codeBlock("31 januari 2027"),
+  deals: sfeerDeals,
+  themeSection,
+} satisfies Props;
+
+AutomationRepeat.PreviewProps = repeat1Props;

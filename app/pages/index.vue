@@ -70,6 +70,8 @@
           <NuxtLink class="start-btn" to="/commercieel">Commerciële mails</NuxtLink>
           <!-- De uitgewerkte automationmails voor Klaviyo (slug = de Klaviyo-naam). -->
           <NuxtLink class="start-btn" to="/automation/v01_tf021_fl011_nl-NL_1_abandoned_cart">Automations</NuxtLink>
+          <!-- De herhaalboekingflow (fl010) heeft een eigen omgeving. -->
+          <NuxtLink class="start-btn" to="/repeat-booking/v01_tf010_fl010_nl-NL_1_repeatbooking_short_review">Repeated booking</NuxtLink>
         </div>
       </section>
 
