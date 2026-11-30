@@ -664,7 +664,9 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
   const inHeader = variant === "header-titel";
   // Ronde sticker: oranje, tekst in wit (op de foto bij foto-titel, rechts in het kleurvlak bij native)
   const stickerEl = sticker && (
-    <table role="presentation" className="m-sticker" cellPadding={0} cellSpacing={0} style={{ width: "104px", height: "104px", borderCollapse: "separate" }}>
+    /* Iets scheef (-8 graden), zoals een opgeplakte sticker. Outlook kent transform niet en zet
+       hem recht; dat mag. */
+    <table role="presentation" className="m-sticker" cellPadding={0} cellSpacing={0} style={{ width: "104px", height: "104px", borderCollapse: "separate", transform: "rotate(-8deg)" }}>
       <tbody>
         <tr>
           <td align="center" valign="middle" className="m-sticker" style={{ width: "104px", height: "104px", borderRadius: "52px", backgroundColor: c.cta, textAlign: "center", verticalAlign: "middle", boxShadow: variant === "foto-titel" ? "0 2px 10px rgba(0,0,0,0.25)" : undefined }}>
