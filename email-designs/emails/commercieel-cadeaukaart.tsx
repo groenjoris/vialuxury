@@ -73,7 +73,7 @@ export default function CommercieelCadeaukaart({ recipientEmail, firstName, hero
             </Section>
 
             <Text style={{ ...s.body, margin: "20px 0 0" }}>{closing}</Text>
-            <Section style={{ marginTop: "20px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "20px" }}>
               <PrimaryButton href={orderUrl}>Bestel een cadeaukaart</PrimaryButton>
             </Section>
           </Section>

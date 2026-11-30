@@ -51,6 +51,9 @@ export const commercieelCss = `
   .m-reason { margin-top: 24px !important; }
   .m-small-print { margin-top: 4px !important; }
   .m-block { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+  /* Elke CTA-knop in een commerciële mail staat op een telefoon over de volle breedte; de
+     knoppen in de dealkaarten blijven zo breed als hun tekst. */
+  .m-cta-block a { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
 }
 `;
 
@@ -716,7 +719,7 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
         </Container>
         </Section>
         {/* Alleen op mobiel: de knop onder de foto in plaats van erop */}
-        <Section className="m-only m-pad" style={{ display: "none", padding: "16px 32px 0" }}>
+        <Section className="m-only m-pad m-cta-block" style={{ display: "none", padding: "16px 32px 0" }}>
           <PrimaryButton href={href}>
             {cta}
             <span style={{ marginLeft: "10px", fontSize: "20px", lineHeight: "16px" }}>›</span>
@@ -731,7 +734,7 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
       {inHeader && (
         // Titel staat al in de header: onder de foto een beige band met alleen de knop, gecentreerd
         <Section style={{ width: "100%", backgroundColor: "#F4F1EC" }}>
-          <div style={{ padding: "18px 16px", textAlign: "center" }}>
+          <div className="m-cta-block" style={{ padding: "18px 16px", textAlign: "center" }}>
             <PrimaryButton href={href}>{cta}</PrimaryButton>
           </div>
         </Section>
@@ -745,7 +748,7 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
                 <tr>
                   <td valign="middle" className="m-hero-left" style={{ padding: "22px 0 26px 32px", verticalAlign: "middle" }}>
                     <Heading as="h1" className="m-h1" style={{ ...s.h1, color: c.heading }}>{title}</Heading>
-                    <div style={{ marginTop: "16px" }}>
+                    <div className="m-cta-block" style={{ marginTop: "16px" }}>
                       <PrimaryButton href={href}>{cta}</PrimaryButton>
                     </div>
                   </td>

@@ -62,7 +62,7 @@ export default function CommercieelTekst({ recipientEmail, firstName, hero, hero
               </Text>
             ))}
             {/* De ene knop, onder de stappen */}
-            <Section style={{ marginTop: "24px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "24px" }}>
               <PrimaryButton href={allDealsUrl}>Bekijk onze arrangementen</PrimaryButton>
             </Section>
           </Section>

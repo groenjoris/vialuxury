@@ -250,6 +250,8 @@ maken we per mail. Feedback van de opdrachtgever (2026-11-26) is verwerkt:
   leesbaar. Bewuste uitzondering op "geen tekst op een foto" en "geen stickers".
 - In de hulpband boven de footer staan bellen en WhatsApp elk op een eigen regel (`CrmFooter`-prop `helpStacked`,
   30-11-2026); de CRM-mails houden hun eigen opmaak, waar ze op één regel staan.
+- Elke CTA-knop in een commerciële mail staat op een telefoon over de volle breedte (klasse `m-cta-block` om de
+  knop, 30-11-2026); de knoppen in de dealkaarten blijven zo breed als hun tekst.
 - Actiemails met een code (Actie, Tekst): de geldigheid van de code en de link "Bekijk de actievoorwaarden" staan in
   de coupon zelf, onder "Vul de code in bij het boeken" (`CodeBlock`-prop `termsUrl`). Eerst stonden ze in de footer;
   dat is op 2026-11-27 teruggedraaid, omdat het logo en de quote daar dan niet meer op één lijn stonden. De

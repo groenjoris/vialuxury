@@ -74,7 +74,7 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
               <CodeBlock title={gift} code={code} label="Jouw actiecode" deadline={deadline} termsUrl="https://vialuxury.nl" />
             </Section>
             {/* Knop onder de code: naar alle aanbiedingen */}
-            <Section style={{ marginTop: "20px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "20px" }}>
               <SecondaryButton href={allDealsUrl} dark>Bekijk ons aanbod</SecondaryButton>
             </Section>
           </Section>
@@ -99,7 +99,7 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
 
             {/* Het cadeau geldt bij elke boeking: naar alle aanbiedingen */}
             <Text style={{ ...s.body, margin: "28px 0 0" }}>Liever iets anders? Boek een arrangement naar jouw keuze, gebruik de code en je ontvangt de Goodiebox.</Text>
-            <Section style={{ marginTop: "14px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "14px" }}>
               <SecondaryButton href={allDealsUrl} dark>Bekijk alle aanbiedingen</SecondaryButton>
             </Section>
           </Section>

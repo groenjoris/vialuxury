@@ -89,7 +89,7 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
               ),
             )}
             {/* Onder de lijst: naar alle arrangementen van het thema */}
-            <Section style={{ marginTop: "24px" }}>
+            <Section className="m-cta-block" style={{ marginTop: "24px" }}>
               <SecondaryButton href={ctaUrl} dark>{allLabel}</SecondaryButton>
             </Section>
           </Section>

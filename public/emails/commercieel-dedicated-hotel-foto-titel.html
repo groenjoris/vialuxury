@@ -44,6 +44,9 @@
         .m-reason { margin-top: 24px !important; }
         .m-small-print { margin-top: 4px !important; }
         .m-block { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+        /* Elke CTA-knop in een commerciële mail staat op een telefoon over de volle breedte; de
+           knoppen in de dealkaarten blijven zo breed als hun tekst. */
+        .m-cta-block a { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
       }
     </style>
   </head>
@@ -298,7 +301,7 @@
                       cellpadding="0"
                       cellspacing="0"
                       role="presentation"
-                      class="m-only m-pad"
+                      class="m-only m-pad m-cta-block"
                       style="display:none;padding:16px 32px 0">
                       <tbody>
                         <tr>

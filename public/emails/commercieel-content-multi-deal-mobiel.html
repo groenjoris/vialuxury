@@ -66,6 +66,9 @@
         .m-reason { margin-top: 24px !important; }
         .m-small-print { margin-top: 4px !important; }
         .m-block { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+        /* Elke CTA-knop in een commerciële mail staat op een telefoon over de volle breedte; de
+           knoppen in de dealkaarten blijven zo breed als hun tekst. */
+        .m-cta-block a { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
       }
 
       @media only screen and (max-width: 640px) {
@@ -238,7 +241,9 @@
                                               style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:32px;line-height:1.2;color:#141414;margin:0">
                                               Winter Wonderweken
                                             </h1>
-                                            <div style="margin-top:16px">
+                                            <div
+                                              class="m-cta-block"
+                                              style="margin-top:16px">
                                               <a
                                                 href="https://vialuxury.vercel.app/first-release/search"
                                                 style="line-height:100%;text-decoration:none;display:inline-block;max-width:100%;mso-padding-alt:0px;background-color:#FB862C;color:#FFFFFF;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;border-radius:6px;padding:14px 28px;padding-top:14px;padding-right:28px;padding-bottom:14px;padding-left:28px"
@@ -1181,6 +1186,7 @@
                               cellpadding="0"
                               cellspacing="0"
                               role="presentation"
+                              class="m-cta-block"
                               style="margin-top:24px">
                               <tbody>
                                 <tr>
