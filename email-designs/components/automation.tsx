@@ -398,11 +398,14 @@ export function ServiceSection() {
 }
 
 /** S18 Zoekopdracht: zoekterm, datum en personen in een wit, omlijnd blok met de knop. */
-export function SearchSection({ searchTerm, arrivalDate, persons, resultsUrl }: { searchTerm?: string; arrivalDate?: string; persons?: number; resultsUrl: string }) {
+export function SearchSection({ searchTerm, arrivalDate, nights, persons, resultsUrl }: { searchTerm?: string; arrivalDate?: string; nights?: number; persons?: number; resultsUrl: string }) {
   return (
+    /* Dezelfde vier velden in dezelfde volgorde als de zoekbalk op de website: waarheen, wanneer,
+       hoelang, wie gaat er mee. */
     <Section className="d-card d-inv d-box" style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", padding: "14px 20px 22px" }}>
-      <IconLine icon="magnifier-donker" bold>{searchTerm ?? "Jouw zoekopdracht"}</IconLine>
+      <IconLine icon="pin-donker" bold>{searchTerm ?? "Jouw zoekopdracht"}</IconLine>
       {arrivalDate && <IconLine icon="calendar-donker">{arrivalDate}</IconLine>}
+      {nights && <IconLine icon="clock-donker">{nights} {nights === 1 ? "nacht" : "nachten"}</IconLine>}
       {persons && <IconLine icon="users-donker">{persons} {persons === 1 ? "persoon" : "personen"}</IconLine>}
       <Section style={{ marginTop: "18px" }}>
         <PrimaryButton href={resultsUrl}>Bekijk alle resultaten</PrimaryButton>
