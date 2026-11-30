@@ -74,11 +74,13 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
           <Section className="m-pad" style={{ padding: "40px 32px 48px" }}>
             <Heading as="h2" className="m-h1" style={s.h1}>{listTitle}</Heading>
             <Text style={{ ...s.body, margin: "2px 0 0" }}>{listSubtitle}</Text>
+            {/* De bovenste deal als grote kaart, de rest als dealrij met de foto links. In de mobiele
+                versie blijft elke deal een grote kaart, want een rij valt op die breedte uit elkaar. */}
             {deals.map((d, i) =>
-              mobile ? (
-                <Section key={d.url} style={{ marginTop: i ? "4px" : 0 }}><FeaturedDeal deal={d} /></Section>
+              mobile || i === 0 ? (
+                <Section key={d.url} style={{ marginTop: i ? "4px" : "12px" }}><FeaturedDeal deal={d} /></Section>
               ) : (
-                <DealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
+                <DealRow key={d.url} deal={d} top={cardGap} />
               ),
             )}
 
