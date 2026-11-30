@@ -456,7 +456,7 @@ export function ServiceSection({ text, links }: { /** Eigen regel; leeg → de r
 
 /** S16 Reviewsectie: de vraag met vijf lege sterren en de knop. Een keuzeblok staat altijd op de
  *  beige band; lege sterren lezen als "vul mij in", gevulde als een score die er al staat. */
-export function ReviewSection({ question, cta, url, top = "40px" }: { question: string; cta: string; url: string; top?: string }) {
+export function ReviewSection({ question, cta, url, top = "44px" }: { question: string; cta: string; url: string; top?: string }) {
   return (
     <AutomationBand top={top}>
       <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>{question}</Heading>

@@ -94,12 +94,12 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
         </Container>
 
         {/* S16 Reviewsectie op de beige band */}
-        {review && <ReviewSection {...review} top="36px" />}
+        {review && <ReviewSection {...review} />}
 
         <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* S10 Codesectie met de adviesregel */}
           {code && (
-            <Section className="m-pad" style={{ padding: "36px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
               <AutomationCodeBlock title={`${code.value} cadeau`} code={code.code} label="Jouw unieke code" deadline={code.deadline} />
               <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{code.advice}</Text>
             </Section>
@@ -107,14 +107,14 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
 
           {/* S3 Seizoensthemasectie */}
           {season && (
-            <Section className="m-pad" style={{ padding: "40px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
               <SeasonSection {...season} />
             </Section>
           )}
 
           {/* S4 Hoteldeals: de bovenste als grote kaart, de rest als dealrij */}
           {deals && deals.length > 0 && (
-            <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : "40px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : "44px 20px 0" }}>
               {dealsTitle && <Heading as="h2" className="m-h1 d-head" style={s.h1}>{dealsTitle}</Heading>}
               {/* De bovenste kaart van een mail is de grote kaart. Staat het vorige verblijf er al
                   boven, dan is dát de grote kaart en zijn deze alle drie dealrijen. */}
@@ -127,7 +127,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
 
           {/* S15 Servicesectie */}
           {service && (
-            <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
               <ServiceSection
                 text="Heb je nog vragen, of ging er iets niet zoals je had gehoopt? Laat het ons weten, we helpen je graag."
                 links={[
