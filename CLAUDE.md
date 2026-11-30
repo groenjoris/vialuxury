@@ -245,8 +245,8 @@ maken we per mail. Feedback van de opdrachtgever (2026-11-26) is verwerkt:
   titel, zwarte knop) was eerst "Native 1" en is vervallen.
   Header-titel: de titel staat in de header (`CrmHeader`-prop `title`: vierkant logo 76 × 60, titel
   32 px wit gecentreerd tussen logo en Trustpilot) en onder de foto staat een beige band over de
-  hele breedte met alleen de oranje knop (gewone grootte), gecentreerd. Titel op foto: gewone header, de titel groot (44 px, wit) linksboven op de foto, de zwarte
-  knop linksonder (met een chevron rechts van de tekst, zodat hij klikbaar oogt) en rechtsonder een ronde oranje sticker (vanafprijs of korting; 104 px, op mobiel 94 px — sinds 30-11-2026 groter dan de 78 px van eerst — en 8 graden tegen de klok in gedraaid, zoals een opgeplakte sticker; Outlook kent transform niet en zet hem recht); een donker verloop houdt de tekst
+  hele breedte met alleen de oranje knop (gewone grootte), gecentreerd. Titel op foto: gewone header, de titel groot (44 px, wit) linksboven op de foto, de oranje
+  knop linksonder (met een chevron rechts van de tekst, zodat hij klikbaar oogt; sinds 30-11-2026 oranje in plaats van zwart) en rechtsonder een ronde oranje sticker (vanafprijs of korting; 104 px, op mobiel 94 px — sinds 30-11-2026 groter dan de 78 px van eerst — en 8 graden tegen de klok in gedraaid, zoals een opgeplakte sticker; Outlook kent transform niet en zet hem recht); een donker verloop houdt de tekst
   leesbaar. Bewuste uitzondering op "geen tekst op een foto" en "geen stickers".
 - In de hulpband boven de footer staan bellen en WhatsApp elk op een eigen regel (`CrmFooter`-prop `helpStacked`,
   30-11-2026); de CRM-mails houden hun eigen opmaak, waar ze op één regel staan.

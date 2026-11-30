@@ -696,11 +696,12 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
             </tr>
             <tr>
               <td valign="bottom" className="m-hero-left" style={{ padding: "0 0 24px 32px", verticalAlign: "bottom" }}>
-                {/* Chevron rechts van de tekst: de knop op de foto moet er klikbaar uitzien */}
-                <SecondaryButton href={href} dark>
+                {/* Oranje knop met een chevron rechts van de tekst, zodat hij op de foto opvalt
+                    en er klikbaar uitziet (30-11-2026; was zwart) */}
+                <PrimaryButton href={href}>
                   {cta}
                   <span style={{ marginLeft: "10px", fontSize: "20px", lineHeight: "16px" }}>›</span>
-                </SecondaryButton>
+                </PrimaryButton>
               </td>
               {sticker && (
                 <td valign="bottom" align="right" className="m-hero-right" style={{ padding: "0 32px 20px 0", verticalAlign: "bottom", width: "112px" }}>
