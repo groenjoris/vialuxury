@@ -424,9 +424,14 @@ alternatieven staat "Anderen bekeken ook".
 veel inbegrepen, dus jij hoeft alleen te genieten. Vragen? We denken graag mee."), boven het bekeken
 arrangement staat de subtitel "Door jou bekeken:", boven de alternatieven "Anderen bekeken ook", het
 merkblok (S6) staat op een beige band met de kop "Zorgvuldig samengestelde hotelervaringen" (de
-toekomstige pay-off), de merktekst, vier punten met een vinkje (de laatste met de Trustpilot-ster:
-4.5/5 met 16.000+ reviews), de groet "Groetjes, team ViaLuxury" en onderin de tekstlink "Ontdek onze
-hotelervaringen" (die link staat dus in het blok, niet eronder). Copy van Anoeska, 24-11-2026.
+toekomstige pay-off), de groet "Groetjes, team ViaLuxury" en onderin de tekstlink "Ontdek onze
+hotelervaringen" (die link staat dus in het blok, niet eronder). Copy van Anoeska, 24-11-2026. Sinds
+30-11-2026 is de inhoud een compacte versie van het blok "Waarom boeken bij ViaLuxury" op de
+website: de intro, daaronder de Trustpilot-regel met de vijf sterren als afbeelding ("Gemiddeld 4,5
+op Trustpilot, meer dan 16.000 gasten gingen je voor"; het losse groene sterretje las als een score
+van 1) en daarna de vijf punten van de site in twee kolommen, alleen de vette regel zonder de uitleg
+eronder. De cijfers blijven 4,5 en 16.000+ zoals in de kopbalk van dezelfde mail; de site noemt 9.5
+en 15.000.
 
 `tf027` wijkt sinds 24-11-2026 af van de sheet: de kop is "[Voornaam], misschien past deze jou nog
 beter" met een variant zonder naam (`-naam-onbekend`), staat bovenaan met de intro eronder ("Gasten

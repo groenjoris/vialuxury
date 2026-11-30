@@ -374,23 +374,39 @@ export function GuestRatingSection({ rating }: { rating: GuestRating }) {
  *  toekomstige pay-off als kop. Beige band over de hele breedte met de kop, de merktekst, vier
  *  punten (het laatste met de Trustpilot-ster), de groet en een tekstlink. */
 export function BrandSection({ children, greeting, link, top = "40px" }: { children: React.ReactNode; greeting?: string; link?: { href: string; label: string }; top?: string }) {
-  const punten: { icon: string; lead: string; text: string }[] = [
-    { icon: checkIcon, lead: "Persoonlijk geselecteerd:", text: "we kennen onze hotels en kiezen alleen wat we zelf zouden boeken." },
-    { icon: checkIcon, lead: "Alles al geregeld:", text: "overnachting, ontbijt en extra’s zitten in één arrangement." },
-    { icon: checkIcon, lead: "Altijd een aanspreekpunt:", text: "vragen voor of na je boeking? Ons team helpt je graag." },
-    { icon: `${baseUrl}/images/mail/crm/trustpilot-ster-groen.png`, lead: "Trustpilot score:", text: "4.5/5 met 16.000+ reviews" },
+  /* Compacte versie van het blok "Waarom boeken bij ViaLuxury" op de website: dezelfde punten,
+     maar alleen de vette regel zonder de uitleg eronder, in twee kolommen. De Trustpilot-regel
+     staat bovenaan met de vijf sterren als afbeelding (één los sterretje las als een score van 1). */
+  const punten = [
+    "Compleet verzorgd arrangement",
+    "Scherpe pakketprijs",
+    "Persoonlijk samengesteld",
+    "Mensen aan de lijn",
+    "Alleen hotels die het waard zijn",
   ];
+  const helft = Math.ceil(punten.length / 2);
+  const kolommen = [punten.slice(0, helft), punten.slice(helft)];
   return (
     <AutomationBand top={top}>
       <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Zorgvuldig samengestelde hotelervaringen</Heading>
       <Text className="d-text" style={{ ...s.body, margin: "10px 0 0" }}>{children}</Text>
-      <Section style={{ marginTop: "14px" }}>
-        {punten.map((p) => (
-          <Text key={p.lead} className="d-text" style={{ ...s.body, margin: "8px 0 0", paddingLeft: "26px", textIndent: "-26px" }}>
-            <Img src={p.icon} alt="" width="16" height="16" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "10px" }} />
-            <strong>{p.lead}</strong> {p.text}
-          </Text>
-        ))}
+      <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>
+        <Img src={`${baseUrl}/images/mail/crm/trustpilot-sterren-4-5.png`} alt="4,5 van 5 sterren" width="104" height="19" style={{ display: "inline-block", verticalAlign: "-3px", marginRight: "10px" }} />
+        <strong>Gemiddeld 4,5 op Trustpilot</strong>, meer dan 16.000 gasten gingen je voor.
+      </Text>
+      <Section style={{ marginTop: "12px" }}>
+        <Row>
+          {kolommen.map((kolom, i) => (
+            <Column key={i} className="stack" style={{ width: "50%", verticalAlign: "top", paddingRight: i ? 0 : "16px" }}>
+              {kolom.map((punt) => (
+                <Text key={punt} className="d-text" style={{ ...s.body, fontWeight: 700, margin: "6px 0 0", paddingLeft: "26px", textIndent: "-26px" }}>
+                  <Img src={checkIcon} alt="" width="16" height="16" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "10px" }} />
+                  {punt}
+                </Text>
+              ))}
+            </Column>
+          ))}
+        </Row>
       </Section>
       {greeting && <Text className="d-text" style={{ ...s.body, margin: "18px 0 0" }}>{greeting}</Text>}
       {link && <TextLink href={link.href}>{link.label}</TextLink>}
