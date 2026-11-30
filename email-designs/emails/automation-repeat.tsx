@@ -172,13 +172,15 @@ const sfeerDeals = [vanOys, steenenburg, kurhaus];
 const seasonDeals = [fashionHotel, vanOys, kurhaus];
 
 const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path}`;
-/** De themategels van de verzendmaand, zoals in de zoekflow. */
+/** De thema's van de verzendmaand. De sheet vraagt hier om de compacte versie van S7: witte
+ *  snelfilterknoppen in een raster van twee, met "Alle thema's" erbij, niet de beeldende tegels
+ *  van de zoekflow. Zonder `image` valt `ThemeSection` daar vanzelf op terug. */
 const themeTiles: ThemeTile[] = [
-  { label: "Wellness", href: theme("wellness"), image: vanOys.image },
-  { label: "Bubbelbad op kamer", href: theme("bubbelbad-op-kamer"), image: steenenburg.image },
-  { label: "Hotels met zwembad", href: theme("hotels-met-zwembad"), image: kurhaus.image },
-  { label: "Culinaire experiences", href: theme("culinaire-experiences"), image: desIndes.image },
-  { label: "Overnachting met diner", href: theme("overnachting-met-diner"), image: fashionHotel.image },
+  { label: "Wellness", href: theme("wellness") },
+  { label: "Bubbelbad op kamer", href: theme("bubbelbad-op-kamer") },
+  { label: "Hotels met zwembad", href: theme("hotels-met-zwembad") },
+  { label: "Culinaire experiences", href: theme("culinaire-experiences") },
+  { label: "Overnachting met diner", href: theme("overnachting-met-diner") },
 ];
 const themeSection = {
   title: "Niet jouw ding? Kies je thema.",
