@@ -65,8 +65,7 @@ type Props = {
 
 export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, themeSection }: Props) {
   const c = newsletter.light;
-  // Staat er na de reviewsectie niets meer, dan is die band het slot van de mail.
-  const eindigtOpBand = !!themeSection || (!!review && !code && !season && !deals?.length);
+  const eindigtOpBand = !!themeSection;
 
   return (
     <Html lang="nl">
@@ -84,6 +83,13 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
             <Text className="d-text" style={{ ...s.body, margin: 0 }}>{intro}</Text>
           </Section>
 
+        </Container>
+
+        {/* S16 Reviewsectie op de beige band. Die staat vóór het vorige verblijf, zoals in de
+            reviewmail van het CRM: eerst de vraag, daarna waar het over ging. */}
+        {review && <ReviewSection {...review} top="36px" />}
+
+        <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* S14 Vorig verblijf: dezelfde hotelkaart als de arrangementen eronder, met de data van
               het verblijf onder de kop */}
           {stay && (
@@ -102,12 +108,6 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
               )}
             </Section>
           )}
-        </Container>
-
-        {/* S16 Reviewsectie op de beige band */}
-        {review && <ReviewSection {...review} />}
-
-        <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* S10 Codesectie met de adviesregel */}
           {code && (
             <Section className="m-pad" style={{ padding: "44px 20px 0" }}>

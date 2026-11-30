@@ -434,7 +434,8 @@ kaart van een mail is altijd de grote. In `tf010` en `tf011` is het de kale kaar
 van het CRM (`kaal`): kop "Jouw verblijf", daaronder een dealrij met één foto, het hotel, de plaats,
 de dealtitel, de data en de link "Bekijk" — zonder inclusies en zonder prijs. De reviewsectie (S16)
 volgt diezelfde mail: de vraag met de hotelnaam, de regel "Selecteer het gewenste aantal sterren" en
-vijf witte knoppen met een cijfer en een ster, met "Slecht" en "Uitstekend" eronder. Nieuwe bouwstenen in `components/automation.tsx`: `ReviewSection` (S16: de vraag met vijf
+vijf witte knoppen met een cijfer en een ster, met "Slecht" en "Uitstekend" eronder. Die sectie staat
+vóór het vorige verblijf (de sheet zet S14 eerst): eerst de vraag, daarna waar het over ging. Nieuwe bouwstenen in `components/automation.tsx`: `ReviewSection` (S16: de vraag met vijf
 lege sterren en de knop, op de beige band, want een keuzeblok staat altijd op beige) en
 `SeasonSection` (S3: sfeerbeeld, kop en intro van het thema van de maand, met de drie deals van dat
 thema eronder). De themasectie (S7) is hier de compacte versie zoals de sheet hem noemt: witte
