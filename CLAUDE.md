@@ -263,8 +263,10 @@ Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
    met de campagnetitel "Winter Wonderweken" en de knop "Bekijk aanbiedingen" (R1-zoekpagina), sticker "vanaf €239".
    Daarna de brief (`Letter`) met de tekstlink "Bekijk alle kersthotels" eronder (directe CTA bovenin; geen tweede knop), de titel "Hotels bij de mooiste
    kerstmarkten" boven vier deals: de bovenste als grote kaart (`FeaturedDeal`: foto boven, tekst eronder) en de drie
-   eronder als dealrij met de foto links (`DealRow`), zoals in de automationmails (30-11-2026); in de mobiele versie
-   (prop `mobile`) blijft elke deal een grote kaart, want een rij valt op die breedte uit elkaar. Onder de lijst de
+   eronder als dealrij met de foto links (`DealRow`), zoals in de automationmails (30-11-2026); onder 640 px (en in de mobiele
+   versie van de preview, prop `mobile`) wordt elke rij weer de grote kaart, want een rij valt op die breedte uit
+   elkaar: de prijsrij past dan niet meer in de kaart. Beide versies staan in de mail, de mediaquery `rowCss`
+   (`.c-row` / `.c-card`) wisselt ze; Outlook kent die query niet en houdt de rij. Onder de lijst de
    zwarte knop "Bekijk alle winterarrangementen".
    Het arrangement blijft hetzelfde; alleen dealtitel en foto verwijzen naar de kerstmarkt in de buurt. Alleen voco The
    Hague staat in `deals.json`; de andere drie hebben voorbeeldprijzen en linken naar de R1-zoekpagina.
@@ -283,8 +285,8 @@ Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
    geldt voor echte foto's zoals hotel- en sfeerbeelden, niet voor een aangeleverde actiegraphic/infographic), titel "Boek voor 7 december en ontvang onze Goodiebox", brief,
    de actiecode als coupon (`CodeBlock`, HERFSTGB372, t/m 6 december 23:59 uur), daaronder de zwarte knop "Bekijk ons aanbod"
    (zoekpagina), titel "Voor jou geselecteerde deals"
-   met subtitel boven vier deals (de bovenste als grote kaart, de drie eronder als dealrij; mobiel alle vier als grote
-   kaart, 30-11-2026), en omdat het cadeau bij elke boeking geldt onderaan één regel met de zwarte knop
+   met subtitel boven vier deals (de bovenste als grote kaart, de drie eronder als dealrij, onder 640 px alle vier als
+   grote kaart, 30-11-2026), en omdat het cadeau bij elke boeking geldt onderaan één regel met de zwarte knop
    "Bekijk alle aanbiedingen" naar de R1-zoekpagina. Geen "Snel zoeken"; de link naar de actievoorwaarden staat in de coupon.
 4. `commercieel-tekst` ("Tekst (Zaterdagkorting)"): mail zonder deals. Actiegraphic over de hele breedte
    (`zaterdag-kortingsdag.jpg`: gouden coupon "€15 persoonlijke korting, alleen vandaag" met confetti op donkerblauw,

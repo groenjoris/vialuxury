@@ -38,13 +38,23 @@ type Props = {
   allDealsUrl: string;
 };
 
+/* Een dealrij (foto links) heeft op een smal scherm te weinig ruimte: de prijsrij valt dan buiten
+   de kaart. Onder 640 px tonen we daarom de verticale kaart (foto boven de tekst) in plaats van de
+   rij. Outlook kent mediaqueries niet en houdt de rij, dus daar verandert niets. */
+const rowCss = `
+@media only screen and (max-width: 640px) {
+  .c-row { display: none !important; }
+  .c-card { display: block !important; }
+}
+`;
+
 export default function CommercieelActie({ mobile, recipientEmail, firstName, hero, heroAlt, title, intro, gift, code, deadline, listTitle, listSubtitle, deals, allDealsUrl }: Props) {
   const c = newsletter.light;
   return (
     <Html lang="nl">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <style>{crmCss + commercieelCss}</style>
+        <style>{crmCss + commercieelCss + rowCss}</style>
       </Head>
       <Preview>Boek voor 7 december en hij is van jou.</Preview>
       <Body style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
@@ -80,7 +90,10 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
               mobile || i === 0 ? (
                 <Section key={d.url} style={{ marginTop: i ? "4px" : "12px" }}><FeaturedDeal deal={d} /></Section>
               ) : (
-                <DealRow key={d.url} deal={d} top={cardGap} />
+                <React.Fragment key={d.url}>
+                  <Section className="c-row"><DealRow deal={d} top={cardGap} /></Section>
+                  <Section className="c-card" style={{ display: "none", marginTop: "4px" }}><FeaturedDeal deal={d} /></Section>
+                </React.Fragment>
               ),
             )}
 

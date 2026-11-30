@@ -43,6 +43,16 @@ type Props = {
   mobile?: boolean;
 };
 
+/* Een dealrij (foto links) heeft op een smal scherm te weinig ruimte: de prijsrij valt dan buiten
+   de kaart. Onder 640 px tonen we daarom de verticale kaart (foto boven de tekst) in plaats van de
+   rij. Outlook kent mediaqueries niet en houdt de rij, dus daar verandert niets. */
+const rowCss = `
+@media only screen and (max-width: 640px) {
+  .c-row { display: none !important; }
+  .c-card { display: block !important; }
+}
+`;
+
 export default function CommercieelContentMultiDeal({ variant = "native", recipientEmail, firstName, hero, heroAlt, title, intro, introLink, listTitle, fromPrice, allLabel, deals, mobile }: Props) {
   const c = newsletter.light;
   const ctaUrl = `${site}/first-release/search`;
@@ -50,7 +60,7 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
     <Html lang="nl">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <style>{crmCss + commercieelCss}</style>
+        <style>{crmCss + commercieelCss + rowCss}</style>
       </Head>
       <Preview>Glühwein, lichtjes en een hotel om de hoek.</Preview>
       <Body style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
@@ -72,11 +82,16 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
             <Heading as="h2" className="m-h1" style={s.h1}>{listTitle}</Heading>
             {/* De bovenste deal als grote kaart (foto boven de tekst), de rest als dealrij met de
                 foto links. Op mobiel valt elke rij vanzelf terug op foto boven tekst. */}
-            {deals.map((d, i) => (
-              <Section key={d.url + i} style={{ marginTop: i ? "12px" : 0 }}>
-                {i === 0 || mobile ? <FeaturedDeal deal={d} /> : <DealRow deal={d} top="0" />}
-              </Section>
-            ))}
+            {deals.map((d, i) =>
+              i === 0 || mobile ? (
+                <Section key={d.url + i} style={{ marginTop: i ? "12px" : 0 }}><FeaturedDeal deal={d} /></Section>
+              ) : (
+                <React.Fragment key={d.url + i}>
+                  <Section className="c-row" style={{ marginTop: "12px" }}><DealRow deal={d} top="0" /></Section>
+                  <Section className="c-card" style={{ display: "none", marginTop: "12px" }}><FeaturedDeal deal={d} /></Section>
+                </React.Fragment>
+              ),
+            )}
             {/* Onder de lijst: naar alle arrangementen van het thema */}
             <Section style={{ marginTop: "24px" }}>
               <SecondaryButton href={ctaUrl} dark>{allLabel}</SecondaryButton>
