@@ -2,7 +2,7 @@ import { Body, Column, Container, Head, Heading, Html, Img, Link, Preview, Row, 
 import * as React from "react";
 import CrmFooter from "../components/CrmFooter";
 import CrmHeader from "../components/CrmHeader";
-import { crmCss, CrmHelp, Letter, PrimaryButton, s } from "../components/crm";
+import { commercieelCss, crmCss, Letter, PrimaryButton, s } from "../components/crm";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Commerciële mail 5: Cadeaukaart. Puur om cadeaukaarten te verkopen: wie er één bestelt, krijgt
@@ -38,11 +38,11 @@ export default function CommercieelCadeaukaart({ recipientEmail, firstName, hero
     <Html lang="nl">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <style>{crmCss}</style>
+        <style>{crmCss + commercieelCss}</style>
       </Head>
       <Preview>Het cadeau waar ze nog jaren over vertellen.</Preview>
       <Body style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
-        <CrmHeader />
+        <CrmHeader pad={32} />
         {/* Sfeerbeeld in twee helften, direct onder de header over de hele breedte van de mail */}
         <Img src={hero} alt={heroAlt} width="700" style={{ display: "block", width: "100%", height: "auto" }} />
         <Container style={{ width: "100%", maxWidth: "626px" }}>
@@ -55,7 +55,7 @@ export default function CommercieelCadeaukaart({ recipientEmail, firstName, hero
           </Section>
 
           {/* De staffel: twee kolommen, wit met grijze rand */}
-          <Section className="m-pad" style={{ padding: "28px 32px 0" }}>
+          <Section className="m-pad" style={{ padding: "28px 32px 40px" }}>
             <Section style={{ border: line, borderRadius: "8px", overflow: "hidden" }}>
               <Row>
                 <Column style={{ ...cell, width: "50%" }}><Text style={{ ...s.name, margin: 0 }}>Waarde cadeaukaart</Text></Column>
@@ -78,10 +78,8 @@ export default function CommercieelCadeaukaart({ recipientEmail, firstName, hero
             </Section>
           </Section>
 
-          {/* Hulplijn */}
-          <CrmHelp top="36px" />
         </Container>
-        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" />
+        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} quote />
       </Body>
     </Html>
   );

@@ -2,7 +2,7 @@ import { Body, Container, Head, Heading, Html, Img, Preview, Section, Text } fro
 import * as React from "react";
 import CrmFooter from "../components/CrmFooter";
 import CrmHeader from "../components/CrmHeader";
-import { BeigeBand, QuickSearch, cardGap, CodeBlock, crmCss, CrmHelp, DealRow, Letter, type RowDeal, s, SecondaryButton, site } from "../components/crm";
+import { cardGap, CodeBlock, commercieelCss, crmCss, DealRow, FeaturedDeal, Letter, type RowDeal, s, SecondaryButton, site } from "../components/crm";
 import { baseUrl, font, newsletter } from "../components/theme";
 import { lauswolt, steenenburg, vanOys, villaRuimzicht } from "../lib/crmDeals";
 
@@ -16,6 +16,8 @@ import { lauswolt, steenenburg, vanOys, villaRuimzicht } from "../lib/crmDeals";
 // Onderwerp: "Sanne, je Goodiebox t.w.v. €150 staat klaar"
 
 type Props = {
+  /** Mobiele versie: de deals als gridview-kaart (één foto boven, tekst eronder). */
+  mobile?: boolean;
   recipientEmail: string;
   /** Leeg → "Beste gast,". */
   firstName?: string;
@@ -36,17 +38,17 @@ type Props = {
   allDealsUrl: string;
 };
 
-export default function CommercieelActie({ recipientEmail, firstName, hero, heroAlt, title, intro, gift, code, deadline, listTitle, listSubtitle, deals, allDealsUrl }: Props) {
+export default function CommercieelActie({ mobile, recipientEmail, firstName, hero, heroAlt, title, intro, gift, code, deadline, listTitle, listSubtitle, deals, allDealsUrl }: Props) {
   const c = newsletter.light;
   return (
     <Html lang="nl">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <style>{crmCss}</style>
+        <style>{crmCss + commercieelCss}</style>
       </Head>
       <Preview>Boek voor 7 december en hij is van jou.</Preview>
       <Body style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
-        <CrmHeader />
+        <CrmHeader pad={32} />
         {/* Actiegraphic direct onder de header, over de hele breedte van de mail (net als de zwarte
             header buiten de <Container>) */}
         <Img src={hero} alt={heroAlt} width="700" style={{ display: "block", width: "100%", height: "auto" }} />
@@ -59,7 +61,7 @@ export default function CommercieelActie({ recipientEmail, firstName, hero, hero
               <Letter firstName={firstName}>{intro}</Letter>
             </Section>
             <Section style={{ marginTop: "24px" }}>
-              <CodeBlock title={gift} code={code} label="Jouw actiecode" deadline={deadline} />
+              <CodeBlock title={gift} code={code} label="Jouw actiecode" deadline={deadline} termsUrl="https://vialuxury.nl" />
             </Section>
             {/* Knop onder de code: naar alle aanbiedingen */}
             <Section style={{ marginTop: "20px" }}>
@@ -67,31 +69,28 @@ export default function CommercieelActie({ recipientEmail, firstName, hero, hero
             </Section>
           </Section>
 
-          {/* Hulplijn: direct na de hoofdboodschap, niet als onderste blok */}
-          <CrmHelp top="32px" bottom="0" />
 
           {/* De lijst: titel en subtitel direct erboven, vier dealrijen */}
-          <Section className="m-pad" style={{ padding: "40px 32px 0" }}>
+          <Section className="m-pad" style={{ padding: "40px 32px 48px" }}>
             <Heading as="h2" className="m-h1" style={s.h1}>{listTitle}</Heading>
             <Text style={{ ...s.body, margin: "2px 0 0" }}>{listSubtitle}</Text>
-            {deals.map((d, i) => (
-              <DealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
-            ))}
+            {deals.map((d, i) =>
+              mobile ? (
+                <Section key={d.url} style={{ marginTop: i ? "4px" : 0 }}><FeaturedDeal deal={d} /></Section>
+              ) : (
+                <DealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
+              ),
+            )}
 
             {/* Het cadeau geldt bij elke boeking: naar alle aanbiedingen */}
-            <Text style={{ ...s.body, margin: "28px 0 0" }}>Liever iets anders? De Goodiebox krijg je bij elk arrangement.</Text>
+            <Text style={{ ...s.body, margin: "28px 0 0" }}>Liever iets anders? Boek een arrangement naar jouw keuze, gebruik de code en je ontvangt de Goodiebox.</Text>
             <Section style={{ marginTop: "14px" }}>
               <SecondaryButton href={allDealsUrl} dark>Bekijk alle aanbiedingen</SecondaryButton>
             </Section>
           </Section>
         </Container>
 
-        {/* Snel zoeken op een beige band over de hele breedte */}
-        <BeigeBand top="48px">
-          <QuickSearch />
-        </BeigeBand>
-
-        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" />
+        <CrmFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor onze nieuwsbrief" help={2} quote />
       </Body>
     </Html>
   );
@@ -112,7 +111,13 @@ CommercieelActie.PreviewProps = {
   code: "HERFSTGB372",
   deadline: "6 december 2026 23:59 uur",
   listTitle: "Voor jou geselecteerde deals",
-  listSubtitle: "Boek één van deze parels en ontvang onze Goodiebox ter waarde van €150.",
-  deals: [lauswolt, vanOys, steenenburg, villaRuimzicht],
+  listSubtitle: "Gebruik de code en boek één van deze parels en ontvang onze Goodiebox ter waarde van €150.",
+  // De helft van de dealrijen heeft twee foto's onder elkaar (tweede foto van het arrangement uit deals.json)
+  deals: [
+    lauswolt,
+    { ...vanOys, image2: "https://asset.vialuxury.com/assets/04699185-f5de-473c-8e48-baf4fbb9e703?key=card" },
+    { ...steenenburg, image2: "https://asset.vialuxury.com/assets/da12201c-0b8f-47d6-8298-29931cc91d37?key=card" },
+    villaRuimzicht,
+  ],
   allDealsUrl: `${site}/first-release/search`,
 } satisfies Props;

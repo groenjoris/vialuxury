@@ -1,7 +1,8 @@
-import { Button, Column, Container, Img, Link, Row, Section, Text } from "@react-email/components";
+import { Button, Column, Container, Heading, Img, Link, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 import HelpBanner from "./HelpBanner";
 import { baseUrl, font, newsletter } from "./theme";
+import secondImages from "../lib/secondImages.json";
 
 // Gedeelde bouwstenen van de CRM-mails (concept, alleen desktop + light mode).
 //
@@ -27,6 +28,29 @@ body { margin: 0 !important; padding: 0 !important; }
   .stack { display: block !important; width: 100% !important; padding: 0 0 12px !important; }
   .m-pad { padding-left: 16px !important; padding-right: 16px !important; }
   .m-h1 { font-size: 28px !important; }
+}
+`;
+
+/** Extra mobiele regels voor de commerciële mails (mobiele versie in de preview, 390 px breed). */
+export const commercieelCss = `
+@media only screen and (max-width: 480px) {
+  .m-hero { height: 230px !important; }
+  .m-hero-left { padding-left: 16px !important; }
+  .m-hero-right { padding-right: 16px !important; width: 86px !important; }
+  .m-sticker { width: 78px !important; height: 78px !important; }
+  .m-sticker-small { font-size: 11px !important; line-height: 12px !important; }
+  .m-sticker-big { font-size: 21px !important; line-height: 23px !important; }
+  .m-hero-title { font-size: 32px !important; }
+  .m-head-title { font-size: 18px !important; }
+  .m-head-cell { padding: 0 8px !important; }
+  .m-head-pad { padding: 12px 16px !important; }
+  .m-trustpilot { width: 85px !important; height: auto !important; }
+  .m-tcenter { text-align: center !important; }
+  .m-only { display: block !important; }
+  .m-hide { display: none !important; }
+  .m-reason { margin-top: 24px !important; }
+  .m-small-print { margin-top: 4px !important; }
+  .m-block { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
 }
 `;
 
@@ -60,37 +84,17 @@ export function Letter({ firstName, children }: { firstName?: string; children: 
 }
 
 /** De gastquote “Dit moeten we vaker doen!”: een uitspraak van een gast, dus vormgegeven als review
- *  (tussen aanhalingstekens, handgeschreven lettertype Caveat) met eronder de afzender ("— Onze tevreden gasten"). De quote
- *  is een afbeelding (scripts/mail-graphics/guest-quote.py), want een webfont werkt niet in elke
- *  mailclient. `tone`: "donker" op een licht vlak, "wit" in de zwarte footer. `balloon`: de quote in
- *  een witte tekstballon (op een gekleurd vlak). Links uitgelijnd, behalve de strook tussendoor
- *  (`center`). Concept, alleen in de
- *  voorbeeldmail "Dit moeten we vaker doen". */
-export function GuestQuote({ tone = "donker", balloon, center }: { tone?: "donker" | "wit"; balloon?: boolean; /** Gecentreerd (de strook tussendoor): ballon, puntje en afzender in het midden. */ center?: boolean }) {
-  const quote = (
-    <Img src={`${baseUrl}/images/mail/crm/gastquote-${tone}.png`} alt="“Dit moeten we vaker doen!”" width="367" height="34" style={{ display: "block", width: "367px", maxWidth: "100%", height: "auto" }} />
-  );
-  // De afzender, zoals onder een echte quote: streepje ervoor
-  const by = (
-    <Text style={{ ...s.muted, color: tone === "wit" ? "#FFFFFF" : c.muted, margin: balloon ? "12px 0 0" : "8px 0 0", textAlign: center ? "center" : "left" }}>— Onze tevreden gasten</Text>
-  );
-  if (!balloon) return <div id="gastquote">{quote}{by}</div>;
+ *  (tussen aanhalingstekens, handgeschreven lettertype Caveat). De quote is een afbeelding
+ *  (scripts/mail-graphics/guest-quote.py), want een webfont werkt niet in elke mailclient. `tone`:
+ *  "donker" op een licht vlak, "wit" in de zwarte footer. Standaard met de afzender eronder
+ *  ("— Onze tevreden gasten"); `bare` laat alleen de quote zien. `width`: breedte van de quote in px.
+ *  Concept, alleen in de voorbeeldmail "Dit moeten we vaker doen". */
+export function GuestQuote({ tone = "donker", bare, width = 367, animated }: { tone?: "donker" | "wit"; bare?: boolean; width?: number; /** Geanimeerde gif (alleen wit, 250 px breed, op de footerkleur): de quote wordt in 1 s geschreven, 3 s rust, herhaalt. */ animated?: boolean }) {
   return (
     <div id="gastquote">
-      <table role="presentation" align={center ? "center" : undefined} cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: "separate", margin: center ? "0 auto" : undefined }}>
-        <tbody>
-          <tr>
-            <td style={{ backgroundColor: "#FFFFFF", borderRadius: "14px", padding: "18px 24px 20px" }}>{quote}</td>
-          </tr>
-        </tbody>
-      </table>
-      {/* Het puntje van de tekstballon: links onder, of in het midden als de quote gecentreerd staat */}
-      {center ? (
-        <div style={{ width: 0, height: 0, margin: "0 auto", borderLeft: "10px solid transparent", borderRight: "10px solid transparent", borderTop: "14px solid #FFFFFF", fontSize: 0, lineHeight: 0 }} />
-      ) : (
-        <div style={{ width: 0, height: 0, marginLeft: "34px", borderLeft: "0 solid transparent", borderRight: "18px solid transparent", borderTop: "14px solid #FFFFFF", fontSize: 0, lineHeight: 0 }} />
-      )}
-      {by}
+      <Img src={`${baseUrl}/images/mail/crm/gastquote-${tone}.${animated ? "gif" : "png"}`} alt="“Dit moeten we vaker doen!”" width={width} height={Math.round((width * 34) / 367)} style={{ display: "block", width: `${width}px`, maxWidth: "100%", height: "auto" }} />
+      {/* De afzender, zoals onder een echte quote: streepje ervoor */}
+      {!bare && <Text style={{ ...s.muted, color: tone === "wit" ? "#FFFFFF" : c.muted, margin: "8px 0 0" }}>— Onze tevreden gasten</Text>}
     </div>
   );
 }
@@ -169,6 +173,9 @@ export type RowDeal = {
   /** Gewone bodyregels onder de dealtitel (bekeken deal: aankomst, nachten en personen, besparing). */
   lines?: string[];
   image: string;
+  /** Tweede foto (dealrij): de rij heeft altijd twee foto's onder elkaar met 6 px wit ertussen. Leeg → de
+   *  volgende foto van hetzelfde arrangement (zie `secondImage`). */
+  image2?: string;
   url: string;
   /** Uitgebreide kaart (zoals de zoekkaart op de website); een deal met `price` krijgt die: */
   /** Inclusies met een groen vinkje, maximaal vier. */
@@ -214,7 +221,7 @@ const checkIcon = `${baseUrl}/images/mail/crm/check-groen.png`;
 const priceRowBox = { fontSize: "16px", fontWeight: 700, lineHeight: "20px", borderRadius: "6px", color: "#FFFFFF" };
 
 /** Tekstdeel van de uitgebreide kaart, t/m de inclusies. */
-function RichDealText({ d }: { d: RowDeal }) {
+function RichDealText({ d, allIncludes }: { d: RowDeal; /** Alle inclusies in plaats van de eerste vier. */ allIncludes?: boolean }) {
   return (
     <>
       {d.hotelName && (
@@ -229,7 +236,7 @@ function RichDealText({ d }: { d: RowDeal }) {
       {d.includes && d.includes.length > 0 && (
         <>
           <Text style={{ fontFamily: font.heading, fontWeight: 600, fontSize: "16px", lineHeight: "1.4", color: c.cta, margin: "12px 0 2px" }}>Arrangement</Text>
-          {d.includes.slice(0, 4).map((inc) => (
+          {(allIncludes ? d.includes : d.includes.slice(0, 4)).map((inc) => (
             <Text key={inc} style={{ ...s.muted, margin: "4px 0 0" }}>
               <Img src={checkIcon} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
               {inc}
@@ -287,15 +294,37 @@ export const cardGap = "24px";
  *  uitgebreide kaart (knop "Bekijk"), anders de tekstregels met een oranje link. Met inclusies maar
  *  zonder prijs (de bekeken deal): de uitgebreide kaart met onderaan de eigen regels en de link.
  *  `top`: 12 px onder een titel (standaard), `cardGap` (24 px) onder een andere kaart. */
+/** Tweede foto van een deal voor de dealrij: `image2`, anders de volgende foto van hetzelfde
+ *  arrangement (lib/secondImages.json: asset-id → volgende asset-id, gemaakt uit app/data/deals.json). */
+function secondImage(d: RowDeal): string | undefined {
+  if (d.image2) return d.image2;
+  const id = d.image.match(/assets\/([0-9a-f-]{36})/)?.[1];
+  const next = id ? (secondImages as Record<string, string>)[id] : undefined;
+  return next ? d.image.replace(id!, next) : undefined;
+}
+
 export function DealRow({ deal: d, cta, top = "12px" }: { deal: RowDeal; cta?: string; top?: string }) {
   const rich = !!d.price || !!d.includes;
+  // De uitgebreide rij heeft altijd twee foto's onder elkaar; de kale kaart ("Jouw verblijf") één
+  const image2 = rich ? secondImage(d) : undefined;
   return (
     <Section style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: top, overflow: "hidden" }}>
       <Row>
         {/* Foto als achtergrond: sluit aan op de rand en vult de hele hoogte van het blok */}
-        <Column className="stack" style={{ width: "190px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-          <Link href={d.url} aria-label={d.hotelName ?? cta ?? "Bekijk"} style={{ display: "block", width: "190px", minHeight: "150px" }} />
-        </Column>
+        {image2 ? (
+          // Twee foto's onder elkaar met 6 px wit ertussen; samen vullen ze de hele hoogte van het blok
+          <Column className="stack" style={{ width: "190px", height: "1px", verticalAlign: "top", padding: 0 }}>
+            <div style={{ display: "flex", flexDirection: "column", width: "190px", height: "100%", minHeight: "240px" }}>
+              {[d.image, image2].map((src, i) => (
+                <Link key={src} href={d.url} aria-label={d.hotelName ?? cta ?? "Bekijk"} style={{ display: "block", flex: "1 1 0", marginTop: i ? "6px" : 0, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+              ))}
+            </div>
+          </Column>
+        ) : (
+          <Column className="stack" style={{ width: "190px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+            <Link href={d.url} aria-label={d.hotelName ?? cta ?? "Bekijk"} style={{ display: "block", width: "190px", minHeight: "150px" }} />
+          </Column>
+        )}
         <Column className="stack" style={{ verticalAlign: "top", padding: rich ? "16px 18px 18px" : "16px 18px" }}>
           {rich ? (
             <>
@@ -374,7 +403,7 @@ export function DealRowFixed({ deal: d, image2, cta, top = "12px" }: { deal: Row
 /** Uitgelichte deal over de hele breedte: grote foto, daaronder met een prijs de uitgebreide kaart
  *  (knop "Bekijk"), anders de tekstregels en een oranje knop "Bekijk arrangement".
  *  `priceRow={false}`: zonder de prijsrij en de knop (winkelmandje: prijs en knop staan erboven). */
-export function FeaturedDeal({ deal: d, cta, priceRow = true }: { deal: RowDeal; cta?: string; priceRow?: boolean }) {
+export function FeaturedDeal({ deal: d, cta, priceRow = true, allIncludes }: { deal: RowDeal; cta?: string; priceRow?: boolean; /** Alle inclusies tonen (dedicated mail), niet alleen de eerste vier. */ allIncludes?: boolean }) {
   const rich = !!d.price;
   return (
     <Section style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: "12px", overflow: "hidden" }}>
@@ -383,7 +412,7 @@ export function FeaturedDeal({ deal: d, cta, priceRow = true }: { deal: RowDeal;
       </Link>
       {rich ? (
         <Section style={{ padding: "16px 20px 20px" }}>
-          <RichDealText d={d} />
+          <RichDealText d={d} allIncludes={allIncludes} />
           {priceRow && <RichDealPrice d={d} cta={cta ?? "Bekijk"} />}
         </Section>
       ) : (
@@ -460,7 +489,7 @@ export function IconLine({ icon, children, bold }: { icon: string; children: Rea
  *  gestippelde rand waarin alles gecentreerd onder elkaar staat: wat je krijgt (`title`, bijv.
  *  "€20 cadeau"), het label, de code als selecteerbare tekst in oranje serif, de geldigheid en de
  *  instructie. Met `daysLeft`: "Nog 14 dagen geldig, tot en met …". */
-export function CodeBlock({ title, code, label = "Jouw persoonlijke code", deadline, daysLeft, urgent }: { title?: string; code: string; label?: string; deadline: string; daysLeft?: number; /** Herinnering: de termijn is het grootst ("Nog 14 dagen"), het bedrag staat eronder; geef het bedrag mee als `title` ("€20 cadeau"). */ urgent?: boolean }) {
+export function CodeBlock({ title, code, label = "Jouw persoonlijke code", deadline, daysLeft, urgent, termsUrl }: { title?: string; code: string; label?: string; deadline: string; daysLeft?: number; /** Actiemails: link "Bekijk de actievoorwaarden" onderaan in de coupon, bij de geldigheid van de code. */ termsUrl?: string; /** Herinnering: de termijn is het grootst ("Nog 14 dagen"), het bedrag staat eronder; geef het bedrag mee als `title` ("€20 cadeau"). */ urgent?: boolean }) {
   const center = { textAlign: "center" as const };
   if (urgent && daysLeft) {
     return (
@@ -487,6 +516,11 @@ export function CodeBlock({ title, code, label = "Jouw persoonlijke code", deadl
         {daysLeft ? `Nog ${daysLeft} dagen geldig, tot en met ${deadline}` : `Geldig tot en met ${deadline}`}
       </Text>
       <Text style={{ ...s.muted, ...center, margin: "2px 0 0" }}>Vul de code in bij het boeken.</Text>
+      {termsUrl && (
+        <Text style={{ ...s.title, ...center, margin: "10px 0 0" }}>
+          <Link href={termsUrl} style={{ color: c.link, textDecoration: "underline" }}>Bekijk de actievoorwaarden</Link>
+        </Text>
+      )}
     </Section>
   );
 }
@@ -609,5 +643,111 @@ export function ThemePicker({ items = themes }: { items?: Theme[] }) {
       <Text style={{ ...s.body, margin: "2px 0 0" }}>Eén klik is genoeg, dan sturen we voortaan wat je zoekt.</Text>
       <PillGrid items={items.map((t) => ({ label: t.label, icon: t.icon, href: `${site}/crm/thema?keuze=${t.id}` }))} />
     </>
+  );
+}
+
+/** Opening van een commerciële mail (Content en Dedicated), drie varianten met een schakelaar in de preview. */
+export type OpeningVariant = "native" | "header-titel" | "foto-titel";
+export const openingVariants = [["native", "", "Native"], ["header-titel", "-header-titel", "Header-titel"], ["foto-titel", "-foto-titel", "Titel op foto"]] as const;
+
+/** Sfeerfoto over de hele breedte van de mail (van rand tot rand, net als de zwarte header; staat dus
+ *  BUITEN de <Container>) met de actietitel en de knop; de inhoud van het vlak en de tekst op de foto
+ *  staan in de kolom van de mail, links gelijk met het logo (32 px):
+ *  - native: onder de foto een beige vlak (rechte hoeken) met een zwarte titel en een oranje knop; op
+ *    desktop links, op mobiel gecentreerd (de donkergroene versie is op 2026-11-27 vervallen)
+ *  - header-titel: de titel staat in de header (CrmHeader `title`); onder de foto een beige band met
+ *    alleen de oranje knop, gecentreerd
+ *  - foto-titel: de titel groot linksboven op de foto, de zwarte knop linksonder en rechtsonder een ronde
+ *    sticker (`sticker`, bijv. de vanafprijs of de korting); een verloop houdt de witte tekst leesbaar
+ *  De hele foto is klikbaar (naar `href`). */
+export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center", title, cta, href, sticker }: { variant: OpeningVariant; hero: string; heroAlt: string; /** Welk deel van de foto in beeld blijft als hij wordt bijgesneden (CSS object-position), bijv. "center 80%". */ heroPosition?: string; title: string; cta: string; href: string; /** Ronde sticker (foto-titel: op de foto; native: rechts in het kleurvlak): kleine regel en grote regel. */ sticker?: { small?: string; big: string } }) {
+  const inHeader = variant === "header-titel";
+  // Ronde sticker: oranje, tekst in wit (op de foto bij foto-titel, rechts in het kleurvlak bij native)
+  const stickerEl = sticker && (
+    <table role="presentation" className="m-sticker" cellPadding={0} cellSpacing={0} style={{ width: "104px", height: "104px", borderCollapse: "separate" }}>
+      <tbody>
+        <tr>
+          <td align="center" valign="middle" className="m-sticker" style={{ width: "104px", height: "104px", borderRadius: "52px", backgroundColor: c.cta, textAlign: "center", verticalAlign: "middle", boxShadow: variant === "foto-titel" ? "0 2px 10px rgba(0,0,0,0.25)" : undefined }}>
+            <Link href={href} style={{ textDecoration: "none", color: "#FFFFFF", fontFamily: font.body }}>
+              {sticker.small && <span className="m-sticker-small" style={{ display: "block", fontSize: "14px", lineHeight: "16px" }}>{sticker.small}</span>}
+              <span className="m-sticker-big" style={{ display: "block", fontSize: "28px", lineHeight: "30px", fontWeight: 700 }}>{sticker.big}</span>
+            </Link>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  );
+  return (
+    <Section style={{ width: "100%" }}>
+      {variant === "foto-titel" ? (
+        // De foto als achtergrond over de hele breedte; titel, knop en sticker in de kolom van de mail
+        <Section style={{ width: "100%", backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.45) 100%), url(${hero})`, backgroundSize: "cover", backgroundPosition: heroPosition }}>
+        <Container style={{ width: "100%", maxWidth: "626px" }}>
+        <table role="presentation" className="m-hero" cellPadding={0} cellSpacing={0} width="100%" style={{ width: "100%", height: "352px", borderCollapse: "collapse" }}>
+          <tbody>
+            <tr>
+              <td colSpan={2} valign="top" className="m-pad" style={{ padding: "24px 32px 0", verticalAlign: "top" }}>
+                <Heading as="h1" className="m-hero-title" style={{ ...s.h1, fontSize: "44px", lineHeight: "1.1", color: "#FFFFFF", textShadow: "0 1px 12px rgba(0,0,0,0.45)" }}>
+                  <Link href={href} style={{ color: "#FFFFFF", textDecoration: "none" }}>{title}</Link>
+                </Heading>
+              </td>
+            </tr>
+            <tr>
+              <td valign="bottom" className="m-hero-left" style={{ padding: "0 0 24px 32px", verticalAlign: "bottom" }}>
+                {/* Chevron rechts van de tekst: de knop op de foto moet er klikbaar uitzien */}
+                <SecondaryButton href={href} dark>
+                  {cta}
+                  <span style={{ marginLeft: "10px", fontSize: "20px", lineHeight: "16px" }}>›</span>
+                </SecondaryButton>
+              </td>
+              {sticker && (
+                <td valign="bottom" align="right" className="m-hero-right" style={{ padding: "0 32px 20px 0", verticalAlign: "bottom", width: "112px" }}>
+                  {stickerEl}
+                </td>
+              )}
+            </tr>
+          </tbody>
+        </table>
+        </Container>
+        </Section>
+      ) : (
+        <Link href={href}>
+          <Img className="m-hero" src={hero} alt={heroAlt} width="700" height="352" style={{ display: "block", width: "100%", height: "352px", objectFit: "cover", objectPosition: heroPosition }} />
+        </Link>
+      )}
+      {inHeader && (
+        // Titel staat al in de header: onder de foto een beige band met alleen de knop, gecentreerd
+        <Section style={{ width: "100%", backgroundColor: "#F4F1EC" }}>
+          <div style={{ padding: "18px 16px", textAlign: "center" }}>
+            <PrimaryButton href={href}>{cta}</PrimaryButton>
+          </div>
+        </Section>
+      )}
+      {variant === "native" && (
+        <Section style={{ width: "100%", backgroundColor: "#F4F1EC" }}>
+          <Container style={{ width: "100%", maxWidth: "626px" }}>
+            {/* Desktop links (gelijk met het logo), mobiel gecentreerd (klasse m-tcenter) */}
+            <table role="presentation" cellPadding={0} cellSpacing={0} width="100%" style={{ width: "100%", borderCollapse: "collapse" }}>
+              <tbody>
+                <tr>
+                  <td valign="middle" className="m-hero-left m-tcenter" style={{ padding: "22px 0 26px 32px", verticalAlign: "middle" }}>
+                    <Heading as="h1" className="m-h1 m-tcenter" style={{ ...s.h1, color: c.heading }}>{title}</Heading>
+                    <div style={{ marginTop: "16px" }}>
+                      <PrimaryButton href={href}>{cta}</PrimaryButton>
+                    </div>
+                  </td>
+                  {/* De sticker rechts in het kleurvlak */}
+                  {stickerEl && (
+                    <td valign="middle" align="right" className="m-hero-right" style={{ padding: "16px 32px 16px 16px", verticalAlign: "middle", width: "104px" }}>
+                      {stickerEl}
+                    </td>
+                  )}
+                </tr>
+              </tbody>
+            </table>
+          </Container>
+        </Section>
+      )}
+    </Section>
   );
 }

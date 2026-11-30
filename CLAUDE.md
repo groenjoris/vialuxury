@@ -209,18 +209,99 @@ daaronder het verzendmoment, actieve mail op beige, pijltjes ↑ ↓ bladeren); 
 met de knoppen "CRM-mails" (naar de eerste CRM-mail) en "Commerciële mails".
 
 Commerciële mails (sinds 2026-11-23): nieuwsbrieven en acties, zelfde opzet als de CRM-preview. Pagina
-`app/pages/commercieel/[[slug]].vue` (`/commercieel` opent de eerste mail), links een paneel met tien plekken (een plek
-zonder mail staat grijs, "volgt"). Mails komen in de registry met sectie `"commercieel"` (volgorde van de registry =
+`app/pages/commercieel/[[slug]].vue` (`/commercieel` opent de eerste mail), links een paneel met alleen de mails
+die er al zijn (geen lege plekken). Mails komen in de registry met sectie `"commercieel"` (volgorde van de registry =
 volgorde in het paneel; varianten met `variantOf` en `variantLabel`); de export schrijft alleen light HTML en de lijst
-`app/data/commercieel-emails.json`. De tien voorbeelden worden nog gebriefd.
+`app/data/commercieel-emails.json`. De commerciële mails hergebruiken de vormgeving en bouwstenen van de CRM-mails
+maximaal (`components/crm.tsx`, zelfde regels). Sinds 2026-11-25 hebben ze alle vijf footer 2 uit de CRM-voorbeeldmail
+"Dit moeten we vaker doen" (`<CrmFooter help={2} quote />`: lage hulpband boven de footer, de gastquote bovenaan de
+rechterkolom); het losse blok "Hulp nodig?" in de mail is daarmee vervallen. Sinds 2026-11-26 heeft elke dealrij (listview, `DealRow`) in álle mails, ook de CRM-mails, twee foto's onder elkaar
+met 6 px wit ertussen in plaats van één langwerpige foto (de kaart houdt zijn eigen hoogte, anders dan `DealRowFixed`):
+`RowDeal.image2`, en anders de volgende foto van hetzelfde arrangement uit `email-designs/lib/secondImages.json`
+(asset-id → volgende asset-id, gemaakt uit `app/data/deals.json`). Alleen de kale kaart ("Jouw verblijf") houdt één
+foto. In Content staat de kerstmarkt boven en het hotel onder (Düsseldorf en Valkenburg: plaatshouders). De headerschakelaar "Header 1 | 2 | 3" van 2026-11-25 is een dag later vervallen: varianten
+maken we per mail. Feedback van de opdrachtgever (2026-11-26) is verwerkt:
+- Mobiele versie van elke commerciële mail: schakelaar "Desktop | Mobiel" in de previewkop (registry `withMobile`, slug
+  `<slug>-mobiel`, prop `mobile`; de preview toont die in een frame van 390 px). Mobiel staan de deals als
+  gridview-kaart (`FeaturedDeal`: één foto boven, tekst eronder), want twee foto's naast de tekst worden te lang. Extra
+  mobiele regels in `commercieelCss` (crm.tsx). In de mobiele footer staat de gastquote direct onder de iconen van
+  "Volg ons op", boven de tekst (afzenderreden en kleine lettertjes).
+- Preview op een telefoon (sinds 2026-11-27, alleen `/commercieel`): op een smal scherm (≤ 700 px) toont de preview
+  vanzelf de mobiele versie van de mail (`<slug>-mobiel`, de URL blijft gelijk) over het hele scherm; het frame is zo
+  hoog als de mail, zodat de pagina zelf scrolt. Het paneel links en de schakelaars in de kop zijn daar verborgen;
+  boven de mail staat één vaste balk met de knop "Menu" en de naam van de mail met de gekozen variant. "Menu" opent de
+  aparte pagina `/commercieel/menu?from=<slug>` (`app/pages/commercieel/menu.vue`): alle mails als kaart, per mail de
+  varianten als knoppen (twee naast elkaar, geen "Desktop | Mobiel"). Eén tik op een mail of variant opent die direct;
+  de mail en variant die open stonden zijn gemarkeerd ("Nu open", zwarte knop) en niet klikbaar; het kruisje gaat terug.
+- Opening met actietitel en knop (`CampaignOpening` in crm.tsx, voor Content en Dedicated), drie varianten met een
+  schakelaar (`openingVariants`, slug `<slug>[-header-titel|-foto-titel]`; van "Native 1" (groen) en "Native 2"
+  (beige) is op 2026-11-27 alleen de beige over, als "Native"): de sfeerfoto en het gekleurde vlak
+  eronder lopen over de hele breedte van de mail, van rand tot rand net als de zwarte header (buiten de `<Container>`),
+  en de foto is klikbaar; alle
+  inhoud staat links gelijk met het logo, ook de tekst op de foto (32 px: de commerciële mails geven `CrmHeader` de prop
+  `pad={32}`, de CRM-mails houden 24). Native: onder de foto een beige vlak (rechte hoeken) met een zwarte titel en
+  een oranje knop; op desktop links, op mobiel staan titel en knop gecentreerd. Rechts in het vlak staat de ronde
+  oranje sticker (vanafprijs of korting). De donkergroene versie (#00675F, witte
+  titel, zwarte knop) was eerst "Native 1" en is vervallen.
+  Header-titel: de titel staat in de header (`CrmHeader`-prop `title`: vierkant logo 76 × 60, titel
+  32 px wit gecentreerd tussen logo en Trustpilot) en onder de foto staat een beige band over de
+  hele breedte met alleen de oranje knop (gewone grootte), gecentreerd. Titel op foto: gewone header, de titel groot (44 px, wit) linksboven op de foto, de zwarte
+  knop linksonder (met een chevron rechts van de tekst, zodat hij klikbaar oogt) en rechtsonder een ronde oranje sticker (vanafprijs of korting; 104 px, op mobiel 75% daarvan: 78 px); een donker verloop houdt de tekst
+  leesbaar. Bewuste uitzondering op "geen tekst op een foto" en "geen stickers".
+- Actiemails met een code (Actie, Tekst): de geldigheid van de code en de link "Bekijk de actievoorwaarden" staan in
+  de coupon zelf, onder "Vul de code in bij het boeken" (`CodeBlock`-prop `termsUrl`). Eerst stonden ze in de footer;
+  dat is op 2026-11-27 teruggedraaid, omdat het logo en de quote daar dan niet meer op één lijn stonden. De
+  Goodiebox krijg je alleen als je met de code boekt; de teksten bij de deals zeggen dat ("Gebruik de code en boek …").
+- "Snel zoeken" (`QuickSearch`: Best geboekt, Stedentrips, Aan zee, Romantisch, Wellness, Met diner; witte
+  snelfilterknoppen op een beige band naar de R1-zoekpagina) staat alleen nog onderaan Content en Tekst, niet in
+  Dedicated, Actie en Cadeaukaart.
+Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
+`public/images/mail/commercieel/`. De voorbeelden worden per stuk gebriefd:
+1. `commercieel-content-multi-deal` ("Content (Multi-deal)"): meerdere deals rond een thema (kerstmarkten). Opening
+   met de campagnetitel "Winter Wonderweken" en de knop "Bekijk aanbiedingen" (R1-zoekpagina), sticker "vanaf €239".
+   Daarna de brief (`Letter`) met de tekstlink "Bekijk alle kersthotels" eronder (directe CTA bovenin; geen tweede knop), de titel "Hotels bij de mooiste
+   kerstmarkten" boven vier deals als gridview-kaart onder elkaar (`FeaturedDeal`: foto boven, tekst eronder; sinds
+   2026-11-26 geen listview meer, ook niet op desktop) en onder de lijst de zwarte knop "Bekijk alle winterarrangementen".
+   Het arrangement blijft hetzelfde; alleen dealtitel en foto verwijzen naar de kerstmarkt in de buurt. Alleen voco The
+   Hague staat in `deals.json`; de andere drie hebben voorbeeldprijzen en linken naar de R1-zoekpagina.
+2. `commercieel-dedicated-hotel` ("Dedicated hotel"): één hotel. Opening met een sfeerfoto van de streek als hoofdfoto (`veluwe.jpg`: edelhert in het bos, aangeleverd) en kort de
+   actie ("2 nachten op de Veluwe voor €319", knop "Bekijk aanbieding", sticker "-29% korting"): daar wordt boven de
+   vouw de eerste interesse gewekt en vaak geklikt. Daarna de brief (`Letter`) met het aanbod vet, de tekstlink "Boek deze
+   hoteldeal" (geen tweede knop) en het arrangement op de verticale kaart (`FeaturedDeal`) met álle inclusies (`allIncludes`, hier zeven,
+   kan oplopen tot acht à tien; elders maximaal vier). Onder de kaart een beige band "Meer van [hotel]" met witte
+   knoppen naar het andere aanbod van het hotel (1 nacht, 3 nachten; echte arrangementen uit `deals.json`). Die
+   knoppen zijn zo breed als hun tekst (niet over de hele breedte) en hebben rechts van de tekst een chevron, zodat ze
+   klikbaar ogen; bewuste uitzondering op "geen chevron in de mails". Geen "Snel
+   zoeken". Voorbeeld: Veluwe Hotel de Beyaerd (Stakenberg staat niet in `deals.json`). De oude schakelaars "Met prijs |
+   Zonder prijs" en "Zonder titel | Met titel" zijn vervallen.
+3. `commercieel-actie` ("Actie (Goodiebox)"): een cadeau of extra bij een boeking. Actiegraphic direct onder de header over de hele breedte van de mail,
+   buiten de `<Container>` (`goodiebox-hero.jpg`: een graphic van de actie, geen foto, dus mét tekst; de regel "geen tekst op een foto"
+   geldt voor echte foto's zoals hotel- en sfeerbeelden, niet voor een aangeleverde actiegraphic/infographic), titel "Boek voor 7 december en ontvang onze Goodiebox", brief,
+   de actiecode als coupon (`CodeBlock`, HERFSTGB372, t/m 6 december 23:59 uur), daaronder de zwarte knop "Bekijk ons aanbod"
+   (zoekpagina), titel "Voor jou geselecteerde deals"
+   met subtitel boven vier dealrijen, en omdat het cadeau bij elke boeking geldt onderaan één regel met de zwarte knop
+   "Bekijk alle aanbiedingen" naar de R1-zoekpagina. Geen "Snel zoeken"; de link naar de actievoorwaarden staat in de coupon.
+4. `commercieel-tekst` ("Tekst (Zaterdagkorting)"): mail zonder deals. Actiegraphic over de hele breedte
+   (`zaterdag-kortingsdag.jpg`: gouden coupon "€15 persoonlijke korting, alleen vandaag" met confetti op donkerblauw,
+   in de stijl van de Goodiebox-graphic; gemaakt met `scripts/mail-graphics/zaterdag-coupon.py <uitvoerpad>`, Recoleta
+   en Basis Grotesque uit `public/fonts`), brief, de persoonlijke code als coupon (`CodeBlock`, SV15V-2FHT, "vandaag
+   23:59 uur"), "Zo verzilver je je code" in drie stappen en daaronder de oranje knop "Bekijk onze
+   arrangementen". De link naar de actievoorwaarden staat in de coupon.
+5. `commercieel-cadeaukaart` ("Cadeaukaart"): cadeaukaarten verkopen. Sfeerbeeld in twee helften over de hele breedte
+   (`cadeaukaart-hero.jpg`: links de experience, rechts de productfoto op beige), titel "Maak iemand blij met een
+   cadeaukaart en ontvang zelf tot €120 korting", brief met de uitleg, de staffel als tabel met twee kolommen ("Waarde
+   cadeaukaart" | "Jouw persoonlijke korting": €50 → €15, €100 → €25, €200 → €60 (2 x €30), €300, €400 en €500 → €120 (3 x €40)),
+   slotzin en de knop "Bestel een cadeaukaart". Elke rij van de tabel linkt naar de productpagina in de echte
+   cadeaukaartshop (`cadeaukaart.vialuxury.com/Product/ProductDetails?productId=11` t/m `16`), de knop naar het
+   productoverzicht (`/Product/Products`). Daaronder direct de footer met de hulpband, geen Snel zoeken.
 
 Regels voor elke CRM-mail:
 - Briefopzet (het format voor alle CRM-mails, tot nu toe in `crm-winkelmandje-2-dagen`, `crm-favorieten`, `crm-zoekopdracht`,
   `crm-thema-stedentrips` en `crm-terugkomactie` (met herinnering); de aanhef is
   overal "Beste …", nooit "Hi"): de mail begint met
-  de bouwsteen `Letter`: aanhef ("Beste Sanne," / "Beste gast,"), een korte intro en de ondertekening "Groetjes Yvette"
-  als afbeelding (`public/images/mail/crm/groetjes-yvette.png`: lettertype Oooh Baby, donkergrijs #555555; geen
-  webfont, want die werkt niet in elke mailclient). Een titel (bijv. "Anderen boekten ook", 32 serif) is de titel van
+  de bouwsteen `Letter`: aanhef ("Beste Sanne," / "Beste gast,") en een korte intro. Geen ondertekening: er is op dit
+  moment geen afzender, dus "Groetjes Yvette" is op 2026-11-25 uit alle mails gehaald (de afbeelding
+  `public/images/mail/crm/groetjes-yvette.png` staat er nog voor als er weer een afzender komt). Een titel (bijv. "Anderen boekten ook", 32 serif) is de titel van
   het blok eronder en staat direct boven dat blok, nooit boven de aanhef.
 - Drie lettergroottes: titel 32, subtitel en hotelnaam 20, alle overige tekst 16 px (footer uitgezonderd). Uitzondering:
   de dealtitel in een dealkaart is 18 px serif.
@@ -242,35 +323,75 @@ Regels voor elke CRM-mail:
   regel één lettertype (hotelnaam en de hele prijsrij in de sans). De kale kaart (zonder `price`) blijft voor een
   verblijf met datums ("Jouw verblijf", `asStay`). De
   winkelmandjemail van 2 uur zet onder de titel de regels in dezelfde bodytekst (hotelnaam vet met sterren, plaats, "20 november · 2 nachten
-  · 2 personen", "Bespaar €441 (47%)"; geen icoon, geen kleur) en de knop bóven de kaart; "Door jou bekeken" in de mail
+  · 2 personen"; geen prijs of besparing bovenin, geen icoon, geen kleur) en de knop bóven de kaart; "Door jou bekeken" in de mail
   van 2 dagen is dezelfde uitgebreide rij als de suggesties (met inclusies), alleen de onderkant verschilt: die twee
   regels in plaats van de prijsrij (`lines`) en de link "Ga verder met boeken"; de kaart zelf is de uitgebreide zonder hotel, plaats en prijsrij (`priceRow={false}`).
-- Elke CRM-mail eindigt met de hulplijn "Hulp nodig?" (`CrmHelp` = `HelpBanner` uit de post-bookingmails, zelfde tekst,
-  lichtoranje vlak, 16 px).
+- Elke CRM-mail heeft de hulplijn "Hulp nodig?" (de commerciële mails hebben hem sinds 2026-11-25 als band in footer 2) (`CrmHelp` = `HelpBanner` uit de post-bookingmails,
+  zelfde tekst, lichtoranje vlak, 16 px). Sinds 2026-11-24 staat hij niet meer onderaan maar direct na de hoofdboodschap
+  (`<CrmHelp top="32px" bottom="0" />`): na de coupon of knop en vóór de titel van de suggesties (favorieten,
+  terugkomactie en herinnering, jaar geleden, zoekopdracht, Actie); na de kaart en vóór de reviews (winkelmandje 2 uur);
+  tussen de suggesties en "Door jou bekeken" (winkelmandje 2 dagen); direct onder de sterren met de vangnetzin, vóór "Jouw
+  verblijf" (review); en waar de lijst of kaart zelf de hoofdboodschap is, daaronder en vóór de afsluitende beige band
+  (themamail vóór de themakiezer; Content, Dedicated hotel en Tekst vóór "Snel zoeken"). Alleen waar geen betere plek is,
+  blijft hij onderaan: nagenieten (de brief en de vraag zijn één boodschap) en Cadeaukaart (er komt niets na de knop).
 - Favorietenmail (`crm-favorieten`, heette "verlanglijst"): wie iets aan zijn favorieten toevoegt, krijgt korting daarop
-  (in werkelijkheid algemeen geldig; niet benadrukken). Twee coupons naast elkaar (`CouponPair`): €10 op de eerste boeking
-  (code direct te gebruiken, 24 uur geldig) en €15 op de tweede. Van de tweede code staat alleen het vaste begin in de mail
-  ("WENS2-#####", grijze stippelrand); de volledige code komt in een nieuwe mail zodra de eerste is gebruikt (één boeking
-  kan alleen een veelvoud van hetzelfde arrangement bevatten, dus de tweede boeking heeft een eigen trigger nodig). Copy
+  (in werkelijkheid algemeen geldig; niet benadrukken). Eerste opzet (standaard): één coupon van €10 (`CodeBlock`, 24 uur
+  geldig). Variant `crm-favorieten-twee-coupons` (schakelaar "Eén coupon | Twee coupons"; wordt in januari 2027 getest):
+  twee coupons naast elkaar (`CouponPair`), €10 op de eerste boeking (code direct te gebruiken, 24 uur geldig) en €15 op
+  de tweede. Van de tweede code staat alleen het vaste begin in de mail ("WENS2-#####", grijze stippelrand); de volledige
+  code komt in een nieuwe mail zodra de eerste is gebruikt (één boeking kan alleen een veelvoud van hetzelfde arrangement
+  bevatten, dus de tweede boeking heeft een eigen trigger nodig). Geen titel "Hier geldt je code" of "Boek uiterlijk …"
+  onder de coupon(s): na de hulplijn volgen direct de banden "Jouw favorieten" en "Vergelijkbaar met je favorieten". Copy
   op haast.
 - Terugkomactie (14 dagen) en herinnering (30 dagen): één coupon van €20. Daaronder een grote titel en drie groepjes van
   twee dealrijen op banden (om en om beige en wit) met de subtitel erin: "In de sfeer van [vorig hotel]", "Populair deze
   maand" en "Deals met wellness". In elke dealkaart staat onder de prijsrij "Met jouw code: €499" (`withCode`,
-  `priceWithCode`). Eerste mail: titel "Tips voor je kortingscode" met "Boek uiterlijk [vervaldatum] 23:59 uur". De
+  `priceWithCode`). Eerste mail: titel "Je kortingscode geldt hier", zonder subtitel. In de bovenrand van de
+  eerste band staat in het midden een wit driehoekje met de punt omlaag (`notch`), als hint om verder te scrollen. De
   herinnering stuurt op haast: verliesframe in de intro, de termijn als held van de coupon ("Nog 14 dagen", `urgent`), knop
-  "Verzilver je €20" en de titel "Nog 14 dagen: hier gebruik je je €20". Geen blok "Jouw verblijf".
+  "Verzilver je €20" en de titel "Hier gebruik je je €20". Geen blok "Jouw verblijf".
 - Gegroepeerde suggesties (`DealGroup`, in de terugkomactie en de favorietenmail): elke groep op een eigen band over de
   hele breedte, met de subtitel (20 serif) en eventueel een grijze regel erin, kaarten wit, 16 px ertussen. Banden onder
   elkaar sluiten zonder tussenruimte aan en wisselen af: beige, wit, beige (nooit twee beige banden na elkaar); de
   themakiezer in de terugkomactie is de volgende band in die reeks.
-- Reviewmail: de sterren zijn een keuzeblok op het beige vlak: vijf lege, omlijnde sterren (`ster-leeg.png`) met "Slecht"
-  en "Uitstekend" eronder. Leeg leest als "vul mij in"; gevulde sterren lezen als een score die er al staat. Variant
-  `crm-review-knoppen` (schakelaar "Lege ster | Knop" in de previewkop): vijf witte knoppen met cijfer en ster.
-- Precies een jaar geleden heeft twee varianten (schakelaar "Social proof | Persoonlijk"): social proof met de knop "Check
+- Reviewmail: gekozen is de knopversie (2026-11-25; Jesse gebruikt deze bij de uitwerking): op het beige vlak vijf witte
+  knoppen met cijfer en ster, "Slecht" en "Uitstekend" als uiteinden. Variant `crm-review-sterren` (schakelaar "Knop |
+  Lege ster" in de previewkop): vijf lege, omlijnde sterren (`ster-leeg.png`); leeg leest als "vul mij in", gevulde
+  sterren lezen als een score die er al staat.
+- Precies een jaar geleden (en de kopie "Dit moeten we vaker doen"): de foto staat direct onder de header over de hele
+  breedte van de mail, buiten de `<Container>`. De mail heeft twee varianten (schakelaar "Social proof | Persoonlijk"): social proof met de knop "Check
   beschikbaarheid" en "Anderen boekten ook" boven de suggesties; persoonlijk (`crm-jaar-geleden-persoonlijk`) met een brief
   onder de titel (link naar de beschikbare datums in de tekst) en "Geselecteerd voor [voornaam]" boven de suggesties.
-- Nagenietmail heeft twee varianten (schakelaar "Bericht | Titel"): standaard een brief met aanhef en ondertekening en
+- "Dit moeten we vaker doen" (`crm-vaker-doen`): kopie van "Precies een jaar geleden" (zelfde component) als voorbeeldmail
+  om de gastquote en de footer te beoordelen. "Dit moeten we vaker doen!" staat NIET als pay-off onder het logo (vervallen
+  op 2026-11-25); het is een uitspraak van een gast en is dus vormgegeven als review: tussen aanhalingstekens in het
+  handgeschreven lettertype Caveat (`GuestQuote`; de quote is een afbeelding, `gastquote-donker.png` / `-wit.png`,
+  gemaakt met `scripts/mail-graphics/guest-quote.py`, want een webfont werkt niet in elke mailclient). De quote staat
+  alleen nog in de footer, wit op zwart; de plekken "boven de footer" en "tussendoor" zijn op 2026-11-25 vervallen.
+  Footer (alleen in deze mail): het losse blok "Hulp nodig?" is samengevoegd met de klantenservice-informatie in de
+  footer tot een lichtoranje band over de hele breedte direct boven de zwarte footer (`CrmFooter`-props `help` en
+  `quote`, in de mail `footerHelp`; het blok in de mail vervalt). Vier varianten, schakelaar "Footer 0 | 1 | 2 | 3" (slug
+  `crm-vaker-doen[-footer-0|-footer-2|-footer-3]`, footer 1 is de basis; de oude footers 2 t/m 5 zijn vervallen): 0 bellen en
+  WhatsApp onder elkaar, elk op een eigen regel; 1 bellen en WhatsApp op één regel; in 0 en 1 staat de quote als bovenste
+  rij van de footer met de afzender "— Onze tevreden gasten" eronder en een lijn, en staat "Volg ons op" rechtsboven. 2: de
+  band van 1, geen aparte rij voor de quote: alleen de quote (zonder afzender, 250 px breed) bovenaan de rechterkolom, en
+  "Volg ons op" links onder het logo. Footer 2 en 3 zijn zo laag mogelijk: de hulpband heeft minder marge boven en onder
+  (14/16 px) en de zwarte footer is één rij (24 px marge) waarin de kolommen in elkaar schuiven: links logo, "Volg ons
+  op" en de afzenderreden, rechts de quote en de kleine lettertjes, onderaan uitgelijnd; 32 px tussen de quote en de
+  lettertjes en evenveel onder de iconen van "Volg ons op". 3: als 2, maar de quote is een geanimeerde gif (`gastquote-wit.gif`,
+  `scripts/mail-graphics/guest-quote-gif.py`): in 1 seconde van links naar rechts geschreven, 3 seconden rust, herhaalt;
+  het eerste beeld is de hele quote, zodat een mailclient die geen gif afspeelt (Outlook op Windows) de quote toont. Een
+  klik op een footervariant scrolt de mail in de preview vanzelf naar de footer;
+  een andere mail begint weer bovenaan.
+- Nagenietmail heeft twee varianten (schakelaar "Bericht | Titel"): standaard een brief met aanhef en
   in het blok alleen de vraag als titel; of (`crm-nagenieten-titel`) de grote titel onder de foto.
+- Dealrij met vaste hoogte (concept, 2026-11-25; nog niet in de mails doorgevoerd): `DealRowFixed` zet links twee foto's
+  onder elkaar met 6 px wit ertussen in plaats van één langwerpige foto, en houdt de kaart altijd 416 px hoog. De prijsrij
+  staat onderaan vast; de ruimte tussen de laatste inclusie en de prijsrij vangt de lengte van de dealtitel op (voorwaarde:
+  titel maximaal drie regels, elke inclusie op één regel). Voorbeeldblad onderaan het CRM-paneel:
+  `/crm/crm-dealkaart-vaste-hoogte` (`crm-dealkaart-vaste-hoogte.tsx`: drie kaarten naast elkaar met een titel van 1, 2 en
+  3 regels; de preview toont zo'n blad zonder inboxframe en schaalt het in de breedte, maten in `sheets` in
+  `app/pages/crm/[slug].vue`).
 - Tussen twee dealkaarten onder elkaar staat 24 px (`cardGap`), tussen een titel en de eerste kaart 12 px.
 - Preheaders zonder gegevens die lastig te automatiseren zijn of niet altijd bestaan (geen plaatsen of prijzen van de
   suggesties, geen datum uit de zoekopdracht).

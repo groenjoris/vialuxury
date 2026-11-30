@@ -13,11 +13,12 @@ import CrmTerugkomactie, { herinneringProps } from "../emails/crm-terugkomactie"
 import CrmZoekopdracht from "../emails/crm-zoekopdracht";
 import CrmDealkaartVasteHoogte from "../emails/crm-dealkaart-vaste-hoogte";
 import CrmFavorieten, { tweeCouponsProps } from "../emails/crm-favorieten";
+import { openingVariants } from "../components/crm";
 import CommercieelContentMultiDeal from "../emails/commercieel-content-multi-deal";
 import CommercieelActie from "../emails/commercieel-actie";
 import CommercieelTekst from "../emails/commercieel-tekst";
 import CommercieelCadeaukaart from "../emails/commercieel-cadeaukaart";
-import CommercieelDedicatedHotel, { metTitelProps, zonderPrijsMetTitelProps, zonderPrijsProps } from "../emails/commercieel-dedicated-hotel";
+import CommercieelDedicatedHotel from "../emails/commercieel-dedicated-hotel";
 import { incheckMails } from "./incheckMails";
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
 import AutomationBrowse, { browse1Props, browse1ZonderNaamProps, browse2Props, browse3Props, browse3ZonderNaamProps } from "../emails/automation-browse";
@@ -406,26 +407,20 @@ export const emails: EmailEntry[] = [
     Component: CrmThemaStedentrips,
   },
   // "Dit moeten we vaker doen": kopie van "Precies een jaar geleden" als voorbeeldmail voor de gastquote
-  // en de footer. Twee schakelaars in de preview: de plek van de quote (3) en de footervariant met
-  // het hulpblok erin (6; footer 0 is footer 1 met bellen en WhatsApp onder elkaar). Slug:
-  // crm-vaker-doen[-in-footer|-tussendoor][-footer-0|-footer-2..5]; footer 1 is de basis.
-  ...([["boven", "", "Boven de footer"], ["in", "-in-footer", "In de footer"], ["tussendoor", "-tussendoor", "Tussendoor"]] as const).flatMap(([quote, quoteSuffix, quoteLabel]) =>
-    ([0, 1, 2, 3, 4, 5] as const).map((footer): EmailEntry => {
-      const slug = `crm-vaker-doen${quoteSuffix}${footer === 1 ? "" : `-footer-${footer}`}`;
-      return {
-        slug,
-        title: "Dit moeten we vaker doen (quote en footer)",
-        description: `Voorbeeldmail voor de gastquote en de footer: de quote ${quoteLabel.toLowerCase()}, footervariant ${footer} met het hulpblok erin.`,
-        section: "crm",
-        ...(slug === "crm-vaker-doen" ? {} : { variantOf: "crm-vaker-doen" }),
-        variantLabel: `${quoteLabel} / Footer ${footer}`,
-        subject: "Vandaag een jaar geleden 🎉",
-        preheader: "Je verblijf in Hotel Des Indes, en een code voor €25 korting.",
-        Component: CrmJaarGeleden,
-        props: vakerDoenProps(quote, footer),
-      };
-    }),
-  ),
+  // en de footer. Eén schakelaar in de preview: de footervariant (0 t/m 3; zie CrmFooter). Slug:
+  // crm-vaker-doen[-footer-0|-footer-2|-footer-3]; footer 1 is de basis.
+  ...([0, 1, 2, 3] as const).map((footer): EmailEntry => ({
+    slug: `crm-vaker-doen${footer === 1 ? "" : `-footer-${footer}`}`,
+    title: "Dit moeten we vaker doen (quote en footer)",
+    description: `Voorbeeldmail voor de gastquote en de footer: footervariant ${footer}.`,
+    section: "crm",
+    ...(footer === 1 ? {} : { variantOf: "crm-vaker-doen" }),
+    variantLabel: `Footer ${footer}`,
+    subject: "Vandaag een jaar geleden 🎉",
+    preheader: "Je verblijf in Hotel Des Indes, en een code voor €25 korting.",
+    Component: CrmJaarGeleden,
+    props: vakerDoenProps(footer),
+  })),
   {
     slug: "crm-dealkaart-vaste-hoogte",
     title: "Dealkaart vaste hoogte (voorbeeld)",
@@ -434,88 +429,62 @@ export const emails: EmailEntry[] = [
     Component: CrmDealkaartVasteHoogte,
   },
   // ── Commerciële mails (volgorde = volgorde in het paneel van /commercieel) ──
-  {
-    slug: "commercieel-content-multi-deal",
-    title: "Content (Multi-deal)",
-    description: "Meerdere deals rond één thema of selectie (kerstmarkten): sfeerfoto, campagnetitel, korte brief en vier dealrijen waarvan de dealtitel en de foto naar de kerstmarkt in de buurt verwijzen.",
-    section: "commercieel",
-    subject: "Winter Wonderweken: slapen bij de mooiste kerstmarkten",
-    preheader: "Glühwein, lichtjes en een hotel om de hoek.",
-    Component: CommercieelContentMultiDeal,
-  },
-  {
-    slug: "commercieel-dedicated-hotel",
-    title: "Dedicated hotel",
-    description: "Eén hotel: korte brief met het aanbod, de knop 'Bekijk aanbieding' en het arrangement op de verticale dealkaart.",
-    section: "commercieel",
-    subject: "Ons beste hotelarrangement van de maand",
-    preheader: "2 nachten voor 2 personen op de Veluwe, inclusief diner.",
-    variantLabel: "Met prijs / Zonder titel",
-    Component: CommercieelDedicatedHotel,
-  },
-  {
-    slug: "commercieel-dedicated-hotel-zonder-prijs",
-    title: "Dedicated hotel",
-    description: "Variant zonder prijs: de brief maakt nieuwsgierig en noemt geen prijs, de kaart heeft geen prijsrij.",
-    section: "commercieel",
-    subject: "Ons beste hotelarrangement van de maand",
-    preheader: "Midden in de bossen van de Veluwe. De prijs is lager dan je denkt.",
-    variantOf: "commercieel-dedicated-hotel",
-    variantLabel: "Zonder prijs / Zonder titel",
-    Component: CommercieelDedicatedHotel,
-    props: zonderPrijsProps,
-  },
-  {
-    slug: "commercieel-dedicated-hotel-met-titel",
-    title: "Dedicated hotel",
-    description: "Variant met titel: 'Deal van de maand november' groot boven het bericht.",
-    section: "commercieel",
-    subject: "Ons beste hotelarrangement van de maand",
-    preheader: "2 nachten voor 2 personen op de Veluwe, inclusief diner.",
-    variantOf: "commercieel-dedicated-hotel",
-    variantLabel: "Met prijs / Met titel",
-    Component: CommercieelDedicatedHotel,
-    props: metTitelProps,
-  },
-  {
-    slug: "commercieel-dedicated-hotel-zonder-prijs-met-titel",
-    title: "Dedicated hotel",
-    description: "Variant met titel en zonder prijs.",
-    section: "commercieel",
-    subject: "Ons beste hotelarrangement van de maand",
-    preheader: "Midden in de bossen van de Veluwe. De prijs is lager dan je denkt.",
-    variantOf: "commercieel-dedicated-hotel",
-    variantLabel: "Zonder prijs / Met titel",
-    Component: CommercieelDedicatedHotel,
-    props: zonderPrijsMetTitelProps,
-  },
-  {
-    slug: "commercieel-actie",
-    title: "Actie (Goodiebox)",
-    description: "Een cadeau of extra bij een boeking: actiefoto, titel met de deadline, korte brief, de actiecode als coupon, vier geselecteerde deals en een knop naar alle aanbiedingen.",
-    section: "commercieel",
-    subject: "Sanne, je Goodiebox t.w.v. €150 staat klaar",
-    preheader: "Boek voor 7 december en hij is van jou.",
-    Component: CommercieelActie,
-  },
-  {
-    slug: "commercieel-tekst",
-    title: "Tekst (Zaterdagkorting)",
-    description: "Mail zonder deals: actiegraphic (feestelijke coupon van €15), korte brief, de persoonlijke code als coupon, één knop en drie stappen om de code te verzilveren.",
-    section: "commercieel",
-    subject: "Sanne, alleen vandaag: €15 korting voor jou",
-    preheader: "Je persoonlijke code vervalt om middernacht.",
-    Component: CommercieelTekst,
-  },
-  {
-    slug: "commercieel-cadeaukaart",
-    title: "Cadeaukaart",
-    description: "Cadeaukaarten verkopen: sfeerbeeld in twee helften, titel, brief met de uitleg, de staffel als tabel (waarde cadeaukaart en jouw persoonlijke korting), slotzin en knop.",
-    section: "commercieel",
-    subject: "Geef een cadeaukaart, krijg zelf tot €120 korting",
-    preheader: "Het cadeau waar ze nog jaren over vertellen.",
-    Component: CommercieelCadeaukaart,
-  },
+    // Elke commerciële mail bestaat ook als mobiele versie (schakelaar "Desktop | Mobiel" in de preview,
+  // slug <slug>-mobiel, prop `mobile`: de deals als gridview-kaart). Content en Dedicated hebben
+  // daarnaast vier varianten van de opening (zie CampaignOpening).
+  ...withMobile([
+    ...openingVariants.map(([variant, suffix, label]): EmailEntry => ({
+      slug: `commercieel-content-multi-deal${suffix}`,
+      title: "Content (Multi-deal)",
+      description: "Meerdere deals rond één thema of selectie (kerstmarkten): sfeerfoto met campagnetitel en knop, korte brief en vier deals waarvan de dealtitel en de foto naar de kerstmarkt in de buurt verwijzen.",
+      section: "commercieel",
+      subject: "Winter Wonderweken: slapen bij de mooiste kerstmarkten",
+      preheader: "Glühwein, lichtjes en een hotel om de hoek.",
+      ...(suffix ? { variantOf: "commercieel-content-multi-deal" } : {}),
+      variantLabel: label,
+      Component: CommercieelContentMultiDeal,
+      props: { ...CommercieelContentMultiDeal.PreviewProps, variant },
+    })),
+    ...openingVariants.map(([variant, suffix, label]): EmailEntry => ({
+      slug: `commercieel-dedicated-hotel${suffix}`,
+      title: "Dedicated hotel",
+      description: "Eén hotel: headerbeeld met de actie en een knop, korte brief met het aanbod, het arrangement op de verticale dealkaart met alle inclusies en knoppen naar het andere aanbod van het hotel.",
+      section: "commercieel",
+      subject: "Ons beste hotelarrangement van de maand",
+      preheader: "2 nachten voor 2 personen op de Veluwe, inclusief diner.",
+      ...(suffix ? { variantOf: "commercieel-dedicated-hotel" } : {}),
+      variantLabel: label,
+      Component: CommercieelDedicatedHotel,
+      props: { ...CommercieelDedicatedHotel.PreviewProps, variant },
+    })),
+    {
+        slug: "commercieel-actie",
+        title: "Actie (Goodiebox)",
+        description: "Een cadeau of extra bij een boeking: actiefoto, titel met de deadline, korte brief, de actiecode als coupon, vier geselecteerde deals en een knop naar alle aanbiedingen.",
+        section: "commercieel",
+        subject: "Sanne, je Goodiebox t.w.v. €150 staat klaar",
+        preheader: "Boek voor 7 december en hij is van jou.",
+        Component: CommercieelActie,
+      },
+      {
+        slug: "commercieel-tekst",
+        title: "Tekst (Zaterdagkorting)",
+        description: "Mail zonder deals: actiegraphic (feestelijke coupon van €15), korte brief, de persoonlijke code als coupon, één knop en drie stappen om de code te verzilveren.",
+        section: "commercieel",
+        subject: "Sanne, alleen vandaag: €15 korting voor jou",
+        preheader: "Je persoonlijke code vervalt om middernacht.",
+        Component: CommercieelTekst,
+      },
+      {
+        slug: "commercieel-cadeaukaart",
+        title: "Cadeaukaart",
+        description: "Cadeaukaarten verkopen: sfeerbeeld in twee helften, titel, brief met de uitleg, de staffel als tabel (waarde cadeaukaart en jouw persoonlijke korting), slotzin en knop.",
+        section: "commercieel",
+        subject: "Geef een cadeaukaart, krijg zelf tot €120 korting",
+        preheader: "Het cadeau waar ze nog jaren over vertellen.",
+        Component: CommercieelCadeaukaart,
+      },
+  ]),
   // ── Automationmails (fase 1) ─────────────────────────────────────────────────────────────
   // Bron: "Automations in kaart.xlsx", tabblad Automation per variant. Elke kolom is één mail;
   // de secties staan in de volgorde waarin ze in de mail komen. De slug is de Klaviyo-naam.
@@ -687,6 +656,22 @@ export const emails: EmailEntry[] = [
     props: search4Props,
   },
 ];
+
+/** Voegt van elke mail de mobiele versie toe (slug <slug>-mobiel); de schakelaar is "Desktop | Mobiel". */
+function withMobile(list: EmailEntry[]): EmailEntry[] {
+  return list.flatMap((e) =>
+    (["Desktop", "Mobiel"] as const).map((device): EmailEntry => {
+      const mobile = device === "Mobiel";
+      return {
+        ...e,
+        slug: mobile ? `${e.slug}-mobiel` : e.slug,
+        ...(mobile || e.variantOf ? { variantOf: e.variantOf ?? e.slug } : {}),
+        variantLabel: `${e.variantLabel ? `${e.variantLabel} / ` : ""}${device}`,
+        props: { ...(e.props ?? e.Component.PreviewProps), mobile },
+      };
+    }),
+  );
+}
 
 export function getEmail(slug: string): EmailEntry | undefined {
   return emails.find((e) => e.slug === slug);
