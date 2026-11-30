@@ -54,6 +54,11 @@ export const commercieelCss = `
 }
 `;
 
+/** De dealkaart, gelijk aan de dealkaart op de website: wit, rand 1 px #F0F0F0, hoeken 6 px en de
+ *  kaartschaduw (--shadow-card). Een mailclient die geen box-shadow kent (Outlook op Windows) toont
+ *  alleen de rand. */
+export const dealCard = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F0", borderRadius: "6px", boxShadow: "0 2px 8px 0 rgba(0, 0, 0, 0.08)" };
+
 export const s = {
   /** Titel: 32 px serif. */
   h1: { fontFamily: font.heading, fontWeight: 600, fontSize: "32px", lineHeight: "1.2", color: c.heading, margin: 0 },
@@ -308,7 +313,7 @@ export function DealRow({ deal: d, cta, top = "12px" }: { deal: RowDeal; cta?: s
   // De uitgebreide rij heeft altijd twee foto's onder elkaar; de kale kaart ("Jouw verblijf") één
   const image2 = rich ? secondImage(d) : undefined;
   return (
-    <Section style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: top, overflow: "hidden" }}>
+    <Section style={{ ...dealCard, marginTop: top, overflow: "hidden" }}>
       <Row>
         {/* Foto als achtergrond: sluit aan op de rand en vult de hele hoogte van het blok */}
         {image2 ? (
@@ -371,7 +376,7 @@ export function DealRowFixed({ deal: d, image2, cta, top = "12px" }: { deal: Row
     </Link>
   );
   return (
-    <Section style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: top, overflow: "hidden" }}>
+    <Section style={{ ...dealCard, marginTop: top, overflow: "hidden" }}>
       <Row>
         <Column style={{ width: "190px", verticalAlign: "top", fontSize: 0, lineHeight: 0 }}>
           {photo(d.image)}
@@ -406,7 +411,7 @@ export function DealRowFixed({ deal: d, image2, cta, top = "12px" }: { deal: Row
 export function FeaturedDeal({ deal: d, cta, priceRow = true, allIncludes }: { deal: RowDeal; cta?: string; priceRow?: boolean; /** Alle inclusies tonen (dedicated mail), niet alleen de eerste vier. */ allIncludes?: boolean }) {
   const rich = !!d.price;
   return (
-    <Section style={{ backgroundColor: "#FFFFFF", border: `1px solid #E5E5E5`, borderRadius: "8px", marginTop: "12px", overflow: "hidden" }}>
+    <Section style={{ ...dealCard, marginTop: "12px", overflow: "hidden" }}>
       <Link href={d.url}>
         <Img src={d.image} alt={d.packageTitle ?? d.hotelName ?? ""} width="560" height="300" style={{ display: "block", width: "100%", height: "300px", objectFit: "cover" }} />
       </Link>
