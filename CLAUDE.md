@@ -292,7 +292,8 @@ code van €10), `fl012` bekeken arrangement (3) en `fl013` zoekopdracht (4). Dr
 (`v01_tf021_fl011_nl-NL_1_abandoned_cart`), zodat `public/emails/<slug>.html` net zo heet als de
 template in Klaviyo; die naam staat ook onder de titel in de preview. Registry-sectie `"automation"`,
 lijst `app/data/automation-emails.json`, preview `/automation/<slug>` (zelfde frame als
-de CRM-preview, paneel links gegroepeerd per flow). Startscherm: knop "Automations" in het vak CRM.
+de CRM-preview, paneel links gegroepeerd per flow; in de kop de schakelaar "Desktop | Mobiel",
+die het frame op 390 px zet zodat de mail zichzelf omzet met zijn eigen mediaqueries). Startscherm: knop "Automations" in het vak CRM.
 
 **Regel: de automationmails staan los van de CRM-mails.** De CRM-mails worden door Joris beheerd en
 mogen hier nooit door veranderen, ook niet via een gedeelde bouwsteen. De automationmails hebben
