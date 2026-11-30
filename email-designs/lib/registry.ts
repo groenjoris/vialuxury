@@ -31,10 +31,12 @@ const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
 // "crm": concept-mails voor het CRM-project (alleen light, eigen lijst app/data/crm-emails.json).
 // "commercieel": commerciële mails (nieuwsbrieven en acties; alleen light, eigen lijst
 // app/data/commercieel-emails.json, preview /commercieel/<slug>).
+// "repeat": de mails van de herhaalboekingflow fl010 (eigen omgeving /repeat-booking, lijst
+// app/data/repeat-emails.json).
 // "automation": de uitgewerkte automationmails voor Klaviyo (alleen light, eigen lijst
 // app/data/automation-emails.json). De slug is exact de Klaviyo-naam uit de briefing, zodat de
 // geëxporteerde HTML (public/emails/<slug>.html) net zo heet als de template in Klaviyo.
-export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "commercieel";
+export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel";
 
 export type EmailEntry = {
   slug: string;
@@ -496,7 +498,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf010_fl010_nl-NL_1_repeatbooking_short_review",
     title: "Review (1 dag na vertrek)",
     description: "Kop, intro, het vorige verblijf met de data en een knop terug naar het hotel, de reviewsectie met vijf sterren op de beige band en onderaan de serviceregel.",
-    section: "automation",
+    section: "repeat",
     subject: "Hoe was je verblijf in Hotel Des Indes?",
     preheader: "We horen graag hoe je het vond. Het kost je een minuut.",
     Component: AutomationRepeat,
@@ -506,7 +508,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf011_fl010_nl-NL_2_repeatbooking_short_when_again",
     title: "Nagenieten (3 dagen na vertrek)",
     description: "Kop, intro, het vorige verblijf en de serviceregel. Geen deals en geen code.",
-    section: "automation",
+    section: "repeat",
     subject: "Nog even nagenieten van Hotel Des Indes?",
     preheader: "Fijn dat je met ons op pad ging.",
     Component: AutomationRepeat,
@@ -516,7 +518,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf012_fl010_nl-NL_3_repeatbooking_short_memories",
     title: "In dezelfde sfeer (7 dagen na vertrek)",
     description: "Kop, intro en drie arrangementen in de sfeer van het vorige verblijf, met daaronder de themakiezer.",
-    section: "automation",
+    section: "repeat",
     subject: "Dit past bij jouw smaak",
     preheader: "Drie hotels in de sfeer van Hotel Des Indes.",
     Component: AutomationRepeat,
@@ -526,7 +528,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf013_fl010_nl-NL_4_repeatbooking_short_discount_20euro",
     title: "Terugkomactie €20 (14 dagen na vertrek)",
     description: "Kop, intro, het vorige verblijf, de code van €20 met de adviesregel, drie arrangementen en de themakiezer.",
-    section: "automation",
+    section: "repeat",
     subject: "Sanne, €20 cadeau voor je volgende verblijf",
     preheader: "Omdat je met ons op pad ging. Geldig tot en met 31 december.",
     Component: AutomationRepeat,
@@ -536,7 +538,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf014_fl010_nl-NL_5_repeatbooking_short_discount_20euro",
     title: "Herinnering €20 (30 dagen na vertrek)",
     description: "Zelfde opzet zonder het vorige verblijf: kop, intro, de code, drie arrangementen en de themakiezer.",
-    section: "automation",
+    section: "repeat",
     subject: "Je €20 cadeau staat nog klaar",
     preheader: "Nog geldig tot en met 31 december.",
     Component: AutomationRepeat,
@@ -546,7 +548,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf015_fl010_nl-NL_6_repeatbooking_short_memories",
     title: "Seizoensthema (60 dagen na vertrek)",
     description: "Kop, intro, de seizoensthemasectie met sfeerbeeld, kop en intro, de drie arrangementen van dat thema en de themakiezer.",
-    section: "automation",
+    section: "repeat",
     subject: "Tijd voor een volgend weekendje weg?",
     preheader: "Inspiratie voor de komende weken.",
     Component: AutomationRepeat,
@@ -556,7 +558,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf016_fl010_nl-NL_7_repeatbooking_short_memories",
     title: "Waar heb je zin in? (90 dagen na vertrek)",
     description: "Kop, intro, drie arrangementen en de themakiezer met de vraag als kop.",
-    section: "automation",
+    section: "repeat",
     subject: "Waar heb jij nu zin in?",
     preheader: "Kies je thema, dan sturen we je wat bij je past.",
     Component: AutomationRepeat,
@@ -566,7 +568,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf017_fl010_nl-NL_8_repeatbooking_year_remember",
     title: "Bijna een jaar geleden (10 maanden na vertrek)",
     description: "Kop, intro, het vorige verblijf van vorig jaar, drie arrangementen en de themakiezer.",
-    section: "automation",
+    section: "repeat",
     subject: "Weet je nog, Hotel Des Indes?",
     preheader: "Bijna een jaar geleden. Zin om het opnieuw te beleven?",
     Component: AutomationRepeat,
@@ -576,7 +578,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf018_fl010_nl-NL_9_repeatbooking_year_discount_25euro",
     title: "Terugkomactie jaar (11 maanden na vertrek)",
     description: "Kop, intro, het vorige verblijf, de code met de adviesregel, drie arrangementen en de themakiezer.",
-    section: "automation",
+    section: "repeat",
     subject: "Een jaar later: €20 cadeau voor jou",
     preheader: "Herbeleef je verblijf. Geldig tot en met 31 januari.",
     Component: AutomationRepeat,
@@ -586,7 +588,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf019_fl010_nl-NL_10_repeatbooking_year_discount_25euro",
     title: "Herinnering jaar (11,5 maand na vertrek)",
     description: "Kop, intro, de code, drie arrangementen en de themakiezer. Zonder het vorige verblijf.",
-    section: "automation",
+    section: "repeat",
     subject: "Nog twee weken: je €20 cadeau",
     preheader: "Geldig tot en met 31 januari.",
     Component: AutomationRepeat,
@@ -596,7 +598,7 @@ export const emails: EmailEntry[] = [
     slug: "v01_tf020_fl010_nl-NL_11_repeatbooking_year_again",
     title: "Precies een jaar geleden (1 jaar na aankomst)",
     description: "Kop, intro, het vorige verblijf, de code als die nog geldig is, drie arrangementen en de themakiezer.",
-    section: "automation",
+    section: "repeat",
     subject: "Vandaag precies een jaar geleden",
     preheader: "Toen kwam je aan in Hotel Des Indes.",
     Component: AutomationRepeat,

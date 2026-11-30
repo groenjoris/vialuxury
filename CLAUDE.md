@@ -416,7 +416,10 @@ content/Automations in kaart.xlsx`, tabblad **Automation per variant** — elke 
 leest van boven naar beneden als de volgorde van de secties (tabblad Secties geeft per S-nummer wat
 erin zit, Mergevelden de `[…]`-velden, Seizoensthema's welke thema's bij welke maand horen).
 
-Flow fl010 (herhaalboeking, sinds 30-11-2026) is de eerste reeks: elf mails, `tf010` t/m `tf020`,
+Flow fl010 (herhaalboeking, sinds 30-11-2026) heeft een **eigen omgeving**, los van de
+automationpreview: registry-sectie `"repeat"`, lijst `app/data/repeat-emails.json`, preview
+`/repeat-booking/<slug>` (zelfde frame, paneel links in twee reeksen: Korte reeks en Na een jaar)
+en een eigen knop "Repeated booking" op het startscherm. Elf mails, `tf010` t/m `tf020`,
 uit één component `email-designs/emails/automation-repeat.tsx`. De sheet koppelt elke mail aan een
 van drie ontwerpen — A1 Reviewmail (`tf010`), A2 Nagenietmail (`tf011`, `tf012`, `tf015`, `tf016`,
 `tf017`, `tf020`) en A3 Terugkomactie (`tf013`, `tf014`, `tf018`, `tf019`) — maar de secties staan
