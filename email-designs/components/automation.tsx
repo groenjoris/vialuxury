@@ -375,9 +375,10 @@ export function GuestRatingSection({ rating }: { rating: GuestRating }) {
  *  punten (het laatste met de Trustpilot-ster), de groet en een tekstlink. */
 export function BrandSection({ children, greeting, link, top = "40px" }: { children: React.ReactNode; greeting?: string; link?: { href: string; label: string }; top?: string }) {
   /* Compacte versie van het blok "Waarom boeken bij ViaLuxury" op de website: dezelfde punten,
-     maar alleen de vette regel zonder de uitleg eronder, in twee kolommen. De Trustpilot-regel
-     sluit het blok af, met de vijf sterren als afbeelding (één los sterretje las als een score
-     van 1). */
+     maar alleen de vette regel zonder de uitleg eronder. Alles staat onder elkaar op één lijn —
+     twee kolommen met regels van verschillende lengte naast elkaar oogde rommelig. De
+     Trustpilot-regel sluit het blok af, achter een dun lijntje en gedempt, als voetnoot (één los
+     groen sterretje las als een score van 1). */
   const punten = [
     "Compleet verzorgd arrangement",
     "Scherpe pakketprijs",
@@ -385,33 +386,26 @@ export function BrandSection({ children, greeting, link, top = "40px" }: { child
     "Mensen aan de lijn",
     "Alleen hotels die het waard zijn",
   ];
-  const helft = Math.ceil(punten.length / 2);
-  const kolommen = [punten.slice(0, helft), punten.slice(helft)];
   return (
     <AutomationBand top={top}>
       <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Zorgvuldig samengestelde hotelervaringen</Heading>
       <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{children}</Text>
-      <Section style={{ marginTop: "10px" }}>
-        <Row>
-          {kolommen.map((kolom, i) => (
-            <Column key={i} className="stack" style={{ width: "50%", verticalAlign: "top", paddingRight: i ? 0 : "16px" }}>
-              {kolom.map((punt) => (
-                <Text key={punt} className="d-text" style={{ ...s.body, fontWeight: 700, margin: "4px 0 0", paddingLeft: "26px", textIndent: "-26px" }}>
-                  <Img src={checkIcon} alt="" width="16" height="16" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "10px" }} />
-                  {punt}
-                </Text>
-              ))}
-            </Column>
-          ))}
-        </Row>
+      <Section style={{ marginTop: "12px" }}>
+        {punten.map((punt) => (
+          <Text key={punt} className="d-text" style={{ ...s.body, fontWeight: 700, margin: "6px 0 0", paddingLeft: "26px", textIndent: "-26px" }}>
+            <Img src={checkIcon} alt="" width="16" height="16" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "10px" }} />
+            {punt}
+          </Text>
+        ))}
       </Section>
-      <Text className="d-text" style={{ ...s.body, margin: "12px 0 0" }}>
+      <Section className="d-line" style={{ borderTop: "1px solid #E3DED4", marginTop: "18px", fontSize: "1px", lineHeight: "1px" }}>&nbsp;</Section>
+      <Text className="d-muted" style={{ ...s.muted, margin: "14px 0 0" }}>
         <Img src={`${baseUrl}/images/mail/crm/trustpilot-sterren-4-5.png`} alt="4,5 van 5 sterren" width="104" height="19" style={{ display: "inline-block", verticalAlign: "-3px", marginRight: "10px" }} />
-        <strong>4,5 op Trustpilot</strong>, 16.000+ gasten gingen je voor.
+        4,5 op Trustpilot, 16.000+ gasten gingen je voor.
       </Text>
       {/* De groet staat op twee regels: "Groetjes," en daaronder "team ViaLuxury". */}
       {greeting && (
-        <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>
+        <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>
           {greeting.split("\n").map((regel, i) => (
             <React.Fragment key={regel}>{i > 0 && <br />}{regel}</React.Fragment>
           ))}

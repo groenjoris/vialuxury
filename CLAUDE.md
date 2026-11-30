@@ -427,10 +427,10 @@ merkblok (S6) staat op een beige band met de kop "Zorgvuldig samengestelde hotel
 toekomstige pay-off), de groet "Groetjes, team ViaLuxury" en onderin de tekstlink "Ontdek onze
 hotelervaringen" (die link staat dus in het blok, niet eronder). Copy van Anoeska, 24-11-2026. Sinds
 30-11-2026 is de inhoud een compacte versie van het blok "Waarom boeken bij ViaLuxury" op de
-website: de intro, daaronder de vijf punten van de site in twee kolommen (alleen de vette regel,
-zonder de uitleg eronder) en als afsluiter de Trustpilot-regel met de vijf sterren als afbeelding
-("4,5 op Trustpilot, 16.000+ gasten gingen je voor"; het losse groene sterretje las als een score
-van 1). De groet staat op twee regels: "Groetjes," en daaronder "team ViaLuxury". De cijfers blijven 4,5 en 16.000+ zoals in de kopbalk van dezelfde mail; de site noemt 9.5
+website: de intro, daaronder de vijf punten van de site onder elkaar (alleen de vette regel,
+zonder de uitleg eronder; twee kolommen oogde rommelig) en achter een dun lijntje als voetnoot de
+Trustpilot-regel in grijs met de vijf sterren als afbeelding ("4,5 op Trustpilot, 16.000+ gasten
+gingen je voor"; het losse groene sterretje las als een score van 1). De groet staat op twee regels: "Groetjes," en daaronder "team ViaLuxury". De cijfers blijven 4,5 en 16.000+ zoals in de kopbalk van dezelfde mail; de site noemt 9.5
 en 15.000.
 
 `tf027` wijkt sinds 24-11-2026 af van de sheet: de kop is "[Voornaam], misschien past deze jou nog
