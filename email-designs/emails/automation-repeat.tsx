@@ -63,6 +63,8 @@ type Props = {
 
 export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, themeSection }: Props) {
   const c = newsletter.light;
+  // Staat er na de reviewsectie niets meer, dan is die band het slot van de mail.
+  const eindigtOpBand = !!themeSection || (!!review && !code && !season && !deals?.length);
 
   return (
     <Html lang="nl">
@@ -133,8 +135,9 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
         )}
 
         <Container style={{ width: "100%", maxWidth: "626px" }}>
-          {/* Witruimte tussen de inhoud en de footer; eindigt de mail op een band, dan vervalt hij */}
-          {!themeSection && <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>}
+          {/* Witruimte tussen de inhoud en de footer; eindigt de mail op een band (de themakiezer of
+              de reviewsectie), dan vervalt hij en sluit die band aan op het klantenserviceblok. */}
+          {!eindigtOpBand && <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>}
         </Container>
         <AutomationFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor de nieuwsbrief van ViaLuxury" />
       </Body>
