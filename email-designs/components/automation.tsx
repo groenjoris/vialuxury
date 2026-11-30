@@ -454,29 +454,6 @@ export function ServiceSection({ text, links }: { /** Eigen regel; leeg → de r
   );
 }
 
-/** S14 Vorig verblijf: de foto van het hotel met de plaats en de data van het verblijf, en een
- *  knop terug naar dat hotel. Zelfde kaartstijl als de dealkaarten. */
-export function StaySection({ hotelName, stars, place, dates, image, url, cta }: { hotelName: string; stars?: number; place: string; dates: string; image: string; url: string; cta: string }) {
-  return (
-    <Section className="d-card" style={{ ...cardStyle, overflow: "hidden" }}>
-      <Link href={url}>
-        <Img src={image} alt="" width="560" height="315" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
-      </Link>
-      <Section style={{ padding: "18px 20px 20px" }}>
-        <Text className="d-text" style={{ ...s.name, margin: 0 }}>
-          {hotelName}
-          {stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"\u2605".repeat(stars)}</span> : null}
-        </Text>
-        <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{place}</Text>
-        <Text className="d-text" style={{ ...s.title, margin: "2px 0 0" }}>{dates}</Text>
-        <Section style={{ marginTop: "16px" }}>
-          <PrimaryButton href={url}>{cta}</PrimaryButton>
-        </Section>
-      </Section>
-    </Section>
-  );
-}
-
 /** S16 Reviewsectie: de vraag met vijf lege sterren en de knop. Een keuzeblok staat altijd op de
  *  beige band; lege sterren lezen als "vul mij in", gevulde als een score die er al staat. */
 export function ReviewSection({ question, cta, url, top = "40px" }: { question: string; cta: string; url: string; top?: string }) {

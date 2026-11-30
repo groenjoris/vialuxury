@@ -425,9 +425,10 @@ van drie ontwerpen — A1 Reviewmail (`tf010`), A2 Nagenietmail (`tf011`, `tf012
 `tf017`, `tf020`) en A3 Terugkomactie (`tf013`, `tf014`, `tf018`, `tf019`) — maar de secties staan
 in elke kolom in dezelfde volgorde, dus het is één template waarin per mail secties aan of uit
 staan: kop, intro, S14 Vorig verblijf, S16 Reviewsectie, S10 Codesectie met adviesregel,
-S3 Seizoensthemasectie, S4 Hoteldeals (drie), S15 Servicesectie, S7 Themasectie. Nieuwe bouwstenen
-in `components/automation.tsx`: `StaySection` (S14: foto van het hotel, naam met sterren, plaats,
-de data van het verblijf en een knop terug naar het hotel), `ReviewSection` (S16: de vraag met vijf
+S3 Seizoensthemasectie, S4 Hoteldeals (drie), S15 Servicesectie, S7 Themasectie. S14 Vorig verblijf is de gewone hotelkaart van dat arrangement (grote kaart met de inclusies en de
+prijsrij), met daarboven de kop "Jouw verblijf in [hotelnaam]" en de data van het verblijf; staat
+die kaart in de mail, dan zijn de drie arrangementen eronder alle drie dealrijen, want de bovenste
+kaart van een mail is altijd de grote. Nieuwe bouwstenen in `components/automation.tsx`: `ReviewSection` (S16: de vraag met vijf
 lege sterren en de knop, op de beige band, want een keuzeblok staat altijd op beige) en
 `SeasonSection` (S3: sfeerbeeld, kop en intro van het thema van de maand, met de drie deals van dat
 thema eronder). De themasectie (S7) is hier de compacte versie zoals de sheet hem noemt: witte

@@ -13,7 +13,6 @@ import {
   ReviewSection,
   SeasonSection,
   ServiceSection,
-  StaySection,
   ThemeSection,
   type ThemeTile,
 } from "../components/automation";
@@ -35,7 +34,8 @@ import { font, newsletter } from "../components/theme";
 // eronder zijn dealrijen. Mergevelden: [voornaam], [hotelnaam], [plaats], [code], [waarde] en
 // [deadline], hier ingevuld met voorbeelddata.
 
-type Stay = { hotelName: string; stars?: number; place: string; dates: string; image: string; url: string; cta: string };
+/** Het vorige verblijf: de volledige hotelkaart van dat arrangement plus de data van het verblijf. */
+type Stay = { deal: AutomationDeal; dates: string };
 
 type Props = {
   recipientEmail: string;
@@ -44,7 +44,8 @@ type Props = {
   heading: string;
   /** Alinea onder de kop. */
   intro: string;
-  /** S14 Vorig verblijf. Leeg → de sectie staat uit. */
+  /** S14 Vorig verblijf: de hotelkaart met de inclusies en de prijs, met de data erboven. Leeg →
+   *  de sectie staat uit. */
   stay?: Stay;
   /** S16 Reviewsectie (alleen tf010). */
   review?: { question: string; cta: string; url: string };
@@ -81,11 +82,13 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
             <Text className="d-text" style={{ ...s.body, margin: 0 }}>{intro}</Text>
           </Section>
 
-          {/* S14 Vorig verblijf */}
+          {/* S14 Vorig verblijf: dezelfde hotelkaart als de arrangementen eronder, met de data van
+              het verblijf onder de kop */}
           {stay && (
             <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
-              <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: "12px" }}>Jouw verblijf in {stay.hotelName}</Heading>
-              <StaySection {...stay} />
+              <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Jouw verblijf in {stay.deal.hotelName}</Heading>
+              <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{stay.dates}</Text>
+              <AutomationFeaturedDeal deal={stay.deal} cta={`Bekijk ${stay.deal.hotelName}`} />
             </Section>
           )}
         </Container>
@@ -113,9 +116,11 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
           {deals && deals.length > 0 && (
             <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : "40px 20px 0" }}>
               {dealsTitle && <Heading as="h2" className="m-h1 d-head" style={s.h1}>{dealsTitle}</Heading>}
-              <AutomationFeaturedDeal deal={deals[0]!} top={dealsTitle ? "12px" : "0"} />
-              {deals.slice(1).map((d) => (
-                <AutomationDealRow key={d.url} deal={d} top={cardGap} />
+              {/* De bovenste kaart van een mail is de grote kaart. Staat het vorige verblijf er al
+                  boven, dan is dát de grote kaart en zijn deze alle drie dealrijen. */}
+              {!stay && <AutomationFeaturedDeal deal={deals[0]!} />}
+              {(stay ? deals : deals.slice(1)).map((d, i) => (
+                <AutomationDealRow key={d.url} deal={d} top={stay && i === 0 ? "0" : cardGap} />
               ))}
             </Section>
           )}
@@ -155,16 +160,8 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
 // Het vorige verblijf: Hotel Des Indes in Den Haag. Voor de mails van de korte reeks ligt dat
 // verblijf net achter de rug; voor de jaarreeks bijna een jaar geleden.
 const HOTEL = "Hotel Des Indes";
-const stayShort: Stay = {
-  hotelName: HOTEL,
-  stars: 5,
-  place: "Den Haag",
-  dates: "27 – 29 november 2026",
-  image: desIndes.image,
-  url: desIndes.url,
-  cta: `Bekijk ${HOTEL}`,
-};
-const stayYear: Stay = { ...stayShort, dates: "8 – 10 december 2025" };
+const stayShort: Stay = { deal: desIndes, dates: "27 – 29 november 2026" };
+const stayYear: Stay = { deal: desIndes, dates: "8 – 10 december 2025" };
 
 /** Drie arrangementen in de sfeer van het vorige verblijf. */
 const sfeerDeals = [vanOys, steenenburg, kurhaus];
