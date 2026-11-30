@@ -682,7 +682,8 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
   return (
     <Section style={{ width: "100%" }}>
       {variant === "foto-titel" ? (
-        // De foto als achtergrond over de hele breedte; titel, knop en sticker in de kolom van de mail
+        <>
+        {/* De foto als achtergrond over de hele breedte; titel, knop en sticker in de kolom van de mail */}
         <Section style={{ width: "100%", backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.45) 100%), url(${hero})`, backgroundSize: "cover", backgroundPosition: heroPosition }}>
         <Container style={{ width: "100%", maxWidth: "626px" }}>
         <table role="presentation" className="m-hero" cellPadding={0} cellSpacing={0} width="100%" style={{ width: "100%", height: "352px", borderCollapse: "collapse" }}>
@@ -695,9 +696,10 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
               </td>
             </tr>
             <tr>
-              <td valign="bottom" className="m-hero-left" style={{ padding: "0 0 24px 32px", verticalAlign: "bottom" }}>
-                {/* Oranje knop met een chevron rechts van de tekst, zodat hij op de foto opvalt
-                    en er klikbaar uitziet (30-11-2026; was zwart) */}
+              {/* Oranje knop met een chevron rechts van de tekst, zodat hij op de foto opvalt
+                  en er klikbaar uitziet (30-11-2026; was zwart). Op mobiel staat hij niet op de
+                  foto maar eronder (`m-hide` hier, `m-only` onder de foto). */}
+              <td valign="bottom" className="m-hero-left m-hide" style={{ padding: "0 0 24px 32px", verticalAlign: "bottom" }}>
                 <PrimaryButton href={href}>
                   {cta}
                   <span style={{ marginLeft: "10px", fontSize: "20px", lineHeight: "16px" }}>›</span>
@@ -713,6 +715,14 @@ export function CampaignOpening({ variant, hero, heroAlt, heroPosition = "center
         </table>
         </Container>
         </Section>
+        {/* Alleen op mobiel: de knop onder de foto in plaats van erop */}
+        <Section className="m-only m-pad" style={{ display: "none", padding: "16px 32px 0" }}>
+          <PrimaryButton href={href}>
+            {cta}
+            <span style={{ marginLeft: "10px", fontSize: "20px", lineHeight: "16px" }}>›</span>
+          </PrimaryButton>
+        </Section>
+        </>
       ) : (
         <Link href={href}>
           <Img className="m-hero" src={hero} alt={heroAlt} width="700" height="352" style={{ display: "block", width: "100%", height: "352px", objectFit: "cover", objectPosition: heroPosition }} />
