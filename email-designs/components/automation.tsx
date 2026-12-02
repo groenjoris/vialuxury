@@ -61,6 +61,10 @@ body { margin: 0 !important; padding: 0 !important; }
   .m-auto-h { height: auto !important; }
   .m-pad { padding-left: 16px !important; padding-right: 16px !important; }
   .m-h1 { font-size: 28px !important; }
+  /* Op een heel smal scherm (oude iPhone SE, 320 px) is de kopbalk de beperking: logo 201 plus
+     Trustpilot 106 plus de marges is 347. Daar worden beide kleiner. */
+  .m-logo { width: 160px !important; height: auto !important; }
+  .m-trustpilot { width: 85px !important; height: auto !important; }
   /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
      gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
   .m-legal { margin-top: 18px !important; }
@@ -74,14 +78,11 @@ body { margin: 0 !important; padding: 0 !important; }
   .m-cta-block a { display: block !important; text-align: center !important; }
 }
 /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
-   lazen als een andere kaart. Alleen op heel smalle schermen (onder 380 px) past die rij niet in de
-   kaart; daar krimpt hij alsnog. Vanaf 380 px — vrijwel elke telefoon — blijft hij vol formaat. */
-@media only screen and (max-width: 379px) {
-  .m-badge-cell { padding-right: 6px !important; }
-  .m-badge { font-size: 12px !important; padding: 9px 6px !important; }
-  .m-price { font-size: 12px !important; }
-  .m-price-big { font-size: 16px !important; }
-  .m-cta { font-size: 12px !important; padding: 9px 7px !important; }
+   lazen als een andere kaart. In plaats daarvan gaat de knop onder het blokje met de prijs staan,
+   want samen op één regel vragen ze ruim 440 px en dan wordt de hele mail breder dan het scherm. */
+@media only screen and (max-width: 600px) {
+  .m-pricecell, .m-cta-cell { display: block !important; width: 100% !important; text-align: left !important; padding: 0 !important; }
+  .m-cta-cell { padding-top: 14px !important; }
 }
 `;
 
@@ -232,19 +233,30 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
         <Text key={l} className="d-text" style={{ ...s.title, margin: i ? "2px 0 0" : "14px 0 0" }}>{l}</Text>
       ))}
       {d.priceFor && <Text className="d-text" style={{ ...s.name, margin: "14px 0 0" }}>{d.priceFor}</Text>}
+      {/* Prijsrij: links het kortingsblokje met de prijs, rechts de knop. Op een telefoon past die
+          rij niet op één regel (de prijs en de knop mogen niet afbreken), dus daar komt de knop
+          eronder te staan in plaats van dat de letters kleiner worden. */}
       <Row style={{ marginTop: "8px" }}>
-        {d.discount && (
-          <Column className="m-badge-cell" style={{ verticalAlign: "middle", width: "1%", paddingRight: "12px" }}>
-            <span className="m-badge d-badge" style={{ ...priceRowBox, display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, fontFamily: font.body, padding: "11px 12px" }}>{d.discount}</span>
-          </Column>
-        )}
-        <Column style={{ verticalAlign: "middle" }}>
-          <Text className="m-price d-muted" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.muted, margin: 0, whiteSpace: "nowrap" }}>
-            Vanaf <span className="m-price-big d-text" style={{ fontSize: "20px", fontWeight: 700, color: c.text }}>{d.price}</span>
-              {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginLeft: "8px" }}>{d.original}</span>}
-          </Text>
+        <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
+          <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: "collapse" }}>
+            <tbody>
+              <tr>
+                {d.discount && (
+                  <td className="m-badge-cell" style={{ verticalAlign: "middle", paddingRight: "12px" }}>
+                    <span className="m-badge d-badge" style={{ ...priceRowBox, display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, fontFamily: font.body, padding: "11px 12px" }}>{d.discount}</span>
+                  </td>
+                )}
+                <td style={{ verticalAlign: "middle" }}>
+                  <Text className="m-price d-muted" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.muted, margin: 0, whiteSpace: "nowrap" }}>
+                    Vanaf <span className="m-price-big d-text" style={{ fontSize: "20px", fontWeight: 700, color: c.text }}>{d.price}</span>
+                    {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginLeft: "8px" }}>{d.original}</span>}
+                  </Text>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </Column>
-        <Column style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
+        <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
           <span className="m-cta" style={{ ...priceRowBox, display: "inline-block", backgroundColor: c.cta, fontFamily: font.body, padding: "11px 20px", whiteSpace: "nowrap" }}>{cta}</span>
         </Column>
       </Row>
@@ -280,7 +292,9 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
   return (
     <Section className={`d-card${rich ? " m-auto-h" : ""}`} style={{ ...cardStyle, marginTop: top, overflow: "hidden", height: rich ? CARD_HEIGHT_ROW : undefined }}>
       <Row>
-        {d.secondImage ? (
+        {/* De uitgebreide rij heeft twee foto's onder elkaar; de kale kaart (een verblijf met
+            datums) houdt er één, zoals in de CRM-mails. */}
+        {d.secondImage && rich ? (
           <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top" }}>
             {[d.image, d.secondImage].map((src, i) => (
               <Section key={src} className={`m-halfphoto${i ? " m-hide" : ""}`} style={{ height: i ? "212px" : "211px", borderTop: i ? "3px solid #FFFFFF" : undefined, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }}>
@@ -428,36 +442,36 @@ export function BrandSection({ children, greeting, link, top = "40px" }: { child
   );
 }
 
-/** S15 Servicesectie: de regel uit de sheet, met de link naar de klantenservice. */
-export function ServiceSection() {
-  return (
-    <Text className="d-text" style={{ ...s.title, margin: 0 }}>
-      Vragen over dit arrangement? Onze{" "}
-      <Link href="https://vialuxury.com/nl-NL/klantenservice" style={{ color: c.link, textDecoration: "underline" }}>klantenservice</Link>{" "}
-      helpt je graag.
-    </Text>
-  );
-}
 
-/** S16 Reviewsectie: de vraag met vijf lege sterren en de knop. Een keuzeblok staat altijd op de
- *  beige band; lege sterren lezen als "vul mij in", gevulde als een score die er al staat. */
-export function ReviewSection({ question, cta, url, top = "44px" }: { question: string; cta: string; url: string; top?: string }) {
+/** S16 Reviewsectie: de vraag met daaronder vijf witte knoppen met een cijfer en een ster, en de
+ *  uiteinden van de schaal eronder. Opzet van de reviewmail van het CRM (variant "Knop"), hier
+ *  nagebouwd met de eigen bouwstenen. Een keuzeblok staat altijd op de beige band. */
+export function ReviewSection({ question, note = "Selecteer het gewenste aantal sterren", cta, url, top = "44px" }: { question: string; note?: string; cta: string; url: string; top?: string }) {
+  const sep = url.includes("?") ? "&" : "?";
   return (
     <AutomationBand top={top}>
       <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>{question}</Heading>
-      <Section style={{ marginTop: "14px" }}>
+      <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 14px" }}>{note}</Text>
+      <Row>
         {[1, 2, 3, 4, 5].map((n) => (
-          <Link key={n} href={url}>
-            <Img src={`${baseUrl}/images/mail/crm/ster-leeg.png`} alt={`${n} sterren`} width="34" height="34" style={{ display: "inline-block", marginRight: "10px" }} />
-          </Link>
+          <Column key={n} className="stack" style={{ width: "20%", paddingRight: n < 5 ? "8px" : 0 }}>
+            <Link
+              href={`${url}${sep}rating=${n}`}
+              aria-label={`${n} ${n === 1 ? "ster" : "sterren"}`}
+              className="d-card"
+              style={{ display: "block", backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "4px", padding: "13px 0", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.text, textAlign: "center", textDecoration: "none" }}
+            >
+              {n} &#9733;
+            </Link>
+          </Column>
         ))}
-      </Section>
-      <Row style={{ marginTop: "2px" }}>
-        <Column style={{ width: "220px", verticalAlign: "top" }}>
+      </Row>
+      <Row style={{ marginTop: "6px" }}>
+        <Column style={{ width: "50%" }}>
           <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>Slecht</Text>
         </Column>
-        <Column style={{ verticalAlign: "top" }}>
-          <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>Uitstekend</Text>
+        <Column style={{ width: "50%", textAlign: "right" }}>
+          <Text className="d-muted" style={{ ...s.muted, margin: 0, textAlign: "right" }}>Uitstekend</Text>
         </Column>
       </Row>
       <Section style={{ marginTop: "18px" }}>

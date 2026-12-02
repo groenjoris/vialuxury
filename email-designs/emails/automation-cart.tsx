@@ -1,7 +1,7 @@
 import { Body, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { PrimaryButton, s } from "../components/crm";
-import { AutomationHeader, AutomationCodeBlock, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, cardGap, type GuestRating, GuestRatingSection, ServiceSection, AutomationFooter } from "../components/automation";
+import { AutomationHeader, AutomationCodeBlock, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, cardGap, type GuestRating, GuestRatingSection, AutomationFooter } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
 import { desIndes, dePlesman, voco } from "../lib/automationDeals";
 import { font, newsletter } from "../components/theme";
@@ -11,7 +11,7 @@ import { font, newsletter } from "../components/theme";
 // Secties in de volgorde van de sheet:
 //   S1 Header (logo) → Kop → Intro → S17 Achtergelaten arrangement (het winkelmandje) →
 //   S21 Gastenoordeel (alleen mail 3) → S4 Hoteldeals (mail 2 en 3, twee alternatieven) →
-//   S10 Codesectie met de adviesregel (alleen mail 4) → S15 Servicesectie (alleen mail 1) →
+//   S10 Codesectie met de adviesregel (alleen mail 4) →
 //   S13 Footer.
 // Opening per soort mail, zoals bij de twee winkelmandjemails van het CRM. Gaat de mail over iets
 // wat de ontvanger zelf heeft laten liggen en is er één ding te doen, dan begint hij direct met de
@@ -50,8 +50,6 @@ type Props = {
   guestRating?: GuestRating;
   /** Subtitel boven de hotelgegevens in de winkelmandje-opzet (mail 1). */
   cartTitle?: string;
-  /** S15: de serviceregel onder het hotelblok (alleen mail 1). */
-  service?: boolean;
   /** Zet de codesectie direct onder de introtekst, boven het hotelblok (mail 4). */
   codeFirst?: boolean;
   /** S4: twee vergelijkbare arrangementen (mail 2 en 3), met een eigen titel erboven. */
@@ -62,7 +60,7 @@ type Props = {
   code?: { code: string; value: string; deadline: string; advice: string };
 };
 
-export default function AutomationCart({ recipientEmail, preheader, firstName, heading, intro, headingAt = "cart", opening = "direct", cart, cartTitle, guestRating, alternatives, alternativesTitle, code, codeFirst, service, darkMode }: Props) {
+export default function AutomationCart({ recipientEmail, preheader, firstName, heading, intro, headingAt = "cart", opening = "direct", cart, cartTitle, guestRating, alternatives, alternativesTitle, code, codeFirst, darkMode }: Props) {
   const c = newsletter.light;
 
   // De codesectie staat normaal onderaan, in mail 4 direct onder de introtekst.
@@ -157,13 +155,6 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
           {/* S10 Codesectie: de coupon met de adviesregel eronder */}
           {!codeFirst && codeSection}
 
-          {/* S15 Serviceregel, onder het hotelblok */}
-          {service && (
-            <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
-              <ServiceSection />
-            </Section>
-          )}
-
           {/* Witruimte tussen de inhoud en de footer */}
           <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>
         </Container>
@@ -193,13 +184,13 @@ export const cart1Props = {
   recipientEmail: "sanne.devries@example.com",
   firstName: "Sanne",
   preheader: "Rond je boeking af wanneer het jou uitkomt.",
-  // Feedback 24-11-2026, tweede ronde: kortere kop, de zin "Nog steeds interesse in:" als subtitel
-  // boven de hotelgegevens en de serviceregel onder het hotelblok.
+  // Feedback 24-11-2026, tweede ronde: kortere kop en de zin "Nog steeds interesse in:" als subtitel
+  // boven de hotelgegevens. De serviceregel eronder is op 2-12-2026 vervallen: de hulpband boven de
+  // footer zegt hetzelfde.
   heading: "Sanne, we hebben het even voor je bewaard",
   opening: "winkelmandje" as const,
   cart,
   cartTitle: "Nog steeds interesse in:",
-  service: true,
   // Als enige mail ook een donkere versie (verzoek 25-11-2026).
   darkMode: true,
 } satisfies Props;

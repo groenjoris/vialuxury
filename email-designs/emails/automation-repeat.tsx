@@ -34,8 +34,10 @@ import { font, newsletter } from "../components/theme";
 // eronder zijn dealrijen. Mergevelden: [voornaam], [hotelnaam], [plaats], [code], [waarde] en
 // [deadline], hier ingevuld met voorbeelddata.
 
-/** Het vorige verblijf: de volledige hotelkaart van dat arrangement plus de data van het verblijf. */
-type Stay = { deal: AutomationDeal; dates: string };
+/** Het vorige verblijf: de hotelkaart van dat arrangement plus de data van het verblijf. `kaal`
+ *  toont de kale kaart zoals in de reviewmail van het CRM — foto links, hotel, plaats, dealtitel,
+ *  de data en de link "Bekijk", zonder inclusies en zonder prijs. */
+type Stay = { deal: AutomationDeal; dates: string; kaal?: boolean };
 
 type Props = {
   recipientEmail: string;
@@ -63,8 +65,7 @@ type Props = {
 
 export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, themeSection }: Props) {
   const c = newsletter.light;
-  // Staat er na de reviewsectie niets meer, dan is die band het slot van de mail.
-  const eindigtOpBand = !!themeSection || (!!review && !code && !season && !deals?.length);
+  const eindigtOpBand = !!themeSection;
 
   return (
     <Html lang="nl">
@@ -82,21 +83,31 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
             <Text className="d-text" style={{ ...s.body, margin: 0 }}>{intro}</Text>
           </Section>
 
+        </Container>
+
+        {/* S16 Reviewsectie op de beige band. Die staat vóór het vorige verblijf, zoals in de
+            reviewmail van het CRM: eerst de vraag, daarna waar het over ging. */}
+        {review && <ReviewSection {...review} top="36px" />}
+
+        <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* S14 Vorig verblijf: dezelfde hotelkaart als de arrangementen eronder, met de data van
               het verblijf onder de kop */}
           {stay && (
             <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
-              <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Jouw verblijf in {stay.deal.hotelName}</Heading>
-              <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{stay.dates}</Text>
-              <AutomationFeaturedDeal deal={stay.deal} />
+              {stay.kaal ? (
+                <>
+                  <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Jouw verblijf</Heading>
+                  <AutomationDealRow deal={{ ...stay.deal, price: undefined, original: undefined, discount: undefined, priceFor: undefined, includes: undefined, lines: [stay.dates] }} />
+                </>
+              ) : (
+                <>
+                  <Heading as="h3" className="d-head" style={{ ...s.kop, margin: 0 }}>Jouw verblijf in {stay.deal.hotelName}</Heading>
+                  <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{stay.dates}</Text>
+                  <AutomationFeaturedDeal deal={stay.deal} />
+                </>
+              )}
             </Section>
           )}
-        </Container>
-
-        {/* S16 Reviewsectie op de beige band */}
-        {review && <ReviewSection {...review} />}
-
-        <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* S10 Codesectie met de adviesregel */}
           {code && (
             <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
@@ -189,9 +200,9 @@ export const repeat1Props = {
   preheader: "We horen graag hoe je het vond. Het kost je een minuut.",
   heading: "Welkom thuis, Sanne",
   intro: `We hopen dat je hebt genoten van je verblijf in ${HOTEL}. Wil je ons laten weten hoe het was? Jouw review helpt andere gasten bij hun keuze, en ons om nog beter te worden.`,
-  stay: stayShort,
+  stay: { ...stayShort, kaal: true },
   review: {
-    question: "Hoe beoordeel je je verblijf?",
+    question: `Hoe beoordeel je je verblijf in ${HOTEL}?`,
     cta: "Schrijf je review",
     url: "https://nl.trustpilot.com/evaluate/vialuxury.com",
   },
@@ -203,7 +214,7 @@ export const repeat2Props = {
   preheader: "Fijn dat je met ons op pad ging.",
   heading: "Dat was genieten",
   intro: `Een paar dagen geleden was je nog in ${HOTEL} in Den Haag. We hopen dat je met een fijn gevoel terugkijkt op je verblijf. Precies daarvoor doen we het.`,
-  stay: stayShort,
+  stay: { ...stayShort, kaal: true },
 } satisfies Props;
 
 /** tf012 — 7 dagen na vertrek: meer in dezelfde sfeer. */

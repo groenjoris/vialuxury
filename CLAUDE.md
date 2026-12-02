@@ -434,7 +434,12 @@ bij `tf010` en `tf011` noemt staat er niet in (30-11-2026): de hulpband boven de
 hetzelfde. S14 Vorig verblijf is de gewone hotelkaart van dat arrangement (grote kaart met de inclusies en de
 prijsrij), met daarboven de kop "Jouw verblijf in [hotelnaam]" en de data van het verblijf; staat
 die kaart in de mail, dan zijn de drie arrangementen eronder alle drie dealrijen, want de bovenste
-kaart van een mail is altijd de grote. Nieuwe bouwstenen in `components/automation.tsx`: `ReviewSection` (S16: de vraag met vijf
+kaart van een mail is altijd de grote. In `tf010` en `tf011` is het de kale kaart uit de reviewmail
+van het CRM (`kaal`): kop "Jouw verblijf", daaronder een dealrij met één foto, het hotel, de plaats,
+de dealtitel, de data en de link "Bekijk" — zonder inclusies en zonder prijs. De reviewsectie (S16)
+volgt diezelfde mail: de vraag met de hotelnaam, de regel "Selecteer het gewenste aantal sterren" en
+vijf witte knoppen met een cijfer en een ster, met "Slecht" en "Uitstekend" eronder. Die sectie staat
+vóór het vorige verblijf (de sheet zet S14 eerst): eerst de vraag, daarna waar het over ging. Nieuwe bouwstenen in `components/automation.tsx`: `ReviewSection` (S16: de vraag met vijf
 lege sterren en de knop, op de beige band, want een keuzeblok staat altijd op beige) en
 `SeasonSection` (S3: sfeerbeeld, kop en intro van het thema van de maand, met de drie deals van dat
 thema eronder). De themasectie (S7) is hier de compacte versie zoals de sheet hem noemt: witte
@@ -542,8 +547,8 @@ vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het een raster van
 plaats van een lijntje ernaast (`m-top`, `m-noleft`); vier velden onder elkaar maakte de mail te
 lang. De knop "Bekijk alle resultaten" staat rechts, zoals de zoekknop in de balk op de website, en
 op mobiel over de volle breedte (`m-cta-block`). De
-serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") staat alleen in
-`tf021`, onder het hotelblok. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
+serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") is op
+2-12-2026 overal vervallen: de hulpband boven de footer zegt hetzelfde. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
 alternatieven en zoekresultaten op `DealList`. Verder gelden alle CRM-regels hierboven.
 
 **Regel: niets toevoegen wat niet in de sheet staat.** De mails bevatten alleen de secties die in de
@@ -557,8 +562,8 @@ Het gastenoordeel (S21) toont de Trustpilot-sterren met "4,5 uit 312 reviews" en
 `tf021` wijkt sinds 24-11-2026 af van de sheet: de kop is "[Voornaam], we hebben het even voor je
 bewaard" (zonder punt, dat doen we nergens) met een variant zonder naam (`-naam-onbekend`, schakelaar in de previewkop), er staat geen
 introtekst meer onder, boven de hotelgegevens staat de subtitel "Nog steeds interesse in:"
-(`cartTitle`), de kaart toont de inclusies, er staat geen prijs en geen korting in de mail en onder
-het hotelblok staat de serviceregel (S15).
+(`cartTitle`), de kaart toont de inclusies en er staat geen prijs en geen korting in de mail. De
+serviceregel (S15) die er eerst onder het hotelblok stond is op 2-12-2026 weg.
 
 `tf022` wijkt sinds 24-11-2026 af van de sheet: de kop is "We helpen je graag" en staat bovenaan,
 met daaronder de brief ("Beste [voornaam], Je verblijf in [hotelnaam] staat voor je klaar. Twijfel je
@@ -668,12 +673,15 @@ Kaartvolgorde: de bovenste dealkaart van een mail is altijd de grote kaart (foto
 en browsemails is die bovenste kaart het achtergelaten of bekeken arrangement, dus de alternatieven
 zijn rijen; in de zoekmails is het het eerste zoekresultaat.
 
-Twee breekpunten: onder 600 px stapelen de kolommen (`stack`) — een dealrij heeft dan de foto boven
-de tekst — en onder 380 px krimpt de prijsrij (`m-badge`, `m-badge-cell`, `m-price`, `m-price-big`,
-`m-cta`), want op 16 px vraagt die rij ruim 380 px en valt de knop buiten de kaart. Dat breekpunt lag
-eerst op 640 px, waardoor de prijsrij op elke telefoon kleiner was dan op de kaarten van de CRM- en
-commerciële mails (30-11-2026); vanaf 380 px — vrijwel elke telefoon — houdt hij nu zijn eigen
-groottes. De tekst van een
+Breekpunt: onder 600 px stapelen de kolommen (`stack`) — een dealrij heeft dan de foto boven de
+tekst — en gaat in de prijsrij de knop onder het blokje met de prijs staan (`m-pricecell` en
+`m-cta-cell` worden blokken). De prijsrij houdt daarbij zijn eigen groottes (16 px, prijs 20 px),
+net als op de kaarten van de CRM- en commerciële mails. Eerst krompen die letters op een telefoon;
+toen dat op 2-12-2026 verviel bleek de rij met de knop ernaast ruim 440 px te vragen, waardoor de
+hele mail breder werd dan het scherm (de collega zag dat als "de wrapping klopt niet"). Onder 600 px
+worden ook het logo (160 px) en het Trustpilot-blokje (85 px) in de kopbalk kleiner, anders is die
+balk op 320 px met 347 px de beperking. Getest op 320, 360, 390 en 430 px: geen enkele mail is
+breder dan het scherm. De tekst van een
 dealrij houdt daarbij zijn ruimte tot de rand (`m-cardtext`, met `box-sizing: border-box`, anders
 telt `stack`'s `width: 100%` de padding er nog bij op). Getest van 360 tot 900 px: niets steekt
 buiten een kaart en geen mail is breder dan het scherm. Op 320 px is de kop (logo 201 + Trustpilot
