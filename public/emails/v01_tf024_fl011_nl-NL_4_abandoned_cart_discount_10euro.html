@@ -17,6 +17,10 @@
         .m-auto-h { height: auto !important; }
         .m-pad { padding-left: 16px !important; padding-right: 16px !important; }
         .m-h1 { font-size: 28px !important; }
+        /* Op een heel smal scherm (oude iPhone SE, 320 px) is de kopbalk de beperking: logo 201 plus
+           Trustpilot 106 plus de marges is 347. Daar worden beide kleiner. */
+        .m-logo { width: 160px !important; height: auto !important; }
+        .m-trustpilot { width: 85px !important; height: auto !important; }
         /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
            gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
         .m-legal { margin-top: 18px !important; }
@@ -30,14 +34,11 @@
         .m-cta-block a { display: block !important; text-align: center !important; }
       }
       /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
-         lazen als een andere kaart. Alleen op heel smalle schermen (onder 380 px) past die rij niet in de
-         kaart; daar krimpt hij alsnog. Vanaf 380 px — vrijwel elke telefoon — blijft hij vol formaat. */
-      @media only screen and (max-width: 379px) {
-        .m-badge-cell { padding-right: 6px !important; }
-        .m-badge { font-size: 12px !important; padding: 9px 6px !important; }
-        .m-price { font-size: 12px !important; }
-        .m-price-big { font-size: 16px !important; }
-        .m-cta { font-size: 12px !important; padding: 9px 7px !important; }
+         lazen als een andere kaart. In plaats daarvan gaat de knop onder het blokje met de prijs staan,
+         want samen op één regel vragen ze ruim 440 px en dan wordt de hele mail breder dan het scherm. */
+      @media only screen and (max-width: 600px) {
+        .m-pricecell, .m-cta-cell { display: block !important; width: 100% !important; text-align: left !important; padding: 0 !important; }
+        .m-cta-cell { padding-top: 14px !important; }
       }
     </style></head><body class="d-bg" style="background-color:#FFFFFF"><!--$--><!--html--><!--head--><div style="display:none;overflow:hidden;line-height:1px;opacity:0;max-height:0;max-width:0" data-skip-in-text="true">
       Jouw unieke code, geldig tot en met 7 december 2026.
@@ -84,9 +85,9 @@
                                                         check-out
                                                       </p></td></tr><tr><td style="vertical-align:bottom;height:1px"><p class="d-text" style="font-size:16px;line-height:1.4;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-weight:700;color:#141414;margin:14px 0 0;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
                                                         2 personen, 2 nachten
-                                                      </p><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:8px"><tbody style="width:100%"><tr style="width:100%"><td class="m-badge-cell" data-id="__react-email-column" style="vertical-align:middle;width:1%;padding-right:12px"><span class="m-badge d-badge" style="font-size:16px;font-weight:700;line-height:20px;border-radius:6px;color:#FFFFFF;display:inline-block;white-space:nowrap;background-color:#141414;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;padding:11px 12px" >-47%</span ></td><td data-id="__react-email-column" style="vertical-align:middle"><p class="m-price d-muted" style="font-size:16px;line-height:24px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#6B6B6B;margin:0;white-space:nowrap;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
-                                                                Vanaf
-                                                                <span class="m-price-big d-text" style="font-size:20px;font-weight:700;color:#141414" >€499</span ><span class="d-old" style="color:#D32F2F;text-decoration:line-through;margin-left:8px" >€940</span ></p></td><td data-id="__react-email-column" style="vertical-align:middle;text-align:right;width:1%"><span class="m-cta" style="font-size:16px;font-weight:700;line-height:20px;border-radius:6px;color:#FFFFFF;display:inline-block;background-color:#FB862C;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;padding:11px 20px;white-space:nowrap" >Rond je boeking
+                                                      </p><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:8px"><tbody style="width:100%"><tr style="width:100%"><td class="m-pricecell" data-id="__react-email-column" style="vertical-align:middle"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tbody><tr><td class="m-badge-cell" style="vertical-align:middle;padding-right:12px"><span class="m-badge d-badge" style="font-size:16px;font-weight:700;line-height:20px;border-radius:6px;color:#FFFFFF;display:inline-block;white-space:nowrap;background-color:#141414;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;padding:11px 12px" >-47%</span ></td><td style="vertical-align:middle"><p class="m-price d-muted" style="font-size:16px;line-height:24px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#6B6B6B;margin:0;white-space:nowrap;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
+                                                                        Vanaf
+                                                                        <span class="m-price-big d-text" style="font-size:20px;font-weight:700;color:#141414" >€499</span ><span class="d-old" style="color:#D32F2F;text-decoration:line-through;margin-left:8px" >€940</span ></p></td></tr></tbody></table></td><td class="m-cta-cell" data-id="__react-email-column" style="vertical-align:middle;text-align:right;width:1%"><span class="m-cta" style="font-size:16px;font-weight:700;line-height:20px;border-radius:6px;color:#FFFFFF;display:inline-block;background-color:#FB862C;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;padding:11px 20px;white-space:nowrap" >Rond je boeking
                                                                 af</span ></td></tr></tbody></table></td></tr></tbody></table></a ></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="height:44px;line-height:44px;font-size:0"><tbody><tr><td></td></tr></tbody></table></td></tr></tbody></table><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="max-width:626px;width:100%"><tbody><tr style="width:100%"><td><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" class="d-warm m-pad" style="background-color:#FFF0E4;padding:26px 20px 28px"><tbody><tr><td><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"><tbody style="width:100%"><tr style="width:100%"><td data-id="__react-email-column" style="width:62px;vertical-align:middle"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:44px;height:44px;border-collapse:separate"><tbody><tr><td class="d-circle" style="width:44px;height:44px;padding:0;border-radius:22px;background-color:#FFFFFF;text-align:center;vertical-align:middle"><img alt="" height="22" src="/images/mail/icon-phone-orange.png" style="display:block;outline:none;border:none;text-decoration:none;margin:0 auto" width="22" /></td></tr></tbody></table></td><td data-id="__react-email-column" style="vertical-align:middle"><h3 class="d-head" style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:20px;line-height:1.3;margin:0;color:#141414">
                                       Hulp nodig?
                                     </h3><p class="d-text" style="font-size:16px;line-height:1.45;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;margin:0;color:#141414;margin-top:2px;margin-bottom:0;margin-left:0;margin-right:0">
