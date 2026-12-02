@@ -28,6 +28,22 @@
         </div>
       </section>
 
+      <!-- Prijscommunicatie — losstaande kopie van het redesign waarin varianten van de
+           prijsweergave naast elkaar staan (switcher onder het logo). -->
+      <section class="start-section">
+        <h2 class="start-section__title">Prijscommunicatie</h2>
+        <p class="start-section__lead">
+          Varianten van de prijsweergave, van homepage tot checkout
+        </p>
+        <div class="start-section__buttons">
+          <button
+            type="button"
+            class="start-btn start-btn--primary"
+            @click="startPrijscommunicatie"
+          >Homepage</button>
+        </div>
+      </section>
+
       <!-- Multi Hotel Trip — namespaced copy of First Release (kept in sync
            via scripts/sync-r1-to-mht.sh) plus the room-table checkout merged
            in from the flexibel-annuleren prototype. New concept: vakanties
@@ -374,6 +390,23 @@ function startMultiHotelTripFromHome() {
   resetAllMultiHotelTrip()
   setHeroPhotoIndexMht(0)
   navigateTo('/multi-hotel-trip/home')
+}
+
+/** Prijscommunicatie — losstaande kopie van R1; start schoon op de homepage. De gekozen
+ *  prijsvariant (cookie vl_pc_variant) blijft staan. */
+function startPrijscommunicatie() {
+  const { clearArrivalDate, setSearchGroup, clearDuration, setFlexibility, resetBudget, clearFilterTags, clearDestinations } = usePrijscommunicatieSearchState()
+  const { setHeroPhotoIndex } = usePrijscommunicatieHomeVariant()
+  usePrijscommunicatieFakeDoor().disable()
+  clearArrivalDate()
+  setSearchGroup(2, 1)
+  clearDuration()
+  setFlexibility(0)
+  resetBudget()
+  clearFilterTags()
+  clearDestinations()
+  setHeroPhotoIndex(0)
+  navigateTo('/prijscommunicatie/home')
 }
 
 /** MVP 12-11-2026 — losstaande kopie van MHT, teruggeschaald naar de MVP-definitie. */

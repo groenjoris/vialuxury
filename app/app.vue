@@ -50,6 +50,9 @@ const { restoreHomeLayoutVariant: restoreHomeLayoutVariantMht } = useMultiHotelT
 const { restore: restoreMvp, set: setMvp } = useMvpTripPartner()
 const { restoreSearchSession: restoreSearchSessionMvp } = useMvpTripSearchState()
 const { restoreHomeLayoutVariant: restoreHomeLayoutVariantMvp } = useMvpTripHomeVariant()
+// Prijscommunicatie — losstaande kopie van R1 met een eigen localStorage-namespace.
+const { restoreSearchSession: restoreSearchSessionPc } = usePrijscommunicatieSearchState()
+const { restoreHomeLayoutVariant: restoreHomeLayoutVariantPc } = usePrijscommunicatieHomeVariant()
 // Homepage variant ('1' / '2' / '3' / '4') — restored from URL first,
 // then localStorage. The active variant is also reflected on <body> as
 // `vl-variant-2` etc., so global CSS (e.g. variant-2.css) can re-style
@@ -88,6 +91,8 @@ onMounted(() => {
   restoreMvp()
   restoreSearchSessionMvp()
   restoreHomeLayoutVariantMvp()
+  restoreSearchSessionPc()
+  restoreHomeLayoutVariantPc()
   restoreHomeVariant(route.path)
   const p = route.query.partner
   if (p === 'nu') { set('nu'); setSr('nu'); setMht('nu'); setMvp('nu') }
@@ -117,6 +122,7 @@ const releaseScope = computed(() => {
   if (route.path.startsWith('/second-release')) return 'second'
   if (route.path.startsWith('/multi-hotel-trip')) return 'mht'
   if (route.path.startsWith('/mvp-trip')) return 'mvp'
+  if (route.path.startsWith('/prijscommunicatie')) return 'pc'
   return null
 })
 // Set via useHead, NOT a client-side watch: the class has to be in the

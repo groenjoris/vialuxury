@@ -10,6 +10,7 @@ prefix, localStorage-keys, CSS-bestanden) zodat ze elkaar nooit raken:
 | Release 2 (R2, "Variable Travel Group") | `*-second-release` | `SecondRelease*` / `useSecondRelease*` | `/second-release/...` | `sr-*.css` |
 | Multi Hotel Trip (MHT) | `*-multi-hotel-trip` | `MultiHotelTrip*` / `useMultiHotelTrip*` | `/multi-hotel-trip/...` | `mht-*.css` |
 | MVP 12-11-2026 (MVP) | `*-mvp-trip` | `MvpTrip*` / `useMvpTrip*` | `/mvp-trip/...` | `mvp-*.css` |
+| Prijscommunicatie (PC) | `*-prijscommunicatie` | `Prijscommunicatie*` / `usePrijscommunicatie*` | `/prijscommunicatie/...` | `pc-*.css` |
 | Huisstijl / Northstar | bevroren oude prototypes | `Huisstijl*` / `Northstar*` | | |
 
 Startscherm: `app/pages/index.vue`. Gedeeld: `app/data`, `app/types`,
@@ -21,6 +22,24 @@ mobiele site `app/pages/first-release/m/checkout/*`, `components-first-release/c
 `fr-mobile.global.ts`). Het is een poort van de MHT-checkout zónder vakantielogica; de
 MHT-checkout wijkt daardoor sterk af, dus R1-checkoutwijzigingen leveren bij de automatische
 sync (zie hieronder) vaak conflicten op — die in de MHT-bestanden oplossen.
+
+## Prijscommunicatie = losstaande kopie van R1 (sinds 2026-12-02, niet gesynchroniseerd)
+
+Project om manieren van prijscommunicatie naast elkaar te leggen en te kiezen welke we testen. Gemaakt
+met `scripts/copy-r1-to-prijscommunicatie.sh` (eenmalig; R1 inclusief checkout, `app/data/pc-checkout/`,
+`pc-checkout.css` onder `.pc-checkout`, middleware `pc-mobile.global.ts`; cookies/localStorage `vl_pc_*`,
+body-klasse `vl-release-pc`). Volgt R1 niet; wijzigingen alleen in de `*-prijscommunicatie`-bestanden, R1
+blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten) en kaart, dealpagina,
+room table en checkout.
+
+Variant-switcher: het variant-label onder het logo is hier zelf het knopje "Prijscommunicatie: <variant>"
+(`PrijscommunicatieVariantSwitcher`, in `SiteHeader`, `CheckoutTopNav`, `CheckoutMobileHeader` en de
+filterkolom van de kaart; op mobiel alleen een label). Een klik opent een overlay met alle varianten
+(genummerd, naam + één regel uitleg); een variant kiezen laadt hem direct en sluit de overlay. De
+varianten staan in `PRICE_VARIANTS` in `usePrijscommunicatieVariant` (cookie `vl_pc_variant`, deelbaar met
+`?prijs=<id>`); de eerste heet "Huidig" (`huidig`) en is de prijsweergave van R1. Nieuwe variant: toevoegen
+aan die lijst en op de plek van de prijs `variant` / `is('<id>')` uitlezen. Startscherm: vak
+"Prijscommunicatie" met de knop "Homepage".
 
 ## Variant-label en prototype-navigatie (sinds 2026-10-27)
 
