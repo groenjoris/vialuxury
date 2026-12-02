@@ -543,8 +543,8 @@ vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het een raster van
 plaats van een lijntje ernaast (`m-top`, `m-noleft`); vier velden onder elkaar maakte de mail te
 lang. De knop "Bekijk alle resultaten" staat rechts, zoals de zoekknop in de balk op de website, en
 op mobiel over de volle breedte (`m-cta-block`). De
-serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") staat alleen in
-`tf021`, onder het hotelblok. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
+serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") is op
+2-12-2026 overal vervallen: de hulpband boven de footer zegt hetzelfde. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
 alternatieven en zoekresultaten op `DealList`. Verder gelden alle CRM-regels hierboven.
 
 **Regel: niets toevoegen wat niet in de sheet staat.** De mails bevatten alleen de secties die in de
@@ -558,8 +558,8 @@ Het gastenoordeel (S21) toont de Trustpilot-sterren met "4,5 uit 312 reviews" en
 `tf021` wijkt sinds 24-11-2026 af van de sheet: de kop is "[Voornaam], we hebben het even voor je
 bewaard" (zonder punt, dat doen we nergens) met een variant zonder naam (`-naam-onbekend`, schakelaar in de previewkop), er staat geen
 introtekst meer onder, boven de hotelgegevens staat de subtitel "Nog steeds interesse in:"
-(`cartTitle`), de kaart toont de inclusies, er staat geen prijs en geen korting in de mail en onder
-het hotelblok staat de serviceregel (S15).
+(`cartTitle`), de kaart toont de inclusies en er staat geen prijs en geen korting in de mail. De
+serviceregel (S15) die er eerst onder het hotelblok stond is op 2-12-2026 weg.
 
 `tf022` wijkt sinds 24-11-2026 af van de sheet: de kop is "We helpen je graag" en staat bovenaan,
 met daaronder de brief ("Beste [voornaam], Je verblijf in [hotelnaam] staat voor je klaar. Twijfel je

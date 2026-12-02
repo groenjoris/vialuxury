@@ -430,16 +430,6 @@ export function BrandSection({ children, greeting, link, top = "40px" }: { child
   );
 }
 
-/** S15 Servicesectie: de regel uit de sheet, met de link naar de klantenservice. */
-export function ServiceSection() {
-  return (
-    <Text className="d-text" style={{ ...s.title, margin: 0 }}>
-      Vragen over dit arrangement? Onze{" "}
-      <Link href="https://vialuxury.com/nl-NL/klantenservice" style={{ color: c.link, textDecoration: "underline" }}>klantenservice</Link>{" "}
-      helpt je graag.
-    </Text>
-  );
-}
 
 /** S16 Reviewsectie: de vraag met daaronder vijf witte knoppen met een cijfer en een ster, en de
  *  uiteinden van de schaal eronder. Opzet van de reviewmail van het CRM (variant "Knop"), hier
