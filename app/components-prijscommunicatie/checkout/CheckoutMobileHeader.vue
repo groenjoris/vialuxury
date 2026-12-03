@@ -14,7 +14,7 @@ function goBack() {
     <header class="mnav">
       <NuxtLink to="/prijscommunicatie/home" aria-label="Naar de homepage">
         <img class="mnav__logo" src="/images/logo-vialuxury-horizontal.svg" alt="ViaLuxury" />
-        <PrijscommunicatieVariantSwitcher />
+        <PrijscommunicatieVariantSwitcher mode="label" />
       </NuxtLink>
       <div class="mnav__right">
         <span class="mnav__safe">
@@ -42,6 +42,9 @@ function goBack() {
         <path d="M9 8V6a2 2 0 012-2h2a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.8" />
         <path d="M9 8v12M15 8v12" stroke="currentColor" stroke-width="1.8" />
       </svg>
+      <!-- Prototype: oranje hamburger = variant-switcher van de prijsweergave. Hier en niet in de
+           zwarte balk: daar past hij niet naast "Veilig uitchecken". -->
+      <PrijscommunicatieVariantSwitcher mode="burger" class="mnav__pc" />
     </div>
   </div>
 </template>
@@ -71,6 +74,7 @@ function goBack() {
   letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
   color: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 3px; padding: 1px 4px;
 }
+.mnav__pc { width: 34px !important; height: 34px !important; }
 .mnav__right {
   display: flex;
   align-items: center;

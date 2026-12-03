@@ -328,7 +328,7 @@ onMounted(() => {
           src="/images/logos/logo-vialuxury-horizontal-black.svg"
           alt="ViaLuxury"
         />
-        <PrijscommunicatieVariantSwitcher light />
+        <PrijscommunicatieVariantSwitcher mode="inline" />
       </NuxtLink>
       <PrijscommunicatieSearchFilterPanel
         :budget-min="budgetMin"

@@ -9,6 +9,8 @@
 <template>
   <nav class="proto-nav" aria-label="Prototype-navigatie">
     <a class="proto-nav__link" href="/" title="Terug naar het startscherm">‹ startscherm</a>
+    <!-- Variant-switcher van de prijsweergave: de knop in de linkermarge. -->
+    <PrijscommunicatieVariantSwitcher mode="margin" />
   </nav>
 </template>
 

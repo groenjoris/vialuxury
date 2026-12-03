@@ -40,7 +40,7 @@
             class="site-header__logo-img site-header__logo-img--horizontal"
           />
           <!-- Variant-label onder het logo = de variant-switcher van de prijsweergave. -->
-          <PrijscommunicatieVariantSwitcher />
+          <PrijscommunicatieVariantSwitcher mode="label" />
         </NuxtLink>
 
         <!-- Opt-in pay-off under the logo (grid row 2, col 1 on desktop;
@@ -269,6 +269,9 @@
             </svg>
             <span>Inloggen</span>
           </NuxtLink>
+
+          <!-- Prototype: oranje tweede hamburger (alleen mobiel) = variant-switcher van de prijsweergave. -->
+          <PrijscommunicatieVariantSwitcher mode="burger" />
 
           <div class="hamburger-wrap" ref="hamburgerWrapRef">
             <button type="button" class="hamburger-btn" aria-label="Menu" @click.stop="onHamburgerClick" :aria-expanded="hamburgerDropdownOpen">
@@ -4727,5 +4730,11 @@ function handleSelectHotelInPopup(slug: string) {
 
 @media (max-width: 640px) {
   .menu-panel { width: 100vw; }
+}
+
+/* Prijscommunicatie: op mobiel staat links van het menu de oranje variant-hamburger. Daarvoor
+   wijkt de taalwisselaar (die staat ook in het menu), anders schuift hij over het logo. */
+@media (max-width: 800px) {
+  .site-header .lang-switcher { display: none !important; }
 }
 </style>

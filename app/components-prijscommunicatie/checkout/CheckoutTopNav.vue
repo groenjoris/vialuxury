@@ -16,7 +16,6 @@
             src="/images/logos/logo-vialuxury-horizontal-black.svg"
             alt="ViaLuxury"
           />
-          <PrijscommunicatieVariantSwitcher />
         </NuxtLink>
       </div>
 
@@ -47,6 +46,9 @@
   display: flex;
   align-items: center;
 }
+/* De checkout heeft geen linkermarge naast het logo: de variant-switcher hangt daarom direct
+   onder de zwarte balk, links van de stappenbalk. */
+.nav :deep(.pc-switch--margin) { position: absolute; top: 77px; left: 0; margin-top: 0; }
 .nav__inner {
   width: 100%;
   max-width: var(--page-max);

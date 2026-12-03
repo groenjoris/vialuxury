@@ -32,10 +32,14 @@ body-klasse `vl-release-pc`). Volgt R1 niet; wijzigingen alleen in de `*-prijsco
 blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten) en kaart, dealpagina,
 room table en checkout.
 
-Variant-switcher: het variant-label onder het logo is hier zelf het knopje "Prijscommunicatie: <variant>"
-(`PrijscommunicatieVariantSwitcher`, in `SiteHeader`, `CheckoutTopNav`, `CheckoutMobileHeader` en de
-filterkolom van de kaart; op mobiel alleen een label). Een klik opent een overlay met alle varianten
-(genummerd, naam + één regel uitleg); een variant kiezen laadt hem direct en sluit de overlay. De
+Variant-switcher (`PrijscommunicatieVariantSwitcher`, prop `mode`): op desktop een knop in de linkermarge
+onder "‹ startscherm" (`margin`, in `ProtoNav`; twee regels: "Prijscommunicatie" en de naam van de variant; in
+de desktop-checkout hangt hij direct onder de zwarte balk, want daar is geen marge naast het logo). Op mobiel
+een oranje tweede hamburger (`burger`): in de sitekop links van het gewone menu (de taalwisselaar is daar
+verborgen, die staat ook in het menu), in de mobiele checkout rechts in de voortgangsrij. Onder het logo staat
+op mobiel het passieve label "Prijscommunicatie: <variant>" (`label`); in de filterkolom van de kaart een klein
+knopje onder het logo (`inline`). Een klik opent een overlay met alle varianten (genummerd, naam + één regel
+uitleg); een variant kiezen laadt hem direct en sluit de overlay. De
 varianten staan in `PRICE_VARIANTS` in `usePrijscommunicatieVariant` (cookie `vl_pc_variant`, deelbaar met
 `?prijs=<id>`); de eerste heet "Huidig" (`huidig`) en is de prijsweergave van R1. Nieuwe variant: toevoegen
 aan die lijst en op de plek van de prijs `variant` / `is('<id>')` uitlezen. Startscherm: vak
