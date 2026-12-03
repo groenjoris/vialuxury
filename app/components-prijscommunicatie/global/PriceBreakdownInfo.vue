@@ -10,13 +10,15 @@ defineProps<{
   note?: { label: string; amount: number } | null
   /** Kleine lettertjes onderaan. */
   footnote?: string
+  /** Kop van de ballon; standaard de prijsopbouw. */
+  title?: string
 }>()
 </script>
 
 <template>
   <PrijscommunicatiePriceInfoTooltip variant="deal">
     <span class="pc-breakdown">
-      <span class="pc-breakdown__title">Zo is de prijs opgebouwd</span>
+      <span class="pc-breakdown__title">{{ title || 'Zo is de prijs opgebouwd' }}</span>
       <span v-for="l in lines" :key="l.label" class="pc-breakdown__row" :class="{ 'pc-breakdown__row--total': l.total }">
         <span>{{ l.label }}</span>
         <span class="pc-breakdown__amount">{{ l.amount < 0 ? '- ' : '' }}{{ formatAmount(l.amount) }}</span>

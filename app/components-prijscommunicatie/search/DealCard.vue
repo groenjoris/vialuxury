@@ -48,11 +48,19 @@
       <!-- Deal-page sidepanel: drop the discount % chip to free up
            room for the overlay stickers below. Every other context
            still shows the chip. -->
+      <!-- Prijscommunicatie: de kortingsbadge hoort bij "Huidig". De varianten tonen geen
+           percentage; alleen de ledenvariant heeft een eigen badge. -->
       <span
-        v-if="deal.discountPercentage && !panelMode"
+        v-if="deal.discountPercentage && !panelMode && pcCurrent"
         class="deal-card-v2__discount-badge"
       >
         -{{ deal.discountPercentage }}%
+      </span>
+      <span
+        v-else-if="!panelMode && pcVariant === 'all-in-leden'"
+        class="deal-card-v2__discount-badge deal-card-v2__discount-badge--leden"
+      >
+        Ledenkorting
       </span>
       <!-- Sidepanel overlay: photo gets the nights label + up to 3
            amenity stickers (entreekaarten / diner / bubbelbad /
@@ -519,7 +527,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcCurrent } = usePrijscommunicatieVariant()
+const { isCurrent: pcCurrent, variant: pcVariant } = usePrijscommunicatieVariant()
 const price = computed(() =>
   priceForArrival(props.deal.basePrice, props.deal.id, effectiveArrival.value, PRICED_PERSONS),
 )
@@ -767,6 +775,19 @@ const includesBullets = computed<string[]>(() => {
   font-weight: 700;
   padding: 0 13px 0 6px;
   letter-spacing: 0.5px;
+}
+
+/* Prijscommunicatie, ledenvariant: de badge zegt "Ledenkorting" in plaats van een percentage.
+   Tekst past niet in de schuine vorm van de kortingsbadge, dus een gewoon zwart vlakje. */
+.deal-card-v2__discount-badge--leden {
+  background-image: none;
+  background-color: #141414;
+  width: auto;
+  height: auto;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  letter-spacing: 0.2px;
 }
 
 /* Deal-page sidepanel overlay stickers. Sit on the photo (top-left),

@@ -64,6 +64,8 @@ export interface PriceQuote {
   saving: number
   /** Uitsplitsing voor het i-tje; de laatste regel is het totaal. */
   lines: PriceLine[]
+  /** Uitsplitsing van de besparing (ledenvariant): hotelprijs, arrangementsvoordeel, ledenkorting, totaal. */
+  savingLines: PriceLine[]
 }
 
 export interface QuoteInput { base: number; original?: number; nights: number; persons?: number }
@@ -122,10 +124,25 @@ export function quoteFor(variant: PriceVariantId, input: QuoteInput): PriceQuote
   if (memberDiscount) lines.push({ label: 'Ledenkorting 10%', amount: -memberDiscount })
   lines.push({ label: 'Totaal', amount: allIn, total: true })
 
+  const savingLines = savingLinesFor(viaHotel, nonMember, memberDiscount)
+
   return {
+    savingLines,
     variant, nights, persons, headline, perPerson, arrangement, serviceFee, touristTax, costs,
     memberDiscount, nonMember, allIn, viaHotel, saving: Math.round(viaHotel - allIn), lines,
   }
+}
+
+/** Besparing uitgesplitst: wat het los bij het hotel kost, wat het arrangement scheelt, wat het
+ *  lidmaatschap daar nog bovenop scheelt, en het totaal. */
+export function savingLinesFor(viaHotel: number, nonMember: number, memberDiscount: number): PriceLine[] {
+  const arrangementSaving = Math.max(0, Math.round(viaHotel - nonMember))
+  return [
+    { label: 'Zelf geboekt bij het hotel', amount: viaHotel },
+    { label: 'Voordeel ViaLuxury-arrangement', amount: arrangementSaving },
+    { label: 'Extra ledenkorting', amount: memberDiscount },
+    { label: 'Totale besparing', amount: arrangementSaving + memberDiscount, total: true },
+  ]
 }
 
 export interface TotalsRow { label: string; sub?: string[]; quantity: number; base: number; original?: number }
@@ -144,6 +161,7 @@ export interface PriceTotals {
   perPerson: number
   viaHotel: number
   saving: number
+  savingLines: PriceLine[]
 }
 
 /** Kassabon: de gekozen kamers bij elkaar. De servicefee telt één keer per boeking. */
@@ -164,6 +182,7 @@ export function totalsFor(variant: PriceVariantId, rows: TotalsRow[], nights: nu
   return {
     variant, rooms, persons, nights, rows: out, serviceFee, touristTax, memberDiscount, nonMember, total,
     perPerson: persons ? round2(total / persons) : 0, viaHotel, saving: Math.round(viaHotel - total),
+    savingLines: savingLinesFor(viaHotel, nonMember, memberDiscount),
   }
 }
 

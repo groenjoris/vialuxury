@@ -9,9 +9,9 @@
 //   arr-kosten-los       2 nachten, 2 personen / €344 / + €35,40 servicefee en toeristenbelasting
 //   all-in               2 nachten, 2 personen / €389 / inclusief servicekosten en belasting
 //   all-in-vergelijking  2 nachten, 2 personen / €389 / Via hotel €632
-//   all-in-leden         2 nachten, 2 personen / van €389 voor €350 / Bespaar €282 met ledenkorting
+//   all-in-leden         2 nachten, 2 personen / van €389 voor €350 / (smiley) Je bespaart €255! (oranje)
 //
-// Achter het i-tje staat altijd de uitsplitsing van de kosten.
+// Achter het i-tje staat de uitsplitsing van de kosten; in de ledenvariant die van de besparing.
 import { usePrijscommunicatiePricing, formatAmount } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 const props = withDefaults(defineProps<{
@@ -53,12 +53,18 @@ const footnote = computed(() =>
       <span class="pcp__amount">{{ formatAmount(q.headline) }}</span>
       <span v-if="isPp" class="pcp__unit">p.p. voor {{ nightsText }}</span>
     </p>
-    <p class="pcp__sub" :class="{ 'pcp__sub--strong': variant === 'pp-totaal' || variant === 'all-in-leden' }">
+    <!-- Ledenvariant: de besparing is hier de boodschap (oranje, iets groter, met de smiley van de
+         kassabon); het i-tje splitst de besparing uit in plaats van de prijs. -->
+    <p v-if="variant === 'all-in-leden'" class="pcp__saving">
+      <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
+      <span>Je bespaart {{ formatAmount(q.saving) }}!</span>
+      <PrijscommunicatiePriceBreakdownInfo :lines="q.savingLines" title="Zo is je besparing opgebouwd" />
+    </p>
+    <p v-else class="pcp__sub" :class="{ 'pcp__sub--strong': variant === 'pp-totaal' }">
       <template v-if="variant === 'pp-kosten-los' || variant === 'arr-kosten-los'">+ {{ formatAmount(q.costs) }} servicefee en toeristenbelasting</template>
       <template v-else-if="variant === 'pp-totaal'">Totaal {{ formatAmount(q.allIn) }} voor {{ q.persons }} personen</template>
       <template v-else-if="variant === 'all-in'">inclusief servicekosten en belasting</template>
       <template v-else-if="variant === 'all-in-vergelijking'">Via hotel {{ formatAmount(q.viaHotel) }}</template>
-      <template v-else-if="variant === 'all-in-leden'">Bespaar {{ formatAmount(q.saving) }} met ledenkorting</template>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :note="note" :footnote="footnote" />
     </p>
   </div>
@@ -79,6 +85,11 @@ const footnote = computed(() =>
 .pcp__sub { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 5px; font-size: 12px; line-height: 1.3; color: var(--color-text-muted, #777); }
 .pcp--right .pcp__sub { justify-content: flex-end; }
 .pcp__sub--strong { color: var(--color-text-primary, #141414); font-size: 13px; }
+.pcp__saving { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 5px; font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--color-primary, #FB862C); }
+.pcp--right .pcp__saving { justify-content: flex-end; }
+.pcp__saving :deep(.pcp__smiley) { color: currentColor; }
+.pcp--sidebar .pcp__saving { font-size: 17px; }
+.pcp--bar .pcp__saving, .pcp--table .pcp__saving { font-size: 13px; }
 
 .pcp--sidebar .pcp__amount { font-size: 30px; }
 .pcp--sidebar .pcp__meta, .pcp--sidebar .pcp__word, .pcp--sidebar .pcp__unit, .pcp--sidebar .pcp__was { font-size: 15px; }

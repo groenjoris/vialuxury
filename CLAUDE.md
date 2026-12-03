@@ -57,8 +57,11 @@ voor 2 personen zonder kosten, `original` = de doorgestreepte prijs). Kosten zij
 4. `all-in`: "2 nachten, 2 personen" / "€389" / "inclusief servicekosten en belasting" (charm(base + kosten)).
 5. `all-in-vergelijking`: als 4, met "Via hotel €605" (= `original` + toeristenbelasting, hele euro's; niet doorgestreept,
    het is een vergelijking en geen korting).
-6. `all-in-leden`: "van €389 voor €350" / "Bespaar €255 met ledenkorting" (10% op de all-in prijs; besparing =
-   prijs via het hotel min de ledenprijs).
+6. `all-in-leden`: "van €389 voor €350" en daaronder, oranje, iets groter en met de smiley van de kassabon, "Je
+   bespaart €255!" (10% ledenkorting op de all-in prijs; besparing = prijs via het hotel min de ledenprijs). Het i-tje
+   splitst hier de besparing uit in plaats van de prijs (`savingLines`): "Zelf geboekt bij het hotel", "Voordeel
+   ViaLuxury-arrangement", "Extra ledenkorting", "Totale besparing". Op de foto de zwarte badge "Ledenkorting".
+De kortingsbadge met het percentage op de foto staat alleen in "Huidig"; de varianten tonen hem niet.
 Weergave: één component `PrijscommunicatiePriceBlock` (`size`: `card` dealkaart, `sidebar` zijbalk dealpagina, `bar`
 plakkende prijsbalk, `table` room table en mobiele kamerkaart) dat de pagina's met `v-if="pcCurrent"` naast de
 ongewijzigde R1-prijsregels zetten. Achter het i-tje (`PrijscommunicatiePriceBreakdownInfo`, de ballon van
@@ -67,7 +70,7 @@ ledenkorting, totaal. De kalenders (dealpagina, datumstap desktop en mobiel) ton
 variant (`dayPrice`). Kassabon van de varianten: `PrijscommunicatieCheckoutTotals` (kamerstap, gegevensstap, mobiele
 kamerstap); die splitst altijd alles uit en de servicefee telt één keer per boeking. De variantkeuze is gedeelde
 state (`useState` naast de cookie), zodat alle prijsblokken direct meewisselen. Nog niet omgezet (tonen in elke
-variant de R1-prijs): de kortingsbadge op de foto, de kaartkaartjes op de kaart, "al vanaf" in de balk met andere
+variant de R1-prijs): de kaartkaartjes op de kaart, "al vanaf" in de balk met andere
 arrangementen, de hotelpagina en het prijsfilter.
 
 ## Variant-label en prototype-navigatie (sinds 2026-10-27)
