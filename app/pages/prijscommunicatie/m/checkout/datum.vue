@@ -4,6 +4,9 @@
 // alleen de kalender, geen samenvatting. Een datumkeuze scrollt naar de CTA.
 // Op een telefoon stuurt de pc-mobile middleware hier automatisch naartoe.
 import { CHECKOUT_NIGHTS } from '~/data/pc-checkout/pricing'
+import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
+// Prijscommunicatie: de dagprijs volgt het grote bedrag van de variant (p.p., arrangement of all-in).
+const { dayPrice: pcDayPrice } = usePrijscommunicatiePricing()
 
 const MONTH_NAMES = [
   'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
@@ -182,13 +185,13 @@ useHead({ title: 'Selecteer aankomstdatum — ViaLuxury' })
                 >★</span>
                 <span class="mcal__day">{{ cell.day }}</span>
                 <span v-if="cell.unavailable" class="mcal__sold">-</span>
-                <span v-else-if="cellRole(cell.day) === 'in'" class="mcal__price mcal__price--selected">€{{ cell.price }}</span>
+                <span v-else-if="cellRole(cell.day) === 'in'" class="mcal__price mcal__price--selected">€{{ pcDayPrice(cell.price ?? 0, 2) }}</span>
                 <span v-else-if="cellRole(cell.day) === 'uit'" class="mcal__sold mcal__sold--selected">-</span>
                 <span
                   v-else-if="cellRole(cell.day) === null"
                   class="mcal__price"
                   :class="{ 'mcal__price--cheapest': cell.price === lowestPrice }"
-                >€{{ cell.price }}</span>
+                >€{{ pcDayPrice(cell.price ?? 0, 2) }}</span>
               </button>
             </template>
           </div>

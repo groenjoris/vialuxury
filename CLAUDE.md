@@ -45,6 +45,31 @@ varianten staan in `PRICE_VARIANTS` in `usePrijscommunicatieVariant` (cookie `vl
 aan die lijst en op de plek van de prijs `variant` / `is('<id>')` uitlezen. Startscherm: vak
 "Prijscommunicatie" met de knop "Homepage".
 
+Varianten (sinds 2026-12-03), naast "Huidig" (R1 ongewijzigd). Rekenregels in `usePrijscommunicatiePricing`
+(`quoteFor` voor één kamer, `totalsFor` voor de kassabon); invoer is steeds de R1-prijs (`base` = arrangement
+voor 2 personen zonder kosten, `original` = de doorgestreepte prijs). Kosten zijn voorbeeldwaarden: servicefee
+€27,50 per boeking en toeristenbelasting €1,975 p.p.p.n. (2 personen, 2 nachten: samen €35,40). Charmprijs
+(`charmUp`) = naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt.
+1. `pp-kosten-los`: "Vanaf €179 p.p. voor 2 nachten" / "+ €35,40 servicefee en toeristenbelasting" (p.p. = charm(base / 2)).
+2. `pp-totaal`: "€199 p.p. voor 2 nachten" / "Totaal €398 voor 2 personen" (p.p. = charm((base + kosten) / 2); het
+   totaal is 2 x p.p. en dus alles inbegrepen).
+3. `arr-kosten-los`: "2 nachten, 2 personen" / "€344" / "+ €35,40 servicefee en toeristenbelasting".
+4. `all-in`: "2 nachten, 2 personen" / "€389" / "inclusief servicekosten en belasting" (charm(base + kosten)).
+5. `all-in-vergelijking`: als 4, met "Via hotel €605" (= `original` + toeristenbelasting, hele euro's; niet doorgestreept,
+   het is een vergelijking en geen korting).
+6. `all-in-leden`: "van €389 voor €350" / "Bespaar €255 met ledenkorting" (10% op de all-in prijs; besparing =
+   prijs via het hotel min de ledenprijs).
+Weergave: één component `PrijscommunicatiePriceBlock` (`size`: `card` dealkaart, `sidebar` zijbalk dealpagina, `bar`
+plakkende prijsbalk, `table` room table en mobiele kamerkaart) dat de pagina's met `v-if="pcCurrent"` naast de
+ongewijzigde R1-prijsregels zetten. Achter het i-tje (`PrijscommunicatiePriceBreakdownInfo`, de ballon van
+`PriceInfoTooltip` met een slot) staat altijd de uitsplitsing: arrangement, servicefee, toeristenbelasting, eventueel
+ledenkorting, totaal. De kalenders (dealpagina, datumstap desktop en mobiel) tonen per dag het grote bedrag van de
+variant (`dayPrice`). Kassabon van de varianten: `PrijscommunicatieCheckoutTotals` (kamerstap, gegevensstap, mobiele
+kamerstap); die splitst altijd alles uit en de servicefee telt één keer per boeking. De variantkeuze is gedeelde
+state (`useState` naast de cookie), zodat alle prijsblokken direct meewisselen. Nog niet omgezet (tonen in elke
+variant de R1-prijs): de kortingsbadge op de foto, de kaartkaartjes op de kaart, "al vanaf" in de balk met andere
+arrangementen, de hotelpagina en het prijsfilter.
+
 ## Variant-label en prototype-navigatie (sinds 2026-10-27)
 
 Elk prototype draagt onder het logo een subtiel variant-label (`.site-header__proto`, in de checkout

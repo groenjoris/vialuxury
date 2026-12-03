@@ -46,7 +46,8 @@
         @mouseleave="onLeave"
         @click.stop
       >
-        {{ disclaimer }}
+        <!-- Standaard de vaste toelichting; Prijscommunicatie geeft hier de uitsplitsing van de kosten mee. -->
+        <slot>{{ disclaimer }}</slot>
       </span>
     </Transition>
   </Teleport>

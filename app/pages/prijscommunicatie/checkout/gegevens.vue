@@ -9,6 +9,7 @@ import { hotel, rooms as roomsData, dealName, pricing } from '~/data/pc-checkout
 import { CHECKOUT_BOOKING_FEE } from '~/data/pc-checkout/pricing'
 import { usePrijscommunicatieStickyFit } from '~/composables-prijscommunicatie/usePrijscommunicatieStickyFit'
 import { usePrijscommunicatieMobileUa } from '~/composables-prijscommunicatie/usePrijscommunicatieMobileUa'
+import { usePrijscommunicatieVariant } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 
 interface SelRow {
   baseId: string
@@ -31,6 +32,7 @@ const checkoutDay = useState<{ price: number; checkIn?: string; checkOut?: strin
   () => null,
 )
 
+const { isCurrent: pcCurrent } = usePrijscommunicatieVariant()
 const roomsSel = computed(() => selection.value.reduce((s, r) => s + r.quantity, 0))
 const roomsPrice = computed(() => selection.value.reduce((s, r) => s + r.quantity * r.price, 0))
 const roomsWas = computed(() => selection.value.reduce((s, r) => s + r.quantity * r.priceWas, 0))
@@ -144,50 +146,58 @@ useHead({ title: 'Gegevens en betaalwijze — ViaLuxury' })
             <template v-if="roomsSel > 0">
               <hr class="side__hr" />
 
-              <div class="side__details">
-                <p class="t-body t-bold">Details</p>
-                <div v-for="row in selection" :key="`${row.baseId}-${row.rateKey}`" class="side__row side__row--room">
-                  <span class="side__qty">{{ row.quantity }}x</span>
-                  <div class="side__rowmain">
-                    <p class="t-body t-bold">Arrangement</p>
-                    <p class="t-caption c-mgrey">{{ row.quantity }}x {{ roomNameFor(row.baseId) }}</p>
-                    <p v-if="row.rateKey === 'flexible'" class="t-caption c-green">Flexibel annuleren</p>
-                    <p v-else class="t-caption c-grey">Niet-terugbetaalbaar</p>
+              <!-- Prijscommunicatie: in "Huidig" de R1-kassabon, anders de uitgesplitste kassabon van de variant. -->
+              <template v-if="pcCurrent">
+                <div class="side__details">
+                  <p class="t-body t-bold">Details</p>
+                  <div v-for="row in selection" :key="`${row.baseId}-${row.rateKey}`" class="side__row side__row--room">
+                    <span class="side__qty">{{ row.quantity }}x</span>
+                    <div class="side__rowmain">
+                      <p class="t-body t-bold">Arrangement</p>
+                      <p class="t-caption c-mgrey">{{ row.quantity }}x {{ roomNameFor(row.baseId) }}</p>
+                      <p v-if="row.rateKey === 'flexible'" class="t-caption c-green">Flexibel annuleren</p>
+                      <p v-else class="t-caption c-grey">Niet-terugbetaalbaar</p>
+                    </div>
+                    <PrijscommunicatieCheckoutPriceTag :value="row.quantity * row.price" :show-cents="false" size="sm" />
                   </div>
-                  <PrijscommunicatieCheckoutPriceTag :value="row.quantity * row.price" :show-cents="false" size="sm" />
-                </div>
-                <div class="side__row">
-                  <span class="t-body">Boekingskosten</span>
-                  <PrijscommunicatieCheckoutPriceTag :value="BOOKING_FEE" size="sm" />
-                </div>
-              </div>
-
-              <hr class="side__hr" />
-
-              <div class="side__total">
-                <div class="side__totalrow">
-                  <span class="t-h2">Totaalprijs</span>
-                  <div class="side__totalprices">
-                    <PrijscommunicatieCheckoutPriceTag :value="wasTotal" size="sm" strike color="var(--c-medium-grey)" />
-                    <PrijscommunicatieCheckoutPriceTag :value="totalPrice" size="lg" bold color="var(--c-via-green)" />
+                  <div class="side__row">
+                    <span class="t-body">Boekingskosten</span>
+                    <PrijscommunicatieCheckoutPriceTag :value="BOOKING_FEE" size="sm" />
                   </div>
                 </div>
-                <p class="t-caption c-mgrey">{{ roomsSel }} {{ unit(roomsSel) }}, {{ nights }} nachten, {{ roomsSel * 2 }} personen</p>
-              </div>
 
-              <p class="side__saved">
-                <PrijscommunicatieCheckoutSmileyIcon />
-                <span class="t-body">Je hebt al</span>
-                <PrijscommunicatieCheckoutPriceTag :value="saved" :show-cents="false" size="sm" bold color="var(--c-via-orange)" />
-                <span class="t-caption c-grey">({{ savedPct }}%)</span>
-                <span class="t-body">bespaard.</span>
-              </p>
+                <hr class="side__hr" />
 
-              <p class="side__smallprint">
-                Je dient ter plaatse alleen de lokale belastingen, eventuele
-                service-/administratiekosten van het hotel en parkeerkosten te betalen
-                (indien dit niet is inbegrepen in het arrangement).
-              </p>
+                <div class="side__total">
+                  <div class="side__totalrow">
+                    <span class="t-h2">Totaalprijs</span>
+                    <div class="side__totalprices">
+                      <PrijscommunicatieCheckoutPriceTag :value="wasTotal" size="sm" strike color="var(--c-medium-grey)" />
+                      <PrijscommunicatieCheckoutPriceTag :value="totalPrice" size="lg" bold color="var(--c-via-green)" />
+                    </div>
+                  </div>
+                  <p class="t-caption c-mgrey">{{ roomsSel }} {{ unit(roomsSel) }}, {{ nights }} nachten, {{ roomsSel * 2 }} personen</p>
+                </div>
+
+                <p class="side__saved">
+                  <PrijscommunicatieCheckoutSmileyIcon />
+                  <span class="t-body">Je hebt al</span>
+                  <PrijscommunicatieCheckoutPriceTag :value="saved" :show-cents="false" size="sm" bold color="var(--c-via-orange)" />
+                  <span class="t-caption c-grey">({{ savedPct }}%)</span>
+                  <span class="t-body">bespaard.</span>
+                </p>
+
+                <p class="side__smallprint">
+                  Je dient ter plaatse alleen de lokale belastingen, eventuele
+                  service-/administratiekosten van het hotel en parkeerkosten te betalen
+                  (indien dit niet is inbegrepen in het arrangement).
+                </p>
+              </template>
+              <PrijscommunicatieCheckoutTotals
+                v-else
+                :rows="selection.map(r => ({ key: `${r.baseId}-${r.rateKey}`, quantity: r.quantity, roomName: roomNameFor(r.baseId), flexible: r.rateKey === 'flexible', price: r.price, priceWas: r.priceWas }))"
+                :nights="nights"
+              />
             </template>
 
             <button class="btn-primary" type="button" :disabled="roomsSel === 0">

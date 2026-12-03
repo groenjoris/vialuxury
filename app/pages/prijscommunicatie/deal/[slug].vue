@@ -148,24 +148,28 @@
                   <span>{{ item.amount < 0 ? '- ' : '' }}{{ formatPrice(Math.abs(item.amount)) }}</span>
                 </div>
               </div>
-              <PrijscommunicatieStickyPriceRow
-                class="sidebar__price-row"
-                :lead="`-${currentDeal.discountPercentage}%`"
-                :lead-is-chip="true"
-                :original="formatPrice(store.pricing.originalPrice)"
-                :amount="formatPrice(store.pricing.totalPrice)"
-                :show-info="!isGerman"
-                info-variant="deal"
-              />
-              <p class="sidebar__price-meta">{{ priceForLabel }}</p>
-              <!-- German: structured extra-costs block replaces the long
-                   NL/EN disclaimer. All other locales render the disclaimer. -->
-              <div v-if="isGerman" class="sidebar__extra-costs">
-                <p class="sidebar__extra-costs-title">{{ t('deal.extraCostsTitle') }}</p>
-                <p class="sidebar__extra-costs-line">{{ t('deal.extraCostsKurtaxe') }}</p>
-                <p class="sidebar__extra-costs-line">{{ t('deal.extraCostsVerwaltung') }}</p>
-              </div>
-              <p v-else class="sidebar__disclaimer">{{ t('deal.disclaimer') }}</p>
+              <!-- Prijscommunicatie: in "Huidig" de R1-prijsrij, anders het prijsblok van de variant. -->
+              <template v-if="pcCurrent">
+                <PrijscommunicatieStickyPriceRow
+                  class="sidebar__price-row"
+                  :lead="`-${currentDeal.discountPercentage}%`"
+                  :lead-is-chip="true"
+                  :original="formatPrice(store.pricing.originalPrice)"
+                  :amount="formatPrice(store.pricing.totalPrice)"
+                  :show-info="!isGerman"
+                  info-variant="deal"
+                />
+                <p class="sidebar__price-meta">{{ priceForLabel }}</p>
+                <!-- German: structured extra-costs block replaces the long
+                     NL/EN disclaimer. All other locales render the disclaimer. -->
+                <div v-if="isGerman" class="sidebar__extra-costs">
+                  <p class="sidebar__extra-costs-title">{{ t('deal.extraCostsTitle') }}</p>
+                  <p class="sidebar__extra-costs-line">{{ t('deal.extraCostsKurtaxe') }}</p>
+                  <p class="sidebar__extra-costs-line">{{ t('deal.extraCostsVerwaltung') }}</p>
+                </div>
+                <p v-else class="sidebar__disclaimer">{{ t('deal.disclaimer') }}</p>
+              </template>
+              <PrijscommunicatiePriceBlock v-else class="sidebar__pc-price" size="sidebar" :base="store.pricing.totalPrice" :original="store.pricing.originalPrice" :nights="currentDeal.nights" />
               <button class="btn btn-primary sidebar__book" @click="goToCheckout">{{ t('deal.bookNow') }}</button>
               <PrijscommunicatieSidebarPaymentLogos />
             </div>
@@ -576,25 +580,29 @@
               </div>
             </div>
 
-            <PrijscommunicatieStickyPriceRow
-              class="sidebar__price-row"
-              :lead="`-${currentDeal.discountPercentage}%`"
-              :lead-is-chip="true"
-              :original="formatPrice(store.pricing.originalPrice)"
-              :amount="formatPrice(store.pricing.totalPrice)"
-              :show-info="!isGerman"
-              info-variant="deal"
-            />
-            <p class="sidebar__price-meta">{{ priceForLabel }}</p>
+            <!-- Prijscommunicatie: in "Huidig" de R1-prijsrij, anders het prijsblok van de variant. -->
+            <template v-if="pcCurrent">
+              <PrijscommunicatieStickyPriceRow
+                class="sidebar__price-row"
+                :lead="`-${currentDeal.discountPercentage}%`"
+                :lead-is-chip="true"
+                :original="formatPrice(store.pricing.originalPrice)"
+                :amount="formatPrice(store.pricing.totalPrice)"
+                :show-info="!isGerman"
+                info-variant="deal"
+              />
+              <p class="sidebar__price-meta">{{ priceForLabel }}</p>
 
-            <!-- German: structured extra-costs block replaces the long
-                 NL/EN disclaimer. All other locales render the disclaimer. -->
-            <div v-if="isGerman" class="sidebar__extra-costs">
-              <p class="sidebar__extra-costs-title">{{ t('deal.extraCostsTitle') }}</p>
-              <p class="sidebar__extra-costs-line">{{ t('deal.extraCostsKurtaxe') }}</p>
-              <p class="sidebar__extra-costs-line">{{ t('deal.extraCostsVerwaltung') }}</p>
-            </div>
-            <p v-else class="sidebar__disclaimer">{{ t('deal.disclaimer') }}</p>
+              <!-- German: structured extra-costs block replaces the long
+                   NL/EN disclaimer. All other locales render the disclaimer. -->
+              <div v-if="isGerman" class="sidebar__extra-costs">
+                <p class="sidebar__extra-costs-title">{{ t('deal.extraCostsTitle') }}</p>
+                <p class="sidebar__extra-costs-line">{{ t('deal.extraCostsKurtaxe') }}</p>
+                <p class="sidebar__extra-costs-line">{{ t('deal.extraCostsVerwaltung') }}</p>
+              </div>
+              <p v-else class="sidebar__disclaimer">{{ t('deal.disclaimer') }}</p>
+            </template>
+            <PrijscommunicatiePriceBlock v-else class="sidebar__pc-price" size="sidebar" :base="store.pricing.totalPrice" :original="store.pricing.originalPrice" :nights="currentDeal.nights" />
 
             <button class="btn btn-primary sidebar__book" @click="goToCheckout">{{ t('deal.bookNow') }}</button>
             <PrijscommunicatieSidebarPaymentLogos />
@@ -786,19 +794,22 @@
       <div class="deal-page__cta-bar-inner container">
         <div class="deal-page__cta-bar-cluster">
           <div class="deal-page__cta-bar-price-block">
-            <PrijscommunicatieStickyPriceRow
-              :lead="dateSelected ? `-${currentDeal.discountPercentage}%` : (isGerman ? t('deal.stickyFromPrefix') : 'Vanaf')"
-              :lead-is-chip="dateSelected"
-              :original="formatPrice(store.pricing.originalPrice)"
-              :amount="formatPrice(store.pricing.totalPrice)"
-              :show-info="!isGerman"
-              info-variant="deal"
-            />
-            <span v-if="isGerman" class="deal-page__cta-bar-meta deal-page__cta-bar-meta--de">
-              <span>{{ stickyDeLine1 }}</span>
-              <span>{{ stickyDeLine2 }}</span>
-            </span>
-            <span v-else class="deal-page__cta-bar-meta">{{ priceForLabel }}</span>
+            <template v-if="pcCurrent">
+              <PrijscommunicatieStickyPriceRow
+                :lead="dateSelected ? `-${currentDeal.discountPercentage}%` : (isGerman ? t('deal.stickyFromPrefix') : 'Vanaf')"
+                :lead-is-chip="dateSelected"
+                :original="formatPrice(store.pricing.originalPrice)"
+                :amount="formatPrice(store.pricing.totalPrice)"
+                :show-info="!isGerman"
+                info-variant="deal"
+              />
+              <span v-if="isGerman" class="deal-page__cta-bar-meta deal-page__cta-bar-meta--de">
+                <span>{{ stickyDeLine1 }}</span>
+                <span>{{ stickyDeLine2 }}</span>
+              </span>
+              <span v-else class="deal-page__cta-bar-meta">{{ priceForLabel }}</span>
+            </template>
+            <PrijscommunicatiePriceBlock v-else size="bar" :base="store.pricing.totalPrice" :original="store.pricing.originalPrice" :nights="currentDeal.nights" :from="!dateSelected" />
           </div>
           <button type="button" class="deal-page__cta-bar-btn" @click="handleMobileBook">
             {{ t('deal.bookNow') }}
@@ -821,19 +832,22 @@
         </nav>
         <div class="deal-page__cta-bar-cluster">
           <div class="deal-page__cta-bar-price-block">
-            <PrijscommunicatieStickyPriceRow
-              :lead="dateSelected ? `-${currentDeal.discountPercentage}%` : (isGerman ? t('deal.stickyFromPrefix') : 'Vanaf')"
-              :lead-is-chip="dateSelected"
-              :original="formatPrice(store.pricing.originalPrice)"
-              :amount="formatPrice(store.pricing.totalPrice)"
-              :show-info="!isGerman"
-              info-variant="deal"
-            />
-            <span v-if="isGerman" class="deal-page__cta-bar-meta deal-page__cta-bar-meta--de">
-              <span>{{ stickyDeLine1 }}</span>
-              <span>{{ stickyDeLine2 }}</span>
-            </span>
-            <span v-else class="deal-page__cta-bar-meta">{{ priceForLabel }}</span>
+            <template v-if="pcCurrent">
+              <PrijscommunicatieStickyPriceRow
+                :lead="dateSelected ? `-${currentDeal.discountPercentage}%` : (isGerman ? t('deal.stickyFromPrefix') : 'Vanaf')"
+                :lead-is-chip="dateSelected"
+                :original="formatPrice(store.pricing.originalPrice)"
+                :amount="formatPrice(store.pricing.totalPrice)"
+                :show-info="!isGerman"
+                info-variant="deal"
+              />
+              <span v-if="isGerman" class="deal-page__cta-bar-meta deal-page__cta-bar-meta--de">
+                <span>{{ stickyDeLine1 }}</span>
+                <span>{{ stickyDeLine2 }}</span>
+              </span>
+              <span v-else class="deal-page__cta-bar-meta">{{ priceForLabel }}</span>
+            </template>
+            <PrijscommunicatiePriceBlock v-else size="bar" :base="store.pricing.totalPrice" :original="store.pricing.originalPrice" :nights="currentDeal.nights" :from="!dateSelected" />
           </div>
           <button type="button" class="deal-page__cta-bar-btn" @click="handleMobileBook">
             {{ t('deal.bookNow') }}
@@ -949,6 +963,7 @@ import PrijscommunicatieExperienceCreatorCard from '~/components-prijscommunicat
 import PrijscommunicatieWhyViaLuxury from '~/components-prijscommunicatie/deal/WhyViaLuxury.vue'
 import PrijscommunicatieOthersAlsoViewed from '~/components-prijscommunicatie/deal/OthersAlsoViewed.vue'
 import { formatPrice } from '~/utils-prijscommunicatie/formatPrice'
+import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 import { getReviewLabelKey } from '~/utils-prijscommunicatie/reviewLabel'
 import { generateDealAvailability } from '~/data/mock/deal-pricing'
 import { PRICED_PERSONS, minRoomsFor } from '~/utils-prijscommunicatie/priceFormula'
@@ -1400,11 +1415,15 @@ watch(() => store.checkInDate, (val) => {
     }
   }
 })
+const { isCurrent: pcCurrent, dayPrice: pcDayPrice } = usePrijscommunicatiePricing()
 const calAvailability = computed(() => {
   if (!store.currentDeal) return []
   // Prototype: calendar prices always show the 2-person / 1-room price,
   // independent of the party-size picker (which only filters availability).
+  const nights = store.currentDeal.nights
+  // Prijscommunicatie: de dagprijs volgt het grote bedrag van de variant (p.p., arrangement of all-in).
   return generateDealAvailability(calMonth.value.year, calMonth.value.month, store.currentDeal, PRICED_PERSONS)
+    .map(a => (a.totalPrice > 0 ? { ...a, totalPrice: pcDayPrice(a.totalPrice, nights) } : a))
 })
 const calCheapestPrice = computed(() => {
   const prices = calAvailability.value.filter(a => a.available && a.totalPrice > 0).map(a => a.totalPrice)

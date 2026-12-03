@@ -171,15 +171,19 @@
               </div>
 
               <div class="deal-card-v2__grid-price-row">
-                <p
-                  class="deal-card-v2__meta-line"
-                >{{ PRICED_PERSONS }} {{ PRICED_PERSONS === 1 ? 'persoon' : 'personen' }}, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}</p>
-                <p class="deal-card-v2__price-line">
-                  <span class="deal-card-v2__price-prefix">Vanaf</span>
-                  <span class="deal-card-v2__price">{{ formatPrice(price) }}</span>
-                  <span v-if="originalPrice > price" class="deal-card-v2__original">{{ formatPrice(originalPrice) }}</span>
-                  <PrijscommunicatiePriceInfoTooltip variant="card" />
-                </p>
+                <!-- Prijscommunicatie: in "Huidig" de R1-prijsregels, anders het prijsblok van de variant. -->
+                <template v-if="pcCurrent">
+                  <p
+                    class="deal-card-v2__meta-line"
+                  >{{ PRICED_PERSONS }} {{ PRICED_PERSONS === 1 ? 'persoon' : 'personen' }}, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}</p>
+                  <p class="deal-card-v2__price-line">
+                    <span class="deal-card-v2__price-prefix">Vanaf</span>
+                    <span class="deal-card-v2__price">{{ formatPrice(price) }}</span>
+                    <span v-if="originalPrice > price" class="deal-card-v2__original">{{ formatPrice(originalPrice) }}</span>
+                    <PrijscommunicatiePriceInfoTooltip variant="card" />
+                  </p>
+                </template>
+                <PrijscommunicatiePriceBlock v-else class="deal-card-v2__pc-price" :base="price" :original="originalPrice" :nights="deal.nights" from />
                 <NuxtLink
                   :to="dateMismatch ? mismatchHref : dealHref"
                   :target="linkTarget"
@@ -209,15 +213,18 @@
             <p class="deal-card-v2__unavailable">Niet beschikbaar voor jouw zoekopdracht</p>
           </template>
           <template v-else>
-            <p class="deal-card-v2__meta-line deal-card-v2__meta-line--small deal-card-v2__meta-line--right">
-              {{ PRICED_PERSONS }} {{ PRICED_PERSONS === 1 ? 'persoon' : 'personen' }}, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}
-            </p>
-            <p class="deal-card-v2__price-line deal-card-v2__price-line--right">
-              <span class="deal-card-v2__price-prefix">Vanaf</span>
-              <span v-if="originalPrice > price" class="deal-card-v2__original">{{ formatPrice(originalPrice) }}</span>
-              <span class="deal-card-v2__price">{{ formatPrice(price) }}</span>
-              <PrijscommunicatiePriceInfoTooltip variant="card" />
-            </p>
+            <template v-if="pcCurrent">
+              <p class="deal-card-v2__meta-line deal-card-v2__meta-line--small deal-card-v2__meta-line--right">
+                {{ PRICED_PERSONS }} {{ PRICED_PERSONS === 1 ? 'persoon' : 'personen' }}, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}
+              </p>
+              <p class="deal-card-v2__price-line deal-card-v2__price-line--right">
+                <span class="deal-card-v2__price-prefix">Vanaf</span>
+                <span v-if="originalPrice > price" class="deal-card-v2__original">{{ formatPrice(originalPrice) }}</span>
+                <span class="deal-card-v2__price">{{ formatPrice(price) }}</span>
+                <PrijscommunicatiePriceInfoTooltip variant="card" />
+              </p>
+            </template>
+            <PrijscommunicatiePriceBlock v-else :base="price" :original="originalPrice" :nights="deal.nights" align="right" from />
             <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta deal-card-v2__cta--full">
               Bekijk
             </NuxtLink>
@@ -252,6 +259,7 @@ import { formatDateShort } from '~/utils-prijscommunicatie/formatDate'
 import dayjs from 'dayjs'
 import { pickSmartInclusions } from '~/utils-prijscommunicatie/smartInclusions'
 import { priceForArrival, PRICED_PERSONS } from '~/utils-prijscommunicatie/priceFormula'
+import { usePrijscommunicatieVariant } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { nightsLabel } from '~/utils-prijscommunicatie/plural'
 import { arrangementSuffixFromHighlights } from '~/utils-prijscommunicatie/arrangementType'
 import { dealHash, roomsLeftForDeal } from '~/utils-prijscommunicatie/scarcity'
@@ -510,6 +518,8 @@ const mismatchHref = computed(() => {
 const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDate.value))
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
+// Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
+const { isCurrent: pcCurrent } = usePrijscommunicatieVariant()
 const price = computed(() =>
   priceForArrival(props.deal.basePrice, props.deal.id, effectiveArrival.value, PRICED_PERSONS),
 )
@@ -1191,6 +1201,13 @@ const includesBullets = computed<string[]>(() => {
   align-self: end;
   line-height: 1;
   margin: 0;
+}
+
+/* Prijscommunicatie: het prijsblok van de variant neemt de plek van meta- en prijsregel in. */
+.deal-card-v2__grid-price-row > .deal-card-v2__pc-price {
+  grid-row: 1 / -1;
+  grid-column: 1;
+  align-self: end;
 }
 
 .deal-card-v2__grid-price-row > .deal-card-v2__cta {

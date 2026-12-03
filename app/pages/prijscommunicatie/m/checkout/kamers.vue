@@ -6,6 +6,7 @@
 // Boven de kamers een samenvatting van de boeking.
 import { hotel, rooms as roomsData, dealName, pricing } from '~/data/pc-checkout/deal'
 import { CHECKOUT_WAS_FACTOR, CHECKOUT_BOOKING_FEE } from '~/data/pc-checkout/pricing'
+import { usePrijscommunicatieVariant } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 
 // Kalenderkoppeling: zelfde state + delta-patroon als de desktop-tabel.
 const checkoutDay = useState<{ price: number; checkIn?: string; checkOut?: string } | null>(
@@ -119,6 +120,7 @@ function applyPolicy(policy: 'flexible' | 'nonrefundable') {
 }
 
 // Kassabon.
+const { isCurrent: pcCurrent } = usePrijscommunicatieVariant()
 const BOOKING_FEE = CHECKOUT_BOOKING_FEE
 const selectedRows = computed(() => allRows.value.filter((r) => r.quantity > 0))
 const totalRooms = computed(() => allRows.value.reduce((s, r) => s + r.quantity, 0))
@@ -264,12 +266,15 @@ useHead({ title: 'Kies je kamer — ViaLuxury' })
                 <p v-if="row.scarcity" class="mrate__line mrate__line--red">· {{ row.scarcity }}</p>
 
                 <div class="mrate__pricing">
-                  <p class="mrate__prices">
-                    <PrijscommunicatieCheckoutPriceTag :value="rowWas(row)" :show-cents="false" size="sm" strike color="var(--c-medium-grey)" />
-                    <PrijscommunicatieCheckoutPriceTag :value="rowPrice(row)" :show-cents="false" size="lg" bold color="var(--c-via-orange)" />
-                    <PrijscommunicatiePriceInfoTooltip variant="deal" />
-                  </p>
-                  <p class="t-caption c-mgrey">Prijs voor 2 nachten + compleet arrangement</p>
+                  <template v-if="pcCurrent">
+                    <p class="mrate__prices">
+                      <PrijscommunicatieCheckoutPriceTag :value="rowWas(row)" :show-cents="false" size="sm" strike color="var(--c-medium-grey)" />
+                      <PrijscommunicatieCheckoutPriceTag :value="rowPrice(row)" :show-cents="false" size="lg" bold color="var(--c-via-orange)" />
+                      <PrijscommunicatiePriceInfoTooltip variant="deal" />
+                    </p>
+                    <p class="t-caption c-mgrey">Prijs voor 2 nachten + compleet arrangement</p>
+                  </template>
+                  <PrijscommunicatiePriceBlock v-else :base="rowPrice(row)" :original="rowWas(row)" :nights="2" />
                 </div>
 
                 <!-- Eerst een "Kies"-knop; na de keuze de aantal-selector (op 1)
@@ -325,51 +330,58 @@ useHead({ title: 'Kies je kamer — ViaLuxury' })
 
               <div class="mroomsum">
                 <h3 class="mroomsum__title">Prijsopbouw</h3>
-                <div v-for="row in selectedRows" :key="row.id" class="mdetails__row mdetails__row--room">
-                  <span class="mdetails__qty">{{ row.quantity }}x</span>
-                  <div class="mdetails__main">
-                    <p class="t-body t-bold">Arrangement</p>
-                    <p class="t-caption c-mgrey">{{ row.quantity }}x {{ roomNameFor(row.baseId) }}</p>
-                  </div>
-                  <!-- Prijs met daaronder het annuleringslabel, rechts uitgelijnd
-                       op de regel van de kamernaam -->
-                  <div class="mdetails__right">
-                    <PrijscommunicatieCheckoutPriceTag :value="row.quantity * rowPrice(row)" :show-cents="false" size="sm" />
-                    <p v-if="row.rateKey === 'flexible'" class="t-caption c-green">Flexibel annuleren</p>
-                    <p v-else class="t-caption c-grey">Niet-terugbetaalbaar</p>
-                  </div>
-                </div>
-                <div class="mdetails__row">
-                  <span class="t-body">Boekingskosten</span>
-                  <PrijscommunicatieCheckoutPriceTag :value="BOOKING_FEE" size="sm" />
-                </div>
-
-                <hr class="mhr" />
-
-                <div class="mtotal">
-                  <div class="mtotal__row">
-                    <span class="mtotal__label">Totaalprijs</span>
-                    <div class="mtotal__prices">
-                      <PrijscommunicatieCheckoutPriceTag :value="displayWas" size="sm" strike color="var(--c-medium-grey)" />
-                      <PrijscommunicatieCheckoutPriceTag :value="displayTotal" size="lg" bold color="var(--c-via-green)" />
+                <template v-if="pcCurrent">
+                  <div v-for="row in selectedRows" :key="row.id" class="mdetails__row mdetails__row--room">
+                    <span class="mdetails__qty">{{ row.quantity }}x</span>
+                    <div class="mdetails__main">
+                      <p class="t-body t-bold">Arrangement</p>
+                      <p class="t-caption c-mgrey">{{ row.quantity }}x {{ roomNameFor(row.baseId) }}</p>
+                    </div>
+                    <!-- Prijs met daaronder het annuleringslabel, rechts uitgelijnd
+                         op de regel van de kamernaam -->
+                    <div class="mdetails__right">
+                      <PrijscommunicatieCheckoutPriceTag :value="row.quantity * rowPrice(row)" :show-cents="false" size="sm" />
+                      <p v-if="row.rateKey === 'flexible'" class="t-caption c-green">Flexibel annuleren</p>
+                      <p v-else class="t-caption c-grey">Niet-terugbetaalbaar</p>
                     </div>
                   </div>
-                  <p class="t-caption c-mgrey">{{ totalRooms }} {{ totalRooms === 1 ? 'kamer' : 'kamers' }}, 2 nachten, {{ totalRooms * 2 }} personen</p>
-                </div>
+                  <div class="mdetails__row">
+                    <span class="t-body">Boekingskosten</span>
+                    <PrijscommunicatieCheckoutPriceTag :value="BOOKING_FEE" size="sm" />
+                  </div>
 
-                <p class="msaved">
-                  <PrijscommunicatieCheckoutSmileyIcon />
-                  <span class="t-body">Je hebt al</span>
-                  <PrijscommunicatieCheckoutPriceTag :value="totalSaved" :show-cents="false" size="sm" bold color="var(--c-via-orange)" />
-                  <span class="t-caption c-grey">({{ savedPct }}%)</span>
-                  <span class="t-body">bespaard.</span>
-                </p>
+                  <hr class="mhr" />
 
-                <p class="msmallprint">
-                  Je dient ter plaatse alleen de lokale belastingen, eventuele
-                  service-/administratiekosten van het hotel en parkeerkosten te betalen
-                  (indien dit niet is inbegrepen in het arrangement).
-                </p>
+                  <div class="mtotal">
+                    <div class="mtotal__row">
+                      <span class="mtotal__label">Totaalprijs</span>
+                      <div class="mtotal__prices">
+                        <PrijscommunicatieCheckoutPriceTag :value="displayWas" size="sm" strike color="var(--c-medium-grey)" />
+                        <PrijscommunicatieCheckoutPriceTag :value="displayTotal" size="lg" bold color="var(--c-via-green)" />
+                      </div>
+                    </div>
+                    <p class="t-caption c-mgrey">{{ totalRooms }} {{ totalRooms === 1 ? 'kamer' : 'kamers' }}, 2 nachten, {{ totalRooms * 2 }} personen</p>
+                  </div>
+
+                  <p class="msaved">
+                    <PrijscommunicatieCheckoutSmileyIcon />
+                    <span class="t-body">Je hebt al</span>
+                    <PrijscommunicatieCheckoutPriceTag :value="totalSaved" :show-cents="false" size="sm" bold color="var(--c-via-orange)" />
+                    <span class="t-caption c-grey">({{ savedPct }}%)</span>
+                    <span class="t-body">bespaard.</span>
+                  </p>
+
+                  <p class="msmallprint">
+                    Je dient ter plaatse alleen de lokale belastingen, eventuele
+                    service-/administratiekosten van het hotel en parkeerkosten te betalen
+                    (indien dit niet is inbegrepen in het arrangement).
+                  </p>
+                </template>
+                <PrijscommunicatieCheckoutTotals
+                  v-else
+                  :rows="selectedRows.map(r => ({ key: r.id, quantity: r.quantity, roomName: roomNameFor(r.baseId), flexible: r.rateKey === 'flexible', price: rowPrice(r), priceWas: rowWas(r) }))"
+                  :nights="2"
+                />
 
                 <div class="mcta">
                   <button class="btn-primary mcta__btn" type="button" @click="onBook">

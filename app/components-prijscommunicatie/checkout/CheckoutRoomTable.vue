@@ -10,6 +10,7 @@
 import { rooms as roomsData, hotel, pricing, dealName } from '~/data/pc-checkout/deal'
 import { CHECKOUT_WAS_FACTOR } from '~/data/pc-checkout/pricing'
 import { usePrijscommunicatieStickyFit } from '~/composables-prijscommunicatie/usePrijscommunicatieStickyFit'
+import { usePrijscommunicatieVariant } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 
 const props = withDefaults(defineProps<{
   // 1d: hide the built-in reservation column (the sidebar takes its place)
@@ -154,6 +155,7 @@ const savedPct = computed(() =>
   totalWas.value ? Math.round((totalSaved.value / totalWas.value) * 100) : 0,
 )
 // Journey: zelfde prijsopbouw als stap 0 — boekingskosten €27,50 in de eindprijs.
+const { isCurrent: pcCurrent } = usePrijscommunicatieVariant()
 const BOOKING_FEE = 27.5
 const displayTotal = computed(() => totalPrice.value + (props.hybrid ? BOOKING_FEE : 0))
 const displayWas = computed(() => totalWas.value + (props.hybrid ? BOOKING_FEE : 0))
@@ -300,10 +302,10 @@ const arrangementIncludes = [
         <tr>
           <th class="rt__th rt__th--type">Kamertype</th>
           <th class="rt__th rt__th--guests">Aantal gasten</th>
-          <th class="rt__th rt__th--price">
+          <th class="rt__th rt__th--price" :class="{ 'rt__th--price-pc': !pcCurrent }">
             <span class="rt__thprice">
               <span class="rt__thprice-line">Prijs voor</span>
-              <span class="rt__thprice-line">2 nachten<PrijscommunicatiePriceInfoTooltip variant="deal" /></span>
+              <span class="rt__thprice-line">2 nachten<PrijscommunicatiePriceInfoTooltip v-if="pcCurrent" variant="deal" /></span>
             </span>
           </th>
           <th class="rt__th rt__th--options">Je opties</th>
@@ -350,9 +352,13 @@ const arrangementIncludes = [
 
           <!-- Prijs; de boekingskosten-toelichting staat 1x in de kolomkop -->
           <td class="rt__td rt__price">
-            <PrijscommunicatieCheckoutPriceTag :value="rowWas(row)" :show-cents="false" size="sm" bold strike color="var(--c-medium-grey)" />
-            <PrijscommunicatieCheckoutPriceTag :value="rowPrice(row)" :show-cents="false" size="md" bold color="var(--c-via-orange)" />
-            <p class="rt__pricenote">inclusief arrangement</p>
+            <!-- Prijscommunicatie: in "Huidig" de R1-prijs, anders het prijsblok van de variant. -->
+            <template v-if="pcCurrent">
+              <PrijscommunicatieCheckoutPriceTag :value="rowWas(row)" :show-cents="false" size="sm" bold strike color="var(--c-medium-grey)" />
+              <PrijscommunicatieCheckoutPriceTag :value="rowPrice(row)" :show-cents="false" size="md" bold color="var(--c-via-orange)" />
+              <p class="rt__pricenote">inclusief arrangement</p>
+            </template>
+            <PrijscommunicatiePriceBlock v-else size="table" :base="rowPrice(row)" :original="rowWas(row)" :nights="2" />
           </td>
 
           <!-- Je opties (1e: zonder de vaste vinkjes, begint met de voorwaarde) -->
@@ -651,6 +657,10 @@ const arrangementIncludes = [
    de eindprijs zodat het blijft passen */
 /* Breed genoeg zodat "2 nachten (i)" mét marge binnen de kolom past */
 .rt__th--price { width: 112px; }
+/* Prijscommunicatie: het prijsblok van een variant heeft een tweede regel (kosten, totaal,
+   vergelijking) en vraagt meer breedte; die komt van de kamertype-kolom. */
+.rt__th--price-pc { width: 168px; }
+.rt__price :deep(.pcp) { white-space: normal; }
 .rt__th--select { width: 19%; }
 /* Rechterkolom: groene headercel (band loopt door), daaronder één
    doorlopend grijs paneel zonder dividers. */
