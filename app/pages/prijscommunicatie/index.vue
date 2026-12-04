@@ -144,6 +144,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
             <img :src="CURRENT_PHOTO" alt="" loading="lazy" />
             <span class="pco__current-badge">-{{ discountPct }}%</span>
           </span>
+          <!-- Hier is het midden van de dealkaart weggelaten: gescheurde randen met puntjes ertussen. -->
+          <span class="pco__current-gap" aria-hidden="true" title="Hier is een stuk van de dealkaart weggelaten">···</span>
           <span class="pco__current-price">
             <span class="pco__current-meta">{{ EXAMPLE.persons }} personen, {{ EXAMPLE.nights }} nachten</span>
             <span class="pco__current-line">
@@ -296,8 +298,17 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__current:hover { border-color: #141414; }
 .pco__current--active, .pco__current--active:hover { border-color: var(--color-primary, #FB862C); box-shadow: 0 0 0 1px var(--color-primary, #FB862C); }
 .pco__current-head { display: block; padding: 10px 14px; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
-.pco__current-body { display: block; }
-.pco__current-photo { position: relative; display: block; height: 72px; background: #D9D4CB; overflow: hidden; }
+/* De grijze ondergrond is te zien in de scheur tussen de fotostrook en de prijsregels. */
+.pco__current-body { display: block; background: #E9E5DE; }
+.pco__current-gap {
+  display: flex; align-items: center; justify-content: center; height: 30px; margin: -3px 0;
+  font-size: 26px; line-height: 1; font-weight: 700; letter-spacing: 6px; color: #6B6B6B;
+}
+.pco__current-photo {
+  position: relative; display: block; height: 78px; background: #D9D4CB; overflow: hidden;
+  /* Gescheurde onderrand (zigzag). */
+  clip-path: polygon(0 0, 100% 0, 100.0% calc(100% - 6px), 96.3% calc(100% - 0px), 92.59% calc(100% - 6px), 88.89% calc(100% - 0px), 85.19% calc(100% - 6px), 81.48% calc(100% - 0px), 77.78% calc(100% - 6px), 74.07% calc(100% - 0px), 70.37% calc(100% - 6px), 66.67% calc(100% - 0px), 62.96% calc(100% - 6px), 59.26% calc(100% - 0px), 55.56% calc(100% - 6px), 51.85% calc(100% - 0px), 48.15% calc(100% - 6px), 44.44% calc(100% - 0px), 40.74% calc(100% - 6px), 37.04% calc(100% - 0px), 33.33% calc(100% - 6px), 29.63% calc(100% - 0px), 25.93% calc(100% - 6px), 22.22% calc(100% - 0px), 18.52% calc(100% - 6px), 14.81% calc(100% - 0px), 11.11% calc(100% - 6px), 7.41% calc(100% - 0px), 3.7% calc(100% - 6px), 0.0% calc(100% - 0px));
+}
 .pco__current-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 /* De kortingsbadge van de dealkaart: schuine zwarte vorm, witte tekst. */
 .pco__current-badge {
@@ -306,7 +317,11 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23141414'/%3E%3C/svg%3E") center / contain no-repeat;
   color: #fff; font-family: var(--font-heading, inherit); font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
 }
-.pco__current-price { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; }
+.pco__current-price {
+  display: flex; flex-direction: column; gap: 3px; padding: 16px 14px 12px; background: #fff;
+  /* Gescheurde bovenrand (zigzag). */
+  clip-path: polygon(0.0% 0px, 3.7% 6px, 7.41% 0px, 11.11% 6px, 14.81% 0px, 18.52% 6px, 22.22% 0px, 25.93% 6px, 29.63% 0px, 33.33% 6px, 37.04% 0px, 40.74% 6px, 44.44% 0px, 48.15% 6px, 51.85% 0px, 55.56% 6px, 59.26% 0px, 62.96% 6px, 66.67% 0px, 70.37% 6px, 74.07% 0px, 77.78% 6px, 81.48% 0px, 85.19% 6px, 88.89% 0px, 92.59% 6px, 96.3% 0px, 100.0% 6px, 100% 100%, 0 100%);
+}
 .pco__current-meta { font-size: 13px; color: #555; }
 .pco__current-line { display: inline-flex; align-items: baseline; gap: 6px; }
 .pco__current-line :deep(.price-info) { align-self: center; }

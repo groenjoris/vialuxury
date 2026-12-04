@@ -104,7 +104,8 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
   personen" vervalt in rij A, C en E).
 De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als blokje met een zwarte kop: de
 strook van de foto met de kortingsbadge (die vervalt in de varianten en komt in kolom 2 terug) en daaronder de
-prijsregels van de dealkaart van het redesign, met het i-tje.
+prijsregels van de dealkaart van het redesign, met het i-tje. Tussen de fotostrook en de prijsregels zit een scheur (gescheurde
+randen met puntjes ertussen), zodat duidelijk is dat het midden van de kaart is weggelaten.
 Juridische inschatting op het overzicht (sinds 2026-12-04; geen juridisch advies, wel de vragen voor de jurist): bij
 elke prijsvorm (A t/m E) en bij de kolommen 2 en 3 staat een bolletje (groen "Veilig", oranje "Verdedigbaar", rood
 "Risico") met één zin reden (`colRisk`, `rowRisk` in `index.vue`); onder de tabel kort "Goed om te weten" met de
