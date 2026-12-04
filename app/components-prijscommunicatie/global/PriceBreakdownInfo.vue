@@ -3,7 +3,7 @@
 // ledenkorting, servicefee, toeristenbelasting, totaal) en, als de variant een vergelijking of
 // besparing toont, daaronder de besparing als rekensom. Zelfde icoon en ballon als de bestaande
 // prijstoelichting (PriceInfoTooltip).
-import { usePrijscommunicatiePricing, type PriceLine } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
+import type { PriceLine } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 defineProps<{
   lines: PriceLine[]
@@ -12,7 +12,8 @@ defineProps<{
 }>()
 // In de ballon altijd mét euroteken, ook als de schakelaar op het overzicht uit staat: het is een
 // rekensom, en zonder teken zijn het losse getallen.
-const { fmtEuro: fmt } = usePrijscommunicatiePricing()
+// Ook altijd met twee decimalen, zodat de bedragen onder elkaar als som te lezen zijn.
+const fmt = (amount: number) => `€${Math.abs(amount).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const cls = (l: PriceLine) => ({ 'pc-breakdown__row--total': l.total, 'pc-breakdown__row--strong': l.strong, 'pc-breakdown__row--rule': l.rule })
 </script>
 

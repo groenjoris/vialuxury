@@ -75,7 +75,7 @@ Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
    zwart en iets groter) of "+ €35,40 servicefee en belasting" (kosten los).
 4. Onderaan hooguit één positieve regel in het vriendelijke groen van de site (`--color-discount`), vet, met een
    eigen i-tje dat de besparing uitsplitst: "Je bespaart €241!" met de smiley van de kassabon (het bedrag altijd mét
-   euroteken, ook als de schakelaar uit staat; hetzelfde geldt voor alle bedragen in de ballon van het i-tje), of "39% voordeliger dan los boeken" met het percentage als de
+   euroteken, ook als de schakelaar uit staat; hetzelfde geldt voor alle bedragen in de ballon van het i-tje, die daar ook altijd twee decimalen hebben), of "39% voordeliger dan los boeken" met het percentage als de
    kortingsbadge van het redesign (zwart vlak, witte tekst); de tekst erachter blijft groen.
 Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrepen): er staan alleen positieve regels
 onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
