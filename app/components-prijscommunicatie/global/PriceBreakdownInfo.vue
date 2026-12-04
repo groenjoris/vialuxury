@@ -19,7 +19,7 @@ defineProps<{
   <PrijscommunicatiePriceInfoTooltip variant="deal">
     <span class="pc-breakdown">
       <span class="pc-breakdown__title">{{ title || 'Zo is de prijs opgebouwd' }}</span>
-      <span v-for="l in lines" :key="l.label" class="pc-breakdown__row" :class="{ 'pc-breakdown__row--total': l.total }">
+      <span v-for="l in lines" :key="l.label" class="pc-breakdown__row" :class="{ 'pc-breakdown__row--total': l.total, 'pc-breakdown__row--strong': l.strong, 'pc-breakdown__row--rule': l.rule }">
         <span>{{ l.label }}</span>
         <span class="pc-breakdown__amount">{{ l.amount < 0 ? '- ' : '' }}{{ formatAmount(l.amount) }}</span>
       </span>
@@ -39,6 +39,8 @@ defineProps<{
 .pc-breakdown__row { display: flex; justify-content: space-between; gap: 12px; }
 .pc-breakdown__amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pc-breakdown__row--total { margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.25); font-weight: 600; }
+.pc-breakdown__row--strong { font-weight: 600; }
+.pc-breakdown__row--rule { margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.25); }
 .pc-breakdown__row--note { color: rgba(255, 255, 255, 0.7); }
 .pc-breakdown__foot { margin-top: 4px; color: rgba(255, 255, 255, 0.7); }
 </style>

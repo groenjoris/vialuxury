@@ -64,10 +64,10 @@ const showSaving = computed(() => (variant.value === 'all-in-vergelijking' || va
       <p v-if="variant === 'all-in-vergelijking'" class="t-caption c-mgrey">Via hotel {{ formatAmount(t.viaHotel) }}</p>
     </div>
 
-    <p v-if="showSaving" class="pct__saved">
+    <p v-if="showSaving" class="pct__saved" :class="{ 'pct__saved--leden': variant === 'all-in-leden' }">
       <PrijscommunicatieCheckoutSmileyIcon />
       <template v-if="variant === 'all-in-leden'">
-        <span class="pct__savedlead">Je bespaart {{ formatAmount(t.saving) }}!</span>
+        <span class="pct__savedlead">Je bespaart <strong>{{ formatAmount(t.saving) }}</strong>!</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="t.savingLines" title="Zo is je besparing opgebouwd" />
       </template>
       <template v-else>
@@ -99,6 +99,8 @@ const showSaving = computed(() => (variant.value === 'all-in-vergelijking' || va
 .pct__totalamount { font-size: 20px; font-weight: var(--w-black, 800); color: var(--c-via-green, #00675F); }
 .pct__saved { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; }
 .pct__savedamount { font-size: 14px; font-weight: var(--w-black, 800); color: var(--c-via-orange, #FB862C); }
-.pct__savedlead { font-size: 16px; font-weight: var(--w-black, 800); color: var(--c-via-orange, #FB862C); }
+.pct__saved--leden { align-self: flex-start; padding: 6px 10px; border-radius: 6px; background: rgba(39, 200, 141, 0.16); }
+.pct__savedlead { font-size: 15px; font-weight: 600; }
+.pct__savedlead strong { font-size: 1.15em; font-weight: var(--w-black, 800); color: var(--c-via-orange, #FB862C); }
 .pct__smallprint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--c-medium-grey, #999); }
 </style>

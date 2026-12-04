@@ -57,10 +57,12 @@ voor 2 personen zonder kosten, `original` = de doorgestreepte prijs). Kosten zij
 4. `all-in`: "2 nachten, 2 personen" / "€389" / "inclusief servicekosten en belasting" (charm(base + kosten)).
 5. `all-in-vergelijking`: als 4, met "Via hotel €605" (= `original` + toeristenbelasting, hele euro's; niet doorgestreept,
    het is een vergelijking en geen korting).
-6. `all-in-leden`: "van €389 voor €350" en daaronder, oranje, iets groter en met de smiley van de kassabon, "Je
-   bespaart €255!" (10% ledenkorting op de all-in prijs; besparing = prijs via het hotel min de ledenprijs). Het i-tje
-   splitst hier de besparing uit in plaats van de prijs (`savingLines`): "Zelf geboekt bij het hotel", "Voordeel
-   ViaLuxury-arrangement", "Extra ledenkorting", "Totale besparing". Op de foto de zwarte badge "Ledenkorting".
+6. `all-in-leden` (nummer 7 in de overlay, want "Huidig" is 1): "van €389 voor €350" en daaronder een lichtgroen
+   vlak met de smiley van de kassabon en "Je bespaart €255!", het bedrag oranje en iets groter (10% ledenkorting op de
+   all-in prijs; besparing = prijs via het hotel min de ledenprijs). Het i-tje toont hier de besparing als rekensom
+   in plaats van de prijsopbouw (`savingLines`): "Alles los geboekt bij het hotel", "Hetzelfde als arrangement bij
+   ViaLuxury", "Je bespaart" (het verschil), "Extra 10% ledenkorting" (eraf), "Jouw prijs" en als slotregel "Totale
+   besparing". Op de foto de zwarte badge "Ledenkorting". De kassabon heeft dezelfde regel in hetzelfde groene vlak.
 De kortingsbadge met het percentage op de foto staat alleen in "Huidig"; de varianten tonen hem niet.
 Weergave: één component `PrijscommunicatiePriceBlock` (`size`: `card` dealkaart, `sidebar` zijbalk dealpagina, `bar`
 plakkende prijsbalk, `table` room table en mobiele kamerkaart) dat de pagina's met `v-if="pcCurrent"` naast de

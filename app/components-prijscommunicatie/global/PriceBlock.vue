@@ -57,7 +57,7 @@ const footnote = computed(() =>
          kassabon); het i-tje splitst de besparing uit in plaats van de prijs. -->
     <p v-if="variant === 'all-in-leden'" class="pcp__saving">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
-      <span>Je bespaart {{ formatAmount(q.saving) }}!</span>
+      <span>Je bespaart <strong class="pcp__saving-amount">{{ formatAmount(q.saving) }}</strong>!</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.savingLines" title="Zo is je besparing opgebouwd" />
     </p>
     <p v-else class="pcp__sub" :class="{ 'pcp__sub--strong': variant === 'pp-totaal' }">
@@ -85,11 +85,18 @@ const footnote = computed(() =>
 .pcp__sub { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 5px; font-size: 12px; line-height: 1.3; color: var(--color-text-muted, #777); }
 .pcp--right .pcp__sub { justify-content: flex-end; }
 .pcp__sub--strong { color: var(--color-text-primary, #141414); font-size: 13px; }
-.pcp__saving { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 5px; font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--color-primary, #FB862C); }
+/* Groen vlak (de kleur van voordeel op de site) met het bespaarde bedrag in oranje. */
+.pcp__saving {
+  display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 5px; align-self: flex-start;
+  margin-top: 2px; padding: 4px 8px; border-radius: 6px; background: rgba(39, 200, 141, 0.16);
+  font-size: 14px; line-height: 1.3; font-weight: 600; color: var(--color-text-primary, #141414);
+}
+.pcp--right .pcp__saving { align-self: flex-end; }
+.pcp__saving-amount { font-size: 1.15em; font-weight: 700; color: var(--color-primary, #FB862C); }
 .pcp--right .pcp__saving { justify-content: flex-end; }
 .pcp__saving :deep(.pcp__smiley) { color: currentColor; }
-.pcp--sidebar .pcp__saving { font-size: 17px; }
-.pcp--bar .pcp__saving, .pcp--table .pcp__saving { font-size: 13px; }
+.pcp--sidebar .pcp__saving { font-size: 16px; padding: 6px 10px; }
+.pcp--bar .pcp__saving, .pcp--table .pcp__saving { font-size: 12px; padding: 2px 6px; }
 
 .pcp--sidebar .pcp__amount { font-size: 30px; }
 .pcp--sidebar .pcp__meta, .pcp--sidebar .pcp__word, .pcp--sidebar .pcp__unit, .pcp--sidebar .pcp__was { font-size: 15px; }

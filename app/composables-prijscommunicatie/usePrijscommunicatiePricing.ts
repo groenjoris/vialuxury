@@ -36,7 +36,16 @@ export function charmUp(amount: number): number {
   return n + (9 - (n % 10))
 }
 
-export interface PriceLine { label: string; amount: number; total?: boolean }
+export interface PriceLine {
+  label: string
+  amount: number
+  /** Slotregel: vet met een lijn erboven. */
+  total?: boolean
+  /** Tussenuitkomst: vet. */
+  strong?: boolean
+  /** Lijn erboven (begin van een nieuwe stap in de som). */
+  rule?: boolean
+}
 
 export interface PriceQuote {
   variant: PriceVariantId
@@ -133,14 +142,17 @@ export function quoteFor(variant: PriceVariantId, input: QuoteInput): PriceQuote
   }
 }
 
-/** Besparing uitgesplitst: wat het los bij het hotel kost, wat het arrangement scheelt, wat het
- *  lidmaatschap daar nog bovenop scheelt, en het totaal. */
+/** Besparing als rekensom, van boven naar beneden: wat het los bij het hotel kost, wat hetzelfde
+ *  bij ViaLuxury kost, het verschil (de besparing), daar de ledenkorting af, en dan de eindprijs.
+ *  De laatste regel herhaalt de totale besparing, het bedrag achter "Je bespaart". */
 export function savingLinesFor(viaHotel: number, nonMember: number, memberDiscount: number): PriceLine[] {
   const arrangementSaving = Math.max(0, Math.round(viaHotel - nonMember))
   return [
-    { label: 'Zelf geboekt bij het hotel', amount: viaHotel },
-    { label: 'Voordeel ViaLuxury-arrangement', amount: arrangementSaving },
-    { label: 'Extra ledenkorting', amount: memberDiscount },
+    { label: 'Alles los geboekt bij het hotel', amount: viaHotel },
+    { label: 'Hetzelfde als arrangement bij ViaLuxury', amount: nonMember },
+    { label: 'Je bespaart', amount: arrangementSaving, strong: true },
+    { label: 'Extra 10% ledenkorting', amount: -memberDiscount, rule: true },
+    { label: 'Jouw prijs', amount: nonMember - memberDiscount, strong: true },
     { label: 'Totale besparing', amount: arrangementSaving + memberDiscount, total: true },
   ]
 }
