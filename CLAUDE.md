@@ -53,7 +53,9 @@ de R1-prijs, `base` = arrangement voor 2 personen zonder kosten, `original` = de
   2 nachten: samen €35,40).
 - Charmprijs (`charmUp`): naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt. Geldt voor de
   prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten los is de R1-prijs zelf.
-- Ledenkorting: 10% van de arrangementsprijs, niet van servicefee of belasting.
+- Ledenkorting maakt het niet goedkoper voor leden maar duurder voor niet-leden: de ledenprijs is de gewone prijs
+  van de variant (dezelfde als in rij 1 t/m 4), de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder
+  zit (arrangement / 0,9; servicefee en belasting tellen niet mee). Voorbeeld D8: €406 doorgestreept, €369.
 - "Los boeken": de doorgestreepte R1-prijs plus toeristenbelasting, op hele euro's.
 - Besparing: altijd het verschil met wat de gast echt betaalt (dus inclusief kosten, ook in de kolommen met kosten
   los), in dezelfde eenheid als de prijs, nooit als percentage.

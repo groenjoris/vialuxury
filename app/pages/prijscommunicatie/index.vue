@@ -34,7 +34,7 @@ const blocks = computed(() => [
 ])
 const rowHelp = (r: { hotel: boolean; saving: boolean; member: boolean }) => {
   const parts: string[] = []
-  if (r.member) parts.push('De niet-ledenprijs staat doorgestreept.')
+  if (r.member) parts.push('Zelfde prijs, nu als ledenprijs; de hogere niet-ledenprijs staat doorgestreept.')
   if (r.hotel) parts.push('Vóór de prijs wat je betaalt als je alles los boekt.')
   if (r.saving) parts.push('Het bespaarde bedrag, in het groen met smiley.')
   if (!parts.length) parts.push('Geen vergelijking en geen besparing.')
@@ -143,7 +143,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         <h2>Zo is er gerekend</h2>
         <ul>
           <li>De prijs per persoon en de prijs waar alles in zit zijn naar boven afgerond op een bedrag dat op een 9 eindigt.</li>
-          <li>De ledenkorting is 10% van de arrangementsprijs, niet van de servicefee of de toeristenbelasting.</li>
+          <li>Met ledenkorting blijft de prijs gelijk: dat is de ledenprijs. Niet-leden betalen meer, zoveel dat de ledenprijs 10% onder de niet-ledenprijs van het arrangement ligt (servicefee en toeristenbelasting tellen niet mee).</li>
           <li>"Los boeken" is alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting.</li>
           <li>Flexibel reisgezelschap aan: we bieden ook 1 en 3 personen aan, dus bij een prijs per persoon vervalt "op basis van 2 personen".</li>
           <li>Los boeken doorstrepen is nog niet juridisch getoetst; de schakelaar laat zien hoe het eruitziet.</li>

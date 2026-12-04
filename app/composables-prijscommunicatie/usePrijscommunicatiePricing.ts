@@ -12,7 +12,9 @@
  *  - charmprijs: naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt. Geldt
  *    voor de prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten
  *    los is de R1-prijs zelf
- *  - ledenkorting: 10% van de arrangementsprijs, niet van servicefee of belasting
+ *  - ledenkorting: de ledenprijs is de gewone prijs; niet-leden betalen meer, zoveel dat de
+ *    ledenprijs 10% onder de niet-ledenprijs van het arrangement ligt (niet van servicefee of
+ *    belasting). De korting maakt het dus niet goedkoper, maar duurder voor wie geen lid is
  *  - "los boeken": alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting, op
  *    hele euro's. Heet niet "via hotel": in een arrangement zit soms meer dan het hotel levert
  *  - besparing: altijd het verschil met wat de gast echt betaalt (dus inclusief kosten, ook in
@@ -90,24 +92,28 @@ export function quoteFor(variant: string, input: QuoteInput): PriceQuote {
   const isPp = !!config && config.col.unit !== 'total'
   const costsIn = !!config && config.col.costsIn
 
-  // Arrangement en all-in prijs zonder ledenkorting.
-  let arrangement = base
-  let paidNonMember = round2(base + costs)
+  // De gewone prijs van de variant (in de rijen met ledenkorting is dit de ledenprijs).
+  let arr = base
+  let paid = round2(base + costs)
   if (config) {
     if (costsIn) {
-      paidNonMember = isPp ? charmUp((base + costs) / persons) * persons : charmUp(base + costs)
-      arrangement = round2(paidNonMember - costs)
+      paid = isPp ? charmUp((base + costs) / persons) * persons : charmUp(base + costs)
+      arr = round2(paid - costs)
     }
     else {
-      arrangement = isPp ? charmUp(base / persons) * persons : base
-      paidNonMember = round2(arrangement + costs)
+      arr = isPp ? charmUp(base / persons) * persons : base
+      paid = round2(arr + costs)
     }
   }
-  // Ledenkorting: 10% van het arrangement; per persoon een heel bedrag, zodat de p.p.-prijs heel blijft.
+  // Ledenkorting maakt het niet goedkoper voor leden maar duurder voor niet-leden: de ledenprijs is
+  // de gewone prijs, de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder zit
+  // (arrangement / 0,9). Per persoon een heel bedrag, zodat de p.p.-prijs heel blijft.
   const memberDiscount = config?.row.member
-    ? (isPp ? Math.round(arrangement * PC_MEMBER_DISCOUNT / persons) * persons : Math.round(arrangement * PC_MEMBER_DISCOUNT))
+    ? (isPp ? Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT / persons) * persons : Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT))
     : 0
-  const paid = round2(paidNonMember - memberDiscount)
+  /** Arrangement vóór ledenkorting (de niet-ledenprijs van het arrangement). */
+  const arrangement = round2(arr + memberDiscount)
+  const paidNonMember = round2(paid + memberDiscount)
   const viaHotel = Math.round(Math.max(input.original ?? base, base) + touristTax)
 
   // Het grote bedrag: met kosten erin wat de gast betaalt, anders alleen het arrangement.
@@ -185,7 +191,8 @@ export function totalsFor(variant: string, rows: TotalsRow[], nights: number): P
   const serviceFee = rooms ? PC_SERVICE_FEE : 0
   const touristTax = round2(PC_TOURIST_TAX_PPPN * persons * nights)
   const nonMember = round2(arrangement + serviceFee + touristTax)
-  const memberDiscount = config?.row.member ? Math.round(arrangement * PC_MEMBER_DISCOUNT) : 0
+  // Zelfde korting als in het prijsblok: per kamer berekend en opgeteld.
+  const memberDiscount = rows.reduce((sum, r) => sum + r.quantity * quoteFor(variant, { base: r.base, original: r.original, nights }).memberDiscount, 0)
   const total = round2(nonMember - memberDiscount)
   const viaHotel = Math.round(rows.reduce((s, r) => s + r.quantity * Math.max(r.original ?? r.base, r.base), 0) + touristTax)
   return {
