@@ -9,6 +9,8 @@
  * Vaste keuzes (voorbeeldwaarden van het prototype):
  *  - servicefee €27,50 per boeking; toeristenbelasting €1,975 p.p.p.n. (2 personen, 2 nachten:
  *    samen €35,40)
+ *  - zonder charmprijs (schakelaar uit) toont het prijsblok de prijs naar boven afgerond op hele
+ *    euro's; de kassabon rekent exact en valt dan iets lager uit
  *  - charmprijs (schakelaar, standaard aan): naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt. Geldt
  *    voor de prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten
  *    los is de R1-prijs zelf
@@ -58,6 +60,12 @@ export interface PriceQuote {
   price: number
   /** Doorgestreepte niet-ledenprijs, zelfde eenheid; `null` zonder ledenkorting. */
   was: number | null
+  /** Wat het prijsblok toont. Met charmprijs gelijk aan `price` / `was` / `paid`; zonder charmprijs
+   *  naar boven afgerond op hele euro's. De kassabon rekent met het exacte bedrag, dat dan iets
+   *  lager uitvalt (zoals Booking en Trip het doen). */
+  shownPrice: number
+  shownWas: number | null
+  shownPaid: number
   /** Arrangement zonder servicefee en toeristenbelasting (vóór ledenkorting), totaal. */
   arrangement: number
   serviceFee: number
@@ -86,9 +94,12 @@ export interface PriceQuote {
 
 export interface QuoteInput { base: number; original?: number; nights: number }
 
-export function quoteFor(variant: string, input: QuoteInput, charm = true): PriceQuote {
+/** Schakelaars die de som veranderen: charmprijs (standaard aan) en ledenkorting (standaard uit). */
+export interface QuoteOptions { charm?: boolean; member?: boolean }
+
+export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions = {}): PriceQuote {
   // Charmprijs uit: de prijs zoals hij uit de som komt (met centen).
-  const up = charm ? charmUp : round2
+  const up = opts.charm === false ? round2 : charmUp
   const config = priceConfigOf(variant)
   const persons = PC_PERSONS_PER_ROOM
   const nights = input.nights
@@ -115,7 +126,7 @@ export function quoteFor(variant: string, input: QuoteInput, charm = true): Pric
   // Ledenkorting maakt het niet goedkoper voor leden maar duurder voor niet-leden: de ledenprijs is
   // de gewone prijs, de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder zit
   // (arrangement / 0,9). Per persoon een heel bedrag, zodat de p.p.-prijs heel blijft.
-  const memberDiscount = config?.row.member
+  const memberDiscount = config && opts.member
     ? (isPp ? Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT / persons) * persons : Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT))
     : 0
   /** Arrangement vóór ledenkorting (de niet-ledenprijs van het arrangement). */
@@ -142,6 +153,9 @@ export function quoteFor(variant: string, input: QuoteInput, charm = true): Pric
 
   return {
     config, nights, persons, isPp, price, was, arrangement, serviceFee, touristTax, costs, memberDiscount,
+    shownPrice: opts.charm === false ? Math.ceil(price - 1e-9) : price,
+    shownWas: was == null ? null : (opts.charm === false ? Math.ceil(was - 1e-9) : was),
+    shownPaid: opts.charm === false ? Math.ceil(paid - 1e-9) : paid,
     paid, paidNonMember, viaHotel, hotelShown, savingShown, lines,
     charmMargin: config ? round2(paid - (base + costs)) : 0,
     savingPct: viaHotel ? Math.round((viaHotel - paid) / viaHotel * 100) : 0,
@@ -192,17 +206,17 @@ export interface PriceTotals {
 }
 
 /** Kassabon: de gekozen kamers bij elkaar. De servicefee telt één keer per boeking. */
-export function totalsFor(variant: string, rows: TotalsRow[], nights: number, charm = true): PriceTotals {
+export function totalsFor(variant: string, rows: TotalsRow[], nights: number, opts: QuoteOptions = {}): PriceTotals {
   const config = priceConfigOf(variant)
   const rooms = rows.reduce((s, r) => s + r.quantity, 0)
   const persons = rooms * PC_PERSONS_PER_ROOM
-  const amounts = rows.map(r => round2(quoteFor(variant, { base: r.base, original: r.original, nights }, charm).arrangement * r.quantity))
+  const amounts = rows.map(r => round2(quoteFor(variant, { base: r.base, original: r.original, nights }, opts).arrangement * r.quantity))
   const arrangement = amounts.reduce((s, n) => s + n, 0)
   const serviceFee = rooms ? PC_SERVICE_FEE : 0
   const touristTax = round2(PC_TOURIST_TAX_PPPN * persons * nights)
   const nonMember = round2(arrangement + serviceFee + touristTax)
   // Zelfde korting als in het prijsblok: per kamer berekend en opgeteld.
-  const memberDiscount = rows.reduce((sum, r) => sum + r.quantity * quoteFor(variant, { base: r.base, original: r.original, nights }, charm).memberDiscount, 0)
+  const memberDiscount = rows.reduce((sum, r) => sum + r.quantity * quoteFor(variant, { base: r.base, original: r.original, nights }, opts).memberDiscount, 0)
   const total = round2(nonMember - memberDiscount)
   const viaHotel = Math.round(rows.reduce((s, r) => s + r.quantity * Math.max(r.original ?? r.base, r.base), 0) + touristTax)
   return {
@@ -221,14 +235,16 @@ export function formatNumber(amount: number): string {
 }
 
 export function usePrijscommunicatiePricing() {
-  const { variant, config, isCurrent, euro, flexGroup, charm } = usePrijscommunicatieVariant()
-  const quote = (input: QuoteInput) => quoteFor(variant.value, input, charm.value)
-  const totals = (rows: TotalsRow[], nights: number) => totalsFor(variant.value, rows, nights, charm.value)
+  const { variant, config, isCurrent, euro, flexGroup, charm, member } = usePrijscommunicatieVariant()
+  /** De stand van de schakelaars die de som veranderen. */
+  const opts = computed<QuoteOptions>(() => ({ charm: charm.value, member: member.value }))
+  const quote = (input: QuoteInput) => quoteFor(variant.value, input, opts.value)
+  const totals = (rows: TotalsRow[], nights: number) => totalsFor(variant.value, rows, nights, opts.value)
   /** Bedrag met of zonder euroteken (schakelaar op het overzicht). */
   const fmt = (amount: number) => `${euro.value ? '€' : ''}${formatNumber(amount)}`
   /** Altijd mét euroteken: voor het bespaarde bedrag, dat zonder teken geen bedrag lijkt. */
   const fmtEuro = (amount: number) => `€${formatNumber(amount)}`
   /** Het bedrag dat een kalenderdag toont: in "Huidig" de R1-prijs, anders het grote bedrag van de variant. */
-  const dayPrice = (base: number, nights: number) => (isCurrent.value ? base : quote({ base, nights }).price)
-  return { variant, config, isCurrent, euro, flexGroup, charm, quote, totals, dayPrice, fmt, fmtEuro }
+  const dayPrice = (base: number, nights: number) => (isCurrent.value ? base : quote({ base, nights }).shownPrice)
+  return { variant, config, isCurrent, euro, flexGroup, charm, member, opts, quote, totals, dayPrice, fmt, fmtEuro }
 }

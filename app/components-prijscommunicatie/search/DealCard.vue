@@ -57,7 +57,7 @@
         -{{ deal.discountPercentage }}%
       </span>
       <span
-        v-else-if="!panelMode && pcConfig?.row.member"
+        v-else-if="!panelMode && !pcCurrent && pcMember"
         class="deal-card-v2__discount-badge deal-card-v2__discount-badge--leden"
       >
         Ledenkorting
@@ -527,7 +527,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcCurrent, config: pcConfig } = usePrijscommunicatieVariant()
+const { isCurrent: pcCurrent, member: pcMember } = usePrijscommunicatieVariant()
 const price = computed(() =>
   priceForArrival(props.deal.basePrice, props.deal.id, effectiveArrival.value, PRICED_PERSONS),
 )

@@ -34,15 +34,15 @@ const props = withDefaults(defineProps<{
   variant?: string
 }>(), { size: 'card', align: 'left', from: false })
 
-const { variant: active, fmt, fmtEuro, flexGroup, charm } = usePrijscommunicatiePricing()
-const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, charm.value))
+const { variant: active, fmt, fmtEuro, flexGroup, opts } = usePrijscommunicatiePricing()
+const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
 const meta = computed(() => {
   const parts = [nightsText.value]
   if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
-  if (row.value?.member) parts.push('ledenprijs')
+  if (q.value.was != null) parts.push('ledenprijs')
   return parts.join(', ')
 })
 /** De tekst direct achter de prijs; het i-tje staat erachter en wordt daarmee gecentreerd. */
@@ -58,11 +58,11 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
     <p class="pcp__meta">{{ meta }}</p>
     <p class="pcp__main">
       <span v-if="from" class="pcp__word">Vanaf</span>
-      <span v-if="q.was != null" class="pcp__was">{{ fmt(q.was) }}</span>
+      <span v-if="q.was != null" class="pcp__was">{{ fmt(q.shownWas ?? q.was) }}</span>
       <!-- Het i-tje staat verticaal gecentreerd op wat er vlak voor staat: "p.p." of "all-in",
            en alleen als er niets achter de prijs staat op de prijs zelf. -->
       <template v-if="tailUnit">
-        <span class="pcp__amount">{{ fmt(q.price) }}</span>
+        <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
         <span v-if="q.isPp && tailUnit !== 'p.p.'" class="pcp__unit">p.p.</span>
         <span class="pcp__tail">
           <span class="pcp__unit">{{ tailUnit }}</span>
@@ -70,12 +70,12 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
         </span>
       </template>
       <span v-else class="pcp__tail">
-        <span class="pcp__amount">{{ fmt(q.price) }}</span>
+        <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
       </span>
     </p>
     <p v-if="q.isPp && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
-    <p v-if="col?.unit === 'pp-total'" class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.paid) }} all-in</p>
+    <p v-if="col?.unit === 'pp-total'" class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.shownPaid) }} all-in</p>
     <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 // Prijscommunicatie — overzicht van alle varianten van de prijsweergave als één tabel, voor de
-// beoordelaars. Kolommen = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon
-// of totaal); rijen = wat erbij staat (ledenkorting; onderaan niets, het percentage voordeliger dan los boeken, of de besparing). Elke
-// cel toont de prijsweergave met hetzelfde voorbeeld en heeft een code (A1 t/m E6); een klik opent
+// beoordelaars. Rijen = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon
+// of totaal); kolommen = wat erbij staat (onderaan niets, het percentage voordeliger dan los boeken, of de besparing). Elke
+// cel toont de prijsweergave met hetzelfde voorbeeld en heeft een code (A1 t/m E3); een klik opent
 // het prototype met die variant, van homepage tot kassabon. Boven de tabel de schakelaars die voor
-// alle varianten gelden (euroteken, flexibel reisgezelschap) en "Huidig" als referentie.
+// alle varianten gelden (euroteken, flexibel reisgezelschap, charmprijs, ledenkorting) en "Huidig" als referentie.
 import { usePrijscommunicatieVariant, PRICE_CURRENT, type PriceCol } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { usePrijscommunicatiePricing, quoteFor, PC_SERVICE_FEE, PC_TOURIST_TAX_PPPN } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm } = usePrijscommunicatieVariant()
+const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember } = usePrijscommunicatieVariant()
 const { fmt } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
@@ -18,6 +18,8 @@ const { fmt } = usePrijscommunicatiePricing()
 const EXAMPLE = { base: 329, original: 597, nights: 2, persons: 2 }
 const touristTax = PC_TOURIST_TAX_PPPN * EXAMPLE.persons * EXAMPLE.nights
 
+// De prijsvormen (A t/m E) staan als rijen, gegroepeerd op kosten los / alles inbegrepen; wat er
+// onderaan bij staat (1 t/m 3) als kolommen.
 const groups = computed(() => {
   const out: { title: string; cols: PriceCol[] }[] = []
   for (const c of cols) {
@@ -27,26 +29,42 @@ const groups = computed(() => {
   }
   return out
 })
-const blocks = computed(() => [
-  { title: 'Zonder ledenkorting', member: false, rows: rows.filter(r => !r.member) },
-  { title: 'Met 10% ledenkorting', member: true, rows: rows.filter(r => r.member) },
-])
-const rowHelp = (r: { hotel: boolean; saving: boolean; member: boolean }) => {
-  const parts: string[] = []
-  if (r.member) parts.push('Zelfde prijs, nu als ledenprijs; de hogere niet-ledenprijs staat doorgestreept.')
-  if (r.hotel) parts.push('Onderaan hoeveel procent voordeliger het is dan los boeken.')
-  if (r.saving) parts.push('Onderaan het bespaarde bedrag, met smiley.')
-  if (!parts.length) parts.push('Geen groene regel onderaan.')
-  return parts.join(' ')
+const extraHelp = (r: { hotel: boolean; saving: boolean }) => {
+  if (r.hotel) return 'Onderaan hoeveel procent voordeliger het is dan los boeken.'
+  if (r.saving) return 'Onderaan het bespaarde bedrag, met smiley.'
+  return 'Geen groene regel onderaan.'
 }
-// Schakelaars die voor alle varianten gelden (ook in het prototype).
+// Schakelaars die voor alle varianten gelden (ook in het prototype). De hele uitleg staat per
+// schakelaar achter een i-tje, niet onder de tabel.
+const memberRisk = { why: 'De doorgestreepte prijs is alleen echt als een flink deel van de gasten geen lid wordt. De toets is hoeveel gasten de hogere prijs betalen, niet of het kan.' }
 const switches = computed(() => [
-  { label: 'Euroteken', on: euro.value, set: setEuro },
-  { label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup },
-  { label: 'Charmprijs (naar boven afronden)', on: charm.value, set: setCharm },
+  {
+    label: 'Euroteken', on: euro.value, set: setEuro,
+    help: ['Toont of verbergt het euroteken bij de prijzen.', 'Bij de besparing en in de uitleg achter een i-tje staat het teken altijd: zonder teken lijkt het daar geen bedrag.'],
+  },
+  {
+    label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
+    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon staat daarom "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
+  },
+  {
+    label: 'Charmprijs', on: charm.value, set: setCharm,
+    help: [
+      'Aan: de prijs per persoon en de prijs waar alles in zit zijn naar boven afgerond op een bedrag dat op een 9 eindigt. Linksonder in de cel staat wat dat per boeking extra oplevert.',
+      'Uit: de getoonde prijs is naar boven afgerond op hele euro\'s. In de kassabon staat het exacte bedrag, dat dan iets lager uitvalt. Booking en Trip doen het ook zo.',
+    ],
+  },
+  {
+    label: 'Ledenkorting', on: member.value, set: setMember,
+    help: [
+      'Aan: de prijs is de ledenprijs en de hogere niet-ledenprijs staat ervoor, doorgestreept. De ledenprijs ligt 10% onder de niet-ledenprijs van het arrangement; servicefee en belasting tellen niet mee.',
+      'Wie zijn e-mailadres invult, is lid en krijgt automatisch 10% korting. Dat zeggen we overal op de site, en wie het dan nog niet deed, doet het in de checkout. Boeken voor de hogere prijs kan, maar we sturen op lid worden.',
+      'Het levert twee dingen op: een van-prijs die voordeel laat voelen, en leden.',
+      `Juridisch: ${memberRisk.why}`,
+    ],
+  },
 ])
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
-const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE, true).charmMargin : 0)
+const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE, { charm: true, member: member.value }).charmMargin : 0)
 // Juridische inschatting per kolom en rij (2026-12-04), op basis van de richtsnoeren van de Europese
 // Commissie bij de richtlijn prijsaanduiding (2021/C 526/02), de ACM-brief aan de reisbranche over
 // onvermijdbare bijkomende kosten (29-03-2022) en de ACM-pagina "Prijzen vermelden". Geen juridisch
@@ -65,8 +83,6 @@ const rowRisk = (r: { hotel: boolean; saving: boolean }): { level: Risk; why: st
   if (r.saving) return { level: 'mid', why: 'Mag als vergelijking, mits duidelijk is ten opzichte van wat.' }
   return null
 }
-const blockRisk = (member: boolean): { level: Risk; why: string } | null =>
-  member ? { level: 'mid', why: 'De doorgestreepte prijs is alleen echt als een flink deel van de gasten geen lid wordt.' } : null
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 </script>
 
@@ -95,7 +111,12 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 
         <div class="pco__switches">
           <div v-for="sw in switches" :key="sw.label" class="pco__switch" role="group" :aria-label="sw.label">
-            <span class="pco__switch-label">{{ sw.label }}</span>
+            <span class="pco__switch-label">
+              {{ sw.label }}
+              <PrijscommunicatiePriceInfoTooltip variant="deal">
+                <span class="pco__tip"><span v-for="line in sw.help" :key="line">{{ line }}</span></span>
+              </PrijscommunicatiePriceInfoTooltip>
+            </span>
             <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': sw.on }" :aria-pressed="sw.on" @click="sw.set(true)">Aan</button>
             <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': !sw.on }" :aria-pressed="!sw.on" @click="sw.set(false)">Uit</button>
           </div>
@@ -116,48 +137,32 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         </span>
       </NuxtLink>
 
-      <!-- Hoe de ledenkorting werkt: hier, niet achter een klik. -->
-      <p class="pco__member">
-        <strong>Ledenkorting (rij 4 t/m 6).</strong>
-        Wie zijn e-mailadres invult, is lid en krijgt automatisch 10% korting. Dat zeggen we overal op de site, en
-        wie het dan nog niet deed, doet het in de checkout. Boeken voor de hogere prijs kan, maar we sturen op lid
-        worden. Het levert twee dingen op: een van-prijs die voordeel laat voelen, en leden.
-      </p>
-
       <div class="pco__scroll">
         <table class="pco__table">
           <thead>
             <tr>
-              <th class="pco__corner" rowspan="2" />
-              <th v-for="g in groups" :key="g.title" class="pco__group" :colspan="g.cols.length">{{ g.title }}</th>
-            </tr>
-            <tr>
-              <th v-for="c in cols" :key="c.code" class="pco__col">
-                <span class="pco__code">{{ c.code }}</span>{{ c.title }}
-                <span class="pco__risk" :class="`pco__risk--${colRisk[c.code].level}`">
-                  <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[colRisk[c.code].level] }}.</strong> {{ colRisk[c.code].why }}
-                </span>
-              </th>
-            </tr>
-          </thead>
-          <tbody v-for="b in blocks" :key="b.title">
-            <tr>
-              <th class="pco__block" :colspan="cols.length + 1">
-                {{ b.title }}
-                <span v-if="blockRisk(b.member)" class="pco__risk pco__risk--inline" :class="`pco__risk--${blockRisk(b.member)!.level}`">
-                  <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[blockRisk(b.member)!.level] }}.</strong> {{ blockRisk(b.member)!.why }}
-                </span>
-              </th>
-            </tr>
-            <tr v-for="r in b.rows" :key="r.nr">
-              <th class="pco__row">
-                <span class="pco__row-title"><span class="pco__code">{{ r.nr }}</span>{{ r.title }}</span>
-                <span class="pco__row-help">{{ rowHelp(r) }}</span>
+              <th class="pco__corner" />
+              <th v-for="r in rows" :key="r.nr" class="pco__col">
+                <span class="pco__code">{{ r.nr }}</span>{{ r.title }}
+                <span class="pco__row-help">{{ extraHelp(r) }}</span>
                 <span v-if="rowRisk(r)" class="pco__risk" :class="`pco__risk--${rowRisk(r)!.level}`">
                   <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[rowRisk(r)!.level] }}.</strong> {{ rowRisk(r)!.why }}
                 </span>
               </th>
-              <td v-for="c in cols" :key="c.code" class="pco__td">
+            </tr>
+          </thead>
+          <tbody v-for="g in groups" :key="g.title">
+            <tr>
+              <th class="pco__block" :colspan="rows.length + 1">{{ g.title }}</th>
+            </tr>
+            <tr v-for="c in g.cols" :key="c.code">
+              <th class="pco__row">
+                <span class="pco__row-title"><span class="pco__code">{{ c.code }}</span>{{ c.title }}</span>
+                <span class="pco__risk" :class="`pco__risk--${colRisk[c.code].level}`">
+                  <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[colRisk[c.code].level] }}.</strong> {{ colRisk[c.code].why }}
+                </span>
+              </th>
+              <td v-for="r in rows" :key="r.nr" class="pco__td">
                 <NuxtLink
                   :to="hrefOf(`${c.code}${r.nr}`)"
                   class="pco__cell"
@@ -181,30 +186,16 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
       </div>
 
       <section class="pco__rules">
-        <h2>Juridische inschatting</h2>
+        <h2>Goed om te weten</h2>
         <ul>
-          <li>De bolletjes bij kolommen en rijen zijn een inschatting, geen juridisch advies. Een cel is zo sterk als het zwakste van zijn kolom, rij en blok.</li>
-          <li>Kosten: de ACM wil dat onvermijdbare kosten in de prijs zitten of er direct bij staan, als één bedrag en zonder dat de gast hoeft te rekenen. Kosten alleen achter een i-tje tellen niet.</li>
-          <li>Zolang het gezelschap niet bekend is, mag de servicefee per boeking los staan. Het getoonde bedrag geldt wel alleen voor 2 personen: bij 4 personen is de toeristenbelasting hoger en de servicefee gelijk.</li>
-          <li>Vergelijken met los boeken mag als het een vergelijking blijft. Doorstrepen of een kortingspercentage erbij maakt er in de ogen van de ACM een korting van.</li>
-          <li>Ledenkorting: de toets is hoeveel gasten de hogere prijs echt betalen, niet of het kan.</li>
+          <li>"Los boeken" is alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting. De besparing is het verschil met wat de gast echt betaalt, dus inclusief kosten.</li>
+          <li>De bolletjes zijn een juridische inschatting, geen advies. Een cel is zo sterk als het zwakste van zijn rij en kolom.</li>
           <li>
             Bronnen:
             <a href="https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:52021XC1229(06)" target="_blank" rel="noopener">richtsnoeren Europese Commissie</a>,
             <a href="https://www.acm.nl/nl/publicaties/uitgangspunten-prijstransparantie-onvermijdbare-bijkomende-kosten-reisbranche" target="_blank" rel="noopener">ACM over bijkomende kosten in de reisbranche</a>,
             <a href="https://www.acm.nl/prijzen" target="_blank" rel="noopener">ACM over prijzen vermelden</a>.
           </li>
-        </ul>
-      </section>
-
-      <section class="pco__rules">
-        <h2>Zo is er gerekend</h2>
-        <ul>
-          <li>Met de schakelaar "Charmprijs" aan zijn de prijs per persoon en de prijs waar alles in zit naar boven afgerond op een bedrag dat op een 9 eindigt. Linksonder in de cel staat wat dat per boeking extra oplevert.</li>
-          <li>Met ledenkorting blijft de prijs gelijk: dat is de ledenprijs. Niet-leden betalen meer, zoveel dat de ledenprijs 10% onder de niet-ledenprijs van het arrangement ligt (servicefee en toeristenbelasting tellen niet mee).</li>
-          <li>"Los boeken" is alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting.</li>
-          <li>Flexibel reisgezelschap aan: we bieden ook 1 en 3 personen aan, dus bij een prijs per persoon vervalt "op basis van 2 personen".</li>
-          <li>De besparing is het verschil met wat de gast echt betaalt, in dezelfde eenheid als de prijs. In de kolommen met kosten los zie je daardoor een kleinere besparing dan het verschil tussen de twee bedragen die er staan.</li>
         </ul>
       </section>
     </main>
@@ -227,7 +218,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
 .pco__switches { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .pco__switch { display: inline-flex; align-items: center; gap: 0; }
-.pco__switch-label { margin-right: 10px; font-size: 13px; font-weight: 600; }
+.pco__switch-label { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; font-size: 13px; font-weight: 600; }
 .pco__switch-opt {
   appearance: none; cursor: pointer; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 600;
   background: #fff; color: #141414; border: 1px solid #D9D9D9;
@@ -250,15 +241,16 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__current-line s { font-size: 13px; color: var(--color-error, #D93025); }
 .pco__current-from { font-size: 13px; font-style: italic; color: #777; }
 
-.pco__member { max-width: 860px; margin: 0 0 20px; font-size: 14px; line-height: 1.5; color: #444; }
-.pco__member strong { color: #141414; }
 .pco__scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
-.pco__table { width: 100%; min-width: 1240px; border-collapse: collapse; table-layout: fixed; }
+.pco__table { width: 100%; max-width: 1180px; min-width: 900px; border-collapse: collapse; table-layout: fixed; }
 .pco__table th, .pco__table td { border: 1px solid #E5E5E5; vertical-align: top; text-align: left; }
-.pco__corner { width: 190px; border-top-color: transparent !important; border-left-color: transparent !important; }
+.pco__corner { width: 260px; border-top-color: transparent !important; border-left-color: transparent !important; }
 .pco__group { padding: 10px 14px; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
 .pco__group + .pco__group { border-left: 3px solid #fff; }
-.pco__col { padding: 10px 14px; background: #F4F1EC; font-size: 14px; font-weight: 600; }
+.pco__col { padding: 10px 14px; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
+.pco__col .pco__code { background: #fff; color: #141414; }
+.pco__col .pco__row-help, .pco__col .pco__risk { color: rgba(255, 255, 255, 0.75); }
+.pco__col .pco__risk strong { color: #fff; }
 .pco__block { padding: 10px 14px; background: #F4F1EC; font-family: var(--font-heading, inherit); font-size: 17px; font-weight: 600; }
 .pco__row { padding: 12px 14px; font-weight: 400; }
 .pco__row-title { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
@@ -294,4 +286,9 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__rules h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 600; }
 .pco__rules ul { margin: 0; padding-left: 18px; }
 .pco__rules li { margin-bottom: 6px; font-size: 14px; line-height: 1.5; color: #555; }
+</style>
+
+<!-- De ballon van een i-tje hangt aan <body> (Teleport), dus dit is globaal. -->
+<style>
+.pco__tip { display: flex; flex-direction: column; gap: 8px; }
 </style>

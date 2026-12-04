@@ -35,14 +35,16 @@ room table en checkout.
 Overzicht (sinds 2026-12-04): `/prijscommunicatie` (`app/pages/prijscommunicatie/index.vue`) is het startscherm
 van dit prototype: één tabel met alle varianten, voor de beoordelaars. Een variant is een cel van het raster, met
 een code zoals "C4" (`PRICE_COLS` en `PRICE_ROWS` in `usePrijscommunicatieVariant`):
-- Kolommen = hoe de prijs zelf staat. Kosten los: A per persoon, B totaal. Alles inbegrepen: C per persoon,
-  D totaal, E per persoon met het totaal eronder.
-- Rijen = wat erbij staat, in twee blokken van drie (zonder en met ledenkorting): 1/4 alleen de prijs, 2/5 onderaan
-  "39% voordeliger dan los boeken", 3/6 onderaan "Je bespaart €241!". Er staat dus hooguit één groene regel onderaan;
-  de rijen met los boeken én besparing zijn vervallen (codes A1 t/m E6).
+- Letter A t/m E = hoe de prijs zelf staat; op het overzicht de rijen (sinds 2026-12-04 omgedraaid), in de code
+  `col` / `PRICE_COLS`. Kosten los: A per persoon, B totaal. Alles inbegrepen: C per persoon, D totaal, E per persoon
+  met het totaal eronder.
+- Cijfer 1 t/m 3 = wat er onderaan bij staat; op het overzicht de kolommen, in de code `row` / `PRICE_ROWS`: 1 alleen
+  de prijs, 2 "39% voordeliger dan los boeken", 3 "Je bespaart €241!". Hooguit één groene regel onderaan.
+- Ledenkorting is geen deel van de variant meer maar een schakelaar (`member`). Het raster heeft dus 15 cellen
+  (A1 t/m E3); oude codes met rij 4 t/m 8 vallen terug op "Huidig".
 Elke cel toont alleen het prijsblok (`PrijscommunicatiePriceBlock` met de prop `variant`), steeds met hetzelfde
 voorbeeld (arrangement €329, los boeken €597, 2 nachten, 2 personen; die bedragen staan één keer boven de
-tabel). Een klik opent het prototype met die variant (`/prijscommunicatie/home?prijs=C4`); alle 30 combinaties zijn
+tabel). Een klik opent het prototype met die variant (`/prijscommunicatie/home?prijs=C4`); alle 15 combinaties (maal de schakelaars) zijn
 overal doorgevoerd. Boven de tabel: de schakelaars (zie de weergaveregels; het euroteken loopt via `fmt` in
 `usePrijscommunicatiePricing`) en "Huidig" (`huidig`, de ongewijzigde
 R1-weergave) als referentie. Onder de tabel "Zo is er gerekend". Startscherm van de app: vak "Prijscommunicatie" met
@@ -55,8 +57,9 @@ de R1-prijs, `base` = arrangement voor 2 personen zonder kosten, `original` = de
 - Charmprijs (`charmUp`): naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt. Geldt voor de
   prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten los is de R1-prijs zelf.
 - Ledenkorting maakt het niet goedkoper voor leden maar duurder voor niet-leden: de ledenprijs is de gewone prijs
-  van de variant (dezelfde als in rij 1 t/m 3), de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder
-  zit (arrangement / 0,9; servicefee en belasting tellen niet mee). Voorbeeld D6: €406 doorgestreept, €369.
+  van de variant (dezelfde als zonder ledenkorting), de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder
+  zit (arrangement / 0,9; servicefee en belasting tellen niet mee). Voorbeeld D met ledenkorting: €406 doorgestreept,
+  €369.
 - "Los boeken": de doorgestreepte R1-prijs plus toeristenbelasting, op hele euro's.
 - Besparing: altijd het verschil met wat de gast echt betaalt (dus inclusief kosten, ook in de kolommen met kosten
   los), in dezelfde eenheid als de prijs; als bedrag of, in de rijen met los boeken, als percentage.
@@ -77,27 +80,31 @@ Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
 Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrepen): er staan alleen positieve regels
 onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
 (bijvoorbeeld concertkaarten). Het voorbeeld op het overzicht heeft een arrangement van €329 (het echte aanbod heeft
-al charmprijzen). Schakelaars boven de tabel, ook geldig in het prototype (cookies `vl_pc_euro`, `vl_pc_flex`,
-`vl_pc_charm`): Euroteken, Flexibel reisgezelschap (aan = we bieden ook 1 en 3 personen aan) en Charmprijs (naar
-boven afronden; standaard aan, uit = de prijs zoals hij uit de som komt, met centen). Met Charmprijs aan staat
-linksonder in elke cel waar het speelt wat het afronden per boeking extra oplevert ("+ €4,60 marge door afronden",
-`charmMargin`; alleen op het overzicht). De celcode staat rechtsonder in de cel. "Huidig" staat boven de tabel zoals
+al charmprijzen). Schakelaars boven de tabel, alle vier ook geldig in het prototype (cookies `vl_pc_euro`,
+`vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
+met de hele uitleg achter een i-tje in plaats van onder de tabel:
+- Euroteken.
+- Flexibel reisgezelschap (aan = we bieden ook 1 en 3 personen aan).
+- Charmprijs (standaard aan). Aan: naar boven afronden op een 9, met linksonder in de cel wat dat per boeking extra
+  oplevert ("+ €4,60 marge door afronden", `charmMargin`; alleen op het overzicht). Uit: het prijsblok toont de prijs
+  naar boven afgerond op hele euro's (`shownPrice`, `shownWas`, `shownPaid`) en de kassabon rekent exact, dus iets
+  lager; Booking en Trip doen het ook zo.
+- Ledenkorting (standaard uit). Aan: de prijs is de ledenprijs, de hogere niet-ledenprijs staat ervoor doorgestreept
+  en op de foto staat de badge "Ledenkorting". De uitleg (e-mailadres invullen = lid = automatisch 10%) en de
+  juridische kanttekening staan in het i-tje van de schakelaar.
+De celcode staat rechtsonder in de cel. "Huidig" staat boven de tabel zoals
 de onderkant van de dealkaart van het redesign: zonder kortingsbadge (die zit daar op de foto), met het i-tje.
-Boven de tabel staat ook, niet achter een klik, hoe de ledenkorting werkt: wie zijn e-mailadres invult is lid en krijgt
-automatisch 10% korting; dat zeggen we overal op de site en uiterlijk in de checkout doet iemand het. Boeken voor de
-hogere prijs kan, maar we sturen op lid worden. Het levert een van-prijs met voordeelgevoel op, en leden.
-
 Juridische inschatting op het overzicht (sinds 2026-12-04; geen juridisch advies, wel de vragen voor de jurist): bij
-elke kolom, bij de rijen 2/5 en 3/6 en bij het blok met ledenkorting staat een bolletje (groen "Veilig", oranje
-"Verdedigbaar", rood "Risico") met één zin reden (`colRisk`, `rowRisk`, `blockRisk` in `index.vue`); onder de tabel
-de toelichting met links naar de bronnen. Een cel is zo sterk als het zwakste van zijn kolom, rij en blok. De lijn:
+elke prijsvorm (A t/m E) en bij de kolommen 2 en 3 staat een bolletje (groen "Veilig", oranje "Verdedigbaar", rood
+"Risico") met één zin reden (`colRisk`, `rowRisk` in `index.vue`); onder de tabel kort "Goed om te weten" met de
+links naar de bronnen. Een cel is zo sterk als het zwakste van zijn rij en kolom. De lijn:
 - Kosten (ACM-brief aan de reisbranche, 29-03-2022): onvermijdbare kosten in de prijs of er direct bij, als één
   bedrag en zonder dat de gast hoeft te rekenen; kosten alleen achter een i-tje tellen niet. Kolom C, D, E veilig;
   B verdedigbaar (één kostenbedrag; los mag omdat het gezelschap nog niet bekend is en de servicefee per boeking
   is, maar het bedrag geldt alleen voor 2 personen); A risico (prijs per persoon, kosten per boeking: rekenen).
 - Vergelijken met los boeken mag als het een vergelijking blijft (richtsnoeren Europese Commissie 2021/C 526/02,
   hoofdstuk 3; ACM "Prijzen vermelden": een andere referentieprijs niet doorstrepen en geen kortingspercentage
-  erbij). Rij 3/6 verdedigbaar, rij 2/5 risico (percentage in badge-vorm).
+  erbij). Kolom 3 verdedigbaar, kolom 2 risico (percentage in badge-vorm).
 - Ledenkorting (richtsnoeren, hoofdstuk 2.3): een ledenkorting telt als gewone korting zodra het programma
   "toegankelijk is voor/gebruikt wordt door veel of de meeste klanten". De toets is dus hoeveel gasten de hogere
   prijs echt betalen, niet of het kan. De 30-dagenregel zelf geldt alleen voor goederen; voor diensten geldt het

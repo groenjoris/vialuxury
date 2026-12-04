@@ -3,10 +3,12 @@
  * prototype (homepage, zoekresultaten, dealpagina, room table, checkout).
  *
  * De varianten vormen een raster (overzicht: /prijscommunicatie):
- *  - kolom A t/m E = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of totaal)
- *  - rij 1 t/m 6   = wat erbij staat (ledenkorting; onderaan niets, "x% voordeliger dan los
- *                    boeken" of "Je bespaart €x")
- * Een variant is een cel, bijv. "C4". Daarnaast bestaat "huidig": de ongewijzigde R1-weergave.
+ *  - letter A t/m E = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of
+ *                     totaal); op het overzicht zijn dit de rijen. In de code `col` / PRICE_COLS
+ *  - cijfer 1 t/m 3 = wat er onderaan bij staat (niets, "x% voordeliger dan los boeken", of
+ *                     "Je bespaart €x"); op het overzicht de kolommen. In de code `row` / PRICE_ROWS
+ * Een variant is een cel, bijv. "C3". Daarnaast bestaat "huidig": de ongewijzigde R1-weergave.
+ * Ledenkorting is geen deel van de variant maar een schakelaar (`member`), net als het euroteken.
  *
  * De keuze staat in een cookie (dus al bij de server-render goed, geen flits) en is deelbaar
  * als link met `?prijs=<code>`. Rekenregels: usePrijscommunicatiePricing; weergave:
@@ -26,8 +28,6 @@ export interface PriceCol {
 }
 export interface PriceRow {
   nr: number
-  /** 10% ledenkorting op de arrangementsprijs; de niet-ledenprijs staat doorgestreept. */
-  member: boolean
   /** Onderaan staat hoeveel procent voordeliger het is dan los boeken. */
   hotel: boolean
   /** Onderaan staat het bespaarde bedrag. Nooit samen met `hotel`: één groene regel onderaan. */
@@ -43,12 +43,9 @@ export const PRICE_COLS: PriceCol[] = [
   { code: 'E', costsIn: true, unit: 'pp-total', group: 'Alles inbegrepen', title: 'Per persoon + totaal' },
 ]
 export const PRICE_ROWS: PriceRow[] = [
-  { nr: 1, member: false, hotel: false, saving: false, title: 'Alleen de prijs' },
-  { nr: 2, member: false, hotel: true, saving: false, title: '+ voordeliger dan los boeken' },
-  { nr: 3, member: false, hotel: false, saving: true, title: '+ besparing' },
-  { nr: 4, member: true, hotel: false, saving: false, title: 'Alleen de prijs' },
-  { nr: 5, member: true, hotel: true, saving: false, title: '+ voordeliger dan los boeken' },
-  { nr: 6, member: true, hotel: false, saving: true, title: '+ besparing' },
+  { nr: 1, hotel: false, saving: false, title: 'Alleen de prijs' },
+  { nr: 2, hotel: true, saving: false, title: '+ voordeliger dan los boeken' },
+  { nr: 3, hotel: false, saving: true, title: '+ besparing' },
 ]
 
 export const PRICE_CURRENT = 'huidig'
@@ -57,7 +54,7 @@ export interface PriceConfig { code: string; col: PriceCol; row: PriceRow }
 /** "C4" -> kolom C, rij 4. `null` voor "huidig" of een onbekende code. */
 export function priceConfigOf(id: unknown): PriceConfig | null {
   if (typeof id !== 'string') return null
-  const m = /^([A-E])([1-6])$/.exec(id.toUpperCase())
+  const m = /^([A-E])([1-3])$/.exec(id.toUpperCase())
   if (!m) return null
   const col = PRICE_COLS.find(c => c.code === m[1])!
   const row = PRICE_ROWS.find(r => r.nr === Number(m[2]))!
@@ -85,8 +82,10 @@ export function usePrijscommunicatieVariant() {
   const label = computed(() => config.value?.code ?? 'Huidig')
 
   // Euroteken aan of uit (schakelaar op het overzicht), geldt voor alle varianten.
+  // Let op bij alle schakelaars: Nuxt leest een cookie "0" of "1" terug als getal, dus vergelijk
+  // via String(), anders vergeet een volledige paginalading de stand.
   const euroCookie = useCookie<string>('vl_pc_euro', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const euro = useState<boolean>('pc-price-euro', () => euroCookie.value !== '0')
+  const euro = useState<boolean>('pc-price-euro', () => String(euroCookie.value) !== '0')
   function setEuro(on: boolean) {
     euro.value = on
     euroCookie.value = on ? '1' : '0'
@@ -95,7 +94,7 @@ export function usePrijscommunicatieVariant() {
   // Flexibel reisgezelschap (schakelaar op het overzicht): aan = we bieden ook 1 en 3 personen
   // aan, dus bij een prijs per persoon hoeft "op basis van 2 personen" er niet bij. Standaard uit.
   const flexCookie = useCookie<string>('vl_pc_flex', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const flexGroup = useState<boolean>('pc-price-flex', () => flexCookie.value === '1')
+  const flexGroup = useState<boolean>('pc-price-flex', () => String(flexCookie.value) === '1')
   function setFlexGroup(on: boolean) {
     flexGroup.value = on
     flexCookie.value = on ? '1' : '0'
@@ -103,10 +102,19 @@ export function usePrijscommunicatieVariant() {
   // Charmprijs (schakelaar op het overzicht): aan = naar boven afronden op een bedrag dat op een 9
   // eindigt; uit = de prijs zoals hij uit de som komt. Standaard aan.
   const charmCookie = useCookie<string>('vl_pc_charm', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const charm = useState<boolean>('pc-price-charm', () => charmCookie.value !== '0')
+  const charm = useState<boolean>('pc-price-charm', () => String(charmCookie.value) !== '0')
   function setCharm(on: boolean) {
     charm.value = on
     charmCookie.value = on ? '1' : '0'
+  }
+
+  // Ledenkorting (schakelaar op het overzicht): aan = de prijs is de ledenprijs en de hogere
+  // niet-ledenprijs staat ervoor, doorgestreept. Standaard uit.
+  const memberCookie = useCookie<string>('vl_pc_member', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const member = useState<boolean>('pc-price-member', () => String(memberCookie.value) === '1')
+  function setMember(on: boolean) {
+    member.value = on
+    memberCookie.value = on ? '1' : '0'
   }
 
   function setVariant(id: string) {
@@ -116,5 +124,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember }
 }

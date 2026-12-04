@@ -10,12 +10,12 @@ const props = defineProps<{
   nights: number
 }>()
 
-const { totals, variant, config, fmt, fmtEuro, charm } = usePrijscommunicatiePricing()
+const { totals, variant, config, fmt, fmtEuro, opts } = usePrijscommunicatiePricing()
 const t = computed(() => totals(props.rows.map(r => ({ quantity: r.quantity, base: r.price, original: r.priceWas })), props.nights))
 const isPp = computed(() => !!config.value && config.value.col.unit !== 'total')
 /** p.p.-prijs van één kamer vóór ledenkorting, voor de regel "2 personen x €179" (kosten los, per persoon). */
 const ppOf = (r: { price: number }) => {
-  const q = quoteFor(variant.value, { base: r.price, nights: props.nights }, charm.value)
+  const q = quoteFor(variant.value, { base: r.price, nights: props.nights }, opts.value)
   return q.arrangement / q.persons
 }
 </script>
