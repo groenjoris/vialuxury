@@ -156,9 +156,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         </span>
       </NuxtLink>
 
-      <!-- Voorbeeld en schakelaars: één keer hier, in een kader naast "Huidig", niet in elke cel. -->
+      <!-- Voorbeeldbedragen en schakelaars: één keer hier, in een kader zonder titel naast "Huidig". -->
       <div class="pco__panel">
-        <span class="pco__panel-head">Voorbeeld en schakelaars</span>
         <div class="pco__panel-body">
           <dl class="pco__facts">
             <div><dt>Arrangement</dt><dd>{{ fmt(EXAMPLE.base) }}</dd></div>
@@ -273,9 +272,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__lead { margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: #555; }
 
 .pco__head { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; margin-bottom: 24px; }
-/* Kader met dezelfde zwarte kop als "Huidig". */
+/* Kader zonder kop: de voorbeeldbedragen en de schakelaars spreken voor zich. */
 .pco__panel { flex: 1; min-width: 320px; max-width: 840px; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden; }
-.pco__panel-head { display: block; padding: 10px 14px; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
 .pco__panel-body { display: flex; flex-direction: column; gap: 16px; padding: 14px; }
 .pco__facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
 .pco__facts dt { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; }

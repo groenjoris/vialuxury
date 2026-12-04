@@ -82,7 +82,7 @@ Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
 Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrepen): er staan alleen positieve regels
 onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
 (bijvoorbeeld concertkaarten). Het voorbeeld op het overzicht heeft een arrangement van €329 (het echte aanbod heeft
-al charmprijzen). Voorbeeldbedragen en schakelaars staan samen in een kader met zwarte kop naast het blokje "Huidig"
+al charmprijzen). Voorbeeldbedragen en schakelaars staan samen in een kader zonder titel naast het blokje "Huidig"
 (`.pco__head`). De schakelaars, alle zes ook geldig in het prototype (cookies `vl_pc_euro`,
 `vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`, `vl_pc_points`, `vl_pc_pct`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
 met de hele uitleg achter een i-tje in plaats van onder de tabel:
