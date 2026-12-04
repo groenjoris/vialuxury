@@ -65,13 +65,16 @@ de R1-prijs, `base` = arrangement voor 2 personen zonder kosten, `original` = de
   los), in dezelfde eenheid als de prijs; als bedrag of, in de rijen met los boeken, als percentage.
 
 Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
-1. Klein: "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); met ledenkorting erachter ", ledenprijs".
+1. Klein: "2 nachten" (per persoon, rij A en C) of "2 nachten, 2 personen" (totaal, en rij E: per persoon met het
+   totaal eronder); met ledenkorting erachter ", ledenprijs".
 2. De prijsregel: "Vanaf" (op het overzicht, de dealkaarten en de prijsbalk zonder datum), bij ledenkorting de
-   doorgestreepte niet-ledenprijs in het rode fontje van de van-prijs van het redesign, de prijs, "p.p.", "all-in" en
-   geen i-tje: achter de prijs hoeft niets uitgelegd te worden. Een i-tje hoort alleen bij een claim (regel 4).
-3. Disclaimers, klein en donkergrijs: eerst "op basis van 2 personen" (prijs per persoon, want die klopt alleen met
-   die basis erbij; vervalt met de schakelaar "Flexibel reisgezelschap" aan), dan "Totaal €378 all-in" (kolom E,
-   zwart en iets groter) of "+ €35,40 servicefee en belasting" (kosten los).
+   doorgestreepte niet-ledenprijs in het rode fontje van de van-prijs van het redesign, de prijs, "p.p." en "all-in".
+   Achter "all-in" (rij C en D) staat een i-tje met de prijsopbouw, verticaal gecentreerd op dat woord (`.pcp__tail`).
+   Met kosten los (rij A en B) geen i-tje: de kosten staan er al onder.
+3. Disclaimers, klein en donkergrijs: "op basis van 2 personen" (rij A en C, want een prijs per persoon klopt alleen
+   met die basis erbij; vervalt met de schakelaar "Flexibel reisgezelschap" aan), "Totaal €378 all-in" met het i-tje
+   van de prijsopbouw erachter (rij E, zwart en iets groter; daar staat geen "op basis van", het totaal zegt het al),
+   of "+ €35,40 servicefee en belasting" (kosten los).
 4. Onderaan hooguit één positieve regel in het vriendelijke groen van de site (`--color-discount`), vet, met een
    eigen i-tje dat de besparing uitsplitst: "Je bespaart €241!" met de smiley van de kassabon (het bedrag altijd mét
    euroteken, ook als de schakelaar uit staat; hetzelfde geldt voor alle bedragen in de ballon van het i-tje, die daar ook altijd twee decimalen hebben), of "39% voordeliger dan los boeken" met het percentage als de
@@ -83,7 +86,6 @@ al charmprijzen). Schakelaars boven de tabel, alle vier ook geldig in het protot
 `vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
 met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Euroteken.
-- Flexibel reisgezelschap (aan = we bieden ook 1 en 3 personen aan).
 - Charmprijs (standaard aan). Aan: naar boven afronden op een 9. Wat dat per boeking extra oplevert staat als groen
   labeltje onder de naam van de rij ("+ €4,60 marge door afronden", `charmMargin`), niet in de cellen: het is per
   rij gelijk. Uit: het prijsblok toont de prijs
@@ -92,6 +94,8 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Ledenkorting (standaard uit). Aan: de prijs is de ledenprijs, de hogere niet-ledenprijs staat ervoor doorgestreept
   en op de foto staat de badge "Ledenkorting". De uitleg (e-mailadres invullen = lid = automatisch 10%) en de
   juridische kanttekening staan in het i-tje van de schakelaar.
+- Flexibel reisgezelschap (de laatste schakelaar; aan = we bieden ook 1 en 3 personen aan, dus "op basis van 2
+  personen" vervalt in rij A en C).
 De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als blokje met een zwarte kop: de
 strook van de foto met de kortingsbadge (die vervalt in de varianten en komt in kolom 2 terug) en daaronder de
 prijsregels van de dealkaart van het redesign, met het i-tje.

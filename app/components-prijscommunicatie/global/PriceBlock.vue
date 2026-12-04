@@ -6,13 +6,14 @@
 // Rekenregels: usePrijscommunicatiePricing.
 //
 // Opbouw (derde feedbackronde 2026-12-04):
-//   1  klein:  "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); bij ledenkorting
-//              ", ledenprijs"
+//   1  klein:  "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal, en per persoon met
+//              het totaal eronder); bij ledenkorting ", ledenprijs"
 //   2  prijs:  "Vanaf", bij ledenkorting de doorgestreepte niet-ledenprijs, de prijs, "p.p." en
-//              "all-in". Geen i-tje achter de prijs: de opbouw staat er al bij of zit in de prijs
-//   3  disclaimers, klein: eerst "op basis van 2 personen" (prijs per persoon; vervalt met
-//              flexibel reisgezelschap), dan "Totaal €378 all-in" (kolom E) of "+ €35,40 servicefee
-//              en belasting" (kosten los)
+//              "all-in". Achter "all-in" staat een i-tje met de prijsopbouw; met kosten los niet,
+//              daar staan de kosten er al onder
+//   3  disclaimers, klein: "op basis van 2 personen" (prijs per persoon zonder totaal; vervalt
+//              met flexibel reisgezelschap), "Totaal €378 all-in" met het i-tje van de
+//              prijsopbouw (rij E), of "+ €35,40 servicefee en belasting" (kosten los)
 //   4  onderaan hooguit één positieve regel in vriendelijk groen. Alleen zo'n claim heeft een
 //              i-tje, dat de besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% voordeliger dan los
 //              boeken" met het percentage als zwarte kortingsbadge
@@ -38,9 +39,12 @@ const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.b
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
+const isPpTotal = computed(() => col.value?.unit === 'pp-total')
 const meta = computed(() => {
   const parts = [nightsText.value]
-  if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
+  // Per persoon met het totaal eronder (rij E): het totaal staat erbij, dus gewoon "2 personen"
+  // zoals in het redesign, zonder "op basis van".
+  if (!q.value.isPp || isPpTotal.value) parts.push(`${q.value.persons} personen`)
   if (q.value.was != null) parts.push('ledenprijs')
   return parts.join(', ')
 })
@@ -55,10 +59,18 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
       <span v-if="q.was != null" class="pcp__was">{{ fmt(q.shownWas ?? q.was) }}</span>
       <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
       <span v-if="q.isPp" class="pcp__unit">p.p.</span>
-      <span v-if="col?.costsIn && col.unit !== 'pp-total'" class="pcp__unit">all-in</span>
+      <!-- Een all-in prijs heeft een i-tje met de prijsopbouw: daar is niet te zien wat erin zit.
+           Het staat verticaal gecentreerd op "all-in". -->
+      <span v-if="col?.costsIn && !isPpTotal" class="pcp__tail">
+        <span class="pcp__unit">all-in</span>
+        <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
+      </span>
     </p>
-    <p v-if="q.isPp && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
-    <p v-if="col?.unit === 'pp-total'" class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.shownPaid) }} all-in</p>
+    <p v-if="q.isPp && !isPpTotal && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
+    <p v-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
+      <span>Totaal {{ fmt(q.shownPaid) }} all-in</span>
+      <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
+    </p>
     <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
@@ -79,6 +91,8 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 /* Alles op de grondlijn van de prijs. */
 .pcp__main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; row-gap: 2px; line-height: 1.1; white-space: nowrap; }
 .pcp--right .pcp__main { justify-content: flex-end; }
+/* Een i-tje en wat er vlak voor staat: samen verticaal gecentreerd. */
+.pcp__tail { display: inline-flex; align-items: center; column-gap: 5px; }
 .pcp__word { font-size: 13px; font-style: italic; color: var(--color-text-muted, #777); }
 .pcp__amount { font-family: var(--font-heading, inherit); font-size: 22px; font-weight: 700; }
 .pcp__unit { font-size: 13px; font-weight: 600; }

@@ -46,10 +46,6 @@ const switches = computed(() => [
     help: ['Toont of verbergt het euroteken bij de prijzen.', 'Bij de besparing en in de uitleg achter een i-tje staat het teken altijd: zonder teken lijkt het daar geen bedrag.'],
   },
   {
-    label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
-    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon staat daarom "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
-  },
-  {
     label: 'Charmprijs', on: charm.value, set: setCharm,
     help: [
       'Aan: de prijs per persoon en de prijs waar alles in zit zijn naar boven afgerond op een bedrag dat op een 9 eindigt. Onder de naam van de rij staat wat dat per boeking extra oplevert.',
@@ -65,6 +61,10 @@ const switches = computed(() => [
       `Juridisch: ${memberRisk.why}`,
     ],
   },
+  {
+    label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
+    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (rij A en C) staat daarom "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.', 'In rij E staat het totaal voor 2 personen er al bij; daar verandert niets.'],
+  },
 ])
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
 const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE, { charm: true, member: member.value }).charmMargin : 0)
@@ -79,7 +79,7 @@ const colRisk: Record<string, { level: Risk; why: string }> = {
   B: { level: 'mid', why: 'Eén kostenbedrag naast de prijs. Los mag, omdat het gezelschap nog niet bekend is en de servicefee per boeking is; zeg er wel bij dat het bedrag voor 2 personen geldt.' },
   C: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
   D: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
-  E: { level: 'ok', why: 'Alle kosten zitten in de prijs, en het totaal staat erbij.' },
+  E: { level: 'ok', why: 'Het totaal met alle kosten staat direct onder de prijs per persoon, dus de gast hoeft niet te rekenen. Houd het totaal goed zichtbaar.' },
 }
 const rowRisk = (r: { hotel: boolean; saving: boolean }): { level: Risk; why: string } | null => {
   if (r.hotel) return { level: 'high', why: 'Een percentage bij een vergelijkingsprijs oogt als korting; de badge-vorm versterkt dat.' }
