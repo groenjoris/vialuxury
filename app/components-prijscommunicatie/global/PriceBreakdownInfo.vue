@@ -10,7 +10,9 @@ defineProps<{
   /** Tweede blok: de besparing als rekensom. */
   savingLines?: PriceLine[] | null
 }>()
-const { fmt } = usePrijscommunicatiePricing()
+// In de ballon altijd mét euroteken, ook als de schakelaar op het overzicht uit staat: het is een
+// rekensom, en zonder teken zijn het losse getallen.
+const { fmtEuro: fmt } = usePrijscommunicatiePricing()
 const cls = (l: PriceLine) => ({ 'pc-breakdown__row--total': l.total, 'pc-breakdown__row--strong': l.strong, 'pc-breakdown__row--rule': l.rule })
 </script>
 
