@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<{
   variant?: string
 }>(), { size: 'card', align: 'left', from: false })
 
-const { variant: active, fmt, fmtEuro, flexGroup, points, opts } = usePrijscommunicatiePricing()
+const { variant: active, fmt, fmtEuro, flexGroup, points, pctStyle, opts } = usePrijscommunicatiePricing()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
@@ -42,9 +42,10 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 const isPpTotal = computed(() => col.value?.unit === 'pp-total')
 const meta = computed(() => {
   const parts = [nightsText.value]
-  // Per persoon met het totaal eronder (rij E): het totaal staat erbij, dus gewoon "2 personen"
-  // zoals in het redesign, zonder "op basis van".
-  if (!q.value.isPp || isPpTotal.value) parts.push(`${q.value.persons} personen`)
+  if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
+  // Rij E: het totaal staat erbij, dus de basis hoort op deze eerste regel en niet als aparte
+  // disclaimer onder de prijs. Met flexibel reisgezelschap gewoon "2 personen".
+  else if (isPpTotal.value) parts.push(flexGroup.value ? `${q.value.persons} personen` : `op basis van ${q.value.persons} personen`)
   if (q.value.was != null) parts.push('ledenprijs')
   return parts.join(', ')
 })
@@ -77,8 +78,10 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
       <span>Je bespaart {{ fmtEuro(q.savingShown) }}{{ pp }}!</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
-    <p v-else-if="row?.hotel" class="pcp__good pcp__good--pct">
-      <span class="pcp__chip">{{ q.savingPct }}%</span> voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
+    <!-- Vorm volgt de schakelaar "Percentage": badge (zwarte kortingsbadge, groene tekst) of een
+         strook over de volle breedte, groen of zwart, met wit font. -->
+    <p v-else-if="row?.hotel" class="pcp__good pcp__good--pct" :class="pctStyle === 'badge' ? '' : `pcp__good--strip pcp__good--strip-${pctStyle}`">
+      <span :class="pctStyle === 'badge' ? 'pcp__chip' : 'pcp__pct'">{{ q.savingPct }}%</span> voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
     <!-- Proef (schakelaar "ViaLuxury Points"): wat je erbij krijgt, direct onder de prijs. -->
     <p v-if="points" class="pcp__points">+ ontvang {{ PC_POINTS }} ViaLuxury Points</p>
@@ -125,6 +128,13 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
   font-family: var(--font-heading, inherit); font-size: 14px; font-weight: 700; line-height: 1; vertical-align: middle;
 }
 .pcp__good--pct :deep(.price-info) { vertical-align: middle; }
+/* Strook over de volle breedte van het prijsblok, wit font. */
+.pcp__good--strip { align-self: stretch; margin-top: 4px; padding: 4px 8px; border-radius: 4px; color: #fff; }
+.pcp__good--strip-groen { background: var(--color-discount, #27C88D); }
+.pcp__good--strip-zwart { background: #141414; }
+.pcp__good--strip :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
+.pcp__good--strip :deep(.price-info:hover .price-info__icon), .pcp__good--strip :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
+.pcp__pct { font-family: var(--font-heading, inherit); font-weight: 700; }
 
 .pcp--sidebar .pcp__amount { font-size: 30px; }
 .pcp--sidebar .pcp__meta, .pcp--sidebar .pcp__word, .pcp--sidebar .pcp__unit { font-size: 15px; }

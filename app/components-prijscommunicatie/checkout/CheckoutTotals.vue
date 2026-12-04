@@ -10,7 +10,7 @@ const props = defineProps<{
   nights: number
 }>()
 
-const { totals, variant, config, fmt, fmtEuro, opts } = usePrijscommunicatiePricing()
+const { totals, variant, config, fmt, fmtEuro, opts, pctStyle } = usePrijscommunicatiePricing()
 const t = computed(() => totals(props.rows.map(r => ({ quantity: r.quantity, base: r.price, original: r.priceWas })), props.nights))
 const isPp = computed(() => !!config.value && config.value.col.unit !== 'total')
 /** p.p.-prijs van één kamer vóór ledenkorting, voor de regel "2 personen x €179" (kosten los, per persoon). */
@@ -69,8 +69,8 @@ const ppOf = (r: { price: number }) => {
       <span>Je bespaart {{ fmtEuro(t.saving) }}!</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
     </p>
-    <p v-else-if="config?.row.hotel && t.saving > 0" class="pct__saved">
-      <span class="pct__chip">{{ t.savingPct }}%</span>
+    <p v-else-if="config?.row.hotel && t.saving > 0" class="pct__saved" :class="pctStyle === 'badge' ? '' : `pct__saved--strip pct__saved--strip-${pctStyle}`">
+      <span :class="pctStyle === 'badge' ? 'pct__chip' : ''">{{ t.savingPct }}%</span>
       <span>voordeliger dan los boeken</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
     </p>
@@ -101,6 +101,11 @@ const ppOf = (r: { price: number }) => {
   font-size: 17px; line-height: 1.25; font-weight: var(--w-black, 800); color: var(--color-discount, #27C88D);
 }
 .pct__chip { padding: 4px 7px; border-radius: 4px; background: #141414; color: #fff; font-size: 15px; line-height: 1; }
+/* Schakelaar "Percentage": strook over de volle breedte, groen of zwart, wit font. */
+.pct__saved--strip { display: flex; padding: 6px 10px; border-radius: 4px; color: #fff; }
+.pct__saved--strip-groen { background: var(--color-discount, #27C88D); }
+.pct__saved--strip-zwart { background: #141414; }
+.pct__saved--strip :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pct__saved :deep(.pct__smiley) { color: currentColor; width: 18px; height: 18px; }
 .pct__smallprint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--c-medium-grey, #999); }
 </style>

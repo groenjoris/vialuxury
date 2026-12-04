@@ -237,7 +237,7 @@ export function formatNumber(amount: number): string {
 }
 
 export function usePrijscommunicatiePricing() {
-  const { variant, config, isCurrent, euro, flexGroup, charm, member, points } = usePrijscommunicatieVariant()
+  const { variant, config, isCurrent, euro, flexGroup, charm, member, points, pctStyle } = usePrijscommunicatieVariant()
   /** De stand van de schakelaars die de som veranderen. */
   const opts = computed<QuoteOptions>(() => ({ charm: charm.value, member: member.value }))
   const quote = (input: QuoteInput) => quoteFor(variant.value, input, opts.value)
@@ -248,5 +248,5 @@ export function usePrijscommunicatiePricing() {
   const fmtEuro = (amount: number) => `€${formatNumber(amount)}`
   /** Het bedrag dat een kalenderdag toont: in "Huidig" de R1-prijs, anders het grote bedrag van de variant. */
   const dayPrice = (base: number, nights: number) => (isCurrent.value ? base : quote({ base, nights }).shownPrice)
-  return { variant, config, isCurrent, euro, flexGroup, charm, member, points, opts, quote, totals, dayPrice, fmt, fmtEuro }
+  return { variant, config, isCurrent, euro, flexGroup, charm, member, points, pctStyle, opts, quote, totals, dayPrice, fmt, fmtEuro }
 }

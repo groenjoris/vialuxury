@@ -48,6 +48,9 @@ export const PRICE_ROWS: PriceRow[] = [
   { nr: 3, hotel: false, saving: true, title: '+ besparing' },
 ]
 
+export type PctStyle = 'badge' | 'groen' | 'zwart'
+export const PCT_STYLES: PctStyle[] = ['badge', 'groen', 'zwart']
+
 export const PRICE_CURRENT = 'huidig'
 export interface PriceConfig { code: string; col: PriceCol; row: PriceRow }
 
@@ -126,6 +129,16 @@ export function usePrijscommunicatieVariant() {
     pointsCookie.value = on ? '1' : '0'
   }
 
+  // Vorm van het percentage in "x% voordeliger dan los boeken" (schakelaar op het overzicht):
+  // 'badge' = het percentage als zwarte kortingsbadge met groene tekst erachter (standaard);
+  // 'groen' / 'zwart' = de hele regel als strook over de volle breedte, groen of zwart, met wit font.
+  const pctCookie = useCookie<string>('vl_pc_pct', { default: () => 'badge', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const pctStyle = useState<PctStyle>('pc-price-pct', () => (PCT_STYLES.includes(pctCookie.value as PctStyle) ? (pctCookie.value as PctStyle) : 'badge'))
+  function setPctStyle(v: PctStyle) {
+    pctStyle.value = v
+    pctCookie.value = v
+  }
+
   function setVariant(id: string) {
     const known = normalize(id)
     if (!known) return
@@ -133,5 +146,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle }
 }

@@ -10,7 +10,7 @@ import { usePrijscommunicatiePricing, quoteFor, PC_SERVICE_FEE, PC_TOURIST_TAX_P
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints } = usePrijscommunicatieVariant()
+const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
@@ -40,7 +40,7 @@ const extraHelp = (r: { hotel: boolean; saving: boolean }) => {
 // Schakelaars die voor alle varianten gelden (ook in het prototype). De hele uitleg staat per
 // schakelaar achter een i-tje, niet onder de tabel.
 const memberRisk = { why: 'De doorgestreepte prijs is alleen echt als een flink deel van de gasten geen lid wordt. De toets is hoeveel gasten de hogere prijs betalen, niet of het kan.' }
-const switches = computed(() => [
+const toggles = computed(() => [
   {
     label: 'Euroteken', on: euro.value, set: setEuro,
     help: ['Toont of verbergt het euroteken bij de prijzen.', 'Bij de besparing en in de uitleg achter een i-tje staat het teken altijd: zonder teken lijkt het daar geen bedrag.'],
@@ -67,9 +67,36 @@ const switches = computed(() => [
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
-    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (rij A en C) staat daarom "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.', 'In rij E staat het totaal voor 2 personen er al bij; daar verandert niets.'],
+    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (rij A en C) staat daarom "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.', 'In rij E staat de basis op de eerste regel; daar wordt "op basis van 2 personen" dan "2 personen".'],
   },
 ])
+// Elke schakelaar als een rij knoppen: aan/uit, of (Percentage) drie standen.
+type SwitchOption = { label: string; on: boolean; pick: () => void }
+const switches = computed<{ label: string; help: string[]; options: SwitchOption[] }[]>(() => {
+  const list = toggles.value.map(t => ({
+    label: t.label,
+    help: t.help,
+    options: [
+      { label: 'Aan', on: t.on, pick: () => t.set(true) },
+      { label: 'Uit', on: !t.on, pick: () => t.set(false) },
+    ],
+  }))
+  const pct = {
+    label: 'Percentage',
+    help: [
+      'De vorm van "x% voordeliger dan los boeken" in kolom 2.',
+      'Badge: het percentage als zwarte kortingsbadge, de tekst erachter groen.',
+      'Groen of Zwart: de hele regel als strook over de volle breedte, met wit font.',
+    ],
+    options: [
+      { label: 'Badge', on: pctStyle.value === 'badge', pick: () => setPctStyle('badge') },
+      { label: 'Groen', on: pctStyle.value === 'groen', pick: () => setPctStyle('groen') },
+      { label: 'Zwart', on: pctStyle.value === 'zwart', pick: () => setPctStyle('zwart') },
+    ],
+  }
+  // Percentage vóór de laatste schakelaar (Flexibel reisgezelschap blijft achteraan).
+  return [...list.slice(0, -1), pct, ...list.slice(-1)]
+})
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
 const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE, { charm: true, member: member.value }).charmMargin : 0)
 // Juridische inschatting per kolom en rij (2026-12-04), op basis van de richtsnoeren van de Europese
@@ -148,8 +175,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
                   <span class="pco__tip"><span v-for="line in sw.help" :key="line">{{ line }}</span></span>
                 </PrijscommunicatiePriceInfoTooltip>
               </span>
-              <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': sw.on }" :aria-pressed="sw.on" @click="sw.set(true)">Aan</button>
-              <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': !sw.on }" :aria-pressed="!sw.on" @click="sw.set(false)">Uit</button>
+              <button v-for="o in sw.options" :key="o.label" type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': o.on }" :aria-pressed="o.on" @click="o.pick()">{{ o.label }}</button>
             </div>
           </div>
         </div>
@@ -262,7 +288,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
   background: #fff; color: #141414; border: 1px solid #D9D9D9;
 }
 .pco__switch-opt:first-of-type { border-radius: 6px 0 0 6px; }
-.pco__switch-opt:last-of-type { border-radius: 0 6px 6px 0; border-left: 0; }
+.pco__switch-opt + .pco__switch-opt { border-left: 0; }
+.pco__switch-opt:last-of-type { border-radius: 0 6px 6px 0; }
 .pco__switch-opt--on { background: #141414; border-color: #141414; color: #fff; cursor: default; }
 
 /* Huidig: zwarte kop, daaronder in een kader de strook van de foto met de kortingsbadge en de

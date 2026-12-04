@@ -65,8 +65,9 @@ de R1-prijs, `base` = arrangement voor 2 personen zonder kosten, `original` = de
   los), in dezelfde eenheid als de prijs; als bedrag of, in de rijen met los boeken, als percentage.
 
 Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
-1. Klein: "2 nachten" (per persoon, rij A en C) of "2 nachten, 2 personen" (totaal, en rij E: per persoon met het
-   totaal eronder); met ledenkorting erachter ", ledenprijs".
+1. Klein: "2 nachten" (per persoon, rij A en C), "2 nachten, 2 personen" (totaal) of "2 nachten, op basis van 2
+   personen" (rij E: per persoon met het totaal eronder; met flexibel reisgezelschap "2 personen"); met ledenkorting
+   erachter ", ledenprijs".
 2. De prijsregel: "Vanaf" (op het overzicht, de dealkaarten en de prijsbalk zonder datum), bij ledenkorting de
    doorgestreepte niet-ledenprijs in het rode fontje van de van-prijs van het redesign, de prijs, "p.p." en "all-in".
    Achter "all-in" (rij C en D) staat een i-tje met de prijsopbouw, verticaal gecentreerd op dat woord (`.pcp__tail`).
@@ -83,8 +84,8 @@ Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrep
 onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
 (bijvoorbeeld concertkaarten). Het voorbeeld op het overzicht heeft een arrangement van €329 (het echte aanbod heeft
 al charmprijzen). Voorbeeldbedragen en schakelaars staan samen in een kader met zwarte kop naast het blokje "Huidig"
-(`.pco__head`). De schakelaars, alle vijf ook geldig in het prototype (cookies `vl_pc_euro`,
-`vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`, `vl_pc_points`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
+(`.pco__head`). De schakelaars, alle zes ook geldig in het prototype (cookies `vl_pc_euro`,
+`vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`, `vl_pc_points`, `vl_pc_pct`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
 met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Euroteken.
 - Charmprijs (standaard aan). Aan: naar boven afronden op een 9. Wat dat per boeking extra oplevert staat als groen
@@ -97,6 +98,9 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
   juridische kanttekening staan in het i-tje van de schakelaar.
 - ViaLuxury Points (standaard uit; een proef): aan = onderaan elk prijsblok staat in het groen "+ ontvang 30
   ViaLuxury Points" (`PC_POINTS`).
+- Percentage (drie standen, `pctStyle`): de vorm van "x% voordeliger dan los boeken". Badge (standaard): het
+  percentage als zwarte kortingsbadge met groene tekst erachter. Groen of Zwart: de hele regel als strook over de
+  volle breedte van het prijsblok, groen of zwart, met wit font. Geldt ook in de kassabon.
 - Flexibel reisgezelschap (de laatste schakelaar; aan = we bieden ook 1 en 3 personen aan, dus "op basis van 2
   personen" vervalt in rij A en C).
 De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als blokje met een zwarte kop: de
