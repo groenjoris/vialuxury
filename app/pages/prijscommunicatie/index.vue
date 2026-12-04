@@ -10,7 +10,7 @@ import { usePrijscommunicatiePricing, quoteFor, PC_SERVICE_FEE, PC_TOURIST_TAX_P
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
@@ -117,6 +117,9 @@ const rowRisk = (r: { hotel: boolean; saving: boolean }): { level: Risk; why: st
   if (r.saving) return { level: 'mid', why: 'Mag als vergelijking, mits duidelijk is ten opzichte van wat.' }
   return null
 }
+// Eerste A/B-testvoorstel van Joris: Huidig is variant A, C1 variant B en D1 variant C. Staat als
+// handgeschreven notitie in de cel (annotatie voor het team, geen onderdeel van het ontwerp).
+const AB_TEST: Record<string, string> = { [PRICE_CURRENT]: 'A', C1: 'B', D1: 'C' }
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 </script>
 
@@ -137,8 +140,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
       <!-- Referentie: de prijsweergave van het redesign. Alleen de strook van de foto met de
            kortingsbadge en de prijsregels eronder, niet de hele dealkaart. De badge vervalt in de
            varianten en komt in kolom 2 terug als "x% voordeliger dan los boeken". -->
-      <NuxtLink :to="hrefOf(PRICE_CURRENT)" class="pco__current" :class="{ 'pco__current--active': variant === PRICE_CURRENT }" title="Open het prototype met de huidige prijsweergave">
-        <span class="pco__current-head">Huidig</span>
+      <NuxtLink :to="hrefOf(PRICE_CURRENT)" class="pco__current" title="Open het prototype met de huidige prijsweergave">
+        <span class="pco__current-head">Huidig <span class="pco__ab pco__ab--head">A/B-test: variant {{ AB_TEST[PRICE_CURRENT] }}</span></span>
         <span class="pco__current-body">
           <span class="pco__current-photo">
             <img :src="CURRENT_PHOTO" alt="" loading="lazy" />
@@ -214,10 +217,10 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
                 <NuxtLink
                   :to="hrefOf(`${c.code}${r.nr}`)"
                   class="pco__cell"
-                  :class="{ 'pco__cell--active': variant === `${c.code}${r.nr}` }"
                   :title="`Open het prototype met variant ${c.code}${r.nr}`"
                 >
                   <span class="pco__cell-code">{{ c.code }}{{ r.nr }}</span>
+                  <span v-if="AB_TEST[`${c.code}${r.nr}`]" class="pco__ab">A/B-test: variant {{ AB_TEST[`${c.code}${r.nr}`] }}</span>
                   <PrijscommunicatiePriceBlock
                     :variant="`${c.code}${r.nr}`"
                     :base="EXAMPLE.base"
@@ -231,6 +234,15 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
           </tbody>
         </table>
       </div>
+
+      <section class="pco__rules">
+        <h2>A/B-teststrategie</h2>
+        <ol>
+          <li><strong>Ronde 1: de prijsvorm.</strong> Huidig (A) tegen C1 (B) en D1 (C). Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</li>
+          <li><strong>Ronde 2: de claim eronder.</strong> De winnaar tegen de andere twee cellen in zijn eigen rij. Wint C1, dan C1 tegen C2 en C3. Wint D1, dan D1 tegen D2 en D3. Dat beantwoordt of "voordeliger dan los boeken" of "Je bespaart" iets toevoegt.</li>
+        </ol>
+        <p class="pco__note">Zo verandert er per ronde één ding. De schakelaars (charmprijs, ledenkorting, punten) blijven in beide rondes gelijk en zijn kandidaten voor een latere ronde.</p>
+      </section>
 
       <section class="pco__rules">
         <h2>Goed om te weten</h2>
@@ -296,7 +308,6 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
    prijsregels van de dealkaart van het redesign. */
 .pco__current { display: block; flex: none; width: 320px; color: inherit; text-decoration: none; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden; }
 .pco__current:hover { border-color: #141414; }
-.pco__current--active, .pco__current--active:hover { border-color: var(--color-primary, #FB862C); box-shadow: 0 0 0 1px var(--color-primary, #FB862C); }
 .pco__current-head { display: block; padding: 10px 14px; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
 /* De grijze ondergrond is te zien in de scheur tussen de fotostrook en de prijsregels. */
 .pco__current-body { display: block; background: #E9E5DE; }
@@ -354,7 +365,12 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
   transition: background var(--transition-fast, 120ms ease), outline-color var(--transition-fast, 120ms ease);
 }
 .pco__cell:hover { background: #FAF8F5; outline-color: #141414; }
-.pco__cell--active, .pco__cell--active:hover { outline-color: var(--color-primary, #FB862C); }
+/* Handgeschreven notitie voor het team: welke cellen in het eerste A/B-testvoorstel zitten. */
+.pco__ab {
+  position: absolute; right: 12px; bottom: 8px; transform: rotate(-3deg);
+  font-family: 'Biro Script', 'Oooh Baby', cursive; font-size: 22px; line-height: 1; font-weight: 400; color: #141414; white-space: nowrap;
+}
+.pco__ab--head { position: static; float: right; transform: rotate(-2deg); color: #fff; font-size: 20px; }
 /* Celcode rechtsboven; de eerste regel van het prijsblok houdt daar ruimte voor. */
 .pco__cell-code { position: absolute; top: 12px; right: 10px; font-size: 11px; font-weight: 700; color: #B0B0B0; }
 .pco__cell :deep(.pcp__meta) { padding-right: 26px; }
@@ -376,7 +392,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__risk--high .pco__risk-dot { background: #D93025; }
 .pco__rules h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 600; }
 .pco__rules ul, .pco__rules ol { margin: 0; padding-left: 18px; }
-.pco__psy li strong { color: #141414; }
+.pco__psy li strong, .pco__rules li strong { color: #141414; }
+.pco__note { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #555; }
 .pco__rules li { margin-bottom: 6px; font-size: 14px; line-height: 1.5; color: #555; }
 </style>
 

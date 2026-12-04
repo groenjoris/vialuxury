@@ -106,6 +106,12 @@ De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als 
 strook van de foto met de kortingsbadge (die vervalt in de varianten en komt in kolom 2 terug) en daaronder de
 prijsregels van de dealkaart van het redesign, met het i-tje. Tussen de fotostrook en de prijsregels zit een scheur (gescheurde
 randen met puntjes ertussen), zodat duidelijk is dat het midden van de kaart is weggelaten.
+A/B-testvoorstel van Joris (2026-12-04), op het overzicht als handgeschreven notitie (font Biro Script, `AB_TEST` in
+`index.vue`): Huidig = variant A, C1 = variant B, D1 = variant C. Onder de tabel de paragraaf "A/B-teststrategie":
+ronde 1 Huidig tegen C1 en D1 (de prijsvorm), ronde 2 de winnaar tegen de andere twee cellen in zijn eigen rij (de
+claim eronder); de schakelaars blijven gelijk en zijn kandidaten voor een latere ronde. De gekozen variant wordt op
+het overzicht niet meer omlijnd: je klikt een cel alleen aan om erheen te gaan.
+
 Juridische inschatting op het overzicht (sinds 2026-12-04; geen juridisch advies, wel de vragen voor de jurist): bij
 elke prijsvorm (A t/m E) en bij de kolommen 2 en 3 staat een bolletje (groen "Veilig", oranje "Verdedigbaar", rood
 "Risico") met één zin reden (`colRisk`, `rowRisk` in `index.vue`); onder de tabel kort "Goed om te weten" met de
