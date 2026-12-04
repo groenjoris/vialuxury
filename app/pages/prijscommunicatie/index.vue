@@ -6,18 +6,17 @@
 // het prototype met die variant, van homepage tot kassabon. Boven de tabel de schakelaars die voor
 // alle varianten gelden (euroteken, flexibel reisgezelschap) en "Huidig" als referentie.
 import { usePrijscommunicatieVariant, PRICE_CURRENT, type PriceCol } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
-import { usePrijscommunicatiePricing, PC_SERVICE_FEE, PC_TOURIST_TAX_PPPN } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
+import { usePrijscommunicatiePricing, quoteFor, PC_SERVICE_FEE, PC_TOURIST_TAX_PPPN } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup } = usePrijscommunicatieVariant()
+const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm } = usePrijscommunicatieVariant()
 const { fmt } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
 // Het arrangement heeft al een charmprijs, zoals het echte aanbod.
 const EXAMPLE = { base: 329, original: 597, nights: 2, persons: 2 }
 const touristTax = PC_TOURIST_TAX_PPPN * EXAMPLE.persons * EXAMPLE.nights
-const discountPct = Math.round((1 - EXAMPLE.base / EXAMPLE.original) * 100)
 
 const groups = computed(() => {
   const out: { title: string; cols: PriceCol[] }[] = []
@@ -44,7 +43,10 @@ const rowHelp = (r: { hotel: boolean; saving: boolean; member: boolean }) => {
 const switches = computed(() => [
   { label: 'Euroteken', on: euro.value, set: setEuro },
   { label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup },
+  { label: 'Charmprijs (naar boven afronden)', on: charm.value, set: setCharm },
 ])
+/** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
+const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE, true).charmMargin : 0)
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 </script>
 
@@ -86,10 +88,10 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         <span class="pco__current-price">
           <span class="pco__current-meta">{{ EXAMPLE.persons }} personen, {{ EXAMPLE.nights }} nachten</span>
           <span class="pco__current-line">
-            <span class="pco__current-badge">-{{ discountPct }}%</span>
             <span class="pco__current-from">Vanaf</span>
             <strong>{{ fmt(EXAMPLE.base) }}</strong>
             <s>{{ fmt(EXAMPLE.original) }}</s>
+            <PrijscommunicatiePriceInfoTooltip variant="card" />
           </span>
         </span>
       </NuxtLink>
@@ -124,6 +126,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
                   :title="`Open het prototype met variant ${c.code}${r.nr}`"
                 >
                   <span class="pco__cell-code">{{ c.code }}{{ r.nr }}</span>
+                  <span v-if="marginOf(`${c.code}${r.nr}`) > 0" class="pco__cell-margin">+ {{ fmt(marginOf(`${c.code}${r.nr}`)) }} marge door afronden</span>
                   <PrijscommunicatiePriceBlock
                     :variant="`${c.code}${r.nr}`"
                     :base="EXAMPLE.base"
@@ -141,7 +144,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
       <section class="pco__rules">
         <h2>Zo is er gerekend</h2>
         <ul>
-          <li>De prijs per persoon en de prijs waar alles in zit zijn naar boven afgerond op een bedrag dat op een 9 eindigt.</li>
+          <li>Met de schakelaar "Charmprijs" aan zijn de prijs per persoon en de prijs waar alles in zit naar boven afgerond op een bedrag dat op een 9 eindigt. Linksonder in de cel staat wat dat per boeking extra oplevert.</li>
           <li>Met ledenkorting blijft de prijs gelijk: dat is de ledenprijs. Niet-leden betalen meer, zoveel dat de ledenprijs 10% onder de niet-ledenprijs van het arrangement ligt (servicefee en toeristenbelasting tellen niet mee).</li>
           <li>"Los boeken" is alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting.</li>
           <li>Flexibel reisgezelschap aan: we bieden ook 1 en 3 personen aan, dus bij een prijs per persoon vervalt "op basis van 2 personen".</li>
@@ -186,10 +189,10 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__current-price { display: flex; flex-direction: column; gap: 3px; }
 .pco__current-meta { font-size: 13px; color: #555; }
 .pco__current-line { display: inline-flex; align-items: baseline; gap: 6px; }
+.pco__current-line :deep(.price-info) { align-self: center; }
 .pco__current-line strong { font-family: var(--font-heading, inherit); font-size: 22px; font-weight: 700; }
 .pco__current-line s { font-size: 13px; color: var(--color-error, #D93025); }
 .pco__current-from { font-size: 13px; font-style: italic; color: #777; }
-.pco__current-badge { align-self: center; padding: 3px 6px; border-radius: 4px; background: #141414; color: #fff; font-family: var(--font-heading, inherit); font-size: 13px; font-weight: 700; }
 
 .pco__scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
 .pco__table { width: 100%; min-width: 1240px; border-collapse: collapse; table-layout: fixed; }
@@ -208,7 +211,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 }
 .pco__td { padding: 0; height: 1px; }
 .pco__cell {
-  position: relative; display: block; height: 100%; min-height: 92px; box-sizing: border-box; padding: 12px 8px 12px 14px;
+  position: relative; display: block; height: 100%; min-height: 92px; box-sizing: border-box; padding: 12px 8px 26px 14px;
   color: inherit; text-decoration: none; outline: 2px solid transparent; outline-offset: -2px;
   transition: background var(--transition-fast, 120ms ease), outline-color var(--transition-fast, 120ms ease);
 }
@@ -217,6 +220,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__current.pco__cell--active { border-color: var(--color-primary, #FB862C); box-shadow: 0 0 0 1px var(--color-primary, #FB862C); }
 /* Celcode rechtsonder, zodat de eerste regel van het prijsblok de volle breedte heeft. */
 .pco__cell-code { position: absolute; bottom: 8px; right: 10px; font-size: 11px; font-weight: 700; color: #B0B0B0; }
+/* Meermarge door het afronden naar een charmprijs: klein, linksonder (alleen op het overzicht). */
+.pco__cell-margin { position: absolute; bottom: 8px; left: 14px; font-size: 11px; color: #8A8A8A; }
 
 .pco__rules { margin-top: 32px; max-width: 760px; }
 .pco__rules h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 600; }

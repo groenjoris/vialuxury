@@ -65,20 +65,24 @@ Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
 1. Klein: "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); met ledenkorting erachter ", ledenprijs".
 2. De prijsregel: "Vanaf" (op het overzicht, de dealkaarten en de prijsbalk zonder datum), bij ledenkorting de
    doorgestreepte niet-ledenprijs in het rode fontje van de van-prijs van het redesign, de prijs, "p.p.", "all-in" en
-   het i-tje van de prijsopbouw. Dat i-tje staat op de hoogte van "p.p." / "all-in"; alleen als er niets achter de
-   prijs staat (kolom B), midden op de prijs.
+   het i-tje van de prijsopbouw. Een i-tje staat altijd verticaal gecentreerd op wat er vlak voor staat: "p.p.",
+   "all-in", of (kolom B) de prijs zelf (`.pcp__tail`).
 3. Disclaimers, klein en donkergrijs: eerst "op basis van 2 personen" (prijs per persoon, want die klopt alleen met
    die basis erbij; vervalt met de schakelaar "Flexibel reisgezelschap" aan), dan "Totaal €378 all-in" (kolom E,
    zwart en iets groter) of "+ €35,40 servicefee en belasting" (kosten los).
 4. Onderaan hooguit één positieve regel in het vriendelijke groen van de site (`--color-discount`), vet, met een
    eigen i-tje dat de besparing uitsplitst: "Je bespaart €241!" met de smiley van de kassabon (het bedrag altijd mét
-   euroteken, ook als de schakelaar uit staat), of "39% goedkoper dan los boeken" met het percentage als groene
-   kortingschip.
+   euroteken, ook als de schakelaar uit staat), of "39% goedkoper dan los boeken" met het percentage als de
+   kortingsbadge van het redesign (zwart vlak, witte tekst); de tekst erachter blijft groen.
 Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrepen): er staan alleen positieve regels
 onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
 (bijvoorbeeld concertkaarten). Het voorbeeld op het overzicht heeft een arrangement van €329 (het echte aanbod heeft
-al charmprijzen). Schakelaars boven de tabel, ook geldig in het prototype (cookies `vl_pc_euro`, `vl_pc_flex`):
-Euroteken en Flexibel reisgezelschap (aan = we bieden ook 1 en 3 personen aan). De celcode staat rechtsonder in de cel.
+al charmprijzen). Schakelaars boven de tabel, ook geldig in het prototype (cookies `vl_pc_euro`, `vl_pc_flex`,
+`vl_pc_charm`): Euroteken, Flexibel reisgezelschap (aan = we bieden ook 1 en 3 personen aan) en Charmprijs (naar
+boven afronden; standaard aan, uit = de prijs zoals hij uit de som komt, met centen). Met Charmprijs aan staat
+linksonder in elke cel waar het speelt wat het afronden per boeking extra oplevert ("+ €4,60 marge door afronden",
+`charmMargin`; alleen op het overzicht). De celcode staat rechtsonder in de cel. "Huidig" staat boven de tabel zoals
+de onderkant van de dealkaart van het redesign: zonder kortingsbadge (die zit daar op de foto), met het i-tje.
 Het prijsblok heeft vier maten (`size`: `card` dealkaart en overzicht, `sidebar` zijbalk dealpagina, `bar` plakkende
 prijsbalk, `table` room table en mobiele kamerkaart); de pagina's zetten het met `v-if="pcCurrent"` naast de
 ongewijzigde R1-prijsregels. Het i-tje (`PrijscommunicatiePriceBreakdownInfo`, de ballon van `PriceInfoTooltip` met

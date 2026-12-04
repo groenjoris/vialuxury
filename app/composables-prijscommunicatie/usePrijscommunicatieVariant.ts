@@ -100,6 +100,15 @@ export function usePrijscommunicatieVariant() {
     flexGroup.value = on
     flexCookie.value = on ? '1' : '0'
   }
+  // Charmprijs (schakelaar op het overzicht): aan = naar boven afronden op een bedrag dat op een 9
+  // eindigt; uit = de prijs zoals hij uit de som komt. Standaard aan.
+  const charmCookie = useCookie<string>('vl_pc_charm', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const charm = useState<boolean>('pc-price-charm', () => charmCookie.value !== '0')
+  function setCharm(on: boolean) {
+    charm.value = on
+    charmCookie.value = on ? '1' : '0'
+  }
+
   function setVariant(id: string) {
     const known = normalize(id)
     if (!known) return
@@ -107,5 +116,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm }
 }

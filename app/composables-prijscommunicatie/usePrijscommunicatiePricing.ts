@@ -9,7 +9,7 @@
  * Vaste keuzes (voorbeeldwaarden van het prototype):
  *  - servicefee €27,50 per boeking; toeristenbelasting €1,975 p.p.p.n. (2 personen, 2 nachten:
  *    samen €35,40)
- *  - charmprijs: naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt. Geldt
+ *  - charmprijs (schakelaar, standaard aan): naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt. Geldt
  *    voor de prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten
  *    los is de R1-prijs zelf
  *  - ledenkorting: de ledenprijs is de gewone prijs; niet-leden betalen meer, zoveel dat de
@@ -74,6 +74,8 @@ export interface PriceQuote {
   /** Via het hotel en de besparing in de eenheid van de variant. */
   hotelShown: number
   savingShown: number
+  /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs (0 zonder afronding). */
+  charmMargin: number
   /** Hoeveel procent goedkoper dan los boeken (op wat de gast echt betaalt). */
   savingPct: number
   /** Prijsopbouw voor het i-tje; de laatste regel is het totaal. */
@@ -84,7 +86,9 @@ export interface PriceQuote {
 
 export interface QuoteInput { base: number; original?: number; nights: number }
 
-export function quoteFor(variant: string, input: QuoteInput): PriceQuote {
+export function quoteFor(variant: string, input: QuoteInput, charm = true): PriceQuote {
+  // Charmprijs uit: de prijs zoals hij uit de som komt (met centen).
+  const up = charm ? charmUp : round2
   const config = priceConfigOf(variant)
   const persons = PC_PERSONS_PER_ROOM
   const nights = input.nights
@@ -100,11 +104,11 @@ export function quoteFor(variant: string, input: QuoteInput): PriceQuote {
   let paid = round2(base + costs)
   if (config) {
     if (costsIn) {
-      paid = isPp ? charmUp((base + costs) / persons) * persons : charmUp(base + costs)
+      paid = isPp ? round2(up((base + costs) / persons) * persons) : up(base + costs)
       arr = round2(paid - costs)
     }
     else {
-      arr = isPp ? charmUp(base / persons) * persons : base
+      arr = isPp ? round2(up(base / persons) * persons) : base
       paid = round2(arr + costs)
     }
   }
@@ -139,6 +143,7 @@ export function quoteFor(variant: string, input: QuoteInput): PriceQuote {
   return {
     config, nights, persons, isPp, price, was, arrangement, serviceFee, touristTax, costs, memberDiscount,
     paid, paidNonMember, viaHotel, hotelShown, savingShown, lines,
+    charmMargin: config ? round2(paid - (base + costs)) : 0,
     savingPct: viaHotel ? Math.round((viaHotel - paid) / viaHotel * 100) : 0,
     savingLines: savingLinesFor(viaHotel, paidNonMember, memberDiscount),
   }
@@ -187,17 +192,17 @@ export interface PriceTotals {
 }
 
 /** Kassabon: de gekozen kamers bij elkaar. De servicefee telt één keer per boeking. */
-export function totalsFor(variant: string, rows: TotalsRow[], nights: number): PriceTotals {
+export function totalsFor(variant: string, rows: TotalsRow[], nights: number, charm = true): PriceTotals {
   const config = priceConfigOf(variant)
   const rooms = rows.reduce((s, r) => s + r.quantity, 0)
   const persons = rooms * PC_PERSONS_PER_ROOM
-  const amounts = rows.map(r => round2(quoteFor(variant, { base: r.base, original: r.original, nights }).arrangement * r.quantity))
+  const amounts = rows.map(r => round2(quoteFor(variant, { base: r.base, original: r.original, nights }, charm).arrangement * r.quantity))
   const arrangement = amounts.reduce((s, n) => s + n, 0)
   const serviceFee = rooms ? PC_SERVICE_FEE : 0
   const touristTax = round2(PC_TOURIST_TAX_PPPN * persons * nights)
   const nonMember = round2(arrangement + serviceFee + touristTax)
   // Zelfde korting als in het prijsblok: per kamer berekend en opgeteld.
-  const memberDiscount = rows.reduce((sum, r) => sum + r.quantity * quoteFor(variant, { base: r.base, original: r.original, nights }).memberDiscount, 0)
+  const memberDiscount = rows.reduce((sum, r) => sum + r.quantity * quoteFor(variant, { base: r.base, original: r.original, nights }, charm).memberDiscount, 0)
   const total = round2(nonMember - memberDiscount)
   const viaHotel = Math.round(rows.reduce((s, r) => s + r.quantity * Math.max(r.original ?? r.base, r.base), 0) + touristTax)
   return {
@@ -216,14 +221,14 @@ export function formatNumber(amount: number): string {
 }
 
 export function usePrijscommunicatiePricing() {
-  const { variant, config, isCurrent, euro, flexGroup } = usePrijscommunicatieVariant()
-  const quote = (input: QuoteInput) => quoteFor(variant.value, input)
-  const totals = (rows: TotalsRow[], nights: number) => totalsFor(variant.value, rows, nights)
+  const { variant, config, isCurrent, euro, flexGroup, charm } = usePrijscommunicatieVariant()
+  const quote = (input: QuoteInput) => quoteFor(variant.value, input, charm.value)
+  const totals = (rows: TotalsRow[], nights: number) => totalsFor(variant.value, rows, nights, charm.value)
   /** Bedrag met of zonder euroteken (schakelaar op het overzicht). */
   const fmt = (amount: number) => `${euro.value ? '€' : ''}${formatNumber(amount)}`
   /** Altijd mét euroteken: voor het bespaarde bedrag, dat zonder teken geen bedrag lijkt. */
   const fmtEuro = (amount: number) => `€${formatNumber(amount)}`
   /** Het bedrag dat een kalenderdag toont: in "Huidig" de R1-prijs, anders het grote bedrag van de variant. */
   const dayPrice = (base: number, nights: number) => (isCurrent.value ? base : quote({ base, nights }).price)
-  return { variant, config, isCurrent, euro, flexGroup, quote, totals, dayPrice, fmt, fmtEuro }
+  return { variant, config, isCurrent, euro, flexGroup, charm, quote, totals, dayPrice, fmt, fmtEuro }
 }

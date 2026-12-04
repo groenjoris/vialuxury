@@ -9,14 +9,14 @@
 //   1  klein:  "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); bij ledenkorting
 //              ", ledenprijs"
 //   2  prijs:  "Vanaf", bij ledenkorting de doorgestreepte niet-ledenprijs, de prijs, "p.p.",
-//              "all-in" en het i-tje van de prijsopbouw. Het i-tje staat op de hoogte van "p.p." /
-//              "all-in"; alleen als er niets achter de prijs staat, midden op de prijs
+//              "all-in" en het i-tje van de prijsopbouw. Een i-tje staat altijd verticaal
+//              gecentreerd op wat er vlak voor staat ("p.p.", "all-in", of de prijs zelf)
 //   3  disclaimers, klein: eerst "op basis van 2 personen" (prijs per persoon; vervalt met
 //              flexibel reisgezelschap), dan "Totaal €378 all-in" (kolom E) of "+ €35,40 servicefee
 //              en belasting" (kosten los)
 //   4  onderaan hooguit één positieve regel in vriendelijk groen, met een eigen i-tje dat de
 //              besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% goedkoper dan los
-//              boeken" met het percentage als kortingschip
+//              boeken" met het percentage als zwarte kortingsbadge
 // Los boeken staat nergens als rood of doorgestreept bedrag: er staan alleen positieve regels.
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
@@ -34,8 +34,8 @@ const props = withDefaults(defineProps<{
   variant?: string
 }>(), { size: 'card', align: 'left', from: false })
 
-const { variant: active, fmt, fmtEuro, flexGroup } = usePrijscommunicatiePricing()
-const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }))
+const { variant: active, fmt, fmtEuro, flexGroup, charm } = usePrijscommunicatiePricing()
+const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, charm.value))
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
@@ -45,21 +45,34 @@ const meta = computed(() => {
   if (row.value?.member) parts.push('ledenprijs')
   return parts.join(', ')
 })
-/** Staat er tekst achter de prijs ("p.p." of "all-in")? Dan lijnt het i-tje daarmee uit. */
-const hasUnit = computed(() => q.value.isPp || (!!col.value?.costsIn && col.value.unit !== 'pp-total'))
+/** De tekst direct achter de prijs; het i-tje staat erachter en wordt daarmee gecentreerd. */
+const tailUnit = computed(() => {
+  if (col.value?.costsIn && col.value.unit !== 'pp-total') return 'all-in'
+  return q.value.isPp ? 'p.p.' : ''
+})
 const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 </script>
 
 <template>
   <div v-if="q.config" class="pcp" :class="[`pcp--${size}`, `pcp--${align}`]">
     <p class="pcp__meta">{{ meta }}</p>
-    <p class="pcp__main" :class="{ 'pcp__main--bare': !hasUnit }">
+    <p class="pcp__main">
       <span v-if="from" class="pcp__word">Vanaf</span>
       <span v-if="q.was != null" class="pcp__was">{{ fmt(q.was) }}</span>
-      <span class="pcp__amount">{{ fmt(q.price) }}</span>
-      <span v-if="q.isPp" class="pcp__unit">p.p.</span>
-      <span v-if="col?.costsIn && col.unit !== 'pp-total'" class="pcp__unit">all-in</span>
-      <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
+      <!-- Het i-tje staat verticaal gecentreerd op wat er vlak voor staat: "p.p." of "all-in",
+           en alleen als er niets achter de prijs staat op de prijs zelf. -->
+      <template v-if="tailUnit">
+        <span class="pcp__amount">{{ fmt(q.price) }}</span>
+        <span v-if="q.isPp && tailUnit !== 'p.p.'" class="pcp__unit">p.p.</span>
+        <span class="pcp__tail">
+          <span class="pcp__unit">{{ tailUnit }}</span>
+          <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
+        </span>
+      </template>
+      <span v-else class="pcp__tail">
+        <span class="pcp__amount">{{ fmt(q.price) }}</span>
+        <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
+      </span>
     </p>
     <p v-if="q.isPp && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
     <p v-if="col?.unit === 'pp-total'" class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.paid) }} all-in</p>
@@ -80,11 +93,11 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 .pcp--right { align-items: flex-end; text-align: right; }
 .pcp p { margin: 0; }
 .pcp__meta { font-size: 13px; line-height: 1.2; color: var(--color-text-secondary, #555); }
-/* Alles op de grondlijn van de prijs: het i-tje staat zo op de hoogte van "p.p." / "all-in". */
+/* Alles op de grondlijn van de prijs. */
 .pcp__main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; row-gap: 2px; line-height: 1.1; white-space: nowrap; }
 .pcp--right .pcp__main { justify-content: flex-end; }
-/* Staat er niets achter de prijs, dan staat het i-tje midden op de prijs. */
-.pcp__main--bare :deep(.price-info) { align-self: center; }
+/* Het i-tje en wat er vlak voor staat: samen verticaal gecentreerd. */
+.pcp__tail { display: inline-flex; align-items: center; column-gap: 5px; }
 .pcp__word { font-size: 13px; font-style: italic; color: var(--color-text-muted, #777); }
 .pcp__amount { font-family: var(--font-heading, inherit); font-size: 22px; font-weight: 700; }
 .pcp__unit { font-size: 13px; font-weight: 600; }
@@ -104,11 +117,13 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 .pcp__good--pct { display: block; font-size: 13px; white-space: normal; line-height: 1.5; }
 .pcp__good--pct .pcp__chip { font-size: 13px; padding: 3px 5px; }
 .pcp__good :deep(.pcp__smiley) { color: currentColor; width: 18px; height: 18px; }
-/* Het percentage in de vorm van de kortingschip van het redesign. */
+/* Het percentage als de kortingsbadge van het redesign: zwart vlak, witte tekst. De tekst
+   erachter blijft groen. */
 .pcp__chip {
-  padding: 4px 6px; border-radius: 4px; background: var(--color-discount, #27C88D); color: #fff;
-  font-family: var(--font-heading, inherit); font-size: 14px; font-weight: 700; line-height: 1;
+  display: inline-block; padding: 4px 6px; border-radius: 4px; background: #141414; color: #fff;
+  font-family: var(--font-heading, inherit); font-size: 14px; font-weight: 700; line-height: 1; vertical-align: middle;
 }
+.pcp__good--pct :deep(.price-info) { vertical-align: middle; }
 
 .pcp--sidebar .pcp__amount { font-size: 30px; }
 .pcp--sidebar .pcp__meta, .pcp--sidebar .pcp__word, .pcp--sidebar .pcp__unit { font-size: 15px; }

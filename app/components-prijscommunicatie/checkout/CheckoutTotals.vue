@@ -10,12 +10,12 @@ const props = defineProps<{
   nights: number
 }>()
 
-const { totals, variant, config, fmt, fmtEuro } = usePrijscommunicatiePricing()
+const { totals, variant, config, fmt, fmtEuro, charm } = usePrijscommunicatiePricing()
 const t = computed(() => totals(props.rows.map(r => ({ quantity: r.quantity, base: r.price, original: r.priceWas })), props.nights))
 const isPp = computed(() => !!config.value && config.value.col.unit !== 'total')
 /** p.p.-prijs van één kamer vóór ledenkorting, voor de regel "2 personen x €179" (kosten los, per persoon). */
 const ppOf = (r: { price: number }) => {
-  const q = quoteFor(variant.value, { base: r.price, nights: props.nights })
+  const q = quoteFor(variant.value, { base: r.price, nights: props.nights }, charm.value)
   return q.arrangement / q.persons
 }
 </script>
@@ -100,7 +100,7 @@ const ppOf = (r: { price: number }) => {
   display: inline-flex; align-items: center; gap: 6px; margin: 0;
   font-size: 17px; line-height: 1.25; font-weight: var(--w-black, 800); color: var(--color-discount, #27C88D);
 }
-.pct__chip { padding: 4px 7px; border-radius: 4px; background: var(--color-discount, #27C88D); color: #fff; font-size: 15px; line-height: 1; }
+.pct__chip { padding: 4px 7px; border-radius: 4px; background: #141414; color: #fff; font-size: 15px; line-height: 1; }
 .pct__saved :deep(.pct__smiley) { color: currentColor; width: 18px; height: 18px; }
 .pct__smallprint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--c-medium-grey, #999); }
 </style>
