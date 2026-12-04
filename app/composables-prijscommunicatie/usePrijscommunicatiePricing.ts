@@ -29,6 +29,8 @@ export const PC_SERVICE_FEE = 27.5
 export const PC_TOURIST_TAX_PPPN = 1.975
 export const PC_MEMBER_DISCOUNT = 0.1
 export const PC_PERSONS_PER_ROOM = 2
+/** ViaLuxury Points per boeking (voorbeeldwaarde voor de schakelaar "ViaLuxury Points"). */
+export const PC_POINTS = 30
 
 const round2 = (n: number) => Math.round(n * 100) / 100
 
@@ -235,7 +237,7 @@ export function formatNumber(amount: number): string {
 }
 
 export function usePrijscommunicatiePricing() {
-  const { variant, config, isCurrent, euro, flexGroup, charm, member } = usePrijscommunicatieVariant()
+  const { variant, config, isCurrent, euro, flexGroup, charm, member, points } = usePrijscommunicatieVariant()
   /** De stand van de schakelaars die de som veranderen. */
   const opts = computed<QuoteOptions>(() => ({ charm: charm.value, member: member.value }))
   const quote = (input: QuoteInput) => quoteFor(variant.value, input, opts.value)
@@ -246,5 +248,5 @@ export function usePrijscommunicatiePricing() {
   const fmtEuro = (amount: number) => `€${formatNumber(amount)}`
   /** Het bedrag dat een kalenderdag toont: in "Huidig" de R1-prijs, anders het grote bedrag van de variant. */
   const dayPrice = (base: number, nights: number) => (isCurrent.value ? base : quote({ base, nights }).shownPrice)
-  return { variant, config, isCurrent, euro, flexGroup, charm, member, opts, quote, totals, dayPrice, fmt, fmtEuro }
+  return { variant, config, isCurrent, euro, flexGroup, charm, member, points, opts, quote, totals, dayPrice, fmt, fmtEuro }
 }

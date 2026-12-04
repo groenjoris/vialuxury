@@ -10,7 +10,7 @@ import { usePrijscommunicatiePricing, quoteFor, PC_SERVICE_FEE, PC_TOURIST_TAX_P
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember } = usePrijscommunicatieVariant()
+const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
@@ -62,6 +62,10 @@ const switches = computed(() => [
     ],
   },
   {
+    label: 'ViaLuxury Points', on: points.value, set: setPoints,
+    help: ['Aan: onderaan elk prijsblok staat "+ ontvang 30 ViaLuxury Points". Je betaalt dit, en je krijgt dat erbij.', 'Een proef om te zien hoe het voelt; het aantal punten is een voorbeeld.'],
+  },
+  {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
     help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (rij A en C) staat daarom "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.', 'In rij E staat het totaal voor 2 personen er al bij; daar verandert niets.'],
   },
@@ -82,7 +86,7 @@ const colRisk: Record<string, { level: Risk; why: string }> = {
   E: { level: 'ok', why: 'Het totaal met alle kosten staat direct onder de prijs per persoon, dus de gast hoeft niet te rekenen. Houd het totaal goed zichtbaar.' },
 }
 const rowRisk = (r: { hotel: boolean; saving: boolean }): { level: Risk; why: string } | null => {
-  if (r.hotel) return { level: 'high', why: 'Een percentage bij een vergelijkingsprijs oogt als korting; de badge-vorm versterkt dat.' }
+  if (r.hotel) return { level: 'mid', why: 'We zeggen er duidelijk bij dat het een vergelijking met los boeken is. Een percentage oogt wel snel als korting, zeker als badge; dat laten we nog toetsen.' }
   if (r.saving) return { level: 'mid', why: 'Mag als vergelijking, mits duidelijk is ten opzichte van wat.' }
   return null
 }
@@ -102,6 +106,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         Alle varianten van de prijsweergave naast elkaar. Klik op een cel om het prototype met die variant te openen.
       </p>
 
+      <div class="pco__head">
       <!-- Referentie: de prijsweergave van het redesign. Alleen de strook van de foto met de
            kortingsbadge en de prijsregels eronder, niet de hele dealkaart. De badge vervalt in de
            varianten en komt in kolom 2 terug als "x% voordeliger dan los boeken". -->
@@ -124,28 +129,31 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         </span>
       </NuxtLink>
 
-      <div class="pco__top">
-        <!-- Voorbeeld + vaste keuzes: één keer hier, niet in elke cel. -->
-        <dl class="pco__facts">
-          <div><dt>Arrangement</dt><dd>{{ fmt(EXAMPLE.base) }}</dd></div>
-          <div><dt>Servicefee</dt><dd>{{ fmt(PC_SERVICE_FEE) }}</dd></div>
-          <div><dt>Toeristenbelasting</dt><dd>{{ fmt(touristTax) }}</dd></div>
-          <div><dt>Los boeken</dt><dd>{{ fmt(EXAMPLE.original) }}</dd></div>
-          <div><dt>Verblijf</dt><dd>{{ EXAMPLE.nights }} nachten, {{ EXAMPLE.persons }} personen</dd></div>
-        </dl>
-
-        <div class="pco__switches">
-          <div v-for="sw in switches" :key="sw.label" class="pco__switch" role="group" :aria-label="sw.label">
-            <span class="pco__switch-label">
-              {{ sw.label }}
-              <PrijscommunicatiePriceInfoTooltip variant="deal">
-                <span class="pco__tip"><span v-for="line in sw.help" :key="line">{{ line }}</span></span>
-              </PrijscommunicatiePriceInfoTooltip>
-            </span>
-            <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': sw.on }" :aria-pressed="sw.on" @click="sw.set(true)">Aan</button>
-            <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': !sw.on }" :aria-pressed="!sw.on" @click="sw.set(false)">Uit</button>
+      <!-- Voorbeeld en schakelaars: één keer hier, in een kader naast "Huidig", niet in elke cel. -->
+      <div class="pco__panel">
+        <span class="pco__panel-head">Voorbeeld en schakelaars</span>
+        <div class="pco__panel-body">
+          <dl class="pco__facts">
+            <div><dt>Arrangement</dt><dd>{{ fmt(EXAMPLE.base) }}</dd></div>
+            <div><dt>Servicefee</dt><dd>{{ fmt(PC_SERVICE_FEE) }}</dd></div>
+            <div><dt>Toeristenbelasting</dt><dd>{{ fmt(touristTax) }}</dd></div>
+            <div><dt>Los boeken</dt><dd>{{ fmt(EXAMPLE.original) }}</dd></div>
+            <div><dt>Verblijf</dt><dd>{{ EXAMPLE.nights }} nachten, {{ EXAMPLE.persons }} personen</dd></div>
+          </dl>
+          <div class="pco__switches">
+            <div v-for="sw in switches" :key="sw.label" class="pco__switch" role="group" :aria-label="sw.label">
+              <span class="pco__switch-label">
+                {{ sw.label }}
+                <PrijscommunicatiePriceInfoTooltip variant="deal">
+                  <span class="pco__tip"><span v-for="line in sw.help" :key="line">{{ line }}</span></span>
+                </PrijscommunicatiePriceInfoTooltip>
+              </span>
+              <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': sw.on }" :aria-pressed="sw.on" @click="sw.set(true)">Aan</button>
+              <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': !sw.on }" :aria-pressed="!sw.on" @click="sw.set(false)">Uit</button>
+            </div>
           </div>
         </div>
+      </div>
       </div>
 
       <div class="pco__scroll">
@@ -210,6 +218,20 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
           </li>
         </ul>
       </section>
+      <section class="pco__rules pco__psy">
+        <h2>Vanuit de psychologie</h2>
+        <ol>
+          <li><strong>Een zo laag mogelijk getal.</strong> Zeker bovenin de funnel trekt een laag getal mensen naar binnen. Concurrenten tonen prijzen per persoon; met een totaalprijs kom je onterecht slechter uit de vergelijking, want mensen hebben het verschil niet door.</li>
+          <li><strong>Charmprijzen.</strong> Een prijs die op een 9 eindigt werkt goed.</li>
+          <li><strong>Kleine weergave.</strong> Zo min mogelijk pixels voor de prijs: zonder decimalen en het liefst zonder euroteken.</li>
+          <li><strong>Anchoring.</strong> Een hoger bedrag naast de prijs maakt de prijs aantrekkelijker. Hier niet toegepast: een los vergelijkingsbedrag bij de prijs was verwarrend.</li>
+          <li><strong>Een doorgestreept getal.</strong> Werkt enorm goed, ongeacht de hoogte van het getal: het vertelt het onbewuste brein dat dit een gunstige deal is. Vandaar het idee van de ledenkorting, want daar kunnen we het toepassen.</li>
+          <li><strong>Een kortingspercentage.</strong> Werkt altijd, mits vanaf 10%: twee cijfers, dus geen 5%. Een echte korting kunnen we niet tonen. "x% voordeliger dan los boeken" is het surrogaat. Dat moet nog juridisch getoetst worden en kan vallen of staan met de vorm: als badge of in lopende tekst.</li>
+          <li><strong>De besparing als bedrag.</strong> "Je bespaart €x" bij de prijs is juridisch goed te verdedigen en werkt heel goed. Dat doet ViaLuxury nu al.</li>
+          <li><strong>Punten bij de prijs.</strong> ViaLuxury Points direct bij de prijs zetten: je betaalt dit, en je krijgt dat. Te proberen met de schakelaar "ViaLuxury Points".</li>
+          <li><strong>De inclusies erbij.</strong> Wat je krijgt staat altijd bij de prijs. Op de dealkaart is dat standaard; in de checkout kan het nog beter.</li>
+        </ol>
+      </section>
     </main>
   </div>
 </template>
@@ -224,11 +246,15 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__title { margin: 0 0 6px; font-family: var(--font-heading, inherit); font-size: 32px; line-height: 1.15; font-weight: 600; }
 .pco__lead { margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: #555; }
 
-.pco__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 20px; }
+.pco__head { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; margin-bottom: 24px; }
+/* Kader met dezelfde zwarte kop als "Huidig". */
+.pco__panel { flex: 1; min-width: 320px; max-width: 840px; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden; }
+.pco__panel-head { display: block; padding: 10px 14px; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
+.pco__panel-body { display: flex; flex-direction: column; gap: 16px; padding: 14px; }
 .pco__facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
 .pco__facts dt { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; }
 .pco__facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
-.pco__switches { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.pco__switches { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 14px; border-top: 1px solid #E5E5E5; }
 .pco__switch { display: inline-flex; align-items: center; gap: 0; }
 .pco__switch-label { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; font-size: 13px; font-weight: 600; }
 .pco__switch-opt {
@@ -241,7 +267,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 
 /* Huidig: zwarte kop, daaronder in een kader de strook van de foto met de kortingsbadge en de
    prijsregels van de dealkaart van het redesign. */
-.pco__current { display: block; width: 320px; margin-bottom: 24px; color: inherit; text-decoration: none; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden; }
+.pco__current { display: block; flex: none; width: 320px; color: inherit; text-decoration: none; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden; }
 .pco__current:hover { border-color: #141414; }
 .pco__current--active, .pco__current--active:hover { border-color: var(--color-primary, #FB862C); box-shadow: 0 0 0 1px var(--color-primary, #FB862C); }
 .pco__current-head { display: block; padding: 10px 14px; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
@@ -309,7 +335,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__risk--mid .pco__risk-dot { background: #F2A900; }
 .pco__risk--high .pco__risk-dot { background: #D93025; }
 .pco__rules h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 600; }
-.pco__rules ul { margin: 0; padding-left: 18px; }
+.pco__rules ul, .pco__rules ol { margin: 0; padding-left: 18px; }
+.pco__psy li strong { color: #141414; }
 .pco__rules li { margin-bottom: 6px; font-size: 14px; line-height: 1.5; color: #555; }
 </style>
 

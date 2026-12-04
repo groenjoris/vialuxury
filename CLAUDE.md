@@ -82,8 +82,9 @@ Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
 Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrepen): er staan alleen positieve regels
 onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
 (bijvoorbeeld concertkaarten). Het voorbeeld op het overzicht heeft een arrangement van €329 (het echte aanbod heeft
-al charmprijzen). Schakelaars boven de tabel, alle vier ook geldig in het prototype (cookies `vl_pc_euro`,
-`vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
+al charmprijzen). Voorbeeldbedragen en schakelaars staan samen in een kader met zwarte kop naast het blokje "Huidig"
+(`.pco__head`). De schakelaars, alle vijf ook geldig in het prototype (cookies `vl_pc_euro`,
+`vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`, `vl_pc_points`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
 met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Euroteken.
 - Charmprijs (standaard aan). Aan: naar boven afronden op een 9. Wat dat per boeking extra oplevert staat als groen
@@ -94,6 +95,8 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Ledenkorting (standaard uit). Aan: de prijs is de ledenprijs, de hogere niet-ledenprijs staat ervoor doorgestreept
   en op de foto staat de badge "Ledenkorting". De uitleg (e-mailadres invullen = lid = automatisch 10%) en de
   juridische kanttekening staan in het i-tje van de schakelaar.
+- ViaLuxury Points (standaard uit; een proef): aan = onderaan elk prijsblok staat in het groen "+ ontvang 30
+  ViaLuxury Points" (`PC_POINTS`).
 - Flexibel reisgezelschap (de laatste schakelaar; aan = we bieden ook 1 en 3 personen aan, dus "op basis van 2
   personen" vervalt in rij A en C).
 De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als blokje met een zwarte kop: de
@@ -102,14 +105,17 @@ prijsregels van de dealkaart van het redesign, met het i-tje.
 Juridische inschatting op het overzicht (sinds 2026-12-04; geen juridisch advies, wel de vragen voor de jurist): bij
 elke prijsvorm (A t/m E) en bij de kolommen 2 en 3 staat een bolletje (groen "Veilig", oranje "Verdedigbaar", rood
 "Risico") met één zin reden (`colRisk`, `rowRisk` in `index.vue`); onder de tabel kort "Goed om te weten" met de
-links naar de bronnen. Een cel is zo sterk als het zwakste van zijn rij en kolom. De lijn:
+links naar de bronnen, en daaronder de lijst "Vanuit de psychologie": negen prijspsychologische principes van
+Joris (laag getal, charmprijs, kleine weergave, anchoring, doorgestreept getal, kortingspercentage, besparing als
+bedrag, punten bij de prijs, inclusies erbij). Een cel is zo sterk als het zwakste van zijn rij en kolom. De lijn:
 - Kosten (ACM-brief aan de reisbranche, 29-03-2022): onvermijdbare kosten in de prijs of er direct bij, als één
   bedrag en zonder dat de gast hoeft te rekenen; kosten alleen achter een i-tje tellen niet. Kolom C, D, E veilig;
   B verdedigbaar (één kostenbedrag; los mag omdat het gezelschap nog niet bekend is en de servicefee per boeking
   is, maar het bedrag geldt alleen voor 2 personen); A risico (prijs per persoon, kosten per boeking: rekenen).
 - Vergelijken met los boeken mag als het een vergelijking blijft (richtsnoeren Europese Commissie 2021/C 526/02,
   hoofdstuk 3; ACM "Prijzen vermelden": een andere referentieprijs niet doorstrepen en geen kortingspercentage
-  erbij). Kolom 3 verdedigbaar, kolom 2 risico (percentage in badge-vorm).
+  erbij). Kolom 3 verdedigbaar. Kolom 2 staat sinds 2026-12-04 op verzoek van Joris ook op verdedigbaar (we zeggen
+  er duidelijk bij dat het een vergelijking met los boeken is); de badge-vorm moet nog juridisch getoetst worden.
 - Ledenkorting (richtsnoeren, hoofdstuk 2.3): een ledenkorting telt als gewone korting zodra het programma
   "toegankelijk is voor/gebruikt wordt door veel of de meeste klanten". De toets is dus hoeveel gasten de hogere
   prijs echt betalen, niet of het kan. De 30-dagenregel zelf geldt alleen voor goederen; voor diensten geldt het

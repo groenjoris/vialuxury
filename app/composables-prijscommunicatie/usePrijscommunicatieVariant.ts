@@ -117,6 +117,15 @@ export function usePrijscommunicatieVariant() {
     memberCookie.value = on ? '1' : '0'
   }
 
+  // ViaLuxury Points (schakelaar op het overzicht): aan = onderaan het prijsblok staat hoeveel
+  // loyaliteitspunten de boeking oplevert. Standaard uit; een proef om te zien hoe het voelt.
+  const pointsCookie = useCookie<string>('vl_pc_points', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const points = useState<boolean>('pc-price-points', () => String(pointsCookie.value) === '1')
+  function setPoints(on: boolean) {
+    points.value = on
+    pointsCookie.value = on ? '1' : '0'
+  }
+
   function setVariant(id: string) {
     const known = normalize(id)
     if (!known) return
@@ -124,5 +133,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints }
 }

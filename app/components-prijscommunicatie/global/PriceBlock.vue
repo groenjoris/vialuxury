@@ -18,7 +18,7 @@
 //              i-tje, dat de besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% voordeliger dan los
 //              boeken" met het percentage als zwarte kortingsbadge
 // Los boeken staat nergens als rood of doorgestreept bedrag: er staan alleen positieve regels.
-import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
+import { usePrijscommunicatiePricing, quoteFor, PC_POINTS } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 const props = withDefaults(defineProps<{
   /** R1-arrangementsprijs voor 2 personen, zonder kosten. */
@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<{
   variant?: string
 }>(), { size: 'card', align: 'left', from: false })
 
-const { variant: active, fmt, fmtEuro, flexGroup, opts } = usePrijscommunicatiePricing()
+const { variant: active, fmt, fmtEuro, flexGroup, points, opts } = usePrijscommunicatiePricing()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
@@ -80,6 +80,8 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
     <p v-else-if="row?.hotel" class="pcp__good pcp__good--pct">
       <span class="pcp__chip">{{ q.savingPct }}%</span> voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
+    <!-- Proef (schakelaar "ViaLuxury Points"): wat je erbij krijgt, direct onder de prijs. -->
+    <p v-if="points" class="pcp__points">+ ontvang {{ PC_POINTS }} ViaLuxury Points</p>
   </div>
 </template>
 
@@ -112,6 +114,10 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 .pcp__good--pct { display: block; font-size: 12.5px; letter-spacing: -0.1px; white-space: normal; line-height: 1.5; }
 .pcp__good--pct .pcp__chip { font-size: 12.5px; padding: 3px 4px; letter-spacing: 0; }
 .pcp__good :deep(.pcp__smiley) { color: currentColor; width: 18px; height: 18px; }
+/* ViaLuxury Points: ook een positieve regel, dus hetzelfde groen, maar kleiner dan de besparing. */
+.pcp__points { font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--color-discount, #27C88D); }
+.pcp--bar .pcp__points, .pcp--table .pcp__points { font-size: 11px; }
+
 /* Het percentage als de kortingsbadge van het redesign: zwart vlak, witte tekst. De tekst
    erachter blijft groen. */
 .pcp__chip {
