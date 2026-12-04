@@ -28,8 +28,8 @@ const groups = computed(() => {
   return out
 })
 const blocks = computed(() => [
-  { title: 'Zonder ledenkorting', rows: rows.filter(r => !r.member) },
-  { title: 'Met 10% ledenkorting', rows: rows.filter(r => r.member) },
+  { title: 'Zonder ledenkorting', member: false, rows: rows.filter(r => !r.member) },
+  { title: 'Met 10% ledenkorting', member: true, rows: rows.filter(r => r.member) },
 ])
 const rowHelp = (r: { hotel: boolean; saving: boolean; member: boolean }) => {
   const parts: string[] = []
@@ -47,6 +47,26 @@ const switches = computed(() => [
 ])
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
 const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE, true).charmMargin : 0)
+// Juridische inschatting per kolom en rij (2026-12-04), op basis van de richtsnoeren van de Europese
+// Commissie bij de richtlijn prijsaanduiding (2021/C 526/02), de ACM-brief aan de reisbranche over
+// onvermijdbare bijkomende kosten (29-03-2022) en de ACM-pagina "Prijzen vermelden". Geen juridisch
+// advies: het is een leeswijzer voor de beoordelaars en een lijst met vragen voor de jurist.
+type Risk = 'ok' | 'mid' | 'high'
+const RISK_LABEL: Record<Risk, string> = { ok: 'Veilig', mid: 'Verdedigbaar', high: 'Risico' }
+const colRisk: Record<string, { level: Risk; why: string }> = {
+  A: { level: 'high', why: 'De gast moet rekenen: prijs per persoon, kosten per boeking.' },
+  B: { level: 'mid', why: 'Eén kostenbedrag naast de prijs. Los mag, omdat het gezelschap nog niet bekend is en de servicefee per boeking is; zeg er wel bij dat het bedrag voor 2 personen geldt.' },
+  C: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
+  D: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
+  E: { level: 'ok', why: 'Alle kosten zitten in de prijs, en het totaal staat erbij.' },
+}
+const rowRisk = (r: { hotel: boolean; saving: boolean }): { level: Risk; why: string } | null => {
+  if (r.hotel) return { level: 'high', why: 'Een percentage bij een vergelijkingsprijs oogt als korting; de badge-vorm versterkt dat.' }
+  if (r.saving) return { level: 'mid', why: 'Mag als vergelijking, mits duidelijk is ten opzichte van wat.' }
+  return null
+}
+const blockRisk = (member: boolean): { level: Risk; why: string } | null =>
+  member ? { level: 'mid', why: 'De doorgestreepte prijs is alleen echt als een flink deel van de gasten geen lid wordt.' } : null
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 </script>
 
@@ -114,17 +134,28 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
             <tr>
               <th v-for="c in cols" :key="c.code" class="pco__col">
                 <span class="pco__code">{{ c.code }}</span>{{ c.title }}
+                <span class="pco__risk" :class="`pco__risk--${colRisk[c.code].level}`">
+                  <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[colRisk[c.code].level] }}.</strong> {{ colRisk[c.code].why }}
+                </span>
               </th>
             </tr>
           </thead>
           <tbody v-for="b in blocks" :key="b.title">
             <tr>
-              <th class="pco__block" :colspan="cols.length + 1">{{ b.title }}</th>
+              <th class="pco__block" :colspan="cols.length + 1">
+                {{ b.title }}
+                <span v-if="blockRisk(b.member)" class="pco__risk pco__risk--inline" :class="`pco__risk--${blockRisk(b.member)!.level}`">
+                  <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[blockRisk(b.member)!.level] }}.</strong> {{ blockRisk(b.member)!.why }}
+                </span>
+              </th>
             </tr>
             <tr v-for="r in b.rows" :key="r.nr">
               <th class="pco__row">
                 <span class="pco__row-title"><span class="pco__code">{{ r.nr }}</span>{{ r.title }}</span>
                 <span class="pco__row-help">{{ rowHelp(r) }}</span>
+                <span v-if="rowRisk(r)" class="pco__risk" :class="`pco__risk--${rowRisk(r)!.level}`">
+                  <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[rowRisk(r)!.level] }}.</strong> {{ rowRisk(r)!.why }}
+                </span>
               </th>
               <td v-for="c in cols" :key="c.code" class="pco__td">
                 <NuxtLink
@@ -148,6 +179,23 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
           </tbody>
         </table>
       </div>
+
+      <section class="pco__rules">
+        <h2>Juridische inschatting</h2>
+        <ul>
+          <li>De bolletjes bij kolommen en rijen zijn een inschatting, geen juridisch advies. Een cel is zo sterk als het zwakste van zijn kolom, rij en blok.</li>
+          <li>Kosten: de ACM wil dat onvermijdbare kosten in de prijs zitten of er direct bij staan, als één bedrag en zonder dat de gast hoeft te rekenen. Kosten alleen achter een i-tje tellen niet.</li>
+          <li>Zolang het gezelschap niet bekend is, mag de servicefee per boeking los staan. Het getoonde bedrag geldt wel alleen voor 2 personen: bij 4 personen is de toeristenbelasting hoger en de servicefee gelijk.</li>
+          <li>Vergelijken met los boeken mag als het een vergelijking blijft. Doorstrepen of een kortingspercentage erbij maakt er in de ogen van de ACM een korting van.</li>
+          <li>Ledenkorting: de toets is hoeveel gasten de hogere prijs echt betalen, niet of het kan.</li>
+          <li>
+            Bronnen:
+            <a href="https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:52021XC1229(06)" target="_blank" rel="noopener">richtsnoeren Europese Commissie</a>,
+            <a href="https://www.acm.nl/nl/publicaties/uitgangspunten-prijstransparantie-onvermijdbare-bijkomende-kosten-reisbranche" target="_blank" rel="noopener">ACM over bijkomende kosten in de reisbranche</a>,
+            <a href="https://www.acm.nl/prijzen" target="_blank" rel="noopener">ACM over prijzen vermelden</a>.
+          </li>
+        </ul>
+      </section>
 
       <section class="pco__rules">
         <h2>Zo is er gerekend</h2>
@@ -234,6 +282,15 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__cell-margin { position: absolute; bottom: 8px; left: 14px; font-size: 11px; color: #8A8A8A; }
 
 .pco__rules { margin-top: 32px; max-width: 760px; }
+.pco__rules a { color: var(--color-primary, #FB862C); text-decoration: underline; text-underline-offset: 2px; }
+/* Juridische inschatting: een bolletje met een woord en één zin reden. Alleen het bolletje heeft kleur. */
+.pco__risk { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; line-height: 1.4; color: #555; }
+.pco__risk strong { color: #141414; font-weight: 600; }
+.pco__risk--inline { display: inline; margin: 0 0 0 14px; font-family: var(--font-body, inherit); }
+.pco__risk-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: 1px; }
+.pco__risk--ok .pco__risk-dot { background: #27C88D; }
+.pco__risk--mid .pco__risk-dot { background: #F2A900; }
+.pco__risk--high .pco__risk-dot { background: #D93025; }
 .pco__rules h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 600; }
 .pco__rules ul { margin: 0; padding-left: 18px; }
 .pco__rules li { margin-bottom: 6px; font-size: 14px; line-height: 1.5; color: #555; }

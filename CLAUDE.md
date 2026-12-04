@@ -86,6 +86,22 @@ de onderkant van de dealkaart van het redesign: zonder kortingsbadge (die zit da
 Boven de tabel staat ook, niet achter een klik, hoe de ledenkorting werkt: wie zijn e-mailadres invult is lid en krijgt
 automatisch 10% korting; dat zeggen we overal op de site en uiterlijk in de checkout doet iemand het. Boeken voor de
 hogere prijs kan, maar we sturen op lid worden. Het levert een van-prijs met voordeelgevoel op, en leden.
+
+Juridische inschatting op het overzicht (sinds 2026-12-04; geen juridisch advies, wel de vragen voor de jurist): bij
+elke kolom, bij de rijen 2/5 en 3/6 en bij het blok met ledenkorting staat een bolletje (groen "Veilig", oranje
+"Verdedigbaar", rood "Risico") met één zin reden (`colRisk`, `rowRisk`, `blockRisk` in `index.vue`); onder de tabel
+de toelichting met links naar de bronnen. Een cel is zo sterk als het zwakste van zijn kolom, rij en blok. De lijn:
+- Kosten (ACM-brief aan de reisbranche, 29-03-2022): onvermijdbare kosten in de prijs of er direct bij, als één
+  bedrag en zonder dat de gast hoeft te rekenen; kosten alleen achter een i-tje tellen niet. Kolom C, D, E veilig;
+  B verdedigbaar (één kostenbedrag; los mag omdat het gezelschap nog niet bekend is en de servicefee per boeking
+  is, maar het bedrag geldt alleen voor 2 personen); A risico (prijs per persoon, kosten per boeking: rekenen).
+- Vergelijken met los boeken mag als het een vergelijking blijft (richtsnoeren Europese Commissie 2021/C 526/02,
+  hoofdstuk 3; ACM "Prijzen vermelden": een andere referentieprijs niet doorstrepen en geen kortingspercentage
+  erbij). Rij 3/6 verdedigbaar, rij 2/5 risico (percentage in badge-vorm).
+- Ledenkorting (richtsnoeren, hoofdstuk 2.3): een ledenkorting telt als gewone korting zodra het programma
+  "toegankelijk is voor/gebruikt wordt door veel of de meeste klanten". De toets is dus hoeveel gasten de hogere
+  prijs echt betalen, niet of het kan. De 30-dagenregel zelf geldt alleen voor goederen; voor diensten geldt het
+  verbod op misleiding over een prijsvoordeel.
 Het prijsblok heeft vier maten (`size`: `card` dealkaart en overzicht, `sidebar` zijbalk dealpagina, `bar` plakkende
 prijsbalk, `table` room table en mobiele kamerkaart); de pagina's zetten het met `v-if="pcCurrent"` naast de
 ongewijzigde R1-prijsregels. Het i-tje (`PrijscommunicatiePriceBreakdownInfo`, de ballon van `PriceInfoTooltip` met
