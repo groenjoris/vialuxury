@@ -2,7 +2,7 @@
 // Prijscommunicatie: de kassabon van de varianten (niet voor "Huidig"). Splitst altijd alles
 // uit: per gekozen kamer het arrangement, eventueel de ledenkorting, dan servicefee en
 // toeristenbelasting, en het totaal. Wat er onder het totaal staat volgt de variant: de prijs per
-// persoon, de prijs via het hotel, de besparing. Rekenregels: usePrijscommunicatiePricing.
+// persoon, de prijs bij los boeken, de besparing. Rekenregels: usePrijscommunicatiePricing.
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 const props = defineProps<{
@@ -10,7 +10,7 @@ const props = defineProps<{
   nights: number
 }>()
 
-const { totals, variant, config, fmt } = usePrijscommunicatiePricing()
+const { totals, variant, config, fmt, strikeLoose } = usePrijscommunicatiePricing()
 const t = computed(() => totals(props.rows.map(r => ({ quantity: r.quantity, base: r.price, original: r.priceWas })), props.nights))
 const isPp = computed(() => !!config.value && config.value.col.unit !== 'total')
 /** p.p.-prijs van één kamer vóór ledenkorting, voor de regel "2 personen x €179" (kosten los, per persoon). */
@@ -61,7 +61,7 @@ const ppOf = (r: { price: number }) => {
       </div>
       <p class="t-caption c-mgrey">{{ t.rooms }} {{ t.rooms === 1 ? 'kamer' : 'kamers' }}, {{ nights }} nachten, {{ t.persons }} personen</p>
       <p v-if="isPp" class="t-caption c-mgrey">{{ fmt(t.perPerson) }} per persoon</p>
-      <p v-if="config?.row.hotel" class="pct__hotel">via hotel <strong>{{ fmt(t.viaHotel) }}</strong></p>
+      <p v-if="config?.row.hotel" class="pct__loose">los boeken <span :class="{ 'pct__loose--strike': strikeLoose }">{{ fmt(t.viaHotel) }}</span></p>
     </div>
 
     <p v-if="config?.row.saving && t.saving > 0" class="pct__saved">
@@ -90,12 +90,11 @@ const ppOf = (r: { price: number }) => {
 .pct__totalprices { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
 .pct__was { font-size: 14px; color: var(--c-medium-grey, #999); text-decoration: line-through; }
 .pct__totalamount { font-size: 20px; font-weight: var(--w-black, 800); color: var(--c-via-green, #00675F); }
-.pct__hotel { margin: 4px 0 0; font-size: 13px; color: var(--c-medium-grey, #999); }
-.pct__hotel strong { font-size: 20px; font-weight: var(--w-black, 800); color: #8A8A8A; }
-/* De besparing is groot en blij: groen, vet, met smiley (zelfde vorm als in het prijsblok). */
+.pct__loose { margin: 4px 0 0; font-size: 14px; color: var(--color-error, #D93025); }
+.pct__loose--strike { text-decoration: line-through; }
+/* De besparing: groene tekst op wit, vet, met smiley (zelfde vorm als in het prijsblok). */
 .pct__saved {
-  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 0;
-  padding: 6px 11px; border-radius: 6px; background: rgba(39, 200, 141, 0.16);
+  display: inline-flex; align-items: center; gap: 6px; margin: 0;
   font-size: 17px; line-height: 1.25; font-weight: var(--w-black, 800); color: #0B7A55;
 }
 .pct__saved :deep(.pct__smiley) { color: currentColor; width: 18px; height: 18px; }

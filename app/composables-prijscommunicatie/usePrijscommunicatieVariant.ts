@@ -4,7 +4,7 @@
  *
  * De varianten vormen een raster (overzicht: /prijscommunicatie):
  *  - kolom A t/m E = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of totaal)
- *  - rij 1 t/m 8   = wat erbij staat (ledenkorting, de prijs via het hotel, de besparing)
+ *  - rij 1 t/m 8   = wat erbij staat (ledenkorting, de prijs bij los boeken, de besparing)
  * Een variant is een cel, bijv. "C4". Daarnaast bestaat "huidig": de ongewijzigde R1-weergave.
  *
  * De keuze staat in een cookie (dus al bij de server-render goed, geen flits) en is deelbaar
@@ -27,7 +27,7 @@ export interface PriceRow {
   nr: number
   /** 10% ledenkorting op de arrangementsprijs; de niet-ledenprijs staat doorgestreept. */
   member: boolean
-  /** De prijs via het hotel (alles los geboekt) staat erbij. */
+  /** De prijs bij los boeken (alles apart geboekt) staat erbij. */
   hotel: boolean
   /** Het bespaarde bedrag staat erbij. */
   saving: boolean
@@ -43,13 +43,13 @@ export const PRICE_COLS: PriceCol[] = [
 ]
 export const PRICE_ROWS: PriceRow[] = [
   { nr: 1, member: false, hotel: false, saving: false, title: 'Alleen de prijs' },
-  { nr: 2, member: false, hotel: true, saving: false, title: '+ prijs via het hotel' },
+  { nr: 2, member: false, hotel: true, saving: false, title: '+ prijs los boeken' },
   { nr: 3, member: false, hotel: false, saving: true, title: '+ besparing' },
-  { nr: 4, member: false, hotel: true, saving: true, title: '+ prijs via het hotel en besparing' },
+  { nr: 4, member: false, hotel: true, saving: true, title: '+ prijs los boeken en besparing' },
   { nr: 5, member: true, hotel: false, saving: false, title: 'Alleen de prijs' },
-  { nr: 6, member: true, hotel: true, saving: false, title: '+ prijs via het hotel' },
+  { nr: 6, member: true, hotel: true, saving: false, title: '+ prijs los boeken' },
   { nr: 7, member: true, hotel: false, saving: true, title: '+ besparing' },
-  { nr: 8, member: true, hotel: true, saving: true, title: '+ prijs via het hotel en besparing' },
+  { nr: 8, member: true, hotel: true, saving: true, title: '+ prijs los boeken en besparing' },
 ]
 
 export const PRICE_CURRENT = 'huidig'
@@ -93,6 +93,22 @@ export function usePrijscommunicatieVariant() {
     euroCookie.value = on ? '1' : '0'
   }
 
+  // Flexibel reisgezelschap (schakelaar op het overzicht): aan = we bieden ook 1 en 3 personen
+  // aan, dus bij een prijs per persoon hoeft "op basis van 2 personen" er niet bij. Standaard uit.
+  const flexCookie = useCookie<string>('vl_pc_flex', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const flexGroup = useState<boolean>('pc-price-flex', () => flexCookie.value === '1')
+  function setFlexGroup(on: boolean) {
+    flexGroup.value = on
+    flexCookie.value = on ? '1' : '0'
+  }
+  // De prijs bij los boeken doorstrepen (schakelaar op het overzicht; juridisch nog te toetsen).
+  const strikeCookie = useCookie<string>('vl_pc_strike', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const strikeLoose = useState<boolean>('pc-price-strike', () => strikeCookie.value === '1')
+  function setStrikeLoose(on: boolean) {
+    strikeLoose.value = on
+    strikeCookie.value = on ? '1' : '0'
+  }
+
   function setVariant(id: string) {
     const known = normalize(id)
     if (!known) return
@@ -100,5 +116,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, strikeLoose, setStrikeLoose }
 }

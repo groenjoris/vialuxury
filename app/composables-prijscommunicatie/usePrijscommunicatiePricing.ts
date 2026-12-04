@@ -13,7 +13,8 @@
  *    voor de prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten
  *    los is de R1-prijs zelf
  *  - ledenkorting: 10% van de arrangementsprijs, niet van servicefee of belasting
- *  - "via hotel": alles los geboekt bij het hotel, inclusief toeristenbelasting (hele euro's)
+ *  - "los boeken": alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting, op
+ *    hele euro's. Heet niet "via hotel": in een arrangement zit soms meer dan het hotel levert
  *  - besparing: altijd het verschil met wat de gast echt betaalt (dus inclusief kosten, ook in
  *    de kolommen met kosten los), in dezelfde eenheid als de prijs, nooit als percentage
  */
@@ -133,13 +134,13 @@ export function quoteFor(variant: string, input: QuoteInput): PriceQuote {
   }
 }
 
-/** Besparing als rekensom, van boven naar beneden: wat het los bij het hotel kost, wat hetzelfde
+/** Besparing als rekensom, van boven naar beneden: wat het los geboekt kost, wat hetzelfde
  *  bij ViaLuxury kost, het verschil; met ledenkorting gaat die er daarna nog af, dan volgt de
  *  eindprijs en als slotregel de totale besparing. */
 export function savingLinesFor(viaHotel: number, paidNonMember: number, memberDiscount: number): PriceLine[] {
   const arrangementSaving = Math.round(viaHotel - paidNonMember)
   const out: PriceLine[] = [
-    { label: 'Alles los geboekt bij het hotel', amount: viaHotel },
+    { label: 'Alles los geboekt', amount: viaHotel },
     { label: 'Hetzelfde als arrangement bij ViaLuxury', amount: paidNonMember },
   ]
   if (!memberDiscount) {
@@ -202,12 +203,12 @@ export function formatNumber(amount: number): string {
 }
 
 export function usePrijscommunicatiePricing() {
-  const { variant, config, isCurrent, euro } = usePrijscommunicatieVariant()
+  const { variant, config, isCurrent, euro, flexGroup, strikeLoose } = usePrijscommunicatieVariant()
   const quote = (input: QuoteInput) => quoteFor(variant.value, input)
   const totals = (rows: TotalsRow[], nights: number) => totalsFor(variant.value, rows, nights)
   /** Bedrag met of zonder euroteken (schakelaar op het overzicht). */
   const fmt = (amount: number) => `${euro.value ? '€' : ''}${formatNumber(amount)}`
   /** Het bedrag dat een kalenderdag toont: in "Huidig" de R1-prijs, anders het grote bedrag van de variant. */
   const dayPrice = (base: number, nights: number) => (isCurrent.value ? base : quote({ base, nights }).price)
-  return { variant, config, isCurrent, euro, quote, totals, dayPrice, fmt }
+  return { variant, config, isCurrent, euro, flexGroup, strikeLoose, quote, totals, dayPrice, fmt }
 }

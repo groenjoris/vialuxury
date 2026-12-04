@@ -1,20 +1,21 @@
 <script setup lang="ts">
 // Prijscommunicatie — overzicht van alle varianten van de prijsweergave als één tabel, voor de
 // beoordelaars. Kolommen = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon
-// of totaal); rijen = wat erbij staat (ledenkorting, de prijs via het hotel, de besparing). Elke
+// of totaal); rijen = wat erbij staat (ledenkorting, de prijs bij los boeken, de besparing). Elke
 // cel toont de prijsweergave met hetzelfde voorbeeld en heeft een code (A1 t/m E8); een klik opent
 // het prototype met die variant, van homepage tot kassabon. Boven de tabel de schakelaars die voor
-// alle varianten gelden (euroteken aan of uit) en "Huidig" als referentie.
+// alle varianten gelden (euroteken, flexibel reisgezelschap, los boeken doorstrepen) en "Huidig" als referentie.
 import { usePrijscommunicatieVariant, PRICE_CURRENT, type PriceCol } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { usePrijscommunicatiePricing, PC_SERVICE_FEE, PC_TOURIST_TAX_PPPN } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, variant, euro, setEuro } = usePrijscommunicatieVariant()
+const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, strikeLoose, setStrikeLoose } = usePrijscommunicatieVariant()
 const { fmt } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
-const EXAMPLE = { base: 344, original: 597, nights: 2, persons: 2 }
+// Het arrangement heeft al een charmprijs, zoals het echte aanbod.
+const EXAMPLE = { base: 329, original: 597, nights: 2, persons: 2 }
 const touristTax = PC_TOURIST_TAX_PPPN * EXAMPLE.persons * EXAMPLE.nights
 const discountPct = Math.round((1 - EXAMPLE.base / EXAMPLE.original) * 100)
 
@@ -34,11 +35,17 @@ const blocks = computed(() => [
 const rowHelp = (r: { hotel: boolean; saving: boolean; member: boolean }) => {
   const parts: string[] = []
   if (r.member) parts.push('De niet-ledenprijs staat doorgestreept.')
-  if (r.hotel) parts.push('Ernaast wat je betaalt als je alles los bij het hotel boekt.')
-  if (r.saving) parts.push('Het bespaarde bedrag, groen met smiley.')
+  if (r.hotel) parts.push('Vóór de prijs wat je betaalt als je alles los boekt.')
+  if (r.saving) parts.push('Het bespaarde bedrag, in het groen met smiley.')
   if (!parts.length) parts.push('Geen vergelijking en geen besparing.')
   return parts.join(' ')
 }
+// Schakelaars die voor alle varianten gelden (ook in het prototype).
+const switches = computed(() => [
+  { label: 'Euroteken', on: euro.value, set: setEuro },
+  { label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup },
+  { label: 'Los boeken doorstrepen', on: strikeLoose.value, set: setStrikeLoose },
+])
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 </script>
 
@@ -61,15 +68,15 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
           <div><dt>Arrangement</dt><dd>{{ fmt(EXAMPLE.base) }}</dd></div>
           <div><dt>Servicefee</dt><dd>{{ fmt(PC_SERVICE_FEE) }}</dd></div>
           <div><dt>Toeristenbelasting</dt><dd>{{ fmt(touristTax) }}</dd></div>
-          <div><dt>Los bij het hotel</dt><dd>{{ fmt(EXAMPLE.original) }}</dd></div>
+          <div><dt>Los boeken</dt><dd>{{ fmt(EXAMPLE.original) }}</dd></div>
           <div><dt>Verblijf</dt><dd>{{ EXAMPLE.nights }} nachten, {{ EXAMPLE.persons }} personen</dd></div>
         </dl>
 
         <div class="pco__switches">
-          <div class="pco__switch" role="group" aria-label="Euroteken">
-            <span class="pco__switch-label">Euroteken</span>
-            <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': euro }" :aria-pressed="euro" @click="setEuro(true)">Aan</button>
-            <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': !euro }" :aria-pressed="!euro" @click="setEuro(false)">Uit</button>
+          <div v-for="sw in switches" :key="sw.label" class="pco__switch" role="group" :aria-label="sw.label">
+            <span class="pco__switch-label">{{ sw.label }}</span>
+            <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': sw.on }" :aria-pressed="sw.on" @click="sw.set(true)">Aan</button>
+            <button type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': !sw.on }" :aria-pressed="!sw.on" @click="sw.set(false)">Uit</button>
           </div>
         </div>
       </div>
@@ -123,6 +130,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
                     :base="EXAMPLE.base"
                     :original="EXAMPLE.original"
                     :nights="EXAMPLE.nights"
+                    from
                   />
                 </NuxtLink>
               </td>
@@ -136,7 +144,9 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         <ul>
           <li>De prijs per persoon en de prijs waar alles in zit zijn naar boven afgerond op een bedrag dat op een 9 eindigt.</li>
           <li>De ledenkorting is 10% van de arrangementsprijs, niet van de servicefee of de toeristenbelasting.</li>
-          <li>"Via hotel" is alles los geboekt bij het hotel, inclusief toeristenbelasting.</li>
+          <li>"Los boeken" is alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting.</li>
+          <li>Flexibel reisgezelschap aan: we bieden ook 1 en 3 personen aan, dus bij een prijs per persoon vervalt "op basis van 2 personen".</li>
+          <li>Los boeken doorstrepen is nog niet juridisch getoetst; de schakelaar laat zien hoe het eruitziet.</li>
           <li>De besparing is het verschil met wat de gast echt betaalt, in dezelfde eenheid als de prijs. In de kolommen met kosten los zie je daardoor een kleinere besparing dan het verschil tussen de twee bedragen die er staan.</li>
         </ul>
       </section>
@@ -158,7 +168,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
 .pco__facts dt { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; }
 .pco__facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
-.pco__switches { display: flex; flex-wrap: wrap; gap: 12px; }
+.pco__switches { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .pco__switch { display: inline-flex; align-items: center; gap: 0; }
 .pco__switch-label { margin-right: 10px; font-size: 13px; font-weight: 600; }
 .pco__switch-opt {
@@ -207,9 +217,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__cell:hover { background: #FAF8F5; outline-color: #141414; }
 .pco__cell--active, .pco__cell--active:hover { outline-color: var(--color-primary, #FB862C); }
 .pco__current.pco__cell--active { border-color: var(--color-primary, #FB862C); box-shadow: 0 0 0 1px var(--color-primary, #FB862C); }
-.pco__cell-code { position: absolute; top: 12px; right: 10px; font-size: 11px; font-weight: 700; color: #B0B0B0; }
-/* Ruimte voor de celcode rechtsboven, alleen op de eerste regel. */
-.pco__cell :deep(.pcp__meta) { padding-right: 24px; }
+/* Celcode rechtsonder, zodat de eerste regel van het prijsblok de volle breedte heeft. */
+.pco__cell-code { position: absolute; bottom: 8px; right: 10px; font-size: 11px; font-weight: 700; color: #B0B0B0; }
 
 .pco__rules { margin-top: 32px; max-width: 760px; }
 .pco__rules h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 600; }
