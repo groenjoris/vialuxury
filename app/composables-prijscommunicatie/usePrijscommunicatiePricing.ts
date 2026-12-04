@@ -18,7 +18,8 @@
  *  - "los boeken": alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting, op
  *    hele euro's. Heet niet "via hotel": in een arrangement zit soms meer dan het hotel levert
  *  - besparing: altijd het verschil met wat de gast echt betaalt (dus inclusief kosten, ook in
- *    de kolommen met kosten los), in dezelfde eenheid als de prijs, nooit als percentage
+ *    de kolommen met kosten los), in dezelfde eenheid als de prijs. Als bedrag ("Je bespaart
+ *    €241") of, in de rijen met los boeken, als percentage ("39% goedkoper dan los boeken")
  */
 import { usePrijscommunicatieVariant, priceConfigOf, type PriceConfig } from './usePrijscommunicatieVariant'
 
@@ -73,6 +74,8 @@ export interface PriceQuote {
   /** Via het hotel en de besparing in de eenheid van de variant. */
   hotelShown: number
   savingShown: number
+  /** Hoeveel procent goedkoper dan los boeken (op wat de gast echt betaalt). */
+  savingPct: number
   /** Prijsopbouw voor het i-tje; de laatste regel is het totaal. */
   lines: PriceLine[]
   /** De besparing als rekensom. */
@@ -136,6 +139,7 @@ export function quoteFor(variant: string, input: QuoteInput): PriceQuote {
   return {
     config, nights, persons, isPp, price, was, arrangement, serviceFee, touristTax, costs, memberDiscount,
     paid, paidNonMember, viaHotel, hotelShown, savingShown, lines,
+    savingPct: viaHotel ? Math.round((viaHotel - paid) / viaHotel * 100) : 0,
     savingLines: savingLinesFor(viaHotel, paidNonMember, memberDiscount),
   }
 }
@@ -178,6 +182,7 @@ export interface PriceTotals {
   perPerson: number
   viaHotel: number
   saving: number
+  savingPct: number
   savingLines: PriceLine[]
 }
 
@@ -198,6 +203,7 @@ export function totalsFor(variant: string, rows: TotalsRow[], nights: number): P
   return {
     config, rooms, persons, nights, amounts, serviceFee, touristTax, memberDiscount, nonMember, total,
     perPerson: persons ? round2(total / persons) : 0, viaHotel, saving: Math.round(viaHotel - total),
+    savingPct: viaHotel ? Math.round((viaHotel - total) / viaHotel * 100) : 0,
     savingLines: savingLinesFor(viaHotel, nonMember, memberDiscount),
   }
 }
@@ -210,12 +216,14 @@ export function formatNumber(amount: number): string {
 }
 
 export function usePrijscommunicatiePricing() {
-  const { variant, config, isCurrent, euro, flexGroup, strikeLoose } = usePrijscommunicatieVariant()
+  const { variant, config, isCurrent, euro, flexGroup } = usePrijscommunicatieVariant()
   const quote = (input: QuoteInput) => quoteFor(variant.value, input)
   const totals = (rows: TotalsRow[], nights: number) => totalsFor(variant.value, rows, nights)
   /** Bedrag met of zonder euroteken (schakelaar op het overzicht). */
   const fmt = (amount: number) => `${euro.value ? '€' : ''}${formatNumber(amount)}`
+  /** Altijd mét euroteken: voor het bespaarde bedrag, dat zonder teken geen bedrag lijkt. */
+  const fmtEuro = (amount: number) => `€${formatNumber(amount)}`
   /** Het bedrag dat een kalenderdag toont: in "Huidig" de R1-prijs, anders het grote bedrag van de variant. */
   const dayPrice = (base: number, nights: number) => (isCurrent.value ? base : quote({ base, nights }).price)
-  return { variant, config, isCurrent, euro, flexGroup, strikeLoose, quote, totals, dayPrice, fmt }
+  return { variant, config, isCurrent, euro, flexGroup, quote, totals, dayPrice, fmt, fmtEuro }
 }

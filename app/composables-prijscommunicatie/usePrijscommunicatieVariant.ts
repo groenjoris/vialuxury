@@ -4,7 +4,8 @@
  *
  * De varianten vormen een raster (overzicht: /prijscommunicatie):
  *  - kolom A t/m E = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of totaal)
- *  - rij 1 t/m 8   = wat erbij staat (ledenkorting, de prijs bij los boeken, de besparing)
+ *  - rij 1 t/m 6   = wat erbij staat (ledenkorting; onderaan niets, "x% goedkoper dan los
+ *                    boeken" of "Je bespaart €x")
  * Een variant is een cel, bijv. "C4". Daarnaast bestaat "huidig": de ongewijzigde R1-weergave.
  *
  * De keuze staat in een cookie (dus al bij de server-render goed, geen flits) en is deelbaar
@@ -27,9 +28,9 @@ export interface PriceRow {
   nr: number
   /** 10% ledenkorting op de arrangementsprijs; de niet-ledenprijs staat doorgestreept. */
   member: boolean
-  /** De prijs bij los boeken (alles apart geboekt) staat erbij. */
+  /** Onderaan staat hoeveel procent goedkoper het is dan los boeken. */
   hotel: boolean
-  /** Het bespaarde bedrag staat erbij. */
+  /** Onderaan staat het bespaarde bedrag. Nooit samen met `hotel`: één groene regel onderaan. */
   saving: boolean
   title: string
 }
@@ -43,13 +44,11 @@ export const PRICE_COLS: PriceCol[] = [
 ]
 export const PRICE_ROWS: PriceRow[] = [
   { nr: 1, member: false, hotel: false, saving: false, title: 'Alleen de prijs' },
-  { nr: 2, member: false, hotel: true, saving: false, title: '+ prijs los boeken' },
+  { nr: 2, member: false, hotel: true, saving: false, title: '+ goedkoper dan los boeken' },
   { nr: 3, member: false, hotel: false, saving: true, title: '+ besparing' },
-  { nr: 4, member: false, hotel: true, saving: true, title: '+ prijs los boeken en besparing' },
-  { nr: 5, member: true, hotel: false, saving: false, title: 'Alleen de prijs' },
-  { nr: 6, member: true, hotel: true, saving: false, title: '+ prijs los boeken' },
-  { nr: 7, member: true, hotel: false, saving: true, title: '+ besparing' },
-  { nr: 8, member: true, hotel: true, saving: true, title: '+ prijs los boeken en besparing' },
+  { nr: 4, member: true, hotel: false, saving: false, title: 'Alleen de prijs' },
+  { nr: 5, member: true, hotel: true, saving: false, title: '+ goedkoper dan los boeken' },
+  { nr: 6, member: true, hotel: false, saving: true, title: '+ besparing' },
 ]
 
 export const PRICE_CURRENT = 'huidig'
@@ -58,7 +57,7 @@ export interface PriceConfig { code: string; col: PriceCol; row: PriceRow }
 /** "C4" -> kolom C, rij 4. `null` voor "huidig" of een onbekende code. */
 export function priceConfigOf(id: unknown): PriceConfig | null {
   if (typeof id !== 'string') return null
-  const m = /^([A-E])([1-8])$/.exec(id.toUpperCase())
+  const m = /^([A-E])([1-6])$/.exec(id.toUpperCase())
   if (!m) return null
   const col = PRICE_COLS.find(c => c.code === m[1])!
   const row = PRICE_ROWS.find(r => r.nr === Number(m[2]))!
@@ -101,14 +100,6 @@ export function usePrijscommunicatieVariant() {
     flexGroup.value = on
     flexCookie.value = on ? '1' : '0'
   }
-  // De prijs bij los boeken doorstrepen (schakelaar op het overzicht; juridisch nog te toetsen).
-  const strikeCookie = useCookie<string>('vl_pc_strike', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const strikeLoose = useState<boolean>('pc-price-strike', () => strikeCookie.value === '1')
-  function setStrikeLoose(on: boolean) {
-    strikeLoose.value = on
-    strikeCookie.value = on ? '1' : '0'
-  }
-
   function setVariant(id: string) {
     const known = normalize(id)
     if (!known) return
@@ -116,5 +107,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, strikeLoose, setStrikeLoose }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup }
 }

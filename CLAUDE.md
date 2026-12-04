@@ -37,11 +37,12 @@ van dit prototype: één tabel met alle varianten, voor de beoordelaars. Een var
 een code zoals "C4" (`PRICE_COLS` en `PRICE_ROWS` in `usePrijscommunicatieVariant`):
 - Kolommen = hoe de prijs zelf staat. Kosten los: A per persoon, B totaal. Alles inbegrepen: C per persoon,
   D totaal, E per persoon met het totaal eronder.
-- Rijen = wat erbij staat, in twee blokken van vier (zonder en met 10% ledenkorting): 1/5 alleen de prijs, 2/6
-  + prijs los boeken, 3/7 + besparing, 4/8 + prijs los boeken en besparing.
+- Rijen = wat erbij staat, in twee blokken van drie (zonder en met ledenkorting): 1/4 alleen de prijs, 2/5 onderaan
+  "39% goedkoper dan los boeken", 3/6 onderaan "Je bespaart €241!". Er staat dus hooguit één groene regel onderaan;
+  de rijen met los boeken én besparing zijn vervallen (codes A1 t/m E6).
 Elke cel toont alleen het prijsblok (`PrijscommunicatiePriceBlock` met de prop `variant`), steeds met hetzelfde
 voorbeeld (arrangement €329, los boeken €597, 2 nachten, 2 personen; die bedragen staan één keer boven de
-tabel). Een klik opent het prototype met die variant (`/prijscommunicatie/home?prijs=C4`); alle 40 combinaties zijn
+tabel). Een klik opent het prototype met die variant (`/prijscommunicatie/home?prijs=C4`); alle 30 combinaties zijn
 overal doorgevoerd. Boven de tabel: de schakelaars (zie de weergaveregels; het euroteken loopt via `fmt` in
 `usePrijscommunicatiePricing`) en "Huidig" (`huidig`, de ongewijzigde
 R1-weergave) als referentie. Onder de tabel "Zo is er gerekend". Startscherm van de app: vak "Prijscommunicatie" met
@@ -54,29 +55,30 @@ de R1-prijs, `base` = arrangement voor 2 personen zonder kosten, `original` = de
 - Charmprijs (`charmUp`): naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt. Geldt voor de
   prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten los is de R1-prijs zelf.
 - Ledenkorting maakt het niet goedkoper voor leden maar duurder voor niet-leden: de ledenprijs is de gewone prijs
-  van de variant (dezelfde als in rij 1 t/m 4), de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder
-  zit (arrangement / 0,9; servicefee en belasting tellen niet mee). Voorbeeld D8: €406 doorgestreept, €369.
+  van de variant (dezelfde als in rij 1 t/m 3), de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder
+  zit (arrangement / 0,9; servicefee en belasting tellen niet mee). Voorbeeld D6: €406 doorgestreept, €369.
 - "Los boeken": de doorgestreepte R1-prijs plus toeristenbelasting, op hele euro's.
 - Besparing: altijd het verschil met wat de gast echt betaalt (dus inclusief kosten, ook in de kolommen met kosten
-  los), in dezelfde eenheid als de prijs, nooit als percentage.
+  los), in dezelfde eenheid als de prijs; als bedrag of, in de rijen met los boeken, als percentage.
 
-Weergaveregels van het prijsblok (tweede feedbackronde 2026-12-04):
-1. Klein: per persoon "2 nachten, op basis van 2 personen" (een prijs per persoon klopt alleen met die basis erbij);
-   met de schakelaar "Flexibel reisgezelschap" aan alleen "2 nachten". Totaal: "2 nachten, 2 personen". Met
-   ledenkorting erachter ", ledenprijs".
-2. De prijsregel. Eerst, klein en rood zoals de van-prijs van het redesign, "los boeken €605" (per persoon met
-   "p.p."); doorgestreept als de schakelaar "Los boeken doorstrepen" aan staat. Dan "Vanaf" (op het overzicht, de
-   dealkaarten en de prijsbalk zonder datum), bij ledenkorting de doorgestreepte niet-ledenprijs, de prijs, "p.p.",
-   "all-in" en het i-tje van de prijsopbouw: dat staat altijd direct achter de prijs.
-3. Alleen waar nodig: "+ €35,40 servicefee en belasting" (kosten los, donkergrijs) of "Totaal €378 all-in" (kolom E,
-   zwart en iets groter).
-4. De besparing: groene vette tekst op wit met de smiley van de kassabon ("Je bespaart €241!"), met een eigen i-tje
-   erachter dat de besparing uitsplitst. Geen groen vlak.
-De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
+Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
+1. Klein: "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); met ledenkorting erachter ", ledenprijs".
+2. De prijsregel: "Vanaf" (op het overzicht, de dealkaarten en de prijsbalk zonder datum), bij ledenkorting de
+   doorgestreepte niet-ledenprijs in het rode fontje van de van-prijs van het redesign, de prijs, "p.p.", "all-in" en
+   het i-tje van de prijsopbouw. Dat i-tje staat op de hoogte van "p.p." / "all-in"; alleen als er niets achter de
+   prijs staat (kolom B), midden op de prijs.
+3. Disclaimers, klein en donkergrijs: eerst "op basis van 2 personen" (prijs per persoon, want die klopt alleen met
+   die basis erbij; vervalt met de schakelaar "Flexibel reisgezelschap" aan), dan "Totaal €378 all-in" (kolom E,
+   zwart en iets groter) of "+ €35,40 servicefee en belasting" (kosten los).
+4. Onderaan hooguit één positieve regel in het vriendelijke groen van de site (`--color-discount`), vet, met een
+   eigen i-tje dat de besparing uitsplitst: "Je bespaart €241!" met de smiley van de kassabon (het bedrag altijd mét
+   euroteken, ook als de schakelaar uit staat), of "39% goedkoper dan los boeken" met het percentage als groene
+   kortingschip.
+Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrepen): er staan alleen positieve regels
+onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
 (bijvoorbeeld concertkaarten). Het voorbeeld op het overzicht heeft een arrangement van €329 (het echte aanbod heeft
-al charmprijzen). Schakelaars boven de tabel, alle drie ook geldig in het prototype (cookies `vl_pc_euro`,
-`vl_pc_flex`, `vl_pc_strike`): Euroteken, Flexibel reisgezelschap (aan = we bieden ook 1 en 3 personen aan) en Los
-boeken doorstrepen (juridisch nog te toetsen). De celcode staat rechtsonder in de cel.
+al charmprijzen). Schakelaars boven de tabel, ook geldig in het prototype (cookies `vl_pc_euro`, `vl_pc_flex`):
+Euroteken en Flexibel reisgezelschap (aan = we bieden ook 1 en 3 personen aan). De celcode staat rechtsonder in de cel.
 Het prijsblok heeft vier maten (`size`: `card` dealkaart en overzicht, `sidebar` zijbalk dealpagina, `bar` plakkende
 prijsbalk, `table` room table en mobiele kamerkaart); de pagina's zetten het met `v-if="pcCurrent"` naast de
 ongewijzigde R1-prijsregels. Het i-tje (`PrijscommunicatiePriceBreakdownInfo`, de ballon van `PriceInfoTooltip` met

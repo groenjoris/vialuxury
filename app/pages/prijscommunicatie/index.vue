@@ -1,16 +1,16 @@
 <script setup lang="ts">
 // Prijscommunicatie — overzicht van alle varianten van de prijsweergave als één tabel, voor de
 // beoordelaars. Kolommen = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon
-// of totaal); rijen = wat erbij staat (ledenkorting, de prijs bij los boeken, de besparing). Elke
-// cel toont de prijsweergave met hetzelfde voorbeeld en heeft een code (A1 t/m E8); een klik opent
+// of totaal); rijen = wat erbij staat (ledenkorting; onderaan niets, het percentage goedkoper dan los boeken, of de besparing). Elke
+// cel toont de prijsweergave met hetzelfde voorbeeld en heeft een code (A1 t/m E6); een klik opent
 // het prototype met die variant, van homepage tot kassabon. Boven de tabel de schakelaars die voor
-// alle varianten gelden (euroteken, flexibel reisgezelschap, los boeken doorstrepen) en "Huidig" als referentie.
+// alle varianten gelden (euroteken, flexibel reisgezelschap) en "Huidig" als referentie.
 import { usePrijscommunicatieVariant, PRICE_CURRENT, type PriceCol } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { usePrijscommunicatiePricing, PC_SERVICE_FEE, PC_TOURIST_TAX_PPPN } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, strikeLoose, setStrikeLoose } = usePrijscommunicatieVariant()
+const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup } = usePrijscommunicatieVariant()
 const { fmt } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
@@ -35,16 +35,15 @@ const blocks = computed(() => [
 const rowHelp = (r: { hotel: boolean; saving: boolean; member: boolean }) => {
   const parts: string[] = []
   if (r.member) parts.push('Zelfde prijs, nu als ledenprijs; de hogere niet-ledenprijs staat doorgestreept.')
-  if (r.hotel) parts.push('Vóór de prijs wat je betaalt als je alles los boekt.')
-  if (r.saving) parts.push('Het bespaarde bedrag, in het groen met smiley.')
-  if (!parts.length) parts.push('Geen vergelijking en geen besparing.')
+  if (r.hotel) parts.push('Onderaan hoeveel procent goedkoper het is dan los boeken.')
+  if (r.saving) parts.push('Onderaan het bespaarde bedrag, met smiley.')
+  if (!parts.length) parts.push('Geen groene regel onderaan.')
   return parts.join(' ')
 }
 // Schakelaars die voor alle varianten gelden (ook in het prototype).
 const switches = computed(() => [
   { label: 'Euroteken', on: euro.value, set: setEuro },
   { label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup },
-  { label: 'Los boeken doorstrepen', on: strikeLoose.value, set: setStrikeLoose },
 ])
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 </script>
@@ -146,7 +145,6 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
           <li>Met ledenkorting blijft de prijs gelijk: dat is de ledenprijs. Niet-leden betalen meer, zoveel dat de ledenprijs 10% onder de niet-ledenprijs van het arrangement ligt (servicefee en toeristenbelasting tellen niet mee).</li>
           <li>"Los boeken" is alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting.</li>
           <li>Flexibel reisgezelschap aan: we bieden ook 1 en 3 personen aan, dus bij een prijs per persoon vervalt "op basis van 2 personen".</li>
-          <li>Los boeken doorstrepen is nog niet juridisch getoetst; de schakelaar laat zien hoe het eruitziet.</li>
           <li>De besparing is het verschil met wat de gast echt betaalt, in dezelfde eenheid als de prijs. In de kolommen met kosten los zie je daardoor een kleinere besparing dan het verschil tussen de twee bedragen die er staan.</li>
         </ul>
       </section>
@@ -210,7 +208,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 }
 .pco__td { padding: 0; height: 1px; }
 .pco__cell {
-  position: relative; display: block; height: 100%; min-height: 92px; box-sizing: border-box; padding: 12px 12px 12px 14px;
+  position: relative; display: block; height: 100%; min-height: 92px; box-sizing: border-box; padding: 12px 8px 12px 14px;
   color: inherit; text-decoration: none; outline: 2px solid transparent; outline-offset: -2px;
   transition: background var(--transition-fast, 120ms ease), outline-color var(--transition-fast, 120ms ease);
 }
