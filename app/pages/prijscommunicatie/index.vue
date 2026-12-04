@@ -96,6 +96,14 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         </span>
       </NuxtLink>
 
+      <!-- Hoe de ledenkorting werkt: hier, niet achter een klik. -->
+      <p class="pco__member">
+        <strong>Ledenkorting (rij 4 t/m 6).</strong>
+        Wie zijn e-mailadres invult, is lid en krijgt automatisch 10% korting. Dat zeggen we overal op de site, en
+        wie het dan nog niet deed, doet het in de checkout. Boeken voor de hogere prijs kan, maar we sturen op lid
+        worden. Het levert twee dingen op: een van-prijs die voordeel laat voelen, en leden.
+      </p>
+
       <div class="pco__scroll">
         <table class="pco__table">
           <thead>
@@ -194,6 +202,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__current-line s { font-size: 13px; color: var(--color-error, #D93025); }
 .pco__current-from { font-size: 13px; font-style: italic; color: #777; }
 
+.pco__member { max-width: 860px; margin: 0 0 20px; font-size: 14px; line-height: 1.5; color: #444; }
+.pco__member strong { color: #141414; }
 .pco__scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
 .pco__table { width: 100%; min-width: 1240px; border-collapse: collapse; table-layout: fixed; }
 .pco__table th, .pco__table td { border: 1px solid #E5E5E5; vertical-align: top; text-align: left; }

@@ -83,6 +83,9 @@ boven afronden; standaard aan, uit = de prijs zoals hij uit de som komt, met cen
 linksonder in elke cel waar het speelt wat het afronden per boeking extra oplevert ("+ €4,60 marge door afronden",
 `charmMargin`; alleen op het overzicht). De celcode staat rechtsonder in de cel. "Huidig" staat boven de tabel zoals
 de onderkant van de dealkaart van het redesign: zonder kortingsbadge (die zit daar op de foto), met het i-tje.
+Boven de tabel staat ook, niet achter een klik, hoe de ledenkorting werkt: wie zijn e-mailadres invult is lid en krijgt
+automatisch 10% korting; dat zeggen we overal op de site en uiterlijk in de checkout doet iemand het. Boeken voor de
+hogere prijs kan, maar we sturen op lid worden. Het levert een van-prijs met voordeelgevoel op, en leden.
 Het prijsblok heeft vier maten (`size`: `card` dealkaart en overzicht, `sidebar` zijbalk dealpagina, `bar` plakkende
 prijsbalk, `table` room table en mobiele kamerkaart); de pagina's zetten het met `v-if="pcCurrent"` naast de
 ongewijzigde R1-prijsregels. Het i-tje (`PrijscommunicatiePriceBreakdownInfo`, de ballon van `PriceInfoTooltip` met
