@@ -114,8 +114,8 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 .pcp--right .pcp__good { justify-content: flex-end; }
 /* De regel met het percentage is langer: iets kleiner, en hij mag afbreken waar het smal is. */
 /* Gewone lopende tekst (geen flex), zodat het i-tje aan het laatste woord vast blijft zitten. */
-.pcp__good--pct { display: block; font-size: 13px; white-space: normal; line-height: 1.5; }
-.pcp__good--pct .pcp__chip { font-size: 13px; padding: 3px 5px; }
+.pcp__good--pct { display: block; font-size: 12.5px; letter-spacing: -0.1px; white-space: normal; line-height: 1.5; }
+.pcp__good--pct .pcp__chip { font-size: 12.5px; padding: 3px 4px; letter-spacing: 0; }
 .pcp__good :deep(.pcp__smiley) { color: currentColor; width: 18px; height: 18px; }
 /* Het percentage als de kortingsbadge van het redesign: zwart vlak, witte tekst. De tekst
    erachter blijft groen. */
