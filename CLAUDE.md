@@ -32,48 +32,62 @@ body-klasse `vl-release-pc`). Volgt R1 niet; wijzigingen alleen in de `*-prijsco
 blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten) en kaart, dealpagina,
 room table en checkout.
 
-Variant-switcher (`PrijscommunicatieVariantSwitcher`, prop `mode`): op desktop een knop in de linkermarge
-onder "‹ startscherm" (`margin`, in `ProtoNav`; twee regels: "Prijscommunicatie" en de naam van de variant; in
-de desktop-checkout hangt hij direct onder de zwarte balk, want daar is geen marge naast het logo). Op mobiel
-een oranje tweede hamburger (`burger`): in de sitekop links van het gewone menu (de taalwisselaar is daar
-verborgen, die staat ook in het menu), in de mobiele checkout rechts in de voortgangsrij. Onder het logo staat
-op mobiel het passieve label "Prijscommunicatie: <variant>" (`label`); in de filterkolom van de kaart een klein
-knopje onder het logo (`inline`). Een klik opent een overlay met alle varianten (genummerd, naam + één regel
-uitleg); een variant kiezen laadt hem direct en sluit de overlay. De
-varianten staan in `PRICE_VARIANTS` in `usePrijscommunicatieVariant` (cookie `vl_pc_variant`, deelbaar met
-`?prijs=<id>`); de eerste heet "Huidig" (`huidig`) en is de prijsweergave van R1. Nieuwe variant: toevoegen
-aan die lijst en op de plek van de prijs `variant` / `is('<id>')` uitlezen. Startscherm: vak
-"Prijscommunicatie" met de knop "Homepage".
+Overzicht (sinds 2026-12-04): `/prijscommunicatie` (`app/pages/prijscommunicatie/index.vue`) is het startscherm
+van dit prototype: één tabel met alle varianten, voor de beoordelaars. Een variant is een cel van het raster, met
+een code zoals "C4" (`PRICE_COLS` en `PRICE_ROWS` in `usePrijscommunicatieVariant`):
+- Kolommen = hoe de prijs zelf staat. Kosten los: A per persoon, B totaal. Alles inbegrepen: C per persoon,
+  D totaal, E per persoon met het totaal eronder.
+- Rijen = wat erbij staat, in twee blokken van vier (zonder en met 10% ledenkorting): 1/5 alleen de prijs, 2/6
+  + prijs via het hotel, 3/7 + besparing, 4/8 + prijs via het hotel en besparing.
+Elke cel toont alleen het prijsblok (`PrijscommunicatiePriceBlock` met de prop `variant`), steeds met hetzelfde
+voorbeeld (arrangement €344, los bij het hotel €597, 2 nachten, 2 personen; die bedragen staan één keer boven de
+tabel). Een klik opent het prototype met die variant (`/prijscommunicatie/home?prijs=C4`); alle 40 combinaties zijn
+overal doorgevoerd. Boven de tabel: de schakelaar "Euroteken aan | uit" (`euro` / `setEuro`, cookie `vl_pc_euro`,
+geldt voor alle varianten via `fmt` in `usePrijscommunicatiePricing`) en "Huidig" (`huidig`, de ongewijzigde
+R1-weergave) als referentie. Onder de tabel "Zo is er gerekend". Startscherm van de app: vak "Prijscommunicatie" met
+de knoppen "Overzicht varianten" en "Prototype".
 
-Varianten (sinds 2026-12-03), naast "Huidig" (R1 ongewijzigd). Rekenregels in `usePrijscommunicatiePricing`
-(`quoteFor` voor één kamer, `totalsFor` voor de kassabon); invoer is steeds de R1-prijs (`base` = arrangement
-voor 2 personen zonder kosten, `original` = de doorgestreepte prijs). Kosten zijn voorbeeldwaarden: servicefee
-€27,50 per boeking en toeristenbelasting €1,975 p.p.p.n. (2 personen, 2 nachten: samen €35,40). Charmprijs
-(`charmUp`) = naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt.
-1. `pp-kosten-los`: "Vanaf €179 p.p. voor 2 nachten" / "+ €35,40 servicefee en toeristenbelasting" (p.p. = charm(base / 2)).
-2. `pp-totaal`: "€199 p.p. voor 2 nachten" / "Totaal €398 voor 2 personen" (p.p. = charm((base + kosten) / 2); het
-   totaal is 2 x p.p. en dus alles inbegrepen).
-3. `arr-kosten-los`: "2 nachten, 2 personen" / "€344" / "+ €35,40 servicefee en toeristenbelasting".
-4. `all-in`: "2 nachten, 2 personen" / "€389" / "inclusief servicekosten en belasting" (charm(base + kosten)).
-5. `all-in-vergelijking`: als 4, met "Via hotel €605" (= `original` + toeristenbelasting, hele euro's; niet doorgestreept,
-   het is een vergelijking en geen korting).
-6. `all-in-leden` (nummer 7 in de overlay, want "Huidig" is 1): "van €389 voor €350" en daaronder een lichtgroen
-   vlak met de smiley van de kassabon en "Je bespaart €255!", het bedrag oranje en iets groter (10% ledenkorting op de
-   all-in prijs; besparing = prijs via het hotel min de ledenprijs). Het i-tje toont hier de besparing als rekensom
-   in plaats van de prijsopbouw (`savingLines`): "Alles los geboekt bij het hotel", "Hetzelfde als arrangement bij
-   ViaLuxury", "Je bespaart" (het verschil), "Extra 10% ledenkorting" (eraf), "Jouw prijs" en als slotregel "Totale
-   besparing". Op de foto de zwarte badge "Ledenkorting". De kassabon heeft dezelfde regel in hetzelfde groene vlak.
-De kortingsbadge met het percentage op de foto staat alleen in "Huidig"; de varianten tonen hem niet.
-Weergave: één component `PrijscommunicatiePriceBlock` (`size`: `card` dealkaart, `sidebar` zijbalk dealpagina, `bar`
-plakkende prijsbalk, `table` room table en mobiele kamerkaart) dat de pagina's met `v-if="pcCurrent"` naast de
-ongewijzigde R1-prijsregels zetten. Achter het i-tje (`PrijscommunicatiePriceBreakdownInfo`, de ballon van
-`PriceInfoTooltip` met een slot) staat altijd de uitsplitsing: arrangement, servicefee, toeristenbelasting, eventueel
-ledenkorting, totaal. De kalenders (dealpagina, datumstap desktop en mobiel) tonen per dag het grote bedrag van de
-variant (`dayPrice`). Kassabon van de varianten: `PrijscommunicatieCheckoutTotals` (kamerstap, gegevensstap, mobiele
-kamerstap); die splitst altijd alles uit en de servicefee telt één keer per boeking. De variantkeuze is gedeelde
-state (`useState` naast de cookie), zodat alle prijsblokken direct meewisselen. Nog niet omgezet (tonen in elke
-variant de R1-prijs): de kaartkaartjes op de kaart, "al vanaf" in de balk met andere
-arrangementen, de hotelpagina en het prijsfilter.
+Rekenregels (`usePrijscommunicatiePricing`: `quoteFor` voor één kamer, `totalsFor` voor de kassabon; invoer is steeds
+de R1-prijs, `base` = arrangement voor 2 personen zonder kosten, `original` = de doorgestreepte prijs):
+- Kosten zijn voorbeeldwaarden: servicefee €27,50 per boeking en toeristenbelasting €1,975 p.p.p.n. (2 personen,
+  2 nachten: samen €35,40).
+- Charmprijs (`charmUp`): naar boven afgerond op het eerstvolgende hele bedrag dat op een 9 eindigt. Geldt voor de
+  prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten los is de R1-prijs zelf.
+- Ledenkorting: 10% van de arrangementsprijs, niet van servicefee of belasting.
+- "Via hotel": de doorgestreepte R1-prijs plus toeristenbelasting, op hele euro's.
+- Besparing: altijd het verschil met wat de gast echt betaalt (dus inclusief kosten, ook in de kolommen met kosten
+  los), in dezelfde eenheid als de prijs, nooit als percentage.
+
+Weergaveregels van het prijsblok (feedback 2026-12-04), doel hooguit drie regels:
+1. Klein: "2 nachten, 2 personen" (bij alles inbegrepen ", all-in") met het i-tje.
+2. Groot: de prijs (per persoon met "p.p."). Met ledenkorting staat ervoor "Ledenprijs" en de doorgestreepte
+   niet-ledenprijs: doorstrepen mag alleen bij ledenkorting. De prijs via het hotel staat ernaast, even groot als de
+   prijs, grijs en niet doorgestreept ("via hotel €605": wat je niet betaalt).
+3. De besparing: groot en blij, in een lichtgroen vlak, groene vette tekst, met de smiley van de kassabon ("Je
+   bespaart €216!").
+Een vierde, kleine regel staat er alleen waar het niet anders kan: "+ €35,40 servicefee en belasting" in de kolommen
+met kosten los, en "Totaal €398 all-in" in kolom E. Met ledenkorting én hotelprijs breekt regel 2 in tweeën.
+Het prijsblok heeft vier maten (`size`: `card` dealkaart en overzicht, `sidebar` zijbalk dealpagina, `bar` plakkende
+prijsbalk, `table` room table en mobiele kamerkaart); de pagina's zetten het met `v-if="pcCurrent"` naast de
+ongewijzigde R1-prijsregels. Het i-tje (`PrijscommunicatiePriceBreakdownInfo`, de ballon van `PriceInfoTooltip` met
+een slot) toont de prijsopbouw en, in de rijen met hotelprijs of besparing, daaronder de besparing als rekensom
+(`savingLines`: los bij het hotel, bij ViaLuxury, je bespaart; met ledenkorting daarna de korting, jouw prijs en de
+totale besparing). De kalenders (dealpagina, datumstap desktop en mobiel) tonen per dag het grote bedrag van de
+variant (`dayPrice`). De kassabon van de varianten (`PrijscommunicatieCheckoutTotals`: kamerstap, gegevensstap,
+mobiele kamerstap) splitst altijd alles uit; de servicefee telt één keer per boeking. De kortingsbadge met het
+percentage op de foto staat alleen in "Huidig"; in de rijen met ledenkorting staat er de zwarte badge "Ledenkorting".
+De variantkeuze is gedeelde state (`useState` naast de cookie `vl_pc_variant`), deelbaar met `?prijs=<code>`.
+
+Variant-switcher (`PrijscommunicatieVariantSwitcher`, prop `mode`): toont de gekozen variant ("Huidig" of de celcode)
+en gaat bij een klik naar het overzicht; er is geen overlay meer. Op desktop een knop in de linkermarge onder
+"‹ startscherm" (`margin`, in `ProtoNav`: "Prijsvariant" met eronder de code en "wijzig"; in de desktop-checkout
+hangt hij direct onder de zwarte balk, want daar is geen marge naast het logo). Op mobiel een oranje tweede hamburger
+(`burger`): in de sitekop links van het gewone menu (de taalwisselaar is daar verborgen, die staat ook in het menu),
+in de mobiele checkout rechts in de voortgangsrij. Onder het logo staat op mobiel het passieve label "Prijsvariant:
+<code>" (`label`); in de filterkolom van de kaart een klein knopje onder het logo (`inline`).
+
+Nog niet omgezet (tonen in elke variant de R1-prijs): de kaartkaartjes op de kaart, "al vanaf" in de balk met andere
+arrangementen, de hotelpagina, het prijsfilter en het euroteken in de kalender van de dealpagina.
 
 ## Variant-label en prototype-navigatie (sinds 2026-10-27)
 

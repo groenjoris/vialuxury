@@ -9,7 +9,7 @@ import { CHECKOUT_NIGHTS } from '~/data/pc-checkout/pricing'
 import { usePrijscommunicatieStickyFit } from '~/composables-prijscommunicatie/usePrijscommunicatieStickyFit'
 import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 // Prijscommunicatie: de dagprijs volgt het grote bedrag van de variant (p.p., arrangement of all-in).
-const { dayPrice: pcDayPrice } = usePrijscommunicatiePricing()
+const { dayPrice: pcDayPrice, euro: pcEuro } = usePrijscommunicatiePricing()
 
 const MONTH_NAMES = [
   'januari', 'februari', 'maart', 'april', 'mei', 'juni',
@@ -213,7 +213,7 @@ useHead({ title: 'Kies datum — ViaLuxury' })
                   <span v-if="cell.unavailable" class="cal__price c-mgrey">–</span>
                   <span v-else-if="cellRole(cell.day) === 'mid' || cellRole(cell.day) === 'uit'" class="cal__price">–</span>
                   <span v-else class="cal__price" :class="{ 'cal__price--cheapest': cell.price === lowestPrice }">
-                    €{{ pcDayPrice(cell.price ?? 0, 2) }}<span v-if="cell.price === lowestPrice" class="cal__star">★</span>
+                    {{ pcEuro ? '€' : '' }}{{ pcDayPrice(cell.price ?? 0, 2) }}<span v-if="cell.price === lowestPrice" class="cal__star">★</span>
                   </span>
                 </button>
               </template>
