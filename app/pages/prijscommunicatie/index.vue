@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Prijscommunicatie — overzicht van alle varianten van de prijsweergave als één tabel, voor de
 // beoordelaars. Kolommen = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon
-// of totaal); rijen = wat erbij staat (ledenkorting; onderaan niets, het percentage goedkoper dan los boeken, of de besparing). Elke
+// of totaal); rijen = wat erbij staat (ledenkorting; onderaan niets, het percentage voordeliger dan los boeken, of de besparing). Elke
 // cel toont de prijsweergave met hetzelfde voorbeeld en heeft een code (A1 t/m E6); een klik opent
 // het prototype met die variant, van homepage tot kassabon. Boven de tabel de schakelaars die voor
 // alle varianten gelden (euroteken, flexibel reisgezelschap) en "Huidig" als referentie.
@@ -34,7 +34,7 @@ const blocks = computed(() => [
 const rowHelp = (r: { hotel: boolean; saving: boolean; member: boolean }) => {
   const parts: string[] = []
   if (r.member) parts.push('Zelfde prijs, nu als ledenprijs; de hogere niet-ledenprijs staat doorgestreept.')
-  if (r.hotel) parts.push('Onderaan hoeveel procent goedkoper het is dan los boeken.')
+  if (r.hotel) parts.push('Onderaan hoeveel procent voordeliger het is dan los boeken.')
   if (r.saving) parts.push('Onderaan het bespaarde bedrag, met smiley.')
   if (!parts.length) parts.push('Geen groene regel onderaan.')
   return parts.join(' ')

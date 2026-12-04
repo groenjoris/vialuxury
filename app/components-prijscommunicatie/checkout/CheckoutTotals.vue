@@ -2,7 +2,7 @@
 // Prijscommunicatie: de kassabon van de varianten (niet voor "Huidig"). Splitst altijd alles
 // uit: per gekozen kamer het arrangement, eventueel de ledenkorting, dan servicefee en
 // toeristenbelasting, en het totaal. Wat er onder het totaal staat volgt de variant: de prijs per
-// persoon en hooguit één groene regel (de besparing of het percentage goedkoper dan los boeken). Rekenregels: usePrijscommunicatiePricing.
+// persoon en hooguit één groene regel (de besparing of het percentage voordeliger dan los boeken). Rekenregels: usePrijscommunicatiePricing.
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 const props = defineProps<{
@@ -71,7 +71,7 @@ const ppOf = (r: { price: number }) => {
     </p>
     <p v-else-if="config?.row.hotel && t.saving > 0" class="pct__saved">
       <span class="pct__chip">{{ t.savingPct }}%</span>
-      <span>goedkoper dan los boeken</span>
+      <span>voordeliger dan los boeken</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
     </p>
 

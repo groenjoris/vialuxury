@@ -38,7 +38,7 @@ een code zoals "C4" (`PRICE_COLS` en `PRICE_ROWS` in `usePrijscommunicatieVarian
 - Kolommen = hoe de prijs zelf staat. Kosten los: A per persoon, B totaal. Alles inbegrepen: C per persoon,
   D totaal, E per persoon met het totaal eronder.
 - Rijen = wat erbij staat, in twee blokken van drie (zonder en met ledenkorting): 1/4 alleen de prijs, 2/5 onderaan
-  "39% goedkoper dan los boeken", 3/6 onderaan "Je bespaart €241!". Er staat dus hooguit één groene regel onderaan;
+  "39% voordeliger dan los boeken", 3/6 onderaan "Je bespaart €241!". Er staat dus hooguit één groene regel onderaan;
   de rijen met los boeken én besparing zijn vervallen (codes A1 t/m E6).
 Elke cel toont alleen het prijsblok (`PrijscommunicatiePriceBlock` met de prop `variant`), steeds met hetzelfde
 voorbeeld (arrangement €329, los boeken €597, 2 nachten, 2 personen; die bedragen staan één keer boven de
@@ -72,7 +72,7 @@ Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
    zwart en iets groter) of "+ €35,40 servicefee en belasting" (kosten los).
 4. Onderaan hooguit één positieve regel in het vriendelijke groen van de site (`--color-discount`), vet, met een
    eigen i-tje dat de besparing uitsplitst: "Je bespaart €241!" met de smiley van de kassabon (het bedrag altijd mét
-   euroteken, ook als de schakelaar uit staat; hetzelfde geldt voor alle bedragen in de ballon van het i-tje), of "39% goedkoper dan los boeken" met het percentage als de
+   euroteken, ook als de schakelaar uit staat; hetzelfde geldt voor alle bedragen in de ballon van het i-tje), of "39% voordeliger dan los boeken" met het percentage als de
    kortingsbadge van het redesign (zwart vlak, witte tekst); de tekst erachter blijft groen.
 Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrepen): er staan alleen positieve regels
 onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert

@@ -15,7 +15,7 @@
 //              flexibel reisgezelschap), dan "Totaal €378 all-in" (kolom E) of "+ €35,40 servicefee
 //              en belasting" (kosten los)
 //   4  onderaan hooguit één positieve regel in vriendelijk groen, met een eigen i-tje dat de
-//              besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% goedkoper dan los
+//              besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% voordeliger dan los
 //              boeken" met het percentage als zwarte kortingsbadge
 // Los boeken staat nergens als rood of doorgestreept bedrag: er staan alleen positieve regels.
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
@@ -83,7 +83,7 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
     <p v-else-if="row?.hotel" class="pcp__good pcp__good--pct">
-      <span class="pcp__chip">{{ q.savingPct }}%</span> goedkoper dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
+      <span class="pcp__chip">{{ q.savingPct }}%</span> voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
   </div>
 </template>

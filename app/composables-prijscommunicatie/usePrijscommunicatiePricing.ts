@@ -19,7 +19,7 @@
  *    hele euro's. Heet niet "via hotel": in een arrangement zit soms meer dan het hotel levert
  *  - besparing: altijd het verschil met wat de gast echt betaalt (dus inclusief kosten, ook in
  *    de kolommen met kosten los), in dezelfde eenheid als de prijs. Als bedrag ("Je bespaart
- *    €241") of, in de rijen met los boeken, als percentage ("39% goedkoper dan los boeken")
+ *    €241") of, in de rijen met los boeken, als percentage ("39% voordeliger dan los boeken")
  */
 import { usePrijscommunicatieVariant, priceConfigOf, type PriceConfig } from './usePrijscommunicatieVariant'
 
@@ -76,7 +76,7 @@ export interface PriceQuote {
   savingShown: number
   /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs (0 zonder afronding). */
   charmMargin: number
-  /** Hoeveel procent goedkoper dan los boeken (op wat de gast echt betaalt). */
+  /** Hoeveel procent voordeliger dan los boeken (op wat de gast echt betaalt). */
   savingPct: number
   /** Prijsopbouw voor het i-tje; de laatste regel is het totaal. */
   lines: PriceLine[]

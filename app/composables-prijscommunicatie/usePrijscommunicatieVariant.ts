@@ -4,7 +4,7 @@
  *
  * De varianten vormen een raster (overzicht: /prijscommunicatie):
  *  - kolom A t/m E = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of totaal)
- *  - rij 1 t/m 6   = wat erbij staat (ledenkorting; onderaan niets, "x% goedkoper dan los
+ *  - rij 1 t/m 6   = wat erbij staat (ledenkorting; onderaan niets, "x% voordeliger dan los
  *                    boeken" of "Je bespaart €x")
  * Een variant is een cel, bijv. "C4". Daarnaast bestaat "huidig": de ongewijzigde R1-weergave.
  *
@@ -28,7 +28,7 @@ export interface PriceRow {
   nr: number
   /** 10% ledenkorting op de arrangementsprijs; de niet-ledenprijs staat doorgestreept. */
   member: boolean
-  /** Onderaan staat hoeveel procent goedkoper het is dan los boeken. */
+  /** Onderaan staat hoeveel procent voordeliger het is dan los boeken. */
   hotel: boolean
   /** Onderaan staat het bespaarde bedrag. Nooit samen met `hotel`: één groene regel onderaan. */
   saving: boolean
@@ -44,10 +44,10 @@ export const PRICE_COLS: PriceCol[] = [
 ]
 export const PRICE_ROWS: PriceRow[] = [
   { nr: 1, member: false, hotel: false, saving: false, title: 'Alleen de prijs' },
-  { nr: 2, member: false, hotel: true, saving: false, title: '+ goedkoper dan los boeken' },
+  { nr: 2, member: false, hotel: true, saving: false, title: '+ voordeliger dan los boeken' },
   { nr: 3, member: false, hotel: false, saving: true, title: '+ besparing' },
   { nr: 4, member: true, hotel: false, saving: false, title: 'Alleen de prijs' },
-  { nr: 5, member: true, hotel: true, saving: false, title: '+ goedkoper dan los boeken' },
+  { nr: 5, member: true, hotel: true, saving: false, title: '+ voordeliger dan los boeken' },
   { nr: 6, member: true, hotel: false, saving: true, title: '+ besparing' },
 ]
 
