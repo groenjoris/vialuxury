@@ -67,7 +67,7 @@ const toggles = computed(() => [
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
-    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (rij A en C) staat daarom "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.', 'In rij E staat de basis op de eerste regel; daar wordt "op basis van 2 personen" dan "2 personen".'],
+    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (rij A, C en E) staat daarom onder de prijs "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
   },
 ])
 // Elke schakelaar als een rij knoppen: aan/uit, of (Percentage) drie standen.

@@ -65,16 +65,15 @@ de R1-prijs, `base` = arrangement voor 2 personen zonder kosten, `original` = de
   los), in dezelfde eenheid als de prijs; als bedrag of, in de rijen met los boeken, als percentage.
 
 Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
-1. Klein: "2 nachten" (per persoon, rij A en C), "2 nachten, 2 personen" (totaal) of "2 nachten, op basis van 2
-   personen" (rij E: per persoon met het totaal eronder; met flexibel reisgezelschap "2 personen"); met ledenkorting
-   erachter ", ledenprijs".
+1. Klein: "2 nachten" (per persoon, rij A, C en E) of "2 nachten, 2 personen" (totaal); met ledenkorting erachter
+   ", ledenprijs".
 2. De prijsregel: "Vanaf" (op het overzicht, de dealkaarten en de prijsbalk zonder datum), bij ledenkorting de
    doorgestreepte niet-ledenprijs in het rode fontje van de van-prijs van het redesign, de prijs, "p.p." en "all-in".
    Achter "all-in" (rij C en D) staat een i-tje met de prijsopbouw, verticaal gecentreerd op dat woord (`.pcp__tail`).
    Met kosten los (rij A en B) geen i-tje: de kosten staan er al onder.
-3. Disclaimers, klein en donkergrijs: "op basis van 2 personen" (rij A en C, want een prijs per persoon klopt alleen
-   met die basis erbij; vervalt met de schakelaar "Flexibel reisgezelschap" aan), "Totaal €378 all-in" met het i-tje
-   van de prijsopbouw erachter (rij E, zwart en iets groter; daar staat geen "op basis van", het totaal zegt het al),
+3. Disclaimers, klein en donkergrijs: "op basis van 2 personen" (elke prijs per persoon, dus rij A, C en E, altijd
+   direct onder de prijs; vervalt met de schakelaar "Flexibel reisgezelschap" aan), "Totaal €378 all-in" met het
+   i-tje van de prijsopbouw erachter (rij E, zwart en iets groter, onder "op basis van"),
    of "+ €35,40 servicefee en belasting" (kosten los).
 4. Onderaan hooguit één positieve regel in het vriendelijke groen van de site (`--color-discount`), vet, met een
    eigen i-tje dat de besparing uitsplitst: "Je bespaart €241!" met de smiley van de kassabon (het bedrag altijd mét
@@ -102,7 +101,7 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
   percentage als zwarte kortingsbadge met groene tekst erachter. Groen of Zwart: de hele regel als strook over de
   volle breedte van het prijsblok, groen of zwart, met wit font. Geldt ook in de kassabon.
 - Flexibel reisgezelschap (de laatste schakelaar; aan = we bieden ook 1 en 3 personen aan, dus "op basis van 2
-  personen" vervalt in rij A en C).
+  personen" vervalt in rij A, C en E).
 De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als blokje met een zwarte kop: de
 strook van de foto met de kortingsbadge (die vervalt in de varianten en komt in kolom 2 terug) en daaronder de
 prijsregels van de dealkaart van het redesign, met het i-tje.

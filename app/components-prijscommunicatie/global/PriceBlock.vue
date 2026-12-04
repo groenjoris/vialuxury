@@ -6,12 +6,12 @@
 // Rekenregels: usePrijscommunicatiePricing.
 //
 // Opbouw (derde feedbackronde 2026-12-04):
-//   1  klein:  "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal, en per persoon met
-//              het totaal eronder); bij ledenkorting ", ledenprijs"
+//   1  klein:  "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); bij ledenkorting
+//              ", ledenprijs"
 //   2  prijs:  "Vanaf", bij ledenkorting de doorgestreepte niet-ledenprijs, de prijs, "p.p." en
 //              "all-in". Achter "all-in" staat een i-tje met de prijsopbouw; met kosten los niet,
 //              daar staan de kosten er al onder
-//   3  disclaimers, klein: "op basis van 2 personen" (prijs per persoon zonder totaal; vervalt
+//   3  disclaimers, klein: "op basis van 2 personen" (elke prijs per persoon; vervalt
 //              met flexibel reisgezelschap), "Totaal €378 all-in" met het i-tje van de
 //              prijsopbouw (rij E), of "+ €35,40 servicefee en belasting" (kosten los)
 //   4  onderaan hooguit één positieve regel in vriendelijk groen. Alleen zo'n claim heeft een
@@ -43,9 +43,6 @@ const isPpTotal = computed(() => col.value?.unit === 'pp-total')
 const meta = computed(() => {
   const parts = [nightsText.value]
   if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
-  // Rij E: het totaal staat erbij, dus de basis hoort op deze eerste regel en niet als aparte
-  // disclaimer onder de prijs. Met flexibel reisgezelschap gewoon "2 personen".
-  else if (isPpTotal.value) parts.push(flexGroup.value ? `${q.value.persons} personen` : `op basis van ${q.value.persons} personen`)
   if (q.value.was != null) parts.push('ledenprijs')
   return parts.join(', ')
 })
@@ -67,7 +64,7 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
       </span>
     </p>
-    <p v-if="q.isPp && !isPpTotal && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
+    <p v-if="q.isPp && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
     <p v-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
       <span>Totaal {{ fmt(q.shownPaid) }} all-in</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
