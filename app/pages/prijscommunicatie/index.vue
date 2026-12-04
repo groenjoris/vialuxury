@@ -62,8 +62,8 @@ const toggles = computed(() => [
     ],
   },
   {
-    label: 'ViaLuxury Points', on: points.value, set: setPoints,
-    help: ['Aan: onderaan elk prijsblok staat "+ ontvang 30 ViaLuxury Points". Je betaalt dit, en je krijgt dat erbij.', 'Een proef om te zien hoe het voelt; het aantal punten is een voorbeeld.'],
+    label: 'ViaLuxury punten', on: points.value, set: setPoints,
+    help: ['Aan: onderaan elk prijsblok staat "+ ontvang 30 ViaLuxury punten". Je betaalt dit, en je krijgt dat erbij.', 'Een proef om te zien hoe het voelt; het aantal punten is een voorbeeld.'],
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
@@ -254,7 +254,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
           <li><strong>Een doorgestreept getal.</strong> Werkt enorm goed, ongeacht de hoogte van het getal: het vertelt het onbewuste brein dat dit een gunstige deal is. Vandaar het idee van de ledenkorting, want daar kunnen we het toepassen.</li>
           <li><strong>Een kortingspercentage.</strong> Werkt altijd, mits vanaf 10%: twee cijfers, dus geen 5%. Een echte korting kunnen we niet tonen. "x% voordeliger dan los boeken" is het surrogaat. Dat moet nog juridisch getoetst worden en kan vallen of staan met de vorm: als badge of in lopende tekst.</li>
           <li><strong>De besparing als bedrag.</strong> "Je bespaart €x" bij de prijs is juridisch goed te verdedigen en werkt heel goed. Dat doet ViaLuxury nu al.</li>
-          <li><strong>Punten bij de prijs.</strong> ViaLuxury Points direct bij de prijs zetten: je betaalt dit, en je krijgt dat. Te proberen met de schakelaar "ViaLuxury Points".</li>
+          <li><strong>Punten bij de prijs.</strong> ViaLuxury punten direct bij de prijs zetten: je betaalt dit, en je krijgt dat. Te proberen met de schakelaar "ViaLuxury punten".</li>
           <li><strong>De inclusies erbij.</strong> Wat je krijgt staat altijd bij de prijs. Op de dealkaart is dat standaard; in de checkout kan het nog beter.</li>
         </ol>
       </section>

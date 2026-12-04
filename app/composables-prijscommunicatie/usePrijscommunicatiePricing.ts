@@ -29,7 +29,7 @@ export const PC_SERVICE_FEE = 27.5
 export const PC_TOURIST_TAX_PPPN = 1.975
 export const PC_MEMBER_DISCOUNT = 0.1
 export const PC_PERSONS_PER_ROOM = 2
-/** ViaLuxury Points per boeking (voorbeeldwaarde voor de schakelaar "ViaLuxury Points"). */
+/** ViaLuxury punten per boeking (voorbeeldwaarde voor de schakelaar "ViaLuxury punten"). */
 export const PC_POINTS = 30
 
 const round2 = (n: number) => Math.round(n * 100) / 100

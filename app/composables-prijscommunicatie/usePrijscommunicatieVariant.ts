@@ -120,7 +120,7 @@ export function usePrijscommunicatieVariant() {
     memberCookie.value = on ? '1' : '0'
   }
 
-  // ViaLuxury Points (schakelaar op het overzicht): aan = onderaan het prijsblok staat hoeveel
+  // ViaLuxury punten (schakelaar op het overzicht): aan = onderaan het prijsblok staat hoeveel
   // loyaliteitspunten de boeking oplevert. Standaard uit; een proef om te zien hoe het voelt.
   const pointsCookie = useCookie<string>('vl_pc_points', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const points = useState<boolean>('pc-price-points', () => String(pointsCookie.value) === '1')

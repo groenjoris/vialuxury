@@ -95,8 +95,8 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Ledenkorting (standaard uit). Aan: de prijs is de ledenprijs, de hogere niet-ledenprijs staat ervoor doorgestreept
   en op de foto staat de badge "Ledenkorting". De uitleg (e-mailadres invullen = lid = automatisch 10%) en de
   juridische kanttekening staan in het i-tje van de schakelaar.
-- ViaLuxury Points (standaard uit; een proef): aan = onderaan elk prijsblok staat in het groen "+ ontvang 30
-  ViaLuxury Points" (`PC_POINTS`).
+- ViaLuxury punten (standaard uit; een proef): aan = onderaan elk prijsblok staat in het oranje "+ ontvang 30
+  ViaLuxury punten" (`PC_POINTS`).
 - Percentage (drie standen, `pctStyle`): de vorm van "x% voordeliger dan los boeken". Badge (standaard): het
   percentage als zwarte kortingsbadge met groene tekst erachter. Groen of Zwart: de hele regel als strook over de
   volle breedte van het prijsblok, groen of zwart, met wit font. Geldt ook in de kassabon.
