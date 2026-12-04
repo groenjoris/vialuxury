@@ -8,14 +8,13 @@
 // Opbouw (derde feedbackronde 2026-12-04):
 //   1  klein:  "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); bij ledenkorting
 //              ", ledenprijs"
-//   2  prijs:  "Vanaf", bij ledenkorting de doorgestreepte niet-ledenprijs, de prijs, "p.p.",
-//              "all-in" en het i-tje van de prijsopbouw. Een i-tje staat altijd verticaal
-//              gecentreerd op wat er vlak voor staat ("p.p.", "all-in", of de prijs zelf)
+//   2  prijs:  "Vanaf", bij ledenkorting de doorgestreepte niet-ledenprijs, de prijs, "p.p." en
+//              "all-in". Geen i-tje achter de prijs: de opbouw staat er al bij of zit in de prijs
 //   3  disclaimers, klein: eerst "op basis van 2 personen" (prijs per persoon; vervalt met
 //              flexibel reisgezelschap), dan "Totaal €378 all-in" (kolom E) of "+ €35,40 servicefee
 //              en belasting" (kosten los)
-//   4  onderaan hooguit één positieve regel in vriendelijk groen, met een eigen i-tje dat de
-//              besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% voordeliger dan los
+//   4  onderaan hooguit één positieve regel in vriendelijk groen. Alleen zo'n claim heeft een
+//              i-tje, dat de besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% voordeliger dan los
 //              boeken" met het percentage als zwarte kortingsbadge
 // Los boeken staat nergens als rood of doorgestreept bedrag: er staan alleen positieve regels.
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
@@ -45,11 +44,6 @@ const meta = computed(() => {
   if (q.value.was != null) parts.push('ledenprijs')
   return parts.join(', ')
 })
-/** De tekst direct achter de prijs; het i-tje staat erachter en wordt daarmee gecentreerd. */
-const tailUnit = computed(() => {
-  if (col.value?.costsIn && col.value.unit !== 'pp-total') return 'all-in'
-  return q.value.isPp ? 'p.p.' : ''
-})
 const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 </script>
 
@@ -59,20 +53,9 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
     <p class="pcp__main">
       <span v-if="from" class="pcp__word">Vanaf</span>
       <span v-if="q.was != null" class="pcp__was">{{ fmt(q.shownWas ?? q.was) }}</span>
-      <!-- Het i-tje staat verticaal gecentreerd op wat er vlak voor staat: "p.p." of "all-in",
-           en alleen als er niets achter de prijs staat op de prijs zelf. -->
-      <template v-if="tailUnit">
-        <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
-        <span v-if="q.isPp && tailUnit !== 'p.p.'" class="pcp__unit">p.p.</span>
-        <span class="pcp__tail">
-          <span class="pcp__unit">{{ tailUnit }}</span>
-          <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
-        </span>
-      </template>
-      <span v-else class="pcp__tail">
-        <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
-        <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
-      </span>
+      <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
+      <span v-if="q.isPp" class="pcp__unit">p.p.</span>
+      <span v-if="col?.costsIn && col.unit !== 'pp-total'" class="pcp__unit">all-in</span>
     </p>
     <p v-if="q.isPp && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
     <p v-if="col?.unit === 'pp-total'" class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.shownPaid) }} all-in</p>
@@ -96,8 +79,6 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 /* Alles op de grondlijn van de prijs. */
 .pcp__main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; row-gap: 2px; line-height: 1.1; white-space: nowrap; }
 .pcp--right .pcp__main { justify-content: flex-end; }
-/* Het i-tje en wat er vlak voor staat: samen verticaal gecentreerd. */
-.pcp__tail { display: inline-flex; align-items: center; column-gap: 5px; }
 .pcp__word { font-size: 13px; font-style: italic; color: var(--color-text-muted, #777); }
 .pcp__amount { font-family: var(--font-heading, inherit); font-size: 22px; font-weight: 700; }
 .pcp__unit { font-size: 13px; font-weight: 600; }

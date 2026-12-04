@@ -11,12 +11,15 @@ import { usePrijscommunicatiePricing, quoteFor, PC_SERVICE_FEE, PC_TOURIST_TAX_P
 useHead({ title: 'Prijscommunicatie — varianten' })
 
 const { cols, rows, variant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember } = usePrijscommunicatieVariant()
-const { fmt } = usePrijscommunicatiePricing()
+const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
 // Het arrangement heeft al een charmprijs, zoals het echte aanbod.
 const EXAMPLE = { base: 329, original: 597, nights: 2, persons: 2 }
 const touristTax = PC_TOURIST_TAX_PPPN * EXAMPLE.persons * EXAMPLE.nights
+// Foto van een echte dealkaart, voor de strook met de kortingsbadge in het blokje "Huidig".
+const CURRENT_PHOTO = 'https://asset.vialuxury.com/assets/4556da77-0dd5-48b3-895c-b24662691264?key=card'
+const discountPct = Math.round((1 - EXAMPLE.base / EXAMPLE.original) * 100)
 
 // De prijsvormen (A t/m E) staan als rijen, gegroepeerd op kosten los / alles inbegrepen; wat er
 // onderaan bij staat (1 t/m 3) als kolommen.
@@ -49,7 +52,7 @@ const switches = computed(() => [
   {
     label: 'Charmprijs', on: charm.value, set: setCharm,
     help: [
-      'Aan: de prijs per persoon en de prijs waar alles in zit zijn naar boven afgerond op een bedrag dat op een 9 eindigt. Linksonder in de cel staat wat dat per boeking extra oplevert.',
+      'Aan: de prijs per persoon en de prijs waar alles in zit zijn naar boven afgerond op een bedrag dat op een 9 eindigt. Onder de naam van de rij staat wat dat per boeking extra oplevert.',
       'Uit: de getoonde prijs is naar boven afgerond op hele euro\'s. In de kassabon staat het exacte bedrag, dat dan iets lager uitvalt. Booking en Trip doen het ook zo.',
     ],
   },
@@ -99,6 +102,28 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
         Alle varianten van de prijsweergave naast elkaar. Klik op een cel om het prototype met die variant te openen.
       </p>
 
+      <!-- Referentie: de prijsweergave van het redesign. Alleen de strook van de foto met de
+           kortingsbadge en de prijsregels eronder, niet de hele dealkaart. De badge vervalt in de
+           varianten en komt in kolom 2 terug als "x% voordeliger dan los boeken". -->
+      <NuxtLink :to="hrefOf(PRICE_CURRENT)" class="pco__current" :class="{ 'pco__current--active': variant === PRICE_CURRENT }" title="Open het prototype met de huidige prijsweergave">
+        <span class="pco__current-head">Huidig</span>
+        <span class="pco__current-body">
+          <span class="pco__current-photo">
+            <img :src="CURRENT_PHOTO" alt="" loading="lazy" />
+            <span class="pco__current-badge">-{{ discountPct }}%</span>
+          </span>
+          <span class="pco__current-price">
+            <span class="pco__current-meta">{{ EXAMPLE.persons }} personen, {{ EXAMPLE.nights }} nachten</span>
+            <span class="pco__current-line">
+              <span class="pco__current-from">Vanaf</span>
+              <strong>{{ fmt(EXAMPLE.base) }}</strong>
+              <s>{{ fmt(EXAMPLE.original) }}</s>
+              <PrijscommunicatiePriceInfoTooltip variant="card" />
+            </span>
+          </span>
+        </span>
+      </NuxtLink>
+
       <div class="pco__top">
         <!-- Voorbeeld + vaste keuzes: één keer hier, niet in elke cel. -->
         <dl class="pco__facts">
@@ -122,20 +147,6 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
           </div>
         </div>
       </div>
-
-      <!-- Referentie: de prijsweergave van het redesign, past in geen enkele cel. -->
-      <NuxtLink :to="hrefOf(PRICE_CURRENT)" class="pco__current" :class="{ 'pco__cell--active': variant === PRICE_CURRENT }">
-        <span class="pco__current-label">Huidig (redesign)</span>
-        <span class="pco__current-price">
-          <span class="pco__current-meta">{{ EXAMPLE.persons }} personen, {{ EXAMPLE.nights }} nachten</span>
-          <span class="pco__current-line">
-            <span class="pco__current-from">Vanaf</span>
-            <strong>{{ fmt(EXAMPLE.base) }}</strong>
-            <s>{{ fmt(EXAMPLE.original) }}</s>
-            <PrijscommunicatiePriceInfoTooltip variant="card" />
-          </span>
-        </span>
-      </NuxtLink>
 
       <div class="pco__scroll">
         <table class="pco__table">
@@ -161,6 +172,8 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
                 <span class="pco__risk" :class="`pco__risk--${colRisk[c.code].level}`">
                   <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[colRisk[c.code].level] }}.</strong> {{ colRisk[c.code].why }}
                 </span>
+                <!-- Meermarge door de charmprijs: per rij gelijk, dus één keer hier en niet in de cellen. -->
+                <span v-if="marginOf(`${c.code}1`) > 0" class="pco__row-margin">+ {{ fmtEuro(marginOf(`${c.code}1`)) }} marge door afronden</span>
               </th>
               <td v-for="r in rows" :key="r.nr" class="pco__td">
                 <NuxtLink
@@ -170,7 +183,6 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
                   :title="`Open het prototype met variant ${c.code}${r.nr}`"
                 >
                   <span class="pco__cell-code">{{ c.code }}{{ r.nr }}</span>
-                  <span v-if="marginOf(`${c.code}${r.nr}`) > 0" class="pco__cell-margin">+ {{ fmt(marginOf(`${c.code}${r.nr}`)) }} marge door afronden</span>
                   <PrijscommunicatiePriceBlock
                     :variant="`${c.code}${r.nr}`"
                     :base="EXAMPLE.base"
@@ -227,13 +239,23 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 .pco__switch-opt:last-of-type { border-radius: 0 6px 6px 0; border-left: 0; }
 .pco__switch-opt--on { background: #141414; border-color: #141414; color: #fff; cursor: default; }
 
-.pco__current {
-  display: inline-flex; align-items: center; gap: 20px; margin-bottom: 20px; padding: 12px 16px;
-  border: 1px solid #E5E5E5; border-radius: 6px; color: inherit; text-decoration: none;
-}
+/* Huidig: zwarte kop, daaronder in een kader de strook van de foto met de kortingsbadge en de
+   prijsregels van de dealkaart van het redesign. */
+.pco__current { display: block; width: 320px; margin-bottom: 24px; color: inherit; text-decoration: none; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden; }
 .pco__current:hover { border-color: #141414; }
-.pco__current-label { font-size: 13px; font-weight: 600; }
-.pco__current-price { display: flex; flex-direction: column; gap: 3px; }
+.pco__current--active, .pco__current--active:hover { border-color: var(--color-primary, #FB862C); box-shadow: 0 0 0 1px var(--color-primary, #FB862C); }
+.pco__current-head { display: block; padding: 10px 14px; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
+.pco__current-body { display: block; }
+.pco__current-photo { position: relative; display: block; height: 72px; background: #D9D4CB; overflow: hidden; }
+.pco__current-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+/* De kortingsbadge van de dealkaart: schuine zwarte vorm, witte tekst. */
+.pco__current-badge {
+  position: absolute; top: 14px; left: 14px; width: 60px; height: 43px; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 13px 0 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23141414'/%3E%3C/svg%3E") center / contain no-repeat;
+  color: #fff; font-family: var(--font-heading, inherit); font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+}
+.pco__current-price { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; }
 .pco__current-meta { font-size: 13px; color: #555; }
 .pco__current-line { display: inline-flex; align-items: baseline; gap: 6px; }
 .pco__current-line :deep(.price-info) { align-self: center; }
@@ -261,17 +283,20 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 }
 .pco__td { padding: 0; height: 1px; }
 .pco__cell {
-  position: relative; display: block; height: 100%; min-height: 92px; box-sizing: border-box; padding: 12px 8px 26px 14px;
+  position: relative; display: block; height: 100%; min-height: 92px; box-sizing: border-box; padding: 12px 8px 14px 14px;
   color: inherit; text-decoration: none; outline: 2px solid transparent; outline-offset: -2px;
   transition: background var(--transition-fast, 120ms ease), outline-color var(--transition-fast, 120ms ease);
 }
 .pco__cell:hover { background: #FAF8F5; outline-color: #141414; }
 .pco__cell--active, .pco__cell--active:hover { outline-color: var(--color-primary, #FB862C); }
-.pco__current.pco__cell--active { border-color: var(--color-primary, #FB862C); box-shadow: 0 0 0 1px var(--color-primary, #FB862C); }
-/* Celcode rechtsonder, zodat de eerste regel van het prijsblok de volle breedte heeft. */
-.pco__cell-code { position: absolute; bottom: 8px; right: 10px; font-size: 11px; font-weight: 700; color: #B0B0B0; }
-/* Meermarge door het afronden naar een charmprijs: klein, linksonder (alleen op het overzicht). */
-.pco__cell-margin { position: absolute; bottom: 8px; left: 14px; font-size: 11px; color: #8A8A8A; }
+/* Celcode rechtsboven; de eerste regel van het prijsblok houdt daar ruimte voor. */
+.pco__cell-code { position: absolute; top: 12px; right: 10px; font-size: 11px; font-weight: 700; color: #B0B0B0; }
+.pco__cell :deep(.pcp__meta) { padding-right: 26px; }
+/* Meermarge door het afronden naar een charmprijs: een groen labeltje onder de rijnaam. */
+.pco__row-margin {
+  display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 4px;
+  background: #E3F7EE; color: #0B7A55; font-size: 11px; font-weight: 600; line-height: 1.3;
+}
 
 .pco__rules { margin-top: 32px; max-width: 760px; }
 .pco__rules a { color: var(--color-primary, #FB862C); text-decoration: underline; text-underline-offset: 2px; }

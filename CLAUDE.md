@@ -68,8 +68,7 @@ Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
 1. Klein: "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); met ledenkorting erachter ", ledenprijs".
 2. De prijsregel: "Vanaf" (op het overzicht, de dealkaarten en de prijsbalk zonder datum), bij ledenkorting de
    doorgestreepte niet-ledenprijs in het rode fontje van de van-prijs van het redesign, de prijs, "p.p.", "all-in" en
-   het i-tje van de prijsopbouw. Een i-tje staat altijd verticaal gecentreerd op wat er vlak voor staat: "p.p.",
-   "all-in", of (kolom B) de prijs zelf (`.pcp__tail`).
+   geen i-tje: achter de prijs hoeft niets uitgelegd te worden. Een i-tje hoort alleen bij een claim (regel 4).
 3. Disclaimers, klein en donkergrijs: eerst "op basis van 2 personen" (prijs per persoon, want die klopt alleen met
    die basis erbij; vervalt met de schakelaar "Flexibel reisgezelschap" aan), dan "Totaal €378 all-in" (kolom E,
    zwart en iets groter) of "+ €35,40 servicefee en belasting" (kosten los).
@@ -85,15 +84,17 @@ al charmprijzen). Schakelaars boven de tabel, alle vier ook geldig in het protot
 met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Euroteken.
 - Flexibel reisgezelschap (aan = we bieden ook 1 en 3 personen aan).
-- Charmprijs (standaard aan). Aan: naar boven afronden op een 9, met linksonder in de cel wat dat per boeking extra
-  oplevert ("+ €4,60 marge door afronden", `charmMargin`; alleen op het overzicht). Uit: het prijsblok toont de prijs
+- Charmprijs (standaard aan). Aan: naar boven afronden op een 9. Wat dat per boeking extra oplevert staat als groen
+  labeltje onder de naam van de rij ("+ €4,60 marge door afronden", `charmMargin`), niet in de cellen: het is per
+  rij gelijk. Uit: het prijsblok toont de prijs
   naar boven afgerond op hele euro's (`shownPrice`, `shownWas`, `shownPaid`) en de kassabon rekent exact, dus iets
   lager; Booking en Trip doen het ook zo.
 - Ledenkorting (standaard uit). Aan: de prijs is de ledenprijs, de hogere niet-ledenprijs staat ervoor doorgestreept
   en op de foto staat de badge "Ledenkorting". De uitleg (e-mailadres invullen = lid = automatisch 10%) en de
   juridische kanttekening staan in het i-tje van de schakelaar.
-De celcode staat rechtsonder in de cel. "Huidig" staat boven de tabel zoals
-de onderkant van de dealkaart van het redesign: zonder kortingsbadge (die zit daar op de foto), met het i-tje.
+De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als blokje met een zwarte kop: de
+strook van de foto met de kortingsbadge (die vervalt in de varianten en komt in kolom 2 terug) en daaronder de
+prijsregels van de dealkaart van het redesign, met het i-tje.
 Juridische inschatting op het overzicht (sinds 2026-12-04; geen juridisch advies, wel de vragen voor de jurist): bij
 elke prijsvorm (A t/m E) en bij de kolommen 2 en 3 staat een bolletje (groen "Veilig", oranje "Verdedigbaar", rood
 "Risico") met één zin reden (`colRisk`, `rowRisk` in `index.vue`); onder de tabel kort "Goed om te weten" met de
