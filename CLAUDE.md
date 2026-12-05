@@ -83,8 +83,8 @@ Los boeken staat nergens meer als bedrag bij de prijs (geen rood, geen doorstrep
 onderaan. De vergelijking heet "los boeken", nooit "via hotel": in een arrangement zit soms meer dan het hotel levert
 (bijvoorbeeld concertkaarten). Het voorbeeld op het overzicht heeft een arrangement van €329 (het echte aanbod heeft
 al charmprijzen). Voorbeeldbedragen en schakelaars staan samen in een kader zonder titel naast het blokje "Huidig"
-(`.pco__head`). De schakelaars, alle zes ook geldig in het prototype (cookies `vl_pc_euro`,
-`vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`, `vl_pc_points`, `vl_pc_pct`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
+(`.pco__head`). De schakelaars, alle zeven ook geldig in het prototype (cookies `vl_pc_euro`,
+`vl_pc_flex`, `vl_pc_charm`, `vl_pc_member`, `vl_pc_points`, `vl_pc_pct`, `vl_pc_plain`; Nuxt leest "0"/"1" terug als getal, dus vergelijken via `String()`), elk
 met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Euroteken.
 - Charmprijs (standaard aan). Aan: naar boven afronden op een 9. Wat dat per boeking extra oplevert staat als groen
@@ -100,6 +100,10 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
 - Percentage (drie standen, `pctStyle`): de vorm van "x% voordeliger dan los boeken". Badge (standaard): het
   percentage als zwarte kortingsbadge met groene tekst erachter. Groen of Zwart: de hele regel als strook over de
   volle breedte van het prijsblok, groen of zwart, met wit font. Geldt ook in de kassabon.
+- Plain (standaard uit, sinds 2026-12-05): minder stijlen in het prijsblok (`pcp--plain`). Naast de prijs heeft alle
+  andere tekst één grootte, één gewicht en één kleur (die van de prijs): "Vanaf" niet cursief, de regel onderaan en
+  de punten niet gekleurd, geen smiley, het percentage gewone tekst (de schakelaar Percentage doet dan niets); de
+  niet-ledenprijs blijft doorgestreept. Geldt alleen voor het prijsblok, niet voor de kassabon.
 - Flexibel reisgezelschap (de laatste schakelaar; aan = we bieden ook 1 en 3 personen aan, dus "op basis van 2
   personen" vervalt in rij A, C en E).
 De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als blokje met een zwarte kop: de

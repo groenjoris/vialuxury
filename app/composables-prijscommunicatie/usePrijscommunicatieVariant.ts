@@ -139,6 +139,16 @@ export function usePrijscommunicatieVariant() {
     pctCookie.value = v
   }
 
+  // Plain (schakelaar op het overzicht): aan = minder stijlen in het prijsblok. Naast de prijs
+  // heeft alle andere tekst dan één grootte en één kleur (die van de prijs): "Vanaf" niet cursief,
+  // de groene regel en de punten niet gekleurd, geen badge of strook. Standaard uit.
+  const plainCookie = useCookie<string>('vl_pc_plain', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const plain = useState<boolean>('pc-price-plain', () => String(plainCookie.value) === '1')
+  function setPlain(on: boolean) {
+    plain.value = on
+    plainCookie.value = on ? '1' : '0'
+  }
+
   function setVariant(id: string) {
     const known = normalize(id)
     if (!known) return
@@ -146,5 +156,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle, plain, setPlain }
 }

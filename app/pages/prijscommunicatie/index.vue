@@ -10,7 +10,7 @@ import { usePrijscommunicatiePricing, quoteFor, PC_SERVICE_FEE, PC_TOURIST_TAX_P
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle, plain, setPlain } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle cellen, zodat alleen de weergave verschilt.
@@ -66,6 +66,10 @@ const toggles = computed(() => [
     help: ['Aan: onderaan elk prijsblok staat "+ ontvang 30 ViaLuxury punten". Je betaalt dit, en je krijgt dat erbij.', 'Een proef om te zien hoe het voelt; het aantal punten is een voorbeeld.'],
   },
   {
+    label: 'Plain', on: plain.value, set: setPlain,
+    help: ['Aan: minder stijlen in het prijsblok. Naast de prijs heeft alle andere tekst één grootte en één kleur, die van de prijs.', '"Vanaf" is niet cursief, de regel onderaan en de punten zijn niet gekleurd, en het percentage is gewone tekst (de schakelaar Percentage doet dan niets).'],
+  },
+  {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
     help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (rij A, C en E) staat daarom onder de prijs "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
   },
@@ -94,8 +98,8 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Zwart', on: pctStyle.value === 'zwart', pick: () => setPctStyle('zwart') },
     ],
   }
-  // Percentage vóór de laatste schakelaar (Flexibel reisgezelschap blijft achteraan).
-  return [...list.slice(0, -1), pct, ...list.slice(-1)]
+  // Percentage vóór Plain; Flexibel reisgezelschap blijft achteraan.
+  return [...list.slice(0, -2), pct, ...list.slice(-2)]
 })
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
 const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE, { charm: true, member: member.value }).charmMargin : 0)

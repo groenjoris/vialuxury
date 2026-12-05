@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<{
   variant?: string
 }>(), { size: 'card', align: 'left', from: false })
 
-const { variant: active, fmt, fmtEuro, flexGroup, points, pctStyle, opts } = usePrijscommunicatiePricing()
+const { variant: active, fmt, fmtEuro, flexGroup, points, pctStyle, plain, opts } = usePrijscommunicatiePricing()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
@@ -46,11 +46,13 @@ const meta = computed(() => {
   if (q.value.was != null) parts.push('ledenprijs')
   return parts.join(', ')
 })
+// Schakelaar "Plain": geen badge of strook, het percentage is gewone tekst.
+const pctForm = computed(() => (plain.value ? 'plain' : pctStyle.value))
 const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 </script>
 
 <template>
-  <div v-if="q.config" class="pcp" :class="[`pcp--${size}`, `pcp--${align}`]">
+  <div v-if="q.config" class="pcp" :class="[`pcp--${size}`, `pcp--${align}`, { 'pcp--plain': plain }]">
     <p class="pcp__meta">{{ meta }}</p>
     <p class="pcp__main">
       <span v-if="from" class="pcp__word">Vanaf</span>
@@ -71,14 +73,14 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
     </p>
     <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="row?.saving" class="pcp__good">
-      <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
+      <PrijscommunicatieCheckoutSmileyIcon v-if="!plain" class="pcp__smiley" />
       <span>Je bespaart {{ fmtEuro(q.savingShown) }}{{ pp }}!</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
     <!-- Vorm volgt de schakelaar "Percentage": badge (zwarte kortingsbadge, groene tekst) of een
          strook over de volle breedte, groen of zwart, met wit font. -->
-    <p v-else-if="row?.hotel" class="pcp__good pcp__good--pct" :class="pctStyle === 'badge' ? '' : `pcp__good--strip pcp__good--strip-${pctStyle}`">
-      <span :class="pctStyle === 'badge' ? 'pcp__chip' : 'pcp__pct'">{{ q.savingPct }}%</span> voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
+    <p v-else-if="row?.hotel" class="pcp__good pcp__good--pct" :class="pctForm === 'groen' || pctForm === 'zwart' ? `pcp__good--strip pcp__good--strip-${pctForm}` : ''">
+      <span :class="pctForm === 'badge' ? 'pcp__chip' : pctForm === 'plain' ? '' : 'pcp__pct'">{{ q.savingPct }}%</span> voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
     <!-- Proef (schakelaar "ViaLuxury punten"): wat je erbij krijgt, direct onder de prijs. -->
     <p v-if="points" class="pcp__points">+ ontvang {{ PC_POINTS }} ViaLuxury punten</p>
@@ -155,4 +157,17 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 .pcp--table .pcp__good { font-size: 13px; white-space: normal; }
 .pcp--table .pcp__chip { font-size: 12px; padding: 3px 5px; }
 .pcp--table .pcp__good :deep(.pcp__smiley) { width: 14px; height: 14px; }
+
+/* Schakelaar "Plain": minder stijlen. Naast de prijs heeft alle andere tekst één grootte, één
+   gewicht en één kleur (die van de prijs): niets cursief, grijs, groen, oranje of rood. De
+   niet-ledenprijs blijft doorgestreept. */
+.pcp--plain { --pcp-plain: 13px; }
+.pcp--plain.pcp--sidebar { --pcp-plain: 15px; }
+.pcp--plain.pcp--bar, .pcp--plain.pcp--table { --pcp-plain: 12px; }
+.pcp.pcp--plain .pcp__meta, .pcp.pcp--plain .pcp__word, .pcp.pcp--plain .pcp__unit, .pcp.pcp--plain .pcp__was,
+.pcp.pcp--plain .pcp__sub, .pcp.pcp--plain .pcp__good, .pcp.pcp--plain .pcp__points {
+  font-size: var(--pcp-plain); font-weight: 400; font-style: normal; letter-spacing: 0; line-height: 1.3;
+  color: var(--color-text-primary, #141414);
+}
+.pcp.pcp--plain .pcp__good { margin-top: 0; }
 </style>
