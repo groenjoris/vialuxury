@@ -67,7 +67,7 @@ const toggles = computed(() => [
   },
   {
     label: 'Plain', on: plain.value, set: setPlain,
-    help: ['Aan: minder stijlen in het prijsblok. Naast de prijs heeft alle andere tekst één grootte en één kleur, die van de prijs.', '"Vanaf" is niet cursief, de regel onderaan en de punten zijn niet gekleurd, en het percentage is gewone tekst (de schakelaar Percentage doet dan niets).'],
+    help: ['Aan: minder stijlen in het prijsblok. Naast de prijs heeft alle andere tekst één grootte en één kleur, die van de prijs.', '"Vanaf" is niet cursief en de punten zijn niet gekleurd. De besparing en het percentage onderaan houden hun kleur, badge of strook en smiley, maar zijn even groot als de rest.'],
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,

@@ -101,9 +101,9 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
   percentage als zwarte kortingsbadge met groene tekst erachter. Groen of Zwart: de hele regel als strook over de
   volle breedte van het prijsblok, groen of zwart, met wit font. Geldt ook in de kassabon.
 - Plain (standaard uit, sinds 2026-12-05): minder stijlen in het prijsblok (`pcp--plain`). Naast de prijs heeft alle
-  andere tekst één grootte, één gewicht en één kleur (die van de prijs): "Vanaf" niet cursief, de regel onderaan en
-  de punten niet gekleurd, geen smiley, het percentage gewone tekst (de schakelaar Percentage doet dan niets); de
-  niet-ledenprijs blijft doorgestreept. Geldt alleen voor het prijsblok, niet voor de kassabon.
+  andere tekst één grootte, één gewicht en één kleur (die van de prijs): "Vanaf" niet cursief, de punten niet
+  gekleurd; de niet-ledenprijs blijft doorgestreept. De claim onderaan (besparing of percentage) houdt zijn kleur,
+  badge of strook, smiley en vet, maar is even groot als de rest. Geldt alleen voor het prijsblok, niet voor de kassabon.
 - Flexibel reisgezelschap (de laatste schakelaar; aan = we bieden ook 1 en 3 personen aan, dus "op basis van 2
   personen" vervalt in rij A, C en E).
 De celcode staat rechtsboven in de cel. "Huidig" staat boven de schakelaars als blokje met een zwarte kop: de
