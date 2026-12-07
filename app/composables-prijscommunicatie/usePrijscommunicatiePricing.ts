@@ -68,6 +68,8 @@ export interface PriceQuote {
   shownPrice: number
   shownWas: number | null
   shownPaid: number
+  /** Wat de gast betaalt per persoon, zoals getoond (de regel onder het totaal in F). */
+  shownPp: number
   /** Arrangement zonder servicefee en toeristenbelasting (vóór ledenkorting), totaal. */
   arrangement: number
   serviceFee: number
@@ -109,7 +111,11 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   const serviceFee = PC_SERVICE_FEE
   const touristTax = round2(PC_TOURIST_TAX_PPPN * persons * nights)
   const costs = round2(serviceFee + touristTax)
-  const isPp = !!config && config.col.unit !== 'total'
+  // `isPp`: het grote bedrag staat per persoon. `calcPp`: er wordt per persoon gerekend (charmprijs
+  // en ledenkorting per persoon); dat geldt ook voor F, waar het totaal groot staat en de prijs per
+  // persoon eronder, zodat F dezelfde bedragen heeft als E.
+  const isPp = !!config && (config.col.unit === 'pp' || config.col.unit === 'pp-total')
+  const calcPp = !!config && config.col.unit !== 'total'
   const costsIn = !!config && config.col.costsIn
 
   // De gewone prijs van de variant (in de rijen met ledenkorting is dit de ledenprijs).
@@ -117,11 +123,11 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   let paid = round2(base + costs)
   if (config) {
     if (costsIn) {
-      paid = isPp ? round2(up((base + costs) / persons) * persons) : up(base + costs)
+      paid = calcPp ? round2(up((base + costs) / persons) * persons) : up(base + costs)
       arr = round2(paid - costs)
     }
     else {
-      arr = isPp ? round2(up(base / persons) * persons) : base
+      arr = calcPp ? round2(up(base / persons) * persons) : base
       paid = round2(arr + costs)
     }
   }
@@ -129,7 +135,7 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   // de gewone prijs, de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder zit
   // (arrangement / 0,9). Per persoon een heel bedrag, zodat de p.p.-prijs heel blijft.
   const memberDiscount = config && opts.member
-    ? (isPp ? Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT / persons) * persons : Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT))
+    ? (calcPp ? Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT / persons) * persons : Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT))
     : 0
   /** Arrangement vóór ledenkorting (de niet-ledenprijs van het arrangement). */
   const arrangement = round2(arr + memberDiscount)
@@ -151,13 +157,14 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   if (memberDiscount) lines.push({ label: '10% ledenkorting op het arrangement', amount: -memberDiscount })
   lines.push({ label: 'Servicefee', amount: serviceFee }, { label: 'Toeristenbelasting', amount: touristTax })
   lines.push({ label: 'Totaal', amount: paid, total: true })
-  if (isPp) lines.push({ label: 'Per persoon', amount: round2(paid / persons) })
+  if (calcPp) lines.push({ label: 'Per persoon', amount: round2(paid / persons) })
 
   return {
     config, nights, persons, isPp, price, was, arrangement, serviceFee, touristTax, costs, memberDiscount,
     shownPrice: opts.charm === false ? Math.ceil(price - 1e-9) : price,
     shownWas: was == null ? null : (opts.charm === false ? Math.ceil(was - 1e-9) : was),
     shownPaid: opts.charm === false ? Math.ceil(paid - 1e-9) : paid,
+    shownPp: opts.charm === false ? Math.ceil(paid / persons - 1e-9) : round2(paid / persons),
     paid, paidNonMember, viaHotel, hotelShown, savingShown, lines,
     charmMargin: config ? round2(paid - (base + costs)) : 0,
     savingPct: viaHotel ? Math.round((viaHotel - paid) / viaHotel * 100) : 0,

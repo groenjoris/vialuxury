@@ -43,6 +43,7 @@ const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
 const isPpTotal = computed(() => col.value?.unit === 'pp-total')
+const isTotalPp = computed(() => col.value?.unit === 'total-pp')
 const meta = computed(() => {
   const parts = [nightsText.value]
   if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
@@ -72,6 +73,8 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
       <span>Totaal {{ fmt(q.shownPaid) }} all-in</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
     </p>
+    <!-- F, de spiegel van E: onder het totaal de prijs per persoon. -->
+    <p v-if="isTotalPp" class="pcp__sub pcp__sub--total">{{ fmt(q.shownPp) }} per persoon</p>
     <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="claim && row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />

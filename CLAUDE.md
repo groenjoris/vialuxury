@@ -32,11 +32,13 @@ body-klasse `vl-release-pc`). Volgt R1 niet; wijzigingen alleen in de `*-prijsco
 blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten) en kaart, dealpagina,
 room table en checkout.
 
-Overzicht sinds 2026-12-07 (gaat vóór de oudere beschrijving hieronder waar die afwijkt): er zijn vijf
-kernvarianten (A t/m E, de prijsvorm) plus "Huidig"; de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
+Overzicht sinds 2026-12-07 (gaat vóór de oudere beschrijving hieronder waar die afwijkt): er zijn zes
+kernvarianten (A t/m F, de prijsvorm) plus "Huidig". F is de spiegel van E (unit `total-pp`): het totaal all-in groot
+("€378 all-in") met "€189 per persoon" eronder; F rekent als E (charmprijs en ledenkorting per persoon, `calcPp`), dus
+dezelfde bedragen, alleen de nadruk verschilt. Het overzicht heeft daardoor zeven kaarten (3, 3, 1). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
 voordeliger dan los boeken, 3 besparing) is geen eigen variant meer maar een add-on, de schakelaar "Nudge" (`nudge` /
 `setNudge`, cookie `vl_pc_nudge`; een gekozen variant volgt de schakelaar, C1 wordt C2). De variantcodes (C2) en
-`?prijs=` blijven zoals ze waren. Het overzicht is geen tabel meer: zes volledige dealkaarten (`PrijscommunicatieDealCard`
+`?prijs=` blijven zoals ze waren. Het overzicht is geen tabel meer: volledige dealkaarten (`PrijscommunicatieDealCard`
 met de prop `pc-variant`, steeds Hotel Des Indes met de voorbeeldbedragen), drie naast elkaar, elk met een beschrijving
 erboven (code, naam, juridisch bolletje, charm-marge, A/B-notitie: Huidig = A, C = B, D = C); "Huidig" is de eerste
 kaart, volledig. Geen kolomkoppen meer. De schakelaars staan als één rij over de hele breedte boven de kaarten en

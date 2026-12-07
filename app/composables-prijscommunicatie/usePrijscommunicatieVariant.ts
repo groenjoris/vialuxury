@@ -3,7 +3,7 @@
  * prototype (homepage, zoekresultaten, dealpagina, room table, checkout).
  *
  * De varianten vormen een raster (overzicht: /prijscommunicatie):
- *  - letter A t/m E = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of
+ *  - letter A t/m F = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of
  *                     totaal); op het overzicht zijn dit de rijen. In de code `col` / PRICE_COLS
  *  - cijfer 1 t/m 3 = wat er onderaan bij staat (niets, "x% voordeliger dan los boeken", of
  *                     "Je bespaart €x"); op het overzicht de kolommen. In de code `row` / PRICE_ROWS
@@ -14,14 +14,15 @@
  * als link met `?prijs=<code>`. Rekenregels: usePrijscommunicatiePricing; weergave:
  * PrijscommunicatiePriceBlock.
  */
-export type PriceUnit = 'pp' | 'total' | 'pp-total'
-export type PriceColCode = 'A' | 'B' | 'C' | 'D' | 'E'
+export type PriceUnit = 'pp' | 'total' | 'pp-total' | 'total-pp'
+export type PriceColCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
 
 export interface PriceCol {
   code: PriceColCode
   /** Kosten (servicefee en toeristenbelasting) in de prijs, of los erbij. */
   costsIn: boolean
-  /** Per persoon, totaal, of per persoon met het totaal eronder. */
+  /** Per persoon, totaal, per persoon met het totaal eronder, of (F, de spiegel van E) het totaal
+   *  met de prijs per persoon eronder. E en F rekenen gelijk: de charmprijs geldt per persoon. */
   unit: PriceUnit
   group: string
   title: string
@@ -41,6 +42,7 @@ export const PRICE_COLS: PriceCol[] = [
   { code: 'C', costsIn: true, unit: 'pp', group: 'Alles inbegrepen', title: 'Per persoon' },
   { code: 'D', costsIn: true, unit: 'total', group: 'Alles inbegrepen', title: 'Totaal' },
   { code: 'E', costsIn: true, unit: 'pp-total', group: 'Alles inbegrepen', title: 'Per persoon + totaal' },
+  { code: 'F', costsIn: true, unit: 'total-pp', group: 'Alles inbegrepen', title: 'Totaal + per persoon' },
 ]
 export const PRICE_ROWS: PriceRow[] = [
   { nr: 1, hotel: false, saving: false, title: 'Alleen de prijs' },
@@ -57,7 +59,7 @@ export interface PriceConfig { code: string; col: PriceCol; row: PriceRow }
 /** "C4" -> kolom C, rij 4. `null` voor "huidig" of een onbekende code. */
 export function priceConfigOf(id: unknown): PriceConfig | null {
   if (typeof id !== 'string') return null
-  const m = /^([A-E])([1-3])$/.exec(id.toUpperCase())
+  const m = /^([A-F])([1-3])$/.exec(id.toUpperCase())
   if (!m) return null
   const col = PRICE_COLS.find(c => c.code === m[1])!
   const row = PRICE_ROWS.find(r => r.nr === Number(m[2]))!

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Prijscommunicatie — overzicht van de varianten van de prijsweergave, voor de beoordelaars.
-// Er zijn vijf kernvarianten (A t/m E: hoe de prijs zelf staat, kosten los of alles inbegrepen, per
+// Er zijn zes kernvarianten (A t/m F: hoe de prijs zelf staat, kosten los of alles inbegrepen, per
 // persoon of totaal) plus "Huidig". Elke variant staat op een volledige dealkaart, drie naast
 // elkaar, met een beschrijving erboven. De nudge (percentage voordeliger of besparing) is geen
 // eigen variant maar een add-on: een schakelaar, net als de andere (euroteken, charmprijs,
@@ -121,13 +121,14 @@ const colRisk: Record<string, { level: Risk; why: string }> = {
   B: { level: 'mid', why: 'Eén kostenbedrag naast de prijs. Los mag, omdat het gezelschap nog niet bekend is en de servicefee per boeking is; zeg er wel bij dat het bedrag voor 2 personen geldt.' },
   C: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
   D: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
+  F: { level: 'ok', why: 'Het totaal met alle kosten is de hoofdprijs; de prijs per persoon eronder is extra uitleg.' },
   E: { level: 'ok', why: 'Het totaal met alle kosten staat direct onder de prijs per persoon, dus de gast hoeft niet te rekenen. Houd het totaal goed zichtbaar.' },
 }
 // Eerste A/B-testvoorstel van Joris: Huidig is variant A, C variant B en D variant C (alle drie
 // zonder nudge). Staat als handgeschreven notitie boven de kaart (annotatie voor het team).
 const AB_TEST: Record<string, string> = { [PRICE_CURRENT]: 'A', C: 'B', D: 'C' }
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
-// De kaarten: "Huidig" en de vijf kernvarianten, elk met de gekozen nudge.
+// De kaarten: "Huidig" en de zes kernvarianten, elk met de gekozen nudge.
 const cards = computed(() => [
   {
     key: PRICE_CURRENT, code: '', variant: PRICE_CURRENT, title: 'Huidig',
@@ -160,7 +161,7 @@ function openVariant(e: MouseEvent, variant: string) {
     <main class="pco__main">
       <h1 class="pco__title">Prijscommunicatie</h1>
       <p class="pco__lead">
-        Vijf varianten van de prijsweergave naast de huidige, elk op dezelfde dealkaart. De nudge is een add-on: zet hem
+        Zes varianten van de prijsweergave naast de huidige, elk op dezelfde dealkaart. De nudge is een add-on: zet hem
         aan met de schakelaar. Klik op een kaart om het prototype met die variant te openen.
       </p>
 
