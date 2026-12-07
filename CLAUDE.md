@@ -32,8 +32,8 @@ body-klasse `vl-release-pc`). Volgt R1 niet; wijzigingen alleen in de `*-prijsco
 blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten) en kaart, dealpagina,
 room table en checkout.
 
-Overzicht sinds 2026-12-07 (gaat vóór de oudere beschrijving hieronder waar die afwijkt): er zijn zeven
-kernvarianten (A t/m G, de prijsvorm) plus "Huidig". F is de prijs per persoon per nacht (unit `ppn-total`; de eerdere F, totaal groot met p.p. eronder, is
+Overzicht sinds 2026-12-07 (gaat vóór de oudere beschrijving hieronder waar die afwijkt): er zijn acht
+kernvarianten (A t/m H, de prijsvorm) plus "Huidig". F is de prijs per persoon per nacht (unit `ppn-total`; de eerdere F, totaal groot met p.p. eronder, is
 dezelfde dag vervallen: we tonen liever het laagste getal). F is E met een ander groot bedrag: "Vanaf €95 p.p. per
 nacht", "op basis van 2 personen", "Totaal €378 all-in" met het i-tje. F rekent als E (charmprijs en ledenkorting per
 persoon), dus hetzelfde totaal; het grote bedrag is het totaal gedeeld door personen en nachten, altijd naar boven
@@ -42,12 +42,15 @@ afgerond op hele euro's (nooit te laag). De besparing staat in dezelfde eenheid 
 van wat de gast betaalt en diner en extra's zijn er niet per nacht. In F staat het aantal nachten niet boven de prijs: op de dealkaart staat het achter het oranje woord
 ("Arrangement, 2 nachten", `pcPerNight`), het prijsblok begint met de prijs en eronder staat "op basis van 2 personen,
 2 nachten" (met Flexibel reisgezelschap aan "op basis van 2 nachten"); met ledenkorting staat erboven alleen
-"Ledenprijs". G (sinds 2026-12-07, `ref: true` op de kolom) is D met bóven de prijsregel (onder "2 nachten, 2 personen") de regel
+"Ledenprijs". G (sinds 2026-12-07, unit `ppn`, kosten los) is F zonder totaalprijs, analoog aan A: "Vanaf €85 p.p. per nacht", "op
+basis van 2 personen, 2 nachten", "+ €35,40 servicefee en belasting"; rekent als A (charmprijs per persoon op het
+arrangement), ook met "Arrangement, 2 nachten" op de kaart. Juridisch "Risico" (twee keer rekenen, geen totaal).
+H (was G, `ref: true` op de kolom) is D met bóven de prijsregel (onder "2 nachten, 2 personen") de regel
 "Los boeken" (13 px grijs, het font van "Vanaf") met het los-boekenbedrag doorgestreept in de grootte en kleur van de
 doorgestreepte prijs van "Huidig" (13 px, rood) en een eigen i-tje met de besparing als rekensom; samen met het i-tje
 achter "alles inbegrepen" dus twee i-tjes. Bewuste uitzondering op "los boeken staat nergens als bedrag bij de prijs".
 Juridisch "Risico": de ACM zegt een andere referentieprijs niet door te strepen. Het
-overzicht heeft acht kaarten (3, 3, 2). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
+overzicht heeft negen kaarten (drie rijen van drie). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
 voordeliger dan los boeken, 3 besparing) is geen eigen variant meer maar een add-on, de schakelaar "Nudge" (`nudge` /
 `setNudge`, cookie `vl_pc_nudge`; een gekozen variant volgt de schakelaar, C1 wordt C2). De variantcodes (C2) en
 `?prijs=` blijven zoals ze waren. "all-in" heet sinds 2026-12-07 overal "alles inbegrepen" (waar hieronder nog "all-in" staat, lees dat zo), en het i-tje bij zo'n prijs begint met de pitch "Geen verborgen kosten. Dit is wat je betaalt." boven de prijsopbouw (`PrijscommunicatiePriceBreakdownInfo`-prop `all-in`). De schakelaar "Plain" is op 2026-12-07 ook vervallen (`plain` staat vast uit; de CSS `pcp--plain` staat er nog). De schakelaar "Vorm percentage" (badge, groen, zwart) is op 2026-12-07 vervallen:

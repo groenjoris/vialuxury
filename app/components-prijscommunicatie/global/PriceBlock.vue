@@ -44,9 +44,9 @@ const row = computed(() => q.value.config?.row)
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
 // E en F: het totaal staat op een eigen regel onder de prijs per persoon (per nacht).
 const isPpTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.unit === 'ppn-total')
-// F (prijs per nacht): het blok begint met de prijs. De nachten staan in de regel "op basis van"
+// F en G (prijs per nacht): het blok begint met de prijs. De nachten staan in de regel "op basis van"
 // eronder (en op de dealkaart achter "Arrangement"); alleen "Ledenprijs" blijft erboven staan.
-const isPerNight = computed(() => col.value?.unit === 'ppn-total')
+const isPerNight = computed(() => col.value?.unit === 'ppn-total' || col.value?.unit === 'ppn')
 const basis = computed(() => {
   const parts: string[] = []
   if (!flexGroup.value) parts.push(`${q.value.persons} personen`)
@@ -66,7 +66,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 <template>
   <div v-if="q.config" class="pcp" :class="[`pcp--${size}`, `pcp--${align}`, { 'pcp--plain': plain }]">
     <p v-if="meta" class="pcp__meta">{{ meta }}</p>
-    <!-- G: boven de prijs wat hetzelfde verblijf los geboekt kost. Het bedrag is doorgestreept, in
+    <!-- H: boven de prijs wat hetzelfde verblijf los geboekt kost. Het bedrag is doorgestreept, in
          de grootte en kleur van de doorgestreepte prijs van "Huidig", met een eigen i-tje dat het
          verschil uitsplitst. -->
     <p v-if="col?.ref" class="pcp__ref pcp__tail">
@@ -128,7 +128,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 .pcp__unit { font-size: 13px; font-weight: 600; }
 /* De niet-ledenprijs: doorgestreept, in het rode fontje van de van-prijs van het redesign. */
 .pcp__was { font-size: 13px; color: var(--color-error, #D93025); text-decoration: line-through; }
-/* Los boeken (G): zelfde font als "Vanaf". */
+/* Los boeken (H): zelfde font als "Vanaf". */
 .pcp__ref { font-size: 13px; line-height: 1.3; color: var(--color-text-muted, #777); }
 .pcp__ref s { color: var(--color-error, #D93025); }
 .pcp--sidebar .pcp__ref { font-size: 15px; }

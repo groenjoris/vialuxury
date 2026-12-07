@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Prijscommunicatie — overzicht van de varianten van de prijsweergave, voor de beoordelaars.
-// Er zijn zeven kernvarianten (A t/m G: hoe de prijs zelf staat, kosten los of alles inbegrepen, per
+// Er zijn acht kernvarianten (A t/m H: hoe de prijs zelf staat, kosten los of alles inbegrepen, per
 // persoon of totaal) plus "Huidig". Elke variant staat op een volledige dealkaart, drie naast
 // elkaar, met een beschrijving erboven. De nudge (percentage voordeliger of besparing) is geen
 // eigen variant maar een add-on: een schakelaar, net als de andere (euroteken, charmprijs,
@@ -76,7 +76,7 @@ const toggles = computed(() => [
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
-    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (A, C, E en F) staat daarom onder de prijs "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
+    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (A, C, E, F en G) staat daarom onder de prijs "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
   },
 ])
 // Elke schakelaar als een rij knoppen: aan/uit, of (Percentage) drie standen.
@@ -120,7 +120,8 @@ const colRisk: Record<string, { level: Risk; why: string }> = {
   B: { level: 'mid', why: 'Eén kostenbedrag naast de prijs. Los mag, omdat het gezelschap nog niet bekend is en de servicefee per boeking is; zeg er wel bij dat het bedrag voor 2 personen geldt.' },
   C: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
   D: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
-  G: { level: 'high', why: 'Alle kosten zitten in de prijs, maar los boeken staat doorgestreept naast de prijs. De ACM zegt: een andere referentieprijs dan je eigen eerdere prijs niet doorstrepen, want dat oogt als een korting. Laat dit toetsen voor je het test.' },
+  G: { level: 'high', why: 'De gast moet twee keer rekenen: de prijs is per persoon per nacht, de kosten zijn per boeking, en er staat geen totaal bij. Dit is de zwakste van allemaal.' },
+  H: { level: 'high', why: 'Alle kosten zitten in de prijs, maar los boeken staat doorgestreept naast de prijs. De ACM zegt: een andere referentieprijs dan je eigen eerdere prijs niet doorstrepen, want dat oogt als een korting. Laat dit toetsen voor je het test.' },
   F: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Wel staat het grote bedrag twee stappen van wat hij betaalt (maal personen, maal nachten), en diner en extra\'s zijn er niet per nacht. Houd het totaal goed zichtbaar en laat dit toetsen.' },
   E: { level: 'ok', why: 'Het totaal met alle kosten staat direct onder de prijs per persoon, dus de gast hoeft niet te rekenen. Houd het totaal goed zichtbaar.' },
 }
@@ -128,7 +129,7 @@ const colRisk: Record<string, { level: Risk; why: string }> = {
 // zonder nudge). Staat als handgeschreven notitie boven de kaart (annotatie voor het team).
 const AB_TEST: Record<string, string> = { [PRICE_CURRENT]: 'A', C: 'B', D: 'C' }
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
-// De kaarten: "Huidig" en de zeven kernvarianten, elk met de gekozen nudge.
+// De kaarten: "Huidig" en de acht kernvarianten, elk met de gekozen nudge.
 const cards = computed(() => [
   {
     key: PRICE_CURRENT, code: '', variant: PRICE_CURRENT, title: 'Huidig',
@@ -161,7 +162,7 @@ function openVariant(e: MouseEvent, variant: string) {
     <main class="pco__main">
       <h1 class="pco__title">Prijscommunicatie</h1>
       <p class="pco__lead">
-        Zeven varianten van de prijsweergave naast de huidige, elk op dezelfde dealkaart. De nudge is een add-on: zet hem
+        Acht varianten van de prijsweergave naast de huidige, elk op dezelfde dealkaart. De nudge is een add-on: zet hem
         aan met de schakelaar. Klik op een kaart om het prototype met die variant te openen.
       </p>
 

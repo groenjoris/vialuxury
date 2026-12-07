@@ -147,7 +147,7 @@
       <div class="deal-card-v2__body-row">
         <div class="deal-card-v2__main-col">
           <div class="deal-card-v2__includes" :class="{ 'deal-card-v2__includes--full': fullInclusions && fullInclusions.length }">
-            <!-- Prijscommunicatie, variant F (prijs per nacht): het aantal nachten staat hier, niet bij de prijs. -->
+            <!-- Prijscommunicatie, variant F en G (prijs per nacht): het aantal nachten staat hier, niet bij de prijs. -->
             <span class="deal-card-v2__package-label">{{ packageLabel }}<template v-if="pcPerNight">, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}</template></span>
             <div class="deal-card-v2__includes-list">
               <span v-for="item in includesBullets" :key="item" class="deal-card-v2__include">
@@ -532,7 +532,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
 const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant } = usePrijscommunicatieVariant()
-const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit === 'ppn-total')
+const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
 const price = computed(() =>
   priceForArrival(props.deal.basePrice, props.deal.id, effectiveArrival.value, PRICED_PERSONS),

@@ -116,7 +116,7 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   // door het aantal nachten gedeeld en naar boven afgerond op hele euro's (nooit te laag).
   const isPp = !!config && config.col.unit !== 'total'
   const calcPp = isPp
-  const perNight = !!config && config.col.unit === 'ppn-total'
+  const perNight = !!config && (config.col.unit === 'ppn-total' || config.col.unit === 'ppn')
   const costsIn = !!config && config.col.costsIn
 
   // De gewone prijs van de variant (in de rijen met ledenkorting is dit de ledenprijs).
