@@ -162,9 +162,10 @@ export function usePrijscommunicatieVariant() {
   // Nudge (schakelaar op het overzicht): wat er als claim bij de prijs staat. 1 = niets,
   // 2 = "x% voordeliger dan los boeken", 3 = "Je bespaart €x". Het is het cijfer van de variantcode:
   // de vijf prijsvormen (A t/m E) zijn de kernvarianten, de nudge is een add-on. Staat er een
-  // variant aan, dan volgt die de schakelaar (C1 wordt C2).
-  const nudgeCookie = useCookie<string>('vl_pc_nudge', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const nudge = useState<number>('pc-price-nudge', () => config.value?.row.nr ?? (PRICE_ROWS.some(r => String(r.nr) === String(nudgeCookie.value)) ? Number(nudgeCookie.value) : 1))
+  // variant aan, dan volgt die de schakelaar (C1 wordt C2). Standaard het percentage: de huidige
+  // site toont ook een kortingspercentage, en dat houden we in de A/B-test gelijk.
+  const nudgeCookie = useCookie<string>('vl_pc_nudge', { default: () => '2', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const nudge = useState<number>('pc-price-nudge', () => config.value?.row.nr ?? (PRICE_ROWS.some(r => String(r.nr) === String(nudgeCookie.value)) ? Number(nudgeCookie.value) : 2))
   function setNudge(nr: number) {
     if (!PRICE_ROWS.some(r => r.nr === nr)) return
     nudge.value = nr

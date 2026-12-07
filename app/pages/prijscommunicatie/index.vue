@@ -125,8 +125,8 @@ const colRisk: Record<string, { level: Risk; why: string }> = {
   F: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Wel staat het grote bedrag twee stappen van wat hij betaalt (maal personen, maal nachten), en diner en extra\'s zijn er niet per nacht. Houd het totaal goed zichtbaar en laat dit toetsen.' },
   E: { level: 'ok', why: 'Het totaal met alle kosten staat direct onder de prijs per persoon, dus de gast hoeft niet te rekenen. Houd het totaal goed zichtbaar.' },
 }
-// Eerste A/B-testvoorstel van Joris: Huidig is variant A, C variant B en D variant C (alle drie
-// zonder nudge). Staat als handgeschreven notitie boven de kaart (annotatie voor het team).
+// Eerste A/B-testvoorstel van Joris: Huidig is variant A, C variant B en D variant C (C en D met
+// het percentage als nudge, omdat Huidig ook een kortingspercentage toont). Staat als handgeschreven notitie boven de kaart (annotatie voor het team).
 const AB_TEST: Record<string, string> = { [PRICE_CURRENT]: 'A', C: 'B', D: 'C' }
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
 // De kaarten: "Huidig" en de acht kernvarianten, elk met de gekozen nudge.
@@ -162,8 +162,8 @@ function openVariant(e: MouseEvent, variant: string) {
     <main class="pco__main">
       <h1 class="pco__title">Prijscommunicatie</h1>
       <p class="pco__lead">
-        Acht varianten van de prijsweergave naast de huidige, elk op dezelfde dealkaart. De nudge is een add-on: zet hem
-        aan met de schakelaar. Klik op een kaart om het prototype met die variant te openen.
+        Acht varianten van de prijsweergave naast de huidige, elk op dezelfde dealkaart. De nudge is een add-on: kies hem
+        met de schakelaar. Klik op een kaart om het prototype met die variant te openen.
       </p>
 
       <dl class="pco__facts">
@@ -226,8 +226,8 @@ function openVariant(e: MouseEvent, variant: string) {
       <section class="pco__rules">
         <h2>A/B-teststrategie</h2>
         <ol>
-          <li><strong>Ronde 1: de prijsvorm.</strong> Huidig (A) tegen C (B) en D (C), alle drie zonder nudge. Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</li>
-          <li><strong>Ronde 2: de nudge.</strong> De winnaar zonder nudge tegen dezelfde variant met het percentage en met de besparing. Dat beantwoordt of "voordeliger dan los boeken" of "Je bespaart" iets toevoegt.</li>
+          <li><strong>Ronde 1: de prijsvorm.</strong> Huidig (A) tegen C (B) en D (C), beide met de nudge "x% voordeliger dan los boeken". Huidig toont al een kortingspercentage op de foto; dat houden we in alle drie, zodat alleen de prijsvorm verschilt. Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</li>
+          <li><strong>Ronde 2: de nudge.</strong> De winnaar met het percentage tegen dezelfde variant met de besparing als bedrag en zonder nudge. Dat beantwoordt of het percentage, "Je bespaart" of niets het beste werkt.</li>
         </ol>
         <p class="pco__note">Zo verandert er per ronde één ding. De schakelaars (charmprijs, ledenkorting, punten) blijven in beide rondes gelijk en zijn kandidaten voor een latere ronde.</p>
       </section>

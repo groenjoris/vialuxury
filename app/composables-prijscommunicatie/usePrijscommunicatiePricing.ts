@@ -111,12 +111,13 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   const serviceFee = PC_SERVICE_FEE
   const touristTax = round2(PC_TOURIST_TAX_PPPN * persons * nights)
   const costs = round2(serviceFee + touristTax)
-  // `isPp`: het grote bedrag staat per persoon. `perNight` (F): per persoon per nacht. F rekent als E
-  // (charmprijs en ledenkorting per persoon), dus het totaal is gelijk; alleen het grote bedrag is
-  // door het aantal nachten gedeeld en naar boven afgerond op hele euro's (nooit te laag).
+  // `isPp`: het grote bedrag staat per persoon. `perNight` (F en G): per persoon per nacht. De
+  // charmprijs en de ledenkorting gelden op het grote bedrag zelf, dus per persoon of per persoon
+  // per nacht (`calcDiv`); het totaal is dat bedrag maal personen (maal nachten).
   const isPp = !!config && config.col.unit !== 'total'
   const calcPp = isPp
   const perNight = !!config && (config.col.unit === 'ppn-total' || config.col.unit === 'ppn')
+  const calcDiv = persons * (perNight ? nights : 1)
   const costsIn = !!config && config.col.costsIn
 
   // De gewone prijs van de variant (in de rijen met ledenkorting is dit de ledenprijs).
@@ -124,11 +125,11 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   let paid = round2(base + costs)
   if (config) {
     if (costsIn) {
-      paid = calcPp ? round2(up((base + costs) / persons) * persons) : up(base + costs)
+      paid = calcPp ? round2(up((base + costs) / calcDiv) * calcDiv) : up(base + costs)
       arr = round2(paid - costs)
     }
     else {
-      arr = calcPp ? round2(up(base / persons) * persons) : base
+      arr = calcPp ? round2(up(base / calcDiv) * calcDiv) : base
       paid = round2(arr + costs)
     }
   }
@@ -136,7 +137,7 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   // de gewone prijs, de niet-ledenprijs ligt zoveel hoger dat de ledenprijs er 10% onder zit
   // (arrangement / 0,9). Per persoon een heel bedrag, zodat de p.p.-prijs heel blijft.
   const memberDiscount = config && opts.member
-    ? (calcPp ? Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT / persons) * persons : Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT))
+    ? (calcPp ? Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT / calcDiv) * calcDiv : Math.round(arr / (1 - PC_MEMBER_DISCOUNT) * PC_MEMBER_DISCOUNT))
     : 0
   /** Arrangement vóór ledenkorting (de niet-ledenprijs van het arrangement). */
   const arrangement = round2(arr + memberDiscount)

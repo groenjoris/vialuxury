@@ -42,7 +42,12 @@ afgerond op hele euro's (nooit te laag). De besparing staat in dezelfde eenheid 
 van wat de gast betaalt en diner en extra's zijn er niet per nacht. In F staat het aantal nachten niet boven de prijs: op de dealkaart staat het achter het oranje woord
 ("Arrangement, 2 nachten", `pcPerNight`), het prijsblok begint met de prijs en eronder staat "op basis van 2 personen,
 2 nachten" (met Flexibel reisgezelschap aan "op basis van 2 nachten"); met ledenkorting staat erboven alleen
-"Ledenprijs". G (sinds 2026-12-07, unit `ppn`, kosten los) is F zonder totaalprijs, analoog aan A: "Vanaf €85 p.p. per nacht", "op
+"Ledenprijs". Later op 2026-12-07 aangepast (gaat vóór wat hierboven over de bedragen van F staat): bij F en G geldt de
+charmprijs op de prijs per persoon per nacht zelf (`calcDiv`), dus die eindigt op een 9: F "€99 p.p. per nacht", totaal
+€396 (marge €31,60, tegen €378 bij E); G "€89 p.p. per nacht" (marge €27). De nudge staat standaard op Percentage
+(cookie `vl_pc_nudge` standaard 2) en de A/B-teststrategie is: ronde 1 Huidig tegen C en D, beide met het percentage
+(Huidig toont ook een kortingspercentage, dat houden we gelijk); ronde 2 de winnaar met het percentage tegen dezelfde
+variant met de besparing en zonder nudge. G (sinds 2026-12-07, unit `ppn`, kosten los) is F zonder totaalprijs, analoog aan A: "Vanaf €85 p.p. per nacht", "op
 basis van 2 personen, 2 nachten", "+ €35,40 servicefee en belasting"; rekent als A (charmprijs per persoon op het
 arrangement), ook met "Arrangement, 2 nachten" op de kaart. Juridisch "Risico" (twee keer rekenen, geen totaal).
 H (was G, `ref: true` op de kolom) is D met bóven de prijsregel (onder "2 nachten, 2 personen") de regel
