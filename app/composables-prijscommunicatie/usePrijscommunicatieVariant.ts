@@ -147,7 +147,8 @@ export function usePrijscommunicatieVariant() {
   // heeft alle andere tekst dan één grootte en één kleur (die van de prijs): "Vanaf" niet cursief,
   // de groene regel en de punten niet gekleurd, geen badge of strook. Standaard uit.
   const plainCookie = useCookie<string>('vl_pc_plain', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const plain = useState<boolean>('pc-price-plain', () => String(plainCookie.value) === '1')
+  // Sinds 2026-12-07 is de schakelaar weg: Plain staat altijd uit, wat er ook in de cookie staat.
+  const plain = useState<boolean>('pc-price-plain', () => false)
   function setPlain(on: boolean) {
     plain.value = on
     plainCookie.value = on ? '1' : '0'

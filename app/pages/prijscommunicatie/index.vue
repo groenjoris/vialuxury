@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, plain, setPlain, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -73,10 +73,6 @@ const toggles = computed(() => [
   {
     label: 'ViaLuxury punten', on: points.value, set: setPoints,
     help: ['Aan: onder elke prijs staat "+ ontvang 30 ViaLuxury punten". Je betaalt dit, en je krijgt dat erbij.', 'Een proef om te zien hoe het voelt; het aantal punten is een voorbeeld.'],
-  },
-  {
-    label: 'Plain', on: plain.value, set: setPlain,
-    help: ['Aan: minder stijlen in het prijsblok. Naast de prijs heeft alle andere tekst één grootte en één kleur, die van de prijs.', '"Vanaf" is zwart in plaats van grijs en de punten zijn niet gekleurd. De nudge op de foto verandert niet.'],
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
