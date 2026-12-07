@@ -44,7 +44,17 @@ const row = computed(() => q.value.config?.row)
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
 // E en F: het totaal staat op een eigen regel onder de prijs per persoon (per nacht).
 const isPpTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.unit === 'ppn-total')
+// F (prijs per nacht): het blok begint met de prijs. De nachten staan in de regel "op basis van"
+// eronder (en op de dealkaart achter "Arrangement"); alleen "Ledenprijs" blijft erboven staan.
+const isPerNight = computed(() => col.value?.unit === 'ppn-total')
+const basis = computed(() => {
+  const parts: string[] = []
+  if (!flexGroup.value) parts.push(`${q.value.persons} personen`)
+  if (isPerNight.value) parts.push(nightsText.value)
+  return parts.join(', ')
+})
 const meta = computed(() => {
+  if (isPerNight.value) return q.value.was != null ? 'Ledenprijs' : ''
   const parts = [nightsText.value]
   if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
   if (q.value.was != null) parts.push('ledenprijs')
@@ -55,7 +65,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 
 <template>
   <div v-if="q.config" class="pcp" :class="[`pcp--${size}`, `pcp--${align}`, { 'pcp--plain': plain }]">
-    <p class="pcp__meta">{{ meta }}</p>
+    <p v-if="meta" class="pcp__meta">{{ meta }}</p>
     <p class="pcp__main">
       <span v-if="from" class="pcp__word">Vanaf</span>
       <span v-if="q.was != null" class="pcp__was">{{ fmt(q.shownWas ?? q.was) }}</span>
@@ -71,7 +81,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
       </span>
     </p>
-    <p v-if="q.isPp && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
+    <p v-if="q.isPp && basis" class="pcp__sub">op basis van {{ basis }}</p>
     <p v-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
       <span>Totaal {{ fmt(q.shownPaid) }} alles inbegrepen</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />

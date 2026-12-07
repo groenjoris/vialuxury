@@ -39,7 +39,10 @@ nacht", "op basis van 2 personen", "Totaal €378 all-in" met het i-tje. F reken
 persoon), dus hetzelfde totaal; het grote bedrag is het totaal gedeeld door personen en nachten, altijd naar boven
 afgerond op hele euro's (nooit te laag). De besparing staat in dezelfde eenheid ("Je bespaart €57 p.p. per nacht!",
 `unitLabel`). Juridisch "Verdedigbaar": het totaal staat er direct onder, maar het grote bedrag staat twee stappen
-van wat de gast betaalt en diner en extra's zijn er niet per nacht. G (sinds 2026-12-07, `ref: true` op de kolom) is D met onder de prijs, in het font van "Vanaf" (13 px grijs), "2
+van wat de gast betaalt en diner en extra's zijn er niet per nacht. In F staat het aantal nachten niet boven de prijs: op de dealkaart staat het achter het oranje woord
+("Arrangement, 2 nachten", `pcPerNight`), het prijsblok begint met de prijs en eronder staat "op basis van 2 personen,
+2 nachten" (met Flexibel reisgezelschap aan "op basis van 2 nachten"); met ledenkorting staat erboven alleen
+"Ledenprijs". G (sinds 2026-12-07, `ref: true` op de kolom) is D met onder de prijs, in het font van "Vanaf" (13 px grijs), "2
 nachten, 2 personen los boeken" met het los-boekenbedrag doorgestreept (niet rood) en een eigen i-tje met de besparing
 als rekensom; samen met het i-tje achter "alles inbegrepen" dus twee i-tjes. Bewuste uitzondering op "los boeken staat
 nergens als bedrag bij de prijs". Juridisch "Risico": de ACM zegt een andere referentieprijs niet door te strepen. Het
