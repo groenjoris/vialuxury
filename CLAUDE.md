@@ -384,7 +384,8 @@ light HTML en de lijst `app/data/crm-emails.json`. Preview `/crm/<slug>` (één 
 afzender, onderwerp en preheader boven de mail; links tegen de rand een wit paneel met alle mails: naam,
 daaronder het verzendmoment, actieve mail op beige, pijltjes ↑ ↓ bladeren); bevestigingspagina's
 `/crm/volgende-vakantie?keuze=…` (nagenieten) en `/crm/thema?keuze=…` (themakiezer). Startscherm: vak "E-mailmarketing"
-met de knoppen "CRM-mails" (naar de eerste CRM-mail) en "Commerciële mails".
+met de knoppen "CRM-mails (concept)" (naar de eerste CRM-mail) en "Commerciële mails (concept)"; de toevoeging
+"(concept)" staat er sinds 2026-12-07 achter, de knoppen "Automations" en "Repeated booking" hebben die niet.
 
 Commerciële mails (sinds 2026-11-23): nieuwsbrieven en acties, zelfde opzet als de CRM-preview. Pagina
 `app/pages/commercieel/[[slug]].vue` (`/commercieel` opent de eerste mail), links een paneel met alleen de mails
