@@ -9,6 +9,8 @@ defineProps<{
   lines: PriceLine[]
   /** Tweede blok: de besparing als rekensom. */
   savingLines?: PriceLine[] | null
+  /** De prijs is "alles inbegrepen": de ballon begint dan met de belofte, vóór de prijsopbouw. */
+  allIn?: boolean
 }>()
 // In de ballon altijd mét euroteken, ook als de schakelaar op het overzicht uit staat: het is een
 // rekensom, en zonder teken zijn het losse getallen.
@@ -20,6 +22,10 @@ const cls = (l: PriceLine) => ({ 'pc-breakdown__row--total': l.total, 'pc-breakd
 <template>
   <PrijscommunicatiePriceInfoTooltip variant="deal">
     <span class="pc-breakdown">
+      <span v-if="allIn" class="pc-breakdown__pitch">
+        <strong>Geen verborgen kosten.</strong>
+        <span>Dit is wat je betaalt.</span>
+      </span>
       <template v-if="lines.length">
         <span class="pc-breakdown__title">Zo is de prijs opgebouwd</span>
         <span v-for="l in lines" :key="l.label" class="pc-breakdown__row" :class="cls(l)">
@@ -41,6 +47,9 @@ const cls = (l: PriceLine) => ({ 'pc-breakdown__row--total': l.total, 'pc-breakd
 <!-- De ballon hangt aan <body> (Teleport), dus deze stijlen zijn globaal. -->
 <style>
 .pc-breakdown { display: flex; flex-direction: column; gap: 4px; }
+/* De belofte van "alles inbegrepen": groter dan de rekensom eronder, met een lijn ertussen. */
+.pc-breakdown__pitch { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.25); font-size: 15px; line-height: 1.3; }
+.pc-breakdown__pitch strong { font-size: 17px; font-weight: 700; }
 .pc-breakdown__title { font-weight: 600; margin-bottom: 2px; }
 .pc-breakdown__title--second { margin-top: 12px; }
 .pc-breakdown__row { display: flex; justify-content: space-between; gap: 12px; }

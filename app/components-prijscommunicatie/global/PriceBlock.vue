@@ -9,10 +9,10 @@
 //   1  klein:  "2 nachten" (per persoon) of "2 nachten, 2 personen" (totaal); bij ledenkorting
 //              ", ledenprijs"
 //   2  prijs:  "Vanaf", bij ledenkorting de doorgestreepte niet-ledenprijs, de prijs, "p.p." en
-//              "all-in". Achter "all-in" staat een i-tje met de prijsopbouw; met kosten los niet,
+//              "alles inbegrepen". Achter "alles inbegrepen" staat een i-tje met de prijsopbouw; met kosten los niet,
 //              daar staan de kosten er al onder
 //   3  disclaimers, klein: "op basis van 2 personen" (elke prijs per persoon; vervalt
-//              met flexibel reisgezelschap), "Totaal €378 all-in" met het i-tje van de
+//              met flexibel reisgezelschap), "Totaal €378 alles inbegrepen" met het i-tje van de
 //              prijsopbouw (rij E), of "+ €35,40 servicefee en belasting" (kosten los)
 //   4  onderaan hooguit één positieve regel in vriendelijk groen. Alleen zo'n claim heeft een
 //              i-tje, dat de besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% voordeliger dan los
@@ -61,20 +61,20 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <span v-if="q.was != null" class="pcp__was">{{ fmt(q.shownWas ?? q.was) }}</span>
       <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
       <span v-if="q.isPp" class="pcp__unit">{{ q.unitLabel }}</span>
-      <!-- Een all-in prijs heeft een i-tje met de prijsopbouw: daar is niet te zien wat erin zit.
-           Het staat verticaal gecentreerd op "all-in". -->
+      <!-- Een prijs waar alles in zit heeft een i-tje met de prijsopbouw: daar is niet te zien wat erin zit.
+           Het staat verticaal gecentreerd op "alles inbegrepen". -->
       <!-- Met kosten los staat er normaal geen i-tje (de kosten staan eronder), maar met ledenkorting
            wel: dan laat het zien hoe de ledenprijs is opgebouwd. -->
       <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && q.was != null" class="pcp__info" :lines="q.lines" />
       <span v-if="col?.costsIn && !isPpTotal" class="pcp__tail">
-        <span class="pcp__unit">all-in</span>
-        <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
+        <span class="pcp__unit">alles inbegrepen</span>
+        <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
       </span>
     </p>
     <p v-if="q.isPp && !flexGroup" class="pcp__sub">op basis van {{ q.persons }} personen</p>
     <p v-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
-      <span>Totaal {{ fmt(q.shownPaid) }} all-in</span>
-      <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
+      <span>Totaal {{ fmt(q.shownPaid) }} alles inbegrepen</span>
+      <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
     <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="claim && row?.saving" class="pcp__good">

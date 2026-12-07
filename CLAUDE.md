@@ -42,7 +42,7 @@ afgerond op hele euro's (nooit te laag). De besparing staat in dezelfde eenheid 
 van wat de gast betaalt en diner en extra's zijn er niet per nacht. Het overzicht heeft zeven kaarten (3, 3, 1). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
 voordeliger dan los boeken, 3 besparing) is geen eigen variant meer maar een add-on, de schakelaar "Nudge" (`nudge` /
 `setNudge`, cookie `vl_pc_nudge`; een gekozen variant volgt de schakelaar, C1 wordt C2). De variantcodes (C2) en
-`?prijs=` blijven zoals ze waren. De schakelaar "Plain" is op 2026-12-07 ook vervallen (`plain` staat vast uit; de CSS `pcp--plain` staat er nog). De schakelaar "Vorm percentage" (badge, groen, zwart) is op 2026-12-07 vervallen:
+`?prijs=` blijven zoals ze waren. "all-in" heet sinds 2026-12-07 overal "alles inbegrepen" (waar hieronder nog "all-in" staat, lees dat zo), en het i-tje bij zo'n prijs begint met de pitch "Geen verborgen kosten. Dit is wat je betaalt." boven de prijsopbouw (`PrijscommunicatiePriceBreakdownInfo`-prop `all-in`). De schakelaar "Plain" is op 2026-12-07 ook vervallen (`plain` staat vast uit; de CSS `pcp--plain` staat er nog). De schakelaar "Vorm percentage" (badge, groen, zwart) is op 2026-12-07 vervallen:
 de nudge op de foto is altijd een zwart vlak met wit font; bij het percentage staat het getal groter (20 px) dan de
 tekst erachter (13 px), bij de besparing is alles even groot (14 px). `pctStyle` staat vast op `badge` voor de claim in
 het prijsblok en de kassabon op plekken zonder foto. Het arrangementsbedrag van het voorbeeld is op het overzicht aan te
