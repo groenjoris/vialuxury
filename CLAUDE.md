@@ -32,6 +32,21 @@ body-klasse `vl-release-pc`). Volgt R1 niet; wijzigingen alleen in de `*-prijsco
 blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten) en kaart, dealpagina,
 room table en checkout.
 
+Overzicht sinds 2026-12-07 (gaat vóór de oudere beschrijving hieronder waar die afwijkt): er zijn vijf
+kernvarianten (A t/m E, de prijsvorm) plus "Huidig"; de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
+voordeliger dan los boeken, 3 besparing) is geen eigen variant meer maar een add-on, de schakelaar "Nudge" (`nudge` /
+`setNudge`, cookie `vl_pc_nudge`; een gekozen variant volgt de schakelaar, C1 wordt C2). De variantcodes (C2) en
+`?prijs=` blijven zoals ze waren. Het overzicht is geen tabel meer: zes volledige dealkaarten (`PrijscommunicatieDealCard`
+met de prop `pc-variant`, steeds Hotel Des Indes met de voorbeeldbedragen), drie naast elkaar, elk met een beschrijving
+erboven (code, naam, juridisch bolletje, charm-marge, A/B-notitie: Huidig = A, C = B, D = C); "Huidig" is de eerste
+kaart, volledig. Geen kolomkoppen meer. De schakelaars staan als één rij over de hele breedte boven de kaarten en
+plakken bovenaan; "Nudge" en "Vorm percentage" (was "Percentage") staan vooraan. Een klik op een kaart opent het
+prototype met die variant (`openVariant`, de i-tjes en het hartje blijven werken). Op elke dealkaart, ook in het
+prototype, staat de nudge op de foto op de plek van de kortingsbadge (`PrijscommunicatiePriceNudge`: wit vlakje met de
+groene claim en het i-tje; vorm Groen of Zwart = de hele badge in die kleur met wit font), met ledenkorting de badge
+"Ledenkorting" erboven (`.deal-card-v2__pc-badges`); het prijsblok op de kaart toont de claim dan niet (`claim`-prop
+uit). Op plekken zonder foto (zijbalk, prijsbalk, room table, zijpaneel) staat de claim nog onderaan het prijsblok.
+
 Overzicht (sinds 2026-12-04): `/prijscommunicatie` (`app/pages/prijscommunicatie/index.vue`) is het startscherm
 van dit prototype: één tabel met alle varianten, voor de beoordelaars. Een variant is een cel van het raster, met
 een code zoals "C4" (`PRICE_COLS` en `PRICE_ROWS` in `usePrijscommunicatieVariant`):

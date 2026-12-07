@@ -32,7 +32,10 @@ const props = withDefaults(defineProps<{
   align?: 'left' | 'right'
   /** Vaste variant (celcode) in plaats van de gekozen variant: voor de overzichtstabel. */
   variant?: string
-}>(), { size: 'card', align: 'left', from: false })
+  /** De claim onderaan (besparing of percentage). Uit op de dealkaart: daar staat hij op de foto,
+   *  op de plek van de kortingsbadge (PrijscommunicatiePriceNudge). */
+  claim?: boolean
+}>(), { size: 'card', align: 'left', from: false, claim: true })
 
 const { variant: active, fmt, fmtEuro, flexGroup, points, pctStyle, plain, opts } = usePrijscommunicatiePricing()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
@@ -70,14 +73,14 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
     </p>
     <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
-    <p v-if="row?.saving" class="pcp__good">
+    <p v-if="claim && row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
       <span>Je bespaart {{ fmtEuro(q.savingShown) }}{{ pp }}!</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
     <!-- Vorm volgt de schakelaar "Percentage": badge (zwarte kortingsbadge, groene tekst) of een
          strook over de volle breedte, groen of zwart, met wit font. -->
-    <p v-else-if="row?.hotel" class="pcp__good pcp__good--pct" :class="pctStyle === 'badge' ? '' : `pcp__good--strip pcp__good--strip-${pctStyle}`">
+    <p v-else-if="claim && row?.hotel" class="pcp__good pcp__good--pct" :class="pctStyle === 'badge' ? '' : `pcp__good--strip pcp__good--strip-${pctStyle}`">
       <span :class="pctStyle === 'badge' ? 'pcp__chip' : 'pcp__pct'">{{ q.savingPct }}%</span> voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
     <!-- Proef (schakelaar "ViaLuxury punten"): wat je erbij krijgt, direct onder de prijs. -->

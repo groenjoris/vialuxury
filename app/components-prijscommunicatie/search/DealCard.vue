@@ -56,12 +56,12 @@
       >
         -{{ deal.discountPercentage }}%
       </span>
-      <span
-        v-else-if="!panelMode && !pcCurrent && pcMember"
-        class="deal-card-v2__discount-badge deal-card-v2__discount-badge--leden"
-      >
-        Ledenkorting
-      </span>
+      <!-- De varianten: op de plek van de kortingsbadge staat de nudge (besparing of percentage
+           voordeliger dan los boeken), met ledenkorting de badge "Ledenkorting" erboven. -->
+      <div v-else-if="!panelMode && !pcCurrent" class="deal-card-v2__pc-badges">
+        <span v-if="pcMember" class="deal-card-v2__discount-badge deal-card-v2__discount-badge--leden">Ledenkorting</span>
+        <PrijscommunicatiePriceNudge :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
+      </div>
       <!-- Sidepanel overlay: photo gets the nights label + up to 3
            amenity stickers (entreekaarten / diner / bubbelbad /
            fiets / wellness / zwembad — priority order, lowercase).
@@ -191,7 +191,7 @@
                     <PrijscommunicatiePriceInfoTooltip variant="card" />
                   </p>
                 </template>
-                <PrijscommunicatiePriceBlock v-else class="deal-card-v2__pc-price" :base="price" :original="originalPrice" :nights="deal.nights" from />
+                <PrijscommunicatiePriceBlock v-else class="deal-card-v2__pc-price" :variant="pcVariant" :claim="!!panelMode" :base="price" :original="originalPrice" :nights="deal.nights" from />
                 <NuxtLink
                   :to="dateMismatch ? mismatchHref : dealHref"
                   :target="linkTarget"
@@ -232,7 +232,7 @@
                 <PrijscommunicatiePriceInfoTooltip variant="card" />
               </p>
             </template>
-            <PrijscommunicatiePriceBlock v-else :base="price" :original="originalPrice" :nights="deal.nights" align="right" from />
+            <PrijscommunicatiePriceBlock v-else :variant="pcVariant" :claim="!!panelMode" :base="price" :original="originalPrice" :nights="deal.nights" align="right" from />
             <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta deal-card-v2__cta--full">
               Bekijk
             </NuxtLink>
@@ -267,7 +267,7 @@ import { formatDateShort } from '~/utils-prijscommunicatie/formatDate'
 import dayjs from 'dayjs'
 import { pickSmartInclusions } from '~/utils-prijscommunicatie/smartInclusions'
 import { priceForArrival, PRICED_PERSONS } from '~/utils-prijscommunicatie/priceFormula'
-import { usePrijscommunicatieVariant } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
+import { usePrijscommunicatieVariant, priceConfigOf } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { nightsLabel } from '~/utils-prijscommunicatie/plural'
 import { arrangementSuffixFromHighlights } from '~/utils-prijscommunicatie/arrangementType'
 import { dealHash, roomsLeftForDeal } from '~/utils-prijscommunicatie/scarcity'
@@ -341,6 +341,9 @@ const props = defineProps<{
   ctaLabel?: string
   /** Red mismatch messages stacked above the meta line (hotel page). */
   mismatchMessages?: string[]
+  /** Prijscommunicatie: vaste variant ("huidig" of een celcode) in plaats van de gekozen
+   *  variant. Voor het overzicht, waar de kaarten van alle varianten naast elkaar staan. */
+  pcVariant?: string
 }>()
 
 defineEmits<{ 'view-siblings': [] }>()
@@ -527,7 +530,8 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcCurrent, member: pcMember } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember } = usePrijscommunicatieVariant()
+const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
 const price = computed(() =>
   priceForArrival(props.deal.basePrice, props.deal.id, effectiveArrival.value, PRICED_PERSONS),
 )
@@ -789,6 +793,21 @@ const includesBullets = computed<string[]>(() => {
   font-size: 13px;
   letter-spacing: 0.2px;
 }
+
+/* Prijscommunicatie: de badges van de varianten staan samen op de plek van de kortingsbadge,
+   onder elkaar. Boven de fotolink, zodat het i-tje van de nudge werkt. */
+.deal-card-v2__pc-badges {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: calc(100% - 76px);
+}
+.deal-card-v2__pc-badges .deal-card-v2__discount-badge { position: static; }
 
 /* Deal-page sidepanel overlay stickers. Sit on the photo (top-left),
    transparent-black chip + white Recoleta text. Up to 4 chips: 1×
