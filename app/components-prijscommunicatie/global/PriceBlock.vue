@@ -42,15 +42,15 @@ const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.b
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
-const isPpTotal = computed(() => col.value?.unit === 'pp-total')
-const isTotalPp = computed(() => col.value?.unit === 'total-pp')
+// E en F: het totaal staat op een eigen regel onder de prijs per persoon (per nacht).
+const isPpTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.unit === 'ppn-total')
 const meta = computed(() => {
   const parts = [nightsText.value]
   if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
   if (q.value.was != null) parts.push('ledenprijs')
   return parts.join(', ')
 })
-const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
+const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 </script>
 
 <template>
@@ -60,7 +60,7 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
       <span v-if="from" class="pcp__word">Vanaf</span>
       <span v-if="q.was != null" class="pcp__was">{{ fmt(q.shownWas ?? q.was) }}</span>
       <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
-      <span v-if="q.isPp" class="pcp__unit">p.p.</span>
+      <span v-if="q.isPp" class="pcp__unit">{{ q.unitLabel }}</span>
       <!-- Een all-in prijs heeft een i-tje met de prijsopbouw: daar is niet te zien wat erin zit.
            Het staat verticaal gecentreerd op "all-in". -->
       <!-- Met kosten los staat er normaal geen i-tje (de kosten staan eronder), maar met ledenkorting
@@ -76,8 +76,6 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
       <span>Totaal {{ fmt(q.shownPaid) }} all-in</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
     </p>
-    <!-- F, de spiegel van E: onder het totaal de prijs per persoon. -->
-    <p v-if="isTotalPp" class="pcp__sub pcp__sub--total">{{ fmt(q.shownPp) }} per persoon</p>
     <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="claim && row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />

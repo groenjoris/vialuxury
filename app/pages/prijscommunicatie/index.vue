@@ -80,7 +80,7 @@ const toggles = computed(() => [
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
-    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (A, C en E) staat daarom onder de prijs "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
+    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (A, C, E en F) staat daarom onder de prijs "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
   },
 ])
 // Elke schakelaar als een rij knoppen: aan/uit, of (Percentage) drie standen.
@@ -124,7 +124,7 @@ const colRisk: Record<string, { level: Risk; why: string }> = {
   B: { level: 'mid', why: 'Eén kostenbedrag naast de prijs. Los mag, omdat het gezelschap nog niet bekend is en de servicefee per boeking is; zeg er wel bij dat het bedrag voor 2 personen geldt.' },
   C: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
   D: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
-  F: { level: 'ok', why: 'Het totaal met alle kosten is de hoofdprijs; de prijs per persoon eronder is extra uitleg.' },
+  F: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Wel staat het grote bedrag twee stappen van wat hij betaalt (maal personen, maal nachten), en diner en extra\'s zijn er niet per nacht. Houd het totaal goed zichtbaar en laat dit toetsen.' },
   E: { level: 'ok', why: 'Het totaal met alle kosten staat direct onder de prijs per persoon, dus de gast hoeft niet te rekenen. Houd het totaal goed zichtbaar.' },
 }
 // Eerste A/B-testvoorstel van Joris: Huidig is variant A, C variant B en D variant C (alle drie

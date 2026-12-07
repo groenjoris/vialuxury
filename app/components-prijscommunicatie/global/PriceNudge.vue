@@ -21,7 +21,7 @@ const row = computed(() => q.value.config?.row)
 <template>
   <p v-if="row?.saving" class="pcn">
     <PrijscommunicatieCheckoutSmileyIcon class="pcn__smiley" />
-    <span>Je bespaart {{ fmtEuro(q.savingShown) }}{{ q.isPp ? ' p.p.' : '' }}!</span>
+    <span>Je bespaart {{ fmtEuro(q.savingShown) }}{{ q.unitLabel ? ` ${q.unitLabel}` : '' }}!</span>
     <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
   </p>
   <!-- Het percentage staat groter dan de tekst erachter; bij de besparing is alles even groot. -->

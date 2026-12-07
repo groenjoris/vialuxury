@@ -14,15 +14,15 @@
  * als link met `?prijs=<code>`. Rekenregels: usePrijscommunicatiePricing; weergave:
  * PrijscommunicatiePriceBlock.
  */
-export type PriceUnit = 'pp' | 'total' | 'pp-total' | 'total-pp'
+export type PriceUnit = 'pp' | 'total' | 'pp-total' | 'ppn-total'
 export type PriceColCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
 
 export interface PriceCol {
   code: PriceColCode
   /** Kosten (servicefee en toeristenbelasting) in de prijs, of los erbij. */
   costsIn: boolean
-  /** Per persoon, totaal, per persoon met het totaal eronder, of (F, de spiegel van E) het totaal
-   *  met de prijs per persoon eronder. E en F rekenen gelijk: de charmprijs geldt per persoon. */
+  /** Per persoon, totaal, per persoon met het totaal eronder, of (F) per persoon per nacht met het
+   *  totaal eronder. E en F rekenen gelijk: de charmprijs geldt per persoon, dus hetzelfde totaal. */
   unit: PriceUnit
   group: string
   title: string
@@ -42,7 +42,7 @@ export const PRICE_COLS: PriceCol[] = [
   { code: 'C', costsIn: true, unit: 'pp', group: 'Alles inbegrepen', title: 'Per persoon' },
   { code: 'D', costsIn: true, unit: 'total', group: 'Alles inbegrepen', title: 'Totaal' },
   { code: 'E', costsIn: true, unit: 'pp-total', group: 'Alles inbegrepen', title: 'Per persoon + totaal' },
-  { code: 'F', costsIn: true, unit: 'total-pp', group: 'Alles inbegrepen', title: 'Totaal + per persoon' },
+  { code: 'F', costsIn: true, unit: 'ppn-total', group: 'Alles inbegrepen', title: 'Per persoon per nacht + totaal' },
 ]
 export const PRICE_ROWS: PriceRow[] = [
   { nr: 1, hotel: false, saving: false, title: 'Alleen de prijs' },

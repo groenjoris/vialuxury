@@ -33,9 +33,13 @@ blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten
 room table en checkout.
 
 Overzicht sinds 2026-12-07 (gaat vóór de oudere beschrijving hieronder waar die afwijkt): er zijn zes
-kernvarianten (A t/m F, de prijsvorm) plus "Huidig". F is de spiegel van E (unit `total-pp`): het totaal all-in groot
-("€378 all-in") met "€189 per persoon" eronder; F rekent als E (charmprijs en ledenkorting per persoon, `calcPp`), dus
-dezelfde bedragen, alleen de nadruk verschilt. Het overzicht heeft daardoor zeven kaarten (3, 3, 1). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
+kernvarianten (A t/m F, de prijsvorm) plus "Huidig". F is de prijs per persoon per nacht (unit `ppn-total`; de eerdere F, totaal groot met p.p. eronder, is
+dezelfde dag vervallen: we tonen liever het laagste getal). F is E met een ander groot bedrag: "Vanaf €95 p.p. per
+nacht", "op basis van 2 personen", "Totaal €378 all-in" met het i-tje. F rekent als E (charmprijs en ledenkorting per
+persoon), dus hetzelfde totaal; het grote bedrag is het totaal gedeeld door personen en nachten, altijd naar boven
+afgerond op hele euro's (nooit te laag). De besparing staat in dezelfde eenheid ("Je bespaart €57 p.p. per nacht!",
+`unitLabel`). Juridisch "Verdedigbaar": het totaal staat er direct onder, maar het grote bedrag staat twee stappen
+van wat de gast betaalt en diner en extra's zijn er niet per nacht. Het overzicht heeft zeven kaarten (3, 3, 1). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
 voordeliger dan los boeken, 3 besparing) is geen eigen variant meer maar een add-on, de schakelaar "Nudge" (`nudge` /
 `setNudge`, cookie `vl_pc_nudge`; een gekozen variant volgt de schakelaar, C1 wordt C2). De variantcodes (C2) en
 `?prijs=` blijven zoals ze waren. De schakelaar "Vorm percentage" (badge, groen, zwart) is op 2026-12-07 vervallen:

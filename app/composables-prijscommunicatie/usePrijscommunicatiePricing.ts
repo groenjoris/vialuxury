@@ -68,8 +68,8 @@ export interface PriceQuote {
   shownPrice: number
   shownWas: number | null
   shownPaid: number
-  /** Wat de gast betaalt per persoon, zoals getoond (de regel onder het totaal in F). */
-  shownPp: number
+  /** De eenheid achter het grote bedrag: "p.p.", "p.p. per nacht" (F) of leeg (totaal). */
+  unitLabel: string
   /** Arrangement zonder servicefee en toeristenbelasting (vóór ledenkorting), totaal. */
   arrangement: number
   serviceFee: number
@@ -111,11 +111,12 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   const serviceFee = PC_SERVICE_FEE
   const touristTax = round2(PC_TOURIST_TAX_PPPN * persons * nights)
   const costs = round2(serviceFee + touristTax)
-  // `isPp`: het grote bedrag staat per persoon. `calcPp`: er wordt per persoon gerekend (charmprijs
-  // en ledenkorting per persoon); dat geldt ook voor F, waar het totaal groot staat en de prijs per
-  // persoon eronder, zodat F dezelfde bedragen heeft als E.
-  const isPp = !!config && (config.col.unit === 'pp' || config.col.unit === 'pp-total')
-  const calcPp = !!config && config.col.unit !== 'total'
+  // `isPp`: het grote bedrag staat per persoon. `perNight` (F): per persoon per nacht. F rekent als E
+  // (charmprijs en ledenkorting per persoon), dus het totaal is gelijk; alleen het grote bedrag is
+  // door het aantal nachten gedeeld en naar boven afgerond op hele euro's (nooit te laag).
+  const isPp = !!config && config.col.unit !== 'total'
+  const calcPp = isPp
+  const perNight = !!config && config.col.unit === 'ppn-total'
   const costsIn = !!config && config.col.costsIn
 
   // De gewone prijs van de variant (in de rijen met ledenkorting is dit de ledenprijs).
@@ -145,7 +146,8 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   // Het grote bedrag: met kosten erin wat de gast betaalt, anders alleen het arrangement.
   const headlineNonMember = costsIn ? paidNonMember : arrangement
   const headline = headlineNonMember - memberDiscount
-  const div = isPp ? persons : 1
+  const div = isPp ? persons * (perNight ? nights : 1) : 1
+  const ceil = (n: number) => Math.ceil(n - 1e-9)
   const price = round2(headline / div)
   const was = memberDiscount ? round2(headlineNonMember / div) : null
   const hotelShown = Math.round(viaHotel / div)
@@ -158,13 +160,14 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   lines.push({ label: 'Servicefee', amount: serviceFee }, { label: 'Toeristenbelasting', amount: touristTax })
   lines.push({ label: 'Totaal', amount: paid, total: true })
   if (calcPp) lines.push({ label: 'Per persoon', amount: round2(paid / persons) })
+  if (perNight) lines.push({ label: 'Per persoon per nacht', amount: round2(paid / persons / nights) })
 
   return {
     config, nights, persons, isPp, price, was, arrangement, serviceFee, touristTax, costs, memberDiscount,
-    shownPrice: opts.charm === false ? Math.ceil(price - 1e-9) : price,
-    shownWas: was == null ? null : (opts.charm === false ? Math.ceil(was - 1e-9) : was),
+    unitLabel: perNight ? 'p.p. per nacht' : (isPp ? 'p.p.' : ''),
+    shownPrice: opts.charm === false || perNight ? ceil(price) : price,
+    shownWas: was == null ? null : (opts.charm === false || perNight ? ceil(was) : was),
     shownPaid: opts.charm === false ? Math.ceil(paid - 1e-9) : paid,
-    shownPp: opts.charm === false ? Math.ceil(paid / persons - 1e-9) : round2(paid / persons),
     paid, paidNonMember, viaHotel, hotelShown, savingShown, lines,
     charmMargin: config ? round2(paid - (base + costs)) : 0,
     savingPct: viaHotel ? Math.round((viaHotel - paid) / viaHotel * 100) : 0,
