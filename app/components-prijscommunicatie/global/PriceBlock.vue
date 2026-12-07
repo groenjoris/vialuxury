@@ -76,6 +76,13 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <span>Totaal {{ fmt(q.shownPaid) }} alles inbegrepen</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
+    <!-- G: wat hetzelfde verblijf los geboekt kost, in het font van "Vanaf", doorgestreept (niet
+         rood), met een eigen i-tje dat het verschil uitsplitst. -->
+    <p v-if="col?.ref" class="pcp__ref pcp__tail">
+      <span>{{ nightsText }}, {{ q.persons }} personen los boeken</span>
+      <s>{{ fmt(q.hotelShown) }}</s>
+      <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
+    </p>
     <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="claim && row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
@@ -110,6 +117,10 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 .pcp__unit { font-size: 13px; font-weight: 600; }
 /* De niet-ledenprijs: doorgestreept, in het rode fontje van de van-prijs van het redesign. */
 .pcp__was { font-size: 13px; color: var(--color-error, #D93025); text-decoration: line-through; }
+/* Los boeken (G): zelfde font als "Vanaf". */
+.pcp__ref { font-size: 13px; line-height: 1.3; color: var(--color-text-muted, #777); flex-wrap: wrap; }
+.pcp--sidebar .pcp__ref { font-size: 15px; }
+.pcp--bar .pcp__ref, .pcp--table .pcp__ref { font-size: 11px; }
 /* Disclaimers: klein, maar goed leesbaar. */
 .pcp__sub { font-size: 12px; line-height: 1.3; color: #444; }
 .pcp__sub--total { font-size: 14px; font-weight: 600; color: var(--color-text-primary, #141414); }
