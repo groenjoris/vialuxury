@@ -135,7 +135,9 @@ export function usePrijscommunicatieVariant() {
   // 'badge' = het percentage als zwarte kortingsbadge met groene tekst erachter (standaard);
   // 'groen' / 'zwart' = de hele regel als strook over de volle breedte, groen of zwart, met wit font.
   const pctCookie = useCookie<string>('vl_pc_pct', { default: () => 'badge', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const pctStyle = useState<PctStyle>('pc-price-pct', () => (PCT_STYLES.includes(pctCookie.value as PctStyle) ? (pctCookie.value as PctStyle) : 'badge'))
+  // Sinds 2026-12-07 is de schakelaar weg: de nudge op de foto is altijd zwart (PriceNudge) en de
+  // claim in het prijsblok en de kassabon houdt de vorm 'badge', wat er ook in de cookie staat.
+  const pctStyle = useState<PctStyle>('pc-price-pct', () => 'badge')
   function setPctStyle(v: PctStyle) {
     pctStyle.value = v
     pctCookie.value = v

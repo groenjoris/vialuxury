@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, plain, setPlain, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -98,7 +98,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   const nudgeSwitch = {
     label: 'Nudge',
     help: [
-      'Een add-on bij elke variant, op de foto op de plek van de kortingsbadge.',
+      'Een add-on bij elke variant, op de foto op de plek van de kortingsbadge: een zwart vlak met wit font.',
       'Percentage: "39% voordeliger dan los boeken". Besparing: "Je bespaart €241!" met smiley.',
       nudgeRisk,
     ],
@@ -108,21 +108,8 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Besparing', on: nudge.value === 3, pick: () => setNudge(3) },
     ],
   }
-  const pct = {
-    label: 'Vorm percentage',
-    help: [
-      'De vorm van de nudge "x% voordeliger dan los boeken".',
-      'Badge: het percentage als zwarte kortingsbadge, de tekst erachter groen op wit.',
-      'Groen of Zwart: de hele badge groen of zwart, met wit font.',
-    ],
-    options: [
-      { label: 'Badge', on: pctStyle.value === 'badge', pick: () => setPctStyle('badge') },
-      { label: 'Groen', on: pctStyle.value === 'groen', pick: () => setPctStyle('groen') },
-      { label: 'Zwart', on: pctStyle.value === 'zwart', pick: () => setPctStyle('zwart') },
-    ],
-  }
-  // De nudge en zijn vorm eerst; Flexibel reisgezelschap blijft achteraan.
-  return [nudgeSwitch, pct, ...list]
+  // De nudge eerst; Flexibel reisgezelschap blijft achteraan.
+  return [nudgeSwitch, ...list]
 })
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
 const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE.value, { charm: true, member: member.value }).charmMargin : 0)

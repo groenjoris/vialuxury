@@ -13,7 +13,7 @@ const props = defineProps<{
   variant?: string
 }>()
 
-const { variant: active, fmtEuro, pctStyle, opts } = usePrijscommunicatiePricing()
+const { variant: active, fmtEuro, opts } = usePrijscommunicatiePricing()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const row = computed(() => q.value.config?.row)
 </script>
@@ -24,32 +24,24 @@ const row = computed(() => q.value.config?.row)
     <span>Je bespaart {{ fmtEuro(q.savingShown) }}{{ q.isPp ? ' p.p.' : '' }}!</span>
     <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
   </p>
-  <!-- Vorm volgt de schakelaar "Vorm percentage": het percentage als zwarte kortingsbadge met
-       groene tekst erachter, of de hele badge groen of zwart met wit font. -->
-  <p v-else-if="row?.hotel" class="pcn pcn--pct" :class="pctStyle === 'badge' ? '' : `pcn--${pctStyle}`">
-    <span :class="pctStyle === 'badge' ? 'pcn__chip' : 'pcn__pct'">{{ q.savingPct }}%</span>
+  <!-- Het percentage staat groter dan de tekst erachter; bij de besparing is alles even groot. -->
+  <p v-else-if="row?.hotel" class="pcn pcn--pct">
+    <span class="pcn__pct">{{ q.savingPct }}%</span>
     <span>voordeliger dan los boeken</span>
     <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
   </p>
 </template>
 
 <style scoped>
-/* Wit vlakje op de foto, zodat de groene claim overal leesbaar is. */
+/* Altijd een zwart vlak met wit font, zoals de kortingsbadge van het redesign. */
 .pcn {
   display: inline-flex; align-items: center; column-gap: 6px; margin: 0; padding: 7px 10px; border-radius: 6px;
-  background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-  font-family: var(--font-body, inherit); font-size: 14px; line-height: 1.2; font-weight: 700;
-  color: var(--color-discount, #27C88D); white-space: nowrap;
+  background: #141414; color: #fff;
+  font-family: var(--font-body, inherit); font-size: 14px; line-height: 1.2; font-weight: 700; white-space: nowrap;
 }
-.pcn--pct { font-size: 13px; padding: 5px 10px 5px 5px; }
+.pcn--pct { font-size: 13px; padding: 5px 10px; }
 .pcn :deep(.pcn__smiley) { color: currentColor; width: 18px; height: 18px; }
-.pcn__chip {
-  display: inline-block; padding: 5px 6px; border-radius: 4px; background: #141414; color: #fff;
-  font-family: var(--font-heading, inherit); font-size: 14px; font-weight: 700; line-height: 1;
-}
-.pcn__pct { font-family: var(--font-heading, inherit); font-size: 14px; font-weight: 700; }
-.pcn--groen, .pcn--zwart { padding: 7px 10px; color: #fff; }
-.pcn--groen { background: var(--color-discount, #27C88D); }
-.pcn--zwart { background: #141414; }
-.pcn--groen :deep(.price-info__icon), .pcn--zwart :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
+.pcn__pct { font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 700; line-height: 1; }
+.pcn :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
+.pcn :deep(.price-info:hover .price-info__icon), .pcn :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 </style>

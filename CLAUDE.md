@@ -38,7 +38,10 @@ kernvarianten (A t/m F, de prijsvorm) plus "Huidig". F is de spiegel van E (unit
 dezelfde bedragen, alleen de nadruk verschilt. Het overzicht heeft daardoor zeven kaarten (3, 3, 1). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
 voordeliger dan los boeken, 3 besparing) is geen eigen variant meer maar een add-on, de schakelaar "Nudge" (`nudge` /
 `setNudge`, cookie `vl_pc_nudge`; een gekozen variant volgt de schakelaar, C1 wordt C2). De variantcodes (C2) en
-`?prijs=` blijven zoals ze waren. Het arrangementsbedrag van het voorbeeld is op het overzicht aan te
+`?prijs=` blijven zoals ze waren. De schakelaar "Vorm percentage" (badge, groen, zwart) is op 2026-12-07 vervallen:
+de nudge op de foto is altijd een zwart vlak met wit font; bij het percentage staat het getal groter (20 px) dan de
+tekst erachter (13 px), bij de besparing is alles even groot (14 px). `pctStyle` staat vast op `badge` voor de claim in
+het prijsblok en de kassabon op plekken zonder foto. Het arrangementsbedrag van het voorbeeld is op het overzicht aan te
 passen (veld met de knop "Update", `exampleBase` / `applyBase` in `index.vue`); "los boeken" rekent mee in de vaste
 verhouding 597/329 (45% korting) en alle kaarten volgen na Update. Met ledenkorting aan staat ook bij kosten los (A en B)
 een i-tje met de prijsopbouw achter de prijs. Het overzicht is geen tabel meer: volledige dealkaarten (`PrijscommunicatieDealCard`
