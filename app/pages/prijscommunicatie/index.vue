@@ -36,9 +36,15 @@ function applyBase() {
   exampleBase.value = draftValue.value
   draftBase.value = String(draftValue.value)
 }
-// Een echte dealkaart (hotel, foto's, inclusies) met de bedragen van het voorbeeld.
-const exampleHotel = mappedHotels.find(h => /des.indes/i.test(h.name)) ?? mappedHotels[0]
-const exampleSource = exampleHotel.deals.find(d => /culinair-verblijf/.test(d.slug)) ?? pickPrimaryDeal(exampleHotel.deals)
+// Een echte dealkaart (hotel, foto's, inclusies) met de bedragen van het voorbeeld. Het is een
+// arrangement dat ook echt 2 nachten duurt (met diner, en met een prijs zo dicht mogelijk bij het
+// voorbeeld), zodat titel en inclusies kloppen met "2 nachten" en de kaart in het prototype
+// hetzelfde arrangement met hetzelfde aantal nachten toont.
+const examplePick = mappedHotels
+  .flatMap(h => h.deals.filter(d => d.nights === NIGHTS).map(d => ({ hotel: h, deal: d })))
+  .sort((x, y) => Number(!!y.deal.hasDinner) - Number(!!x.deal.hasDinner) || Math.abs(x.deal.basePrice - 329) - Math.abs(y.deal.basePrice - 329))[0]
+const exampleHotel = examplePick?.hotel ?? mappedHotels[0]
+const exampleSource = examplePick?.deal ?? pickPrimaryDeal(exampleHotel.deals)
 const exampleDeal = computed(() => ({
   ...exampleSource,
   nights: NIGHTS,

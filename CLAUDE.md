@@ -65,7 +65,7 @@ het prijsblok en de kassabon op plekken zonder foto. Het arrangementsbedrag van 
 passen (veld met de knop "Update", `exampleBase` / `applyBase` in `index.vue`); "los boeken" rekent mee in de vaste
 verhouding 597/329 (45% korting) en alle kaarten volgen na Update. Met ledenkorting aan staat ook bij kosten los (A en B)
 een i-tje met de prijsopbouw achter de prijs. Het overzicht is geen tabel meer: volledige dealkaarten (`PrijscommunicatieDealCard`
-met de prop `pc-variant`, steeds Hotel Des Indes met de voorbeeldbedragen), drie naast elkaar, elk met een beschrijving
+met de prop `pc-variant`, steeds hetzelfde echte arrangement van 2 nachten met diner, gekozen op de prijs het dichtst bij €329 (nu Hotel Villa Ruimzicht), met de voorbeeldbedragen; eerst Hotel Des Indes, maar dat arrangement is in het echt 1 nacht en dat verwarde), drie naast elkaar, elk met een beschrijving
 erboven (code, naam, juridisch bolletje, charm-marge, A/B-notitie: Huidig = A, C = B, D = C); "Huidig" is de eerste
 kaart, volledig. Geen kolomkoppen meer. De schakelaars staan als één rij over de hele breedte boven de kaarten en
 plakken bovenaan; "Nudge" en "Vorm percentage" (was "Percentage") staan vooraan. Een klik op een kaart opent het
