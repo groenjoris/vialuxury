@@ -16,20 +16,36 @@ useHead({ title: 'Prijscommunicatie — varianten' })
 const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
-// Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt.
-// Het arrangement heeft al een charmprijs, zoals het echte aanbod.
-const EXAMPLE = { base: 329, original: 597, nights: 2, persons: 2 }
-const touristTax = PC_TOURIST_TAX_PPPN * EXAMPLE.persons * EXAMPLE.nights
+// Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
+// is aan te passen (veld boven de schakelaars, doorgevoerd met "Update"), zodat je met meerdere
+// bedragen kunt spelen; "los boeken" rekent mee in de vaste verhouding van het eerste voorbeeld
+// (€329 tegen €597, 45% korting). Het arrangement heeft al een charmprijs, zoals het echte aanbod.
+const NIGHTS = 2
+const PERSONS = 2
+const exampleBase = ref(329)
+const originalFor = (base: number) => Math.round(base * 597 / 329)
+const EXAMPLE = computed(() => ({ base: exampleBase.value, original: originalFor(exampleBase.value), nights: NIGHTS, persons: PERSONS }))
+const touristTax = PC_TOURIST_TAX_PPPN * PERSONS * NIGHTS
+// Het veld: pas na "Update" (of Enter) gaat het bedrag naar alle kaarten.
+const draftBase = ref(String(exampleBase.value))
+const draftValue = computed(() => Math.round(Number(String(draftBase.value).replace(',', '.'))))
+const draftValid = computed(() => Number.isFinite(draftValue.value) && draftValue.value >= 50 && draftValue.value <= 9999)
+const draftChanged = computed(() => draftValid.value && draftValue.value !== exampleBase.value)
+function applyBase() {
+  if (!draftValid.value) return
+  exampleBase.value = draftValue.value
+  draftBase.value = String(draftValue.value)
+}
 // Een echte dealkaart (hotel, foto's, inclusies) met de bedragen van het voorbeeld.
 const exampleHotel = mappedHotels.find(h => /des.indes/i.test(h.name)) ?? mappedHotels[0]
 const exampleSource = exampleHotel.deals.find(d => /culinair-verblijf/.test(d.slug)) ?? pickPrimaryDeal(exampleHotel.deals)
-const exampleDeal = {
+const exampleDeal = computed(() => ({
   ...exampleSource,
-  nights: EXAMPLE.nights,
-  basePrice: EXAMPLE.base,
-  originalPrice: EXAMPLE.original,
-  discountPercentage: Math.round((1 - EXAMPLE.base / EXAMPLE.original) * 100),
-}
+  nights: NIGHTS,
+  basePrice: EXAMPLE.value.base,
+  originalPrice: EXAMPLE.value.original,
+  discountPercentage: Math.round((1 - EXAMPLE.value.base / EXAMPLE.value.original) * 100),
+}))
 // Schakelaars die voor alle varianten gelden (ook in het prototype). De hele uitleg staat per
 // schakelaar achter een i-tje, niet onder de tabel.
 const memberRisk = { why: 'De doorgestreepte prijs is alleen echt als een flink deel van de gasten geen lid wordt. De toets is hoeveel gasten de hogere prijs betalen, niet of het kan.' }
@@ -109,7 +125,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   return [nudgeSwitch, pct, ...list]
 })
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
-const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE, { charm: true, member: member.value }).charmMargin : 0)
+const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE.value, { charm: true, member: member.value }).charmMargin : 0)
 // Juridische inschatting per kolom en rij (2026-12-04), op basis van de richtsnoeren van de Europese
 // Commissie bij de richtlijn prijsaanduiding (2021/C 526/02), de ACM-brief aan de reisbranche over
 // onvermijdbare bijkomende kosten (29-03-2022) en de ACM-pagina "Prijzen vermelden". Geen juridisch
@@ -166,12 +182,27 @@ function openVariant(e: MouseEvent, variant: string) {
       </p>
 
       <dl class="pco__facts">
-        <div><dt>Arrangement</dt><dd>{{ fmt(EXAMPLE.base) }}</dd></div>
+        <div>
+          <dt><label for="pco-base">Arrangement</label></dt>
+          <dd>
+            <form class="pco__edit" @submit.prevent="applyBase">
+              <span class="pco__edit-field" :class="{ 'pco__edit-field--bad': !draftValid }">
+                <span aria-hidden="true">€</span>
+                <input id="pco-base" v-model="draftBase" type="text" inputmode="numeric" autocomplete="off" aria-describedby="pco-base-help" />
+              </span>
+              <button type="submit" class="pco__edit-btn" :disabled="!draftChanged">Update</button>
+            </form>
+          </dd>
+        </div>
         <div><dt>Servicefee</dt><dd>{{ fmt(PC_SERVICE_FEE) }}</dd></div>
         <div><dt>Toeristenbelasting</dt><dd>{{ fmt(touristTax) }}</dd></div>
-        <div><dt>Los boeken</dt><dd>{{ fmt(EXAMPLE.original) }}</dd></div>
+        <div><dt>Los boeken</dt><dd>{{ fmt(draftChanged ? originalFor(draftValue) : EXAMPLE.original) }}</dd></div>
         <div><dt>Verblijf</dt><dd>{{ EXAMPLE.nights }} nachten, {{ EXAMPLE.persons }} personen</dd></div>
       </dl>
+      <p id="pco-base-help" class="pco__edit-help">
+        <template v-if="!draftValid">Vul een heel bedrag in tussen €50 en €9.999.</template>
+        <template v-else>Pas het arrangementsbedrag aan en klik op Update: alle kaarten rekenen mee. Los boeken volgt vanzelf, zodat de korting 45% blijft.</template>
+      </p>
 
       <!-- De schakelaars: één rij over de hele breedte, die bovenaan blijft plakken zodat je ook
            bij de onderste kaarten kunt schakelen. -->
@@ -257,7 +288,15 @@ function openVariant(e: MouseEvent, variant: string) {
 .pco__title { margin: 0 0 6px; font-family: var(--font-heading, inherit); font-size: 32px; line-height: 1.15; font-weight: 600; }
 .pco__lead { margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: #555; }
 
-.pco__facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 16px; }
+.pco__facts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 28px; margin: 0 0 8px; }
+.pco__edit { display: flex; align-items: center; gap: 8px; }
+.pco__edit-field { display: inline-flex; align-items: center; gap: 2px; padding: 5px 9px; border: 1px solid #B5B5B5; border-radius: 6px; background: #fff; font-size: 15px; font-weight: 600; }
+.pco__edit-field:focus-within { border-color: #141414; box-shadow: 0 0 0 1px #141414; }
+.pco__edit-field--bad { border-color: #D93025; }
+.pco__edit-field input { width: 52px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; }
+.pco__edit-btn { appearance: none; cursor: pointer; padding: 7px 14px; border: 0; border-radius: 6px; background: var(--color-primary, #FB862C); color: #fff; font: inherit; font-size: 13px; font-weight: 600; }
+.pco__edit-btn:disabled { background: #E5E5E5; color: #8A8A8A; cursor: default; }
+.pco__edit-help { margin: 0 0 16px; font-size: 12px; line-height: 1.4; color: #555; }
 .pco__facts dt { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; }
 .pco__facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
 /* De rij schakelaars: over de hele breedte en plakkend bovenaan. */

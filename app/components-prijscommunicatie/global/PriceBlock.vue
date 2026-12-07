@@ -63,6 +63,9 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
       <span v-if="q.isPp" class="pcp__unit">p.p.</span>
       <!-- Een all-in prijs heeft een i-tje met de prijsopbouw: daar is niet te zien wat erin zit.
            Het staat verticaal gecentreerd op "all-in". -->
+      <!-- Met kosten los staat er normaal geen i-tje (de kosten staan eronder), maar met ledenkorting
+           wel: dan laat het zien hoe de ledenprijs is opgebouwd. -->
+      <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && q.was != null" class="pcp__info" :lines="q.lines" />
       <span v-if="col?.costsIn && !isPpTotal" class="pcp__tail">
         <span class="pcp__unit">all-in</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" />
@@ -100,6 +103,8 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 /* Alles op de grondlijn van de prijs. */
 .pcp__main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; row-gap: 2px; line-height: 1.1; white-space: nowrap; }
 .pcp--right .pcp__main { justify-content: flex-end; }
+/* Een i-tje los achter de prijs: verticaal in het midden van de regel. */
+.pcp__info { align-self: center; }
 /* Een i-tje en wat er vlak voor staat: samen verticaal gecentreerd. */
 .pcp__tail { display: inline-flex; align-items: center; column-gap: 5px; }
 .pcp__word { font-size: 13px; color: var(--color-text-muted, #777); }
