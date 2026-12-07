@@ -41,7 +41,7 @@ type Props = {
   /** S4: drie zoekresultaten die passen bij de zoekopdracht. Mail 4 toont er geen. */
   results?: AutomationDeal[];
   /** S7 Themasectie (mail 4): kop, de thema's van de verzendmaand en de onderregel. */
-  themeSection?: { title: string; note: string; items: ThemeTile[] };
+  themeSection?: { title: string; note: string; noteAbove?: boolean; items: ThemeTile[] };
   /** Tekstlink onder de resultaten. */
   footerLink?: { href: string; label: string };
   /** Knop onder de resultaten. */
@@ -92,7 +92,7 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
         {/* S7 Themasectie: keuzeblok op een beige band over de hele breedte */}
         {themeSection && (
           <AutomationBand top="44px">
-            <ThemeSection title={themeSection.title} note={themeSection.note} items={themeSection.items} />
+            <ThemeSection title={themeSection.title} note={themeSection.note} noteAbove={themeSection.noteAbove} items={themeSection.items} />
           </AutomationBand>
         )}
 
@@ -159,19 +159,18 @@ export const search1Props = {
 export const search2Props = {
   ...base,
   preheader: "Onze favorieten voor jouw data.",
-  // Feedback 24-11-2026: kop bovenaan, de kop boven de resultaten ingekort, en een tekstlink eronder.
-  // Feedback 24-11-2026, tweede ronde: alleen de kop, geen aanhef en geen introtekst meer.
-  topHeading: `${base.firstName}, onze favorieten voor jouw zoekopdracht`,
+  // Feedback Joris 7-12-2026: de kop zei hetzelfde als het onderwerp, dus die is eruit. In plaats
+  // daarvan een aanhef met een korte tekst, zodat de mail als een persoonlijk bericht leest.
+  intro: `Je zocht naar ${TERM}. Dit zijn onze favorieten die bij je zoekopdracht passen.`,
   resultsUrl: resultsUrl("retargeting_abandonedsearch_2"),
   results: [voco, desIndes, dePlesman],
   footerLink: { href: "https://www.vialuxury.com/nl-NL/", label: "Bekijk alle ViaLuxury arrangementen" },
 } satisfies Props;
 
-/** Variant voor als de voornaam niet bekend is: de kop zonder naam. */
+/** Variant voor als de voornaam niet bekend is: de aanhef zonder naam. */
 export const search2ZonderNaamProps = {
   ...search2Props,
   firstName: undefined,
-  topHeading: "Onze favorieten voor jouw zoekopdracht",
 } satisfies Props;
 
 /** v01_tf030_fl013_nl-NL_3_abandoned_search — 3 dagen na het zoeken. Ook net buiten het
@@ -194,11 +193,14 @@ export const search4Props = {
   // Feedback 24-11-2026: kop bovenaan en onderaan een tekstlink. De zoekresultaten staan onder
   // de zoekopdracht, zonder eigen kop (die staat bovenaan).
   topHeading: "Waar heb jij zin in?",
-  intro: `Een week geleden zocht je naar ${TERM}. Nog niet jouw optimale hotelverblijf gevonden? Laat ons weten waar je zin in hebt.`,
+  // Feedback Joris 7-12-2026: nieuwe intro, en de themakop vraagt waar je blij van wordt. De
+  // onderregel staat nu boven de tegels, zodat je eerst leest waarom je kiest.
+  intro: "Wil je verder gaan met ontdekken? We hebben je zoekopdracht bewaard!",
   resultsUrl: resultsUrl("retargeting_abandonedsearch_4"),
   themeSection: {
-    title: "Niet jouw verblijf gevonden? Kies je thema.",
+    title: "Van welk soort uitje word je blij?",
     note: "Eén klik is genoeg, dan sturen we je voortaan wat je zoekt.",
+    noteAbove: true,
     items: novemberThemes,
   },
 } satisfies Props;

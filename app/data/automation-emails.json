@@ -22,15 +22,15 @@
     "slug": "v01_tf022_fl011_nl-NL_2_abandoned_cart",
     "title": "Winkelmandje 2 (2 dagen na verlaten)",
     "description": "Kop We helpen je graag, daaronder de brief met de aanhef. Het winkelmandje als standaard hotelblok met de knop, daarna Anderen boekten ook met twee vergelijkbare arrangementen.",
-    "subject": "Zijn jouw data nog vrij?",
-    "preheader": "Rond je boeking voor Hotel Des Indes af."
+    "subject": "Je datums zijn nog beschikbaar",
+    "preheader": "We hebben het even voor je gecheckt."
   },
   {
     "slug": "v01_tf023_fl011_nl-NL_3_abandoned_cart",
     "title": "Winkelmandje 3 (3 dagen na verlaten)",
     "description": "Sociale bevestiging: het winkelmandje, daarna het gastenoordeel met de Trustpilot-score en één review, en twee alternatieven.",
-    "subject": "Twijfel je nog over Hotel Des Indes?",
-    "preheader": "Dit vonden andere gasten."
+    "subject": "Dit vonden gasten van Hotel Des Indes",
+    "preheader": "Lees wat gasten van je hotel vinden."
   },
   {
     "slug": "v01_tf024_fl011_nl-NL_4_abandoned_cart_discount_10euro",
@@ -42,7 +42,7 @@
   {
     "slug": "v01_tf025_fl012_nl-NL_1_abandoned_browse",
     "title": "Bekeken arrangement 1 (2 uur na bekijken)",
-    "description": "Kop met de voornaam, daaronder de brief. Het bekeken arrangement met de knop Bekijk arrangement, daarna Anderen bekeken ook met twee arrangementen in dezelfde sfeer.",
+    "description": "De opzet van winkelmandje 1: kop met de voornaam, een korte tekst, de knop en daaronder het bekeken arrangement zonder prijsrij. Daarna twee arrangementen in dezelfde sfeer.",
     "subject": "Je bekeek Landgoed Lauswolt",
     "preheader": "Nog steeds zin in dit verblijf?",
     "variantLabel": "Naam bekend"
@@ -50,7 +50,7 @@
   {
     "slug": "v01_tf025_fl012_nl-NL_1_abandoned_browse-naam-onbekend",
     "title": "Bekeken arrangement 1 (2 uur na bekijken)",
-    "description": "Variant voor als de voornaam niet bekend is: de kop en de aanhef zonder naam.",
+    "description": "Variant voor als de voornaam niet bekend is: de kop zonder naam.",
     "subject": "Je bekeek Landgoed Lauswolt",
     "preheader": "Nog steeds zin in dit verblijf?",
     "variantOf": "v01_tf025_fl012_nl-NL_1_abandoned_browse",
@@ -59,24 +59,24 @@
   {
     "slug": "v01_tf026_fl012_nl-NL_2_abandoned_browse",
     "title": "Bekeken arrangement 2 (1 dag na bekijken)",
-    "description": "Nadruk op wat er inbegrepen is. Zelfde opbouw als mail 1, met onderaan de merksectie Waarom ViaLuxury.",
-    "subject": "Nog steeds zin in Landgoed Lauswolt?",
-    "preheader": "Dit maakt het verblijf bijzonder."
+    "description": "Geen titel, dus een persoonlijk bericht: de brief, het bekeken arrangement met alle inclusies en onderaan de merksectie Waarom ViaLuxury.",
+    "subject": "Dit maakt Landgoed Lauswolt nog bijzonderder",
+    "preheader": "Kijk wat er allemaal bij zit."
   },
   {
     "slug": "v01_tf027_fl012_nl-NL_3_abandoned_browse",
     "title": "Bekeken arrangement 3 (2 dagen na bekijken)",
-    "description": "Kop met de voornaam, daaronder de brief. Twee arrangementen in dezelfde sfeer en onderaan Door jou bekeken met het bekeken arrangement.",
-    "subject": "Misschien past deze nog beter",
-    "preheader": "Twee alternatieven in dezelfde sfeer.",
+    "description": "Geen titel: een brief met daaronder twee arrangementen in dezelfde sfeer en onderaan Door jou bekeken met de knop Ga verder.",
+    "subject": "Wat dacht je van deze?",
+    "preheader": "Gasten met dezelfde interesse boekten deze.",
     "variantLabel": "Naam bekend"
   },
   {
     "slug": "v01_tf027_fl012_nl-NL_3_abandoned_browse-naam-onbekend",
     "title": "Bekeken arrangement 3 (2 dagen na bekijken)",
-    "description": "Variant voor als de voornaam niet bekend is: de kop en de aanhef zonder naam.",
-    "subject": "Misschien past deze nog beter",
-    "preheader": "Twee alternatieven in dezelfde sfeer.",
+    "description": "Variant voor als de voornaam niet bekend is: de aanhef zonder naam.",
+    "subject": "Wat dacht je van deze?",
+    "preheader": "Gasten met dezelfde interesse boekten deze.",
     "variantOf": "v01_tf027_fl012_nl-NL_3_abandoned_browse",
     "variantLabel": "Naam onbekend"
   },
@@ -90,16 +90,16 @@
   {
     "slug": "v01_tf029_fl013_nl-NL_2_abandoned_search",
     "title": "Zoekopdracht 2 (1 dag na zoeken)",
-    "description": "Dezelfde opbouw, met de populairste arrangementen voor die data eerst.",
-    "subject": "Nog op zoek naar Den Haag?",
+    "description": "Geen titel, maar een aanhef met een korte tekst. Daaronder de zoekopdracht en de populairste arrangementen voor die data.",
+    "subject": "Dit zijn onze favo's voor jouw zoekopdracht",
     "preheader": "Onze favorieten voor jouw data.",
     "variantLabel": "Naam bekend"
   },
   {
     "slug": "v01_tf029_fl013_nl-NL_2_abandoned_search-naam-onbekend",
     "title": "Zoekopdracht 2 (1 dag na zoeken)",
-    "description": "Variant voor als de voornaam niet bekend is: de kop zonder naam.",
-    "subject": "Onze favorieten voor jouw zoekopdracht",
+    "description": "Variant voor als de voornaam niet bekend is: de aanhef zonder naam.",
+    "subject": "Dit zijn onze favo's voor jouw zoekopdracht",
     "preheader": "Onze favorieten voor jouw data.",
     "variantOf": "v01_tf029_fl013_nl-NL_2_abandoned_search",
     "variantLabel": "Naam onbekend"

@@ -39,11 +39,8 @@ type Props = {
   /** Waar de kop staat: bovenaan de mail, of boven het winkelmandje, het gastenoordeel of de
    *  codesectie. */
   headingAt?: "top" | "cart" | "rating" | "code";
-  /** "direct": kop en intro bovenaan (mail 2, één ding te doen). "brief": aanhef, intro en de
-   *  ondertekening van Yvette (mail 3, het oordeel van anderen en alternatieven).
-   *  "winkelmandje": de opzet van crm-winkelmandje — kop, intro, wat er klaarstaat als losse
-   *  regels, de knop en daaronder de kaart zonder prijsrij (mail 1). */
-  opening?: "direct" | "brief" | "winkelmandje";
+  /** "direct": kop en intro bovenaan. "brief": aanhef en intro. */
+  opening?: "direct" | "brief";
   /** S17: het achtergelaten winkelmandje, met datums, nachten, personen en de prijs. */
   cart: AutomationDeal & { hotelName: string };
   /** S21: de score met de Trustpilot-sterren en één korte review (mail 3). */
@@ -52,6 +49,11 @@ type Props = {
   cartTitle?: string;
   /** Zet de codesectie direct onder de introtekst, boven het hotelblok (mail 4). */
   codeFirst?: boolean;
+  /** Weergave van het winkelmandje: "compact" toont de regels met de knop eronder en daaronder de
+   *  kaart zonder prijsrij (de opzet van mail 1), "vol" het standaard hotelblok met de prijsrij. */
+  cartStyle?: "compact" | "vol";
+  /** Het gastenoordeel boven het winkelmandje in plaats van eronder (mail 3). */
+  ratingFirst?: boolean;
   /** S4: twee vergelijkbare arrangementen (mail 2 en 3), met een eigen titel erboven. */
   alternatives?: AutomationDeal[];
   alternativesTitle?: string;
@@ -60,7 +62,7 @@ type Props = {
   code?: { code: string; value: string; deadline: string; advice: string };
 };
 
-export default function AutomationCart({ recipientEmail, preheader, firstName, heading, intro, headingAt = "cart", opening = "direct", cart, cartTitle, guestRating, alternatives, alternativesTitle, code, codeFirst, darkMode }: Props) {
+export default function AutomationCart({ recipientEmail, preheader, firstName, heading, intro, headingAt = "cart", opening = "direct", cart, cartTitle, cartStyle = "vol", guestRating, ratingFirst, alternatives, alternativesTitle, code, codeFirst, darkMode }: Props) {
   const c = newsletter.light;
 
   // De codesectie staat normaal onderaan, in mail 4 direct onder de introtekst.
@@ -69,6 +71,14 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
       {headingAt === "code" && <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "20px" }}>{heading}</Heading>}
       <AutomationCodeBlock title={`${code.value} cadeau`} code={code.code} label="Jouw unieke code" deadline={code.deadline} />
       <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{code.advice}</Text>
+    </Section>
+  ) : null;
+
+  /* S21 Gastenoordeel: wat gasten van dit hotel vinden. */
+  const ratingBlok = guestRating ? (
+    <Section className="m-pad" style={{ padding: ratingFirst ? "28px 20px 0" : "44px 20px 0" }}>
+      {opening === "brief" && headingAt === "rating" && <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "18px" }}>{heading}</Heading>}
+      <GuestRatingSection rating={guestRating} />
     </Section>
   ) : null;
 
@@ -106,7 +116,8 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
 
           {/* S17 Achtergelaten arrangement. In de opzet van crm-winkelmandje staat eerst wat er
               klaarstaat als losse regels met de knop eronder, en daarna de kaart zonder prijsrij. */}
-          {opening === "winkelmandje" ? (
+          {ratingFirst && ratingBlok}
+          {cartStyle === "compact" ? (
             <>
               <Section className="m-pad" style={{ padding: "20px 20px 0" }}>
                 {cartTitle && <Heading as="h3" className="d-head" style={{ ...s.kop, margin: "0 0 10px" }}>{cartTitle}</Heading>}
@@ -129,18 +140,12 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
           ) : (
             <Section className="m-pad" style={{ padding: opening === "brief" ? "40px 20px 0" : "24px 20px 0" }}>
               {opening === "brief" && headingAt === "cart" && <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>}
-              {/* Het standaard hotelblok: de datumregel hoort bij de winkelmandje-opzet, niet hier. */}
+              {/* Het standaard hotelblok: de datumregel hoort bij de compacte opzet, niet hier. */}
               <AutomationFeaturedDeal deal={{ ...cart, lines: undefined }} cta="Rond je boeking af" />
             </Section>
           )}
 
-          {/* S21 Gastenoordeel */}
-          {guestRating && (
-            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
-              {opening === "brief" && headingAt === "rating" && <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "18px" }}>{heading}</Heading>}
-              <GuestRatingSection rating={guestRating} />
-            </Section>
-          )}
+          {!ratingFirst && ratingBlok}
 
           {/* S4 Hoteldeals: vergelijkbare arrangementen als alternatief */}
           {alternatives && alternatives.length > 0 && (
@@ -188,7 +193,7 @@ export const cart1Props = {
   // boven de hotelgegevens. De serviceregel eronder is op 2-12-2026 vervallen: de hulpband boven de
   // footer zegt hetzelfde.
   heading: "Sanne, we hebben het even voor je bewaard",
-  opening: "winkelmandje" as const,
+  cartStyle: "compact" as const,
   cart,
   cartTitle: "Nog steeds interesse in:",
   // Als enige mail ook een donkere versie (verzoek 25-11-2026).
@@ -206,15 +211,17 @@ export const cart1ZonderNaamProps = {
 export const cart2Props = {
   recipientEmail: "sanne.devries@example.com",
   firstName: "Sanne",
-  preheader: `Rond je boeking voor ${HOTEL} af.`,
-  // Feedback 24-11-2026: kop bovenaan, daaronder de brief met de aanhef.
-  heading: "We helpen je graag",
+  preheader: "We hebben het even voor je gecheckt.",
+  // Feedback Joris 7-12-2026: niet vragen of de datums nog vrij zijn (dan lijkt het of wij dat niet
+  // weten), maar melden dat ze het zijn. Geen "twijfel je" en één duidelijke actie: de boeking
+  // afronden.
+  heading: "Je datums zijn nog beschikbaar",
   headingAt: "top" as const,
   opening: "brief" as const,
-  intro: `Je verblijf in ${HOTEL} staat voor je klaar. Twijfel je over je data of heb je een vraag? Laat het ons weten, we helpen je graag.`,
+  intro: `Bij het schrijven van deze mail is 20 november in ${HOTEL} nog vrij. Rond je boeking af, dan staan je kamer en je datums vast.`,
   cart,
   alternatives,
-  alternativesTitle: "Anderen boekten ook",
+  alternativesTitle: "Geselecteerd voor jou",
 } satisfies Props;
 
 
@@ -222,14 +229,18 @@ export const cart2Props = {
 export const cart3Props = {
   recipientEmail: "sanne.devries@example.com",
   firstName: "Sanne",
-  preheader: "Dit vonden andere gasten.",
-  // Feedback 24-11-2026: kop bovenaan, daaronder de brief. Drie reviews, zoals in de eerste
-  // winkelmandjemail van het CRM.
-  heading: "Dit vonden andere gasten",
+  preheader: "Lees wat gasten van je hotel vinden.",
+  // Feedback Joris 7-12-2026: geen twijfelcopy, de reviews direct onder de intro met de knop
+  // eronder, het bekeken arrangement compact (zoals mail 1) en "Geselecteerd voor jou" boven de
+  // lijst, want dat beloven we bovenin.
+  heading: `Dit vonden gasten van ${HOTEL}`,
   headingAt: "top" as const,
   opening: "brief" as const,
-  intro: "Twijfel je nog? Lees wat andere gasten vinden, of bekijk onze tips die we speciaal voor jou uitkozen.",
+  intro: `Dit is wat gasten vonden van ${HOTEL}.`,
   cart,
+  cartStyle: "compact" as const,
+  cartTitle: "Nog steeds interesse in:",
+  ratingFirst: true,
   guestRating: {
     average: 4.5,
     label: "4,5 uit 312 reviews",
@@ -240,7 +251,7 @@ export const cart3Props = {
     ],
   },
   alternatives,
-  alternativesTitle: "Anderen boekten ook",
+  alternativesTitle: "Geselecteerd voor jou",
 } satisfies Props;
 
 /** v01_tf024_fl011_nl-NL_4_abandoned_cart_discount_10euro — 4 dagen na het verlaten van het
@@ -256,6 +267,10 @@ export const cart4Props = {
   opening: "brief" as const,
   intro: `We zien je graag binnenkort genieten als gast in ${HOTEL}. Daarom krijg je €10 cadeau met jouw unieke code.`,
   cart,
+  // Feedback Joris 7-12-2026: zelfde opzet als mail 1 — de knop bovenaan en daaronder de compacte
+  // weergave van het arrangement.
+  cartStyle: "compact" as const,
+  cartTitle: "Nog steeds interesse in:",
   code: {
     code: "MANDJE10-4XQ7",
     value: "€10",
