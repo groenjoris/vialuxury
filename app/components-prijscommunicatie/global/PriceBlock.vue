@@ -89,13 +89,14 @@ const pp = computed(() => (q.value.isPp ? ' p.p.' : ''))
 .pcp { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-family: var(--font-body, inherit); color: var(--color-text-primary, #141414); }
 .pcp--right { align-items: flex-end; text-align: right; }
 .pcp p { margin: 0; }
-.pcp__meta { font-size: 13px; line-height: 1.2; color: var(--color-text-secondary, #555); }
+/* Vet en zwart, zoals de regel "2 personen, 2 nachten" op de dealkaart van het redesign. */
+.pcp__meta { font-size: 13px; line-height: 1.2; font-weight: 700; color: var(--color-text-primary, #141414); }
 /* Alles op de grondlijn van de prijs. */
 .pcp__main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; row-gap: 2px; line-height: 1.1; white-space: nowrap; }
 .pcp--right .pcp__main { justify-content: flex-end; }
 /* Een i-tje en wat er vlak voor staat: samen verticaal gecentreerd. */
 .pcp__tail { display: inline-flex; align-items: center; column-gap: 5px; }
-.pcp__word { font-size: 13px; font-style: italic; color: var(--color-text-muted, #777); }
+.pcp__word { font-size: 13px; color: var(--color-text-muted, #777); }
 .pcp__amount { font-family: var(--font-heading, inherit); font-size: 22px; font-weight: 700; }
 .pcp__unit { font-size: 13px; font-weight: 600; }
 /* De niet-ledenprijs: doorgestreept, in het rode fontje van de van-prijs van het redesign. */

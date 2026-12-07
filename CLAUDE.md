@@ -65,9 +65,10 @@ de R1-prijs, `base` = arrangement voor 2 personen zonder kosten, `original` = de
   los), in dezelfde eenheid als de prijs; als bedrag of, in de rijen met los boeken, als percentage.
 
 Weergaveregels van het prijsblok (derde feedbackronde 2026-12-04):
-1. Klein: "2 nachten" (per persoon, rij A, C en E) of "2 nachten, 2 personen" (totaal); met ledenkorting erachter
+1. Klein, vet en zwart zoals op de dealkaart van het redesign (met Plain aan niet vet; ook in het blokje "Huidig"
+   op het overzicht vet): "2 nachten" (per persoon, rij A, C en E) of "2 nachten, 2 personen" (totaal); met ledenkorting erachter
    ", ledenprijs".
-2. De prijsregel: "Vanaf" (op het overzicht, de dealkaarten en de prijsbalk zonder datum), bij ledenkorting de
+2. De prijsregel: "Vanaf" (grijs, sinds 2026-12-07 niet meer cursief; op het overzicht, de dealkaarten en de prijsbalk zonder datum), bij ledenkorting de
    doorgestreepte niet-ledenprijs in het rode fontje van de van-prijs van het redesign, de prijs, "p.p." en "all-in".
    Achter "all-in" (rij C en D) staat een i-tje met de prijsopbouw, verticaal gecentreerd op dat woord (`.pcp__tail`).
    Met kosten los (rij A en B) geen i-tje: de kosten staan er al onder.
@@ -101,7 +102,7 @@ met de hele uitleg achter een i-tje in plaats van onder de tabel:
   percentage als zwarte kortingsbadge met groene tekst erachter. Groen of Zwart: de hele regel als strook over de
   volle breedte van het prijsblok, groen of zwart, met wit font. Geldt ook in de kassabon.
 - Plain (standaard uit, sinds 2026-12-05): minder stijlen in het prijsblok (`pcp--plain`). Naast de prijs heeft alle
-  andere tekst één grootte, één gewicht en één kleur (die van de prijs): "Vanaf" niet cursief, de punten niet
+  andere tekst één grootte, één gewicht en één kleur (die van de prijs): "Vanaf" zwart in plaats van grijs, de punten niet
   gekleurd; de niet-ledenprijs blijft doorgestreept. De claim onderaan (besparing of percentage) houdt zijn kleur,
   badge of strook, smiley en vet, maar is even groot als de rest. Geldt alleen voor het prijsblok, niet voor de kassabon.
 - Flexibel reisgezelschap (de laatste schakelaar; aan = we bieden ook 1 en 3 personen aan, dus "op basis van 2

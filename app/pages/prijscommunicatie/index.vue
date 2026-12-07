@@ -67,7 +67,7 @@ const toggles = computed(() => [
   },
   {
     label: 'Plain', on: plain.value, set: setPlain,
-    help: ['Aan: minder stijlen in het prijsblok. Naast de prijs heeft alle andere tekst één grootte en één kleur, die van de prijs.', '"Vanaf" is niet cursief en de punten zijn niet gekleurd. De besparing en het percentage onderaan houden hun kleur, badge of strook en smiley, maar zijn even groot als de rest.'],
+    help: ['Aan: minder stijlen in het prijsblok. Naast de prijs heeft alle andere tekst één grootte en één kleur, die van de prijs.', '"Vanaf" is zwart in plaats van grijs en de punten zijn niet gekleurd. De besparing en het percentage onderaan houden hun kleur, badge of strook en smiley, maar zijn even groot als de rest.'],
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
@@ -337,7 +337,7 @@ const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
   /* Gescheurde bovenrand (zigzag). */
   clip-path: polygon(0.0% 0px, 3.7% 6px, 7.41% 0px, 11.11% 6px, 14.81% 0px, 18.52% 6px, 22.22% 0px, 25.93% 6px, 29.63% 0px, 33.33% 6px, 37.04% 0px, 40.74% 6px, 44.44% 0px, 48.15% 6px, 51.85% 0px, 55.56% 6px, 59.26% 0px, 62.96% 6px, 66.67% 0px, 70.37% 6px, 74.07% 0px, 77.78% 6px, 81.48% 0px, 85.19% 6px, 88.89% 0px, 92.59% 6px, 96.3% 0px, 100.0% 6px, 100% 100%, 0 100%);
 }
-.pco__current-meta { font-size: 13px; color: #555; }
+.pco__current-meta { font-size: 13px; font-weight: 700; color: var(--color-text-primary, #141414); }
 .pco__current-line { display: inline-flex; align-items: baseline; gap: 6px; }
 .pco__current-line :deep(.price-info) { align-self: center; }
 .pco__current-line strong { font-family: var(--font-heading, inherit); font-size: 22px; font-weight: 700; }
