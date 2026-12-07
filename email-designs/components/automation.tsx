@@ -68,13 +68,8 @@ body { margin: 0 !important; padding: 0 !important; }
   /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
      gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
   .m-legal { margin-top: 18px !important; }
-  /* Het zoekblok wordt op een telefoon een raster van twee bij twee: elke cel een halve breedte,
-     de onderste twee met een streep erboven in plaats van een lijntje ernaast. */
-  .m-half { display: inline-block !important; width: 50% !important; box-sizing: border-box !important; vertical-align: top !important; }
-  /* In een halve kolom mag een waarde wel afbreken. */
-  .m-half p { white-space: normal !important; }
-  .m-noleft { border-left: none !important; padding-left: 0 !important; }
-  .m-top { border-top: 1px solid #E5E5E5 !important; padding-top: 14px !important; margin-top: 14px !important; }
+  /* Gestapelde keuzeknoppen houden ruimte tussen zich, zodat je er niet naast tikt. */
+  .m-gap { padding-right: 0 !important; margin-bottom: 16px !important; }
   .m-cta-block a { display: block !important; text-align: center !important; }
 }
 /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
@@ -194,7 +189,7 @@ function CardBlockLink({ href, children }: { href: string; children: React.React
   return <Link href={href} style={{ display: "block", color: "inherit", textDecoration: "none" }}>{children}</Link>;
 }
 
-function DealText({ d }: { d: AutomationDeal }) {
+function DealText({ d, allIncludes }: { d: AutomationDeal; /** Alle inclusies tonen in plaats van de eerste vier. */ allIncludes?: boolean }) {
   return (
     <>
       {d.hotelName && (
@@ -211,7 +206,7 @@ function DealText({ d }: { d: AutomationDeal }) {
           <Text style={{ fontFamily: font.heading, fontWeight: 600, fontSize: "16px", lineHeight: "1.4", color: c.cta, margin: "12px 0 2px" }}>Arrangement</Text>
           {/* Hangende inspringing: een inclusie over twee regels lijnt op de tweede regel uit met
               de tekst erboven en niet met het vinkje. 22 px = vinkje (14) plus de ruimte (8). */}
-          {d.includes.slice(0, 4).map((inc) => (
+          {(allIncludes ? d.includes : d.includes.slice(0, 4)).map((inc) => (
             <Text key={inc} className="d-muted" style={{ ...s.muted, margin: "4px 0 0", paddingLeft: "22px", textIndent: "-22px" }}>
               <Img src={checkIcon} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
                 {inc}
@@ -332,7 +327,7 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
 
 /** Grote kaart: foto over de hele breedte op 16:9, daaronder de tekst en de prijsrij.
  *  `priceRow={false}`: zonder de prijsrij (het winkelmandje; die staan erboven). */
-export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true }: { deal: AutomationDeal; cta?: string; priceRow?: boolean }) {
+export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true, allIncludes }: { deal: AutomationDeal; cta?: string; priceRow?: boolean; /** Alle inclusies tonen in plaats van de eerste vier. */ allIncludes?: boolean }) {
   const fixed = !!d.price && priceRow && !!d.includes?.length;
   return (
     <Section className="d-card" style={{ ...cardStyle, marginTop: "12px", overflow: "hidden" }}>
@@ -343,7 +338,7 @@ export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true }: { deal
         <CardBlockLink href={d.url}>
           <CardText
             height={fixed ? CARD_TEXT_INNER_FEATURED : undefined}
-            top={<DealText d={d} />}
+            top={<DealText d={d} allIncludes={allIncludes} />}
             bottom={d.price && priceRow ? <DealPrice d={d} cta={cta ?? "Bekijk"} /> : undefined}
           />
         </CardBlockLink>
@@ -454,7 +449,9 @@ export function ReviewSection({ question, note = "Selecteer het gewenste aantal 
       <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 14px" }}>{note}</Text>
       <Row>
         {[1, 2, 3, 4, 5].map((n) => (
-          <Column key={n} className="stack" style={{ width: "20%", paddingRight: n < 5 ? "8px" : 0 }}>
+          /* Minstens 30 px tussen twee knoppen, zodat je er niet naast tikt (richtlijn, feedback
+             Joris 7-12-2026). Op een telefoon staan ze onder elkaar met dezelfde ruimte. */
+          <Column key={n} className="stack m-gap" style={{ width: "20%", paddingRight: n < 5 ? "30px" : 0 }}>
             <Link
               href={`${url}${sep}rating=${n}`}
               aria-label={`${n} ${n === 1 ? "ster" : "sterren"}`}
@@ -474,8 +471,10 @@ export function ReviewSection({ question, note = "Selecteer het gewenste aantal 
           <Text className="d-muted" style={{ ...s.muted, margin: 0, textAlign: "right" }}>Uitstekend</Text>
         </Column>
       </Row>
-      <Section style={{ marginTop: "18px" }}>
-        <PrimaryButton href={url}>{cta}</PrimaryButton>
+      {/* Geen knop maar een tekstlink: de knop concurreerde met de sterren, terwijl we juist een
+          klik op een ster willen (feedback Joris 7-12-2026). */}
+      <Section style={{ marginTop: "20px" }}>
+        <TextLink href={url}>{cta}</TextLink>
       </Section>
     </AutomationBand>
   );
@@ -495,30 +494,19 @@ export function SeasonSection({ image, title, intro }: { image: string; title: s
 
 /** S18 Zoekopdracht: zoekterm, datum en personen in een wit, omlijnd blok met de knop. */
 export function SearchSection({ searchTerm, arrivalDate, nights, persons, resultsUrl }: { searchTerm?: string; arrivalDate?: string; nights?: number; persons?: number; resultsUrl: string }) {
-  /* De zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde volgorde, naast elkaar
-     met een dun lijntje ertussen. Alleen de waarden, zonder icoontje en zonder label. Eén rij van
-     vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het twee bij twee (`m-half`). */
+  /* De zoekopdracht als lijstje: elk veld op een eigen regel met zijn icoontje ervoor, in de
+     volgorde van de zoekbalk. Feedback Joris 7-12-2026: de velden stonden naast elkaar als de
+     zoekbalk van de site, maar onder elkaar met een icoon leest het in een mail en op een telefoon
+     een stuk rustiger. */
   const kamers = persons ? Math.ceil(persons / 2) : 0;
-  const velden: { value: string; width: string }[] = [
-    { value: searchTerm ?? "Jouw zoekopdracht", width: "22%" },
-    ...(arrivalDate ? [{ value: arrivalDate, width: "23%" }] : []),
-    ...(nights ? [{ value: `${nights} ${nights === 1 ? "nacht" : "nachten"}`, width: "17%" }] : []),
-    // Zoals de personenselector op de website: het aantal kamers plus het aantal personen.
-    ...(persons ? [{ value: `${kamers} ${kamers === 1 ? "kamer" : "kamers"} / ${persons} ${persons === 1 ? "persoon" : "personen"}`, width: "38%" }] : []),
-  ];
   return (
-    <Section className="d-card d-inv" style={{ ...cardStyle, padding: "18px 20px 22px" }}>
-      <Row>
-        {velden.map((v, i) => (
-          <Column key={v.value} className={`m-half${i === 2 ? " m-noleft" : ""}${i >= 2 ? " m-top" : ""}`} style={{ width: v.width, verticalAlign: "top", paddingLeft: i ? "12px" : 0, paddingRight: "8px", borderLeft: i ? "1px solid #E5E5E5" : undefined }}>
-            {/* De korte velden blijven op één regel; alleen de bestemming mag afbreken. */}
-            <Text className="d-text" style={{ ...s.name, margin: 0, ...(i ? { whiteSpace: "nowrap" as const } : {}) }}>{v.value}</Text>
-          </Column>
-        ))}
-      </Row>
-      {/* De knop staat rechts, zoals de zoekknop in de balk op de website; op een telefoon over de
-          volle breedte (`m-cta-block` zet de link op display: block). */}
-      <Section className="m-cta-block" style={{ marginTop: "20px", textAlign: "right" }}>
+    <Section className="d-card d-inv d-box" style={{ ...cardStyle, padding: "14px 20px 22px" }}>
+      <IconLine icon="magnifier-donker" bold>{searchTerm ?? "Jouw zoekopdracht"}</IconLine>
+      {arrivalDate && <IconLine icon="calendar-donker">{arrivalDate}</IconLine>}
+      {nights ? <IconLine icon="clock-donker">{nights} {nights === 1 ? "nacht" : "nachten"}</IconLine> : null}
+      {persons ? <IconLine icon="users-donker">{kamers} {kamers === 1 ? "kamer" : "kamers"} / {persons} {persons === 1 ? "persoon" : "personen"}</IconLine> : null}
+      {/* Op een telefoon staat de knop over de volle breedte (`m-cta-block`). */}
+      <Section className="m-cta-block" style={{ marginTop: "20px" }}>
         <PrimaryButton href={resultsUrl}>Bekijk alle resultaten</PrimaryButton>
       </Section>
     </Section>
@@ -544,6 +532,44 @@ export function AutomationCodeBlock({ title, code, label = "Jouw persoonlijke co
   );
 }
 
+/** Keuzeknoppen in een raster van twee, met rechts een chevron zodat ze als knop lezen
+ *  (feedback Joris 7-12-2026: de knoppen zagen er niet uit als knoppen). Eigen kopie van
+ *  `PillGrid` uit crm.tsx, want die hoort bij de CRM-mails en mag niet veranderen. */
+export function AutomationPillGrid({ items }: { items: Pill[] }) {
+  const perRow = 2;
+  const rows = Array.from({ length: Math.ceil(items.length / perRow) }, (_, i) => items.slice(i * perRow, (i + 1) * perRow));
+  return (
+    <Section style={{ marginTop: "8px" }}>
+      {rows.map((row, ri) => (
+        <Row key={ri} style={{ marginTop: "8px" }}>
+          {Array.from({ length: perRow }, (_, i) => {
+            const t = row[i];
+            return (
+              <Column key={i} className="stack" style={{ width: `${100 / perRow}%`, verticalAlign: "top", paddingLeft: i ? "4px" : 0, paddingRight: i < perRow - 1 ? "4px" : 0 }}>
+                {t && (
+                  <Link href={t.href} className="d-card" style={{ display: "block", backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "4px", padding: "13px 16px", fontFamily: font.body, fontSize: "16px", lineHeight: "20px", color: c.text, textDecoration: "none" }}>
+                    <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ width: "100%", borderCollapse: "collapse" }}>
+                      <tbody>
+                        <tr>
+                          <td className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "20px", color: c.text }}>
+                            {t.icon && <Img src={t.icon} alt="" width="16" height="16" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: "10px" }} />}
+                            {t.label}
+                          </td>
+                          <td className="d-text" style={{ width: "12px", textAlign: "right", fontFamily: font.body, fontSize: "16px", lineHeight: "20px", color: c.text }}>&#8250;</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </Link>
+                )}
+              </Column>
+            );
+          })}
+        </Row>
+      ))}
+    </Section>
+  );
+}
+
 /** S7 Themasectie: de themaknoppen met de knop "Alle thema's" (zet hem in een BeigeBand).
  *  De tegels en hun landingspagina's komen uit het tabblad Themategels, de keuze volgt de
  *  seizoensthema's van de verzendmaand (tabblad Seizoensthema's). */
@@ -552,7 +578,7 @@ export type ThemeTile = Pill & { image?: string; note?: string };
 
 /** S7 Themasectie. Feedback 24-11-2026: de thema's zijn beeldend, dus elk thema is een tegel met
  *  een foto, de naam en een link eronder. Zonder foto's valt hij terug op de kale keuzeknoppen. */
-export function ThemeSection({ title, note, items, cta = "Bekijk" }: { title: string; note: string; items: ThemeTile[]; cta?: string }) {
+export function ThemeSection({ title, note, noteAbove, items, cta = "Bekijk" }: { title: string; note: string; /** De onderregel direct onder de kop zetten in plaats van onder de tegels (feedback Joris 7-12-2026: dan lees je eerst waarom je kiest en dan pas de thema's). */ noteAbove?: boolean; items: ThemeTile[]; cta?: string }) {
   const withImages = items.filter((t) => t.image);
   const perRow = 2;
   const rows = Array.from({ length: Math.ceil(withImages.length / perRow) }, (_, i) => withImages.slice(i * perRow, (i + 1) * perRow));
@@ -561,10 +587,11 @@ export function ThemeSection({ title, note, items, cta = "Bekijk" }: { title: st
       {/* Met tegels is de themasectie het hoofdblok van de mail en is de kop 32 px; de compacte
           versie met knoppen is een afsluitend keuzeblok, daar past 20 px bij. */}
       {withImages.length === items.length ? (
-        <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "16px" }}>{title}</Heading>
+        <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, marginBottom: noteAbove ? "6px" : "16px" }}>{title}</Heading>
       ) : (
-        <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: "12px" }}>{title}</Heading>
+        <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: noteAbove ? "4px" : "12px" }}>{title}</Heading>
       )}
+      {noteAbove && <Text className="d-muted" style={{ ...s.muted, margin: "0 0 16px" }}>{note}</Text>}
       {withImages.length === items.length ? (
         <Section>
           {rows.map((row, ri) => (
@@ -592,9 +619,9 @@ export function ThemeSection({ title, note, items, cta = "Bekijk" }: { title: st
           ))}
         </Section>
       ) : (
-        <PillGrid items={[...items, { label: "Alle thema's", href: "https://vialuxury.com/nl-NL/zoeken" }]} />
+        <AutomationPillGrid items={[...items, { label: "Alle thema's", href: "https://vialuxury.com/nl-NL/zoeken" }]} />
       )}
-      <Text className="d-muted" style={{ ...s.muted, margin: "16px 0 0" }}>{note}</Text>
+      {!noteAbove && <Text className="d-muted" style={{ ...s.muted, margin: "16px 0 0" }}>{note}</Text>}
     </>
   );
 }
@@ -666,7 +693,7 @@ export function AutomationFooter({ recipientEmail, reason }: { recipientEmail: s
               {/* Rechts: de gastquote bovenaan, op dezelfde hoogte als het logo, met daaronder de kleine letters */}
               <Column className="stack m-center m-mt" style={{ width: "50%", verticalAlign: "top" }}>
                 <Img src={`${baseUrl}/images/mail/crm/gastquote-wit.png`} alt="“Dit moeten we vaker doen!”" width="253" height="23" className="m-mx-auto" style={{ display: "block", width: "253px", maxWidth: "100%", height: "auto" }} />
-                <Text className="m-center m-small m-legal" style={{ ...text, margin: "54px 0 8px" }}>Prijswijzigingen en/of zetfouten voorbehouden.</Text>
+                <Text className="m-center m-small m-legal" style={{ ...text, margin: "20px 0 8px" }}>Prijswijzigingen en/of zetfouten voorbehouden.</Text>
                 <Text className="m-center m-small" style={text}>Copyright © ViaLuxury, All Rights Reserved</Text>
                 <Text className="m-center m-small" style={text}>Liever geen updates meer? Ontvang onze nieuwsbrief minder vaak, of helemaal niet meer.</Text>
                 <Text className="m-center m-small" style={{ ...text, margin: 0 }}>

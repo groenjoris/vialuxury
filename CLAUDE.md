@@ -421,8 +421,9 @@ automationpreview: registry-sectie `"repeat"`, lijst `app/data/repeat-emails.jso
 `/repeat-booking/<slug>` (zelfde frame, paneel links in twee reeksen: Korte reeks en Na een jaar)
 en een eigen knop "Repeated booking" op het startscherm. Elf mails, `tf010` t/m `tf020`,
 uit één component `email-designs/emails/automation-repeat.tsx`. De sheet koppelt elke mail aan een
-van drie ontwerpen — A1 Reviewmail (`tf010`), A2 Nagenietmail (`tf011`, `tf012`, `tf015`, `tf016`,
-`tf017`, `tf020`) en A3 Terugkomactie (`tf013`, `tf014`, `tf018`, `tf019`) — maar de secties staan
+van drie ontwerpen — A1 Reviewmail (`tf010`), A2 Nagenietmail (`tf012`, `tf015`, `tf016`,
+`tf017`, `tf020`; `tf011` was dat ook, zie de feedback van 7-12-2026 hieronder) en
+A3 Terugkomactie (`tf013`, `tf014`, `tf018`, `tf019`) — maar de secties staan
 in elke kolom in dezelfde volgorde, dus het is één template waarin per mail secties aan of uit
 staan: kop, intro, S14 Vorig verblijf, S16 Reviewsectie, S10 Codesectie met adviesregel,
 S3 Seizoensthemasectie, S4 Hoteldeals (drie), S7 Themasectie. De servicesectie (S15) die de sheet
@@ -430,7 +431,7 @@ bij `tf010` en `tf011` noemt staat er niet in (30-11-2026): de hulpband boven de
 hetzelfde. S14 Vorig verblijf is de gewone hotelkaart van dat arrangement (grote kaart met de inclusies en de
 prijsrij), met daarboven de kop "Jouw verblijf in [hotelnaam]" en de data van het verblijf; staat
 die kaart in de mail, dan zijn de drie arrangementen eronder alle drie dealrijen, want de bovenste
-kaart van een mail is altijd de grote. In `tf010` en `tf011` is het de kale kaart uit de reviewmail
+kaart van een mail is altijd de grote. In `tf010` is het de kale kaart uit de reviewmail
 van het CRM (`kaal`): kop "Jouw verblijf", daaronder een dealrij met één foto, het hotel, de plaats,
 de dealtitel, de data en de link "Bekijk" — zonder inclusies en zonder prijs. De reviewsectie (S16)
 volgt diezelfde mail: de vraag met de hotelnaam, de regel "Selecteer het gewenste aantal sterren" en
@@ -445,6 +446,26 @@ klantenservice. Voorbeelddata: het vorige verblijf is Hotel Des Indes in Den Haa
 27 – 29 november 2026, jaarreeks 8 – 10 december 2025), de code is TERUG20-4XQ7 en het seizoensthema
 is "Spa kamers" uit het tabblad Seizoensthema's. Open punt: de slugs van `tf018` en `tf019` zeggen
 `discount_25euro`, maar de copy in de sheet noemt €20; de mails volgen de copy.
+
+Feedback van Joris op de herhaalboekingflow (7-12-2026, verwerkt):
+- `tf010`: de vijf sterknoppen staan 30 px uit elkaar (richtlijn, anders tik je er naast) en de knop
+  eronder is een tekstlink "Beoordeel je verblijf" geworden; "schrijf een review" klonk als werk en
+  een knop concurreerde met de sterren. In `AutomationFooter` staat de quote rechtsboven nu dicht op
+  de kleine letters (20 px in plaats van 54), want het gat ertussen maakte de footer visueel scheef.
+- `tf011` is geen nagenietmail meer maar de vraag wanneer de volgende vakantie ongeveer is (past bij
+  de slug `when_again`): kop, intro en vier keuzeknoppen op de beige band (`question`), zonder het
+  vorige verblijf. De oude mail bood de gast niets en leverde alleen opt-outs op.
+- `tf012`: "in de sfeer" stond drie keer bovenin; de kop is nu "Hotels met dezelfde vibe"
+  (onderwerp: "Dit zijn hotels met dezelfde vibe").
+- `tf013`: zonder het vorige verblijf, het gaat om de coupon.
+- `tf016`: de keuzeknoppen staan bovenaan (`themeAtTop`), want de keuze is de hoofdboodschap.
+- `tf017`: CTA op het vorige verblijf "Nog een keer beleven"; `tf020`: "Check beschikbaarheid", met
+  de sfeerfoto bovenaan over de hele breedte (`hero`) en de datum als titel, zodat de herinnering
+  eerst komt.
+- Boven élke lijst suggesties staat een titel (`dealsTitle`), liefst een die nieuwsgierig maakt.
+- De themakiezer heet overal "Waar wil je meer van zien?"; "Niet jouw ding?" legde de lezer een
+  negatief oordeel in de mond. De keuzeknoppen hebben rechts een chevron, zodat ze als knop lezen
+  (`AutomationPillGrid`, eigen kopie van `PillGrid`; bewuste uitzondering op "geen chevron").
 
 Fase 1 = de drie abandoned-flows, elf mails: `fl011` winkelmandje (4, waarvan `tf024` met een
 code van €10), `fl012` bekeken arrangement (3) en `fl013` zoekopdracht (4). Drie componenten, één per flow — `email-designs/emails/automation-
@@ -534,15 +555,12 @@ export; verzenden gaat altijd met de tabelversie onder `public/emails/`.
 Secties uit de sheet als bouwstenen in `email-designs/components/crm.tsx`. Bestaand: `CrmHeader` (S1),
 `FeaturedDeal`/`DealRow`/`DealList` (S4) en `CrmFooter` (S13). Nieuw voor deze flows:
 `GuestRatingSection` (S21), `BrandSection` (S6), `SearchSection` (S18) en `ThemeSection` (S7). Het
-zoekblok is sinds 30-11-2026 de zoekbalk van de website als e-mail: dezelfde vier velden in dezelfde
-volgorde, naast elkaar met een dun lijntje ertussen, alleen de waarden (16 px vet), zonder icoontje
-en zonder label: de bestemming, de aankomstdatum, het aantal nachten en "1 kamer / 2 personen"
-(aantal kamers plus personen, zoals de personenselector op de site). Het is één rij van
-vier cellen, dus in Klaviyo gewoon een tabel; op mobiel wordt het een raster van twee bij twee
-(`m-half`: elke cel een halve breedte), waarbij de onderste twee een streep erboven krijgen in
-plaats van een lijntje ernaast (`m-top`, `m-noleft`); vier velden onder elkaar maakte de mail te
-lang. De knop "Bekijk alle resultaten" staat rechts, zoals de zoekknop in de balk op de website, en
-op mobiel over de volle breedte (`m-cta-block`). De
+zoekblok toont de vier velden van de zoekbalk onder elkaar, elk met zijn icoontje ervoor: de
+bestemming (vet), de aankomstdatum, het aantal nachten en "1 kamer / 2 personen" (aantal kamers plus
+personen, zoals de personenselector op de site). Van 30-11 tot 7-12-2026 stonden ze naast elkaar als
+de zoekbalk van de site; onder elkaar met een icoon leest het in een mail en op een telefoon
+rustiger (feedback Joris). De knop "Bekijk alle resultaten" staat eronder, op mobiel over de volle
+breedte (`m-cta-block`). De
 serviceregel (S15, "Vragen over dit arrangement? Onze klantenservice helpt je graag") is op
 2-12-2026 overal vervallen: de hulpband boven de footer zegt hetzelfde. Het achtergelaten of bekeken arrangement staat op `FeaturedDeal`, de
 alternatieven en zoekresultaten op `DealList`. Verder gelden alle CRM-regels hierboven.
@@ -561,33 +579,38 @@ introtekst meer onder, boven de hotelgegevens staat de subtitel "Nog steeds inte
 (`cartTitle`), de kaart toont de inclusies en er staat geen prijs en geen korting in de mail. De
 serviceregel (S15) die er eerst onder het hotelblok stond is op 2-12-2026 weg.
 
-`tf022` wijkt sinds 24-11-2026 af van de sheet: de kop is "We helpen je graag" en staat bovenaan,
-met daaronder de brief ("Beste [voornaam], Je verblijf in [hotelnaam] staat voor je klaar. Twijfel je
-over je data of heb je een vraag? Laat het ons weten, we helpen je graag."). De oude kop "Kijk of je
-data nog vrij zijn" is helemaal vervallen; er is dus maar één versie. Het winkelmandje is het standaard hotelblok: met inclusies en met "2 personen,
-2 nachten", zonder de datumregel. Boven de alternatieven staat de titel "Anderen boekten ook".
-Doordat de kaart weer het standaard blok is, tonen `tf023` en `tf024` ook de inclusies.
+`tf022` wijkt af van de sheet: sinds 7-12-2026 is de kop "Je datums zijn nog beschikbaar" met
+daaronder de brief ("Bij het schrijven van deze mail is [datum] in [hotelnaam] nog vrij. Rond je
+boeking af, dan staan je kamer en je datums vast."). De eerdere versies ("Kijk of je data nog vrij
+zijn", "We helpen je graag") zijn vervallen: de eerste vroeg aan de gast wat wij horen te weten, de
+tweede was met "Twijfel je" negatief en met "laat het ons weten" onduidelijk. Het winkelmandje is het standaard hotelblok: met inclusies en met "2 personen,
+2 nachten", zonder de datumregel. Boven de alternatieven staat sinds 7-12-2026 overal in deze flow
+"Geselecteerd voor jou" in plaats van "Anderen boekten ook": dat beloven we bovenin.
 
-`tf023` wijkt sinds 24-11-2026 af van de sheet: de kop "Dit vonden andere gasten" staat bovenaan met
-de brief eronder ("Twijfel je nog? Lees wat andere gasten vinden, of bekijk onze tips die we speciaal
-voor jou uitkozen."), het gastenoordeel toont drie reviews zoals de eerste winkelmandjemail van het
-CRM (`GuestRating.reviews`) en boven de alternatieven staat "Anderen boekten ook".
+`tf023` wijkt af van de sheet: sinds 7-12-2026 is de kop "Dit vonden gasten van [hotelnaam]" met de
+brief eronder, daarná direct de drie reviews (`ratingFirst`, `GuestRating.reviews` zoals de eerste
+winkelmandjemail van het CRM) en pas daaronder het winkelmandje in de compacte weergave
+(`cartStyle: "compact"`, zonder prijs, met de knop "Rond je boeking af" eronder). Zonder de reviews
+boven het hotelblok viel de mail niet te volgen; twijfelcopy is eruit.
 
 `tf024` wijkt sinds 24-11-2026 af van de sheet: de titel "Een extraatje om je te helpen kiezen" staat
 bovenaan, daaronder de brief ("We zien je graag binnenkort genieten als gast in [hotelnaam]. Daarom
 krijg je €10 cadeau met jouw unieke code."), dan de codesectie (`codeFirst`) met de adviesregel "Je
 code staat klaar voor [hotelnaam]. Toch liever een ander arrangement? Ook dan kun je je code gewoon
-gebruiken." en pas daarna het hotelblok met de inclusies.
+gebruiken." en pas daarna het winkelmandje, sinds 7-12-2026 in de compacte weergave van mail 1
+(`cartStyle: "compact"`).
 
-`tf025` wijkt sinds 24-11-2026 af van de sheet: de kop is "[Voornaam], dit vonden we voor jou" met een
-variant zonder naam (`-naam-onbekend`, kop "Dit vonden we voor jou"), staat bovenaan met de intro
-eronder ("Je bekeek net [hotelnaam]. Een mooie keuze! We hebben het voor je klaargezet."), zonder
-aanhef, want de naam staat al in de kop en boven de
-alternatieven staat "Anderen bekeken ook".
+`tf025` heeft sinds 7-12-2026 de opzet van winkelmandje 1, want de mail hinkte op twee gedachten (de
+link naar wat je bekeek én een lijst met nieuwe dingen): de kop "[Voornaam], we hebben het voor je
+klaargezet" (variant `-naam-onbekend` zonder naam), de regel "Je bekeek [hotelnaam]. Een mooie
+keuze. Hierbij nog de link, voor als je verder wilt gaan.", de knop "Ga verder" en daaronder de
+kaart zonder prijsrij (`viewedStyle: "compact"`). Daarna pas "Geselecteerd voor jou".
 
-`tf026` wijkt sinds 24-11-2026 af van de sheet: de kop staat bovenaan met de brief eronder ("Er is al
-veel inbegrepen, dus jij hoeft alleen te genieten. Vragen? We denken graag mee."), boven het bekeken
-arrangement staat de subtitel "Door jou bekeken:", boven de alternatieven "Anderen bekeken ook", het
+`tf026` wijkt af van de sheet: sinds 7-12-2026 heeft de mail géén titel, dus leest hij als een
+persoonlijk bericht: aanhef en de brief ("Wist je dat er van alles bij zit in [hotelnaam]? Bekijk
+hieronder wat er allemaal inbegrepen is."), onderwerp "Dit maakt [hotelnaam] nog bijzonderder", en
+in de kaart staan álle inclusies (`allIncludes`) in plaats van de eerste vier. Boven het bekeken
+arrangement staat de subtitel "Door jou bekeken:", boven de alternatieven "Geselecteerd voor jou", het
 merkblok (S6) staat op een beige band met de kop "Zorgvuldig samengestelde hotelervaringen" (de
 toekomstige pay-off), de groet "Groetjes, team ViaLuxury" en onderin de tekstlink "Ontdek onze
 hotelervaringen" (die link staat dus in het blok, niet eronder). Copy van Anoeska, 24-11-2026. Sinds
@@ -598,12 +621,12 @@ Trustpilot-regel in grijs met de vijf sterren als afbeelding ("4,5 op Trustpilot
 gingen je voor"; het losse groene sterretje las als een score van 1). De groet staat op twee regels: "Groetjes," en daaronder "team ViaLuxury". De cijfers blijven 4,5 en 16.000+ zoals in de kopbalk van dezelfde mail; de site noemt 9.5
 en 15.000.
 
-`tf027` wijkt sinds 24-11-2026 af van de sheet: de kop is "[Voornaam], misschien past deze jou nog
-beter" met een variant zonder naam (`-naam-onbekend`), staat bovenaan met de intro eronder ("Gasten
-die interesse hadden in [hotelnaam], boekten vaak ook de volgende deals. Misschien interessant voor
-jou!"), zonder aanhef, want de naam staat al in de kop. De alternatieven staan bovenaan (de eerste als grote kaart) en het bekeken arrangement staat
-onderaan als dealrij onder de subtitel "Door jou bekeken" (`viewedAtBottom`), de opzet van
-`crm-winkelmandje-2-dagen`, met dezelfde knop "Bekijk" als elke andere dealrij.
+`tf027` wijkt af van de sheet: sinds 7-12-2026 geen titel maar een aanhef met de tekst eronder
+("Gasten die interesse hadden in [hotelnaam], boekten vaak ook de volgende deals. Misschien
+interessant voor jou!"), onderwerp "Wat dacht je van deze?" (de oude vraag was negatief). De
+alternatieven staan bovenaan (de eerste als grote kaart) onder "Geselecteerd voor jou" en het
+bekeken arrangement staat onderaan als dealrij onder "Door jou bekeken" (`viewedAtBottom`), de
+opzet van `crm-winkelmandje-2-dagen`, met de knop "Ga verder": je hebt het immers al bekeken.
 
 Uitlijning (sinds 26-11-2026): de gekleurde vlakken van een automationmail (de zwarte kopbalk, de
 beige banden, het lichtoranje klantenserviceblok en de zwarte footer) zijn even breed als de mail
@@ -630,16 +653,18 @@ bekeken") 20 px serif.
 Feedback 24-11-2026 (Anoeska, na de meeting met Bart): in `tf021` staan boven de knop geen prijs en
 geen korting meer. Dat wijkt af van de sheet, die bij S17 ook "en de prijs" noemt.
 
-`tf029`, `tf030` en `tf031` wijken sinds 24-11-2026 af van de sheet. `tf029`: alleen de kop "[Voornaam], onze
-favorieten voor jouw zoekopdracht" bovenaan (`topHeading`, variant `-naam-onbekend` zonder naam),
-geen aanhef en geen introtekst meer, geen kop boven de resultaten en onderaan de tekstlink "Bekijk
-alle ViaLuxury arrangementen". `tf030`: nieuwe intro en de
+`tf029`, `tf030` en `tf031` wijken af van de sheet. `tf029`: sinds 7-12-2026 geen titel maar een
+aanhef met de regel "Je zocht naar [zoekterm]. Dit zijn onze favorieten die bij je zoekopdracht
+passen." (variant `-naam-onbekend` zonder naam), onderwerp "Dit zijn onze favo's voor jouw
+zoekopdracht"; regel: voegt de titel niets toe aan het onderwerp, dan geen titel maar een aanhef.
+Onderaan de tekstlink "Bekijk alle ViaLuxury arrangementen". `tf030`: nieuwe intro en de
 kop "Onze verborgen parels voor jou", met onder de resultaten de knop "Vind jouw favoriet".
-`tf031`: kop "Waar heb jij zin in?" bovenaan, géén zoekresultaten, de themasectie met de titel
-"Niet jouw verblijf gevonden? Kies je thema." (32 px) en daaronder de thema's als beeldende tegels op
-de beige band — per thema een foto (16:9), de naam en de link "Bekijk" — met eronder de regel "Eén
-klik is genoeg…" (de tekstlink "Bekijk alle arrangementen" is er op 26-11-2026 uit gehaald). De themafoto's zijn arrangementfoto's
-als plaatsvervanger; de echte themafoto's volgen nog.
+`tf031`: kop "Waar heb jij zin in?" bovenaan met de regel "Wil je verder gaan met ontdekken? We
+hebben je zoekopdracht bewaard!", géén zoekresultaten, de themasectie met de titel "Van welk soort
+uitje word je blij?" (32 px; "thema" is vakjargon en "niet gevonden" te negatief) en de regel "Eén
+klik is genoeg…" direct onder die titel (`noteAbove`), daaronder de thema's als beeldende tegels op
+de beige band — per thema een foto (16:9), de naam en de link "Bekijk". De themafoto's zijn
+arrangementfoto's als plaatsvervanger; de echte themafoto's volgen nog.
 
 Open punten in de sheet zelf: de preheader van `tf027` zegt "Drie alternatieven" terwijl de template
 twee dealplekken heeft (rij 20 is leeg), en voor de themategel "Hotels met experiences" bestaat nog

@@ -1,6 +1,6 @@
 import { Body, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
 import * as React from "react";
-import { s } from "../components/crm";
+import { PrimaryButton, s } from "../components/crm";
 import { AutomationHeader, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, BrandSection, cardGap, AutomationFooter } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
 import { lauswolt, steenenburg, vanOys } from "../lib/automationDeals";
@@ -27,7 +27,8 @@ type Props = {
   preheader: string;
   /** Leeg → "Beste gast,". */
   firstName?: string;
-  heading: string;
+  /** Leeg → geen titel: dan leest de mail als een persoonlijk bericht (aanhef en tekst). */
+  heading?: string;
   intro: string;
   /** Waar de kop staat: boven het bekeken arrangement of boven de alternatieven. */
   headingAt?: "top" | "viewed" | "alternatives";
@@ -45,6 +46,13 @@ type Props = {
   /** Zet het bekeken arrangement onderaan als dealrij, in de opzet van crm-winkelmandje-2-dagen.
    *  De alternatieven staan dan bovenaan, de eerste als grote kaart. */
   viewedAtBottom?: boolean;
+  /** Weergave van het bekeken arrangement: "compact" zet de regels met de knop erboven en de kaart
+   *  zonder prijsrij eronder (de opzet van winkelmandje 1), "vol" het standaard hotelblok. */
+  viewedStyle?: "compact" | "vol";
+  /** Alle inclusies in de kaart tonen in plaats van de eerste vier (mail 2). */
+  allIncludes?: boolean;
+  /** Knop of link bij het bekeken arrangement. */
+  viewedCta?: string;
   /** Algemene groet onderin het merkblok. */
   brandGreeting?: string;
   /** Tekstlink onder het merkblok. */
@@ -53,7 +61,7 @@ type Props = {
   brand?: string;
 };
 
-export default function AutomationBrowse({ recipientEmail, preheader, firstName, heading, intro, headingAt = "viewed", opening = "direct", viewed, viewedTitle, viewedAtBottom, alternatives, alternativesTitle, brand, brandGreeting, footerLink, darkMode }: Props) {
+export default function AutomationBrowse({ recipientEmail, preheader, firstName, heading, intro, headingAt = "viewed", opening = "direct", viewed, viewedTitle, viewedAtBottom, viewedStyle = "vol", allIncludes, viewedCta = "Ga verder", alternatives, alternativesTitle, brand, brandGreeting, footerLink, darkMode }: Props) {
   const c = newsletter.light;
 
   return (
@@ -75,7 +83,7 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
         <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* Opening: direct de kop met de intro, of de brief met de ondertekening */}
           <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-            {(headingAt === "top" || opening !== "brief") && (
+            {heading && (headingAt === "top" || opening !== "brief") && (
               <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: headingAt === "top" ? "16px" : undefined }}>{heading}</Heading>
             )}
             {opening === "brief" ? (
@@ -85,11 +93,30 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
             )}
           </Section>
 
-          {/* S17 Achtergelaten arrangement: het bekeken arrangement */}
-          {!viewedAtBottom && (
+          {/* S17 Achtergelaten arrangement: het bekeken arrangement. Compact (de opzet van
+              winkelmandje 1): de regels met de knop eronder en daarna de kaart zonder prijsrij. */}
+          {!viewedAtBottom && viewedStyle === "compact" && (
+            <>
+              <Section className="m-pad" style={{ padding: "20px 20px 0" }}>
+                {viewedTitle && <Heading as="h3" className="d-head" style={{ ...s.kop, margin: "0 0 10px" }}>{viewedTitle}</Heading>}
+                <Text className="d-text" style={{ ...s.name, margin: 0 }}>
+                  {viewed.hotelName}
+                  {viewed.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(viewed.stars)}</span> : null}
+                </Text>
+                {viewed.place && <Text className="d-muted" style={{ ...s.muted, margin: "2px 0 0" }}>{viewed.place}</Text>}
+                <Section style={{ marginTop: "20px" }}>
+                  <PrimaryButton href={viewed.url}>{viewedCta}</PrimaryButton>
+                </Section>
+              </Section>
+              <Section className="m-pad" style={{ padding: "12px 20px 0" }}>
+                <AutomationFeaturedDeal deal={{ ...viewed, hotelName: undefined, stars: undefined, place: undefined }} priceRow={false} allIncludes={allIncludes} />
+              </Section>
+            </>
+          )}
+          {!viewedAtBottom && viewedStyle === "vol" && (
             <Section className="m-pad" style={{ padding: opening === "brief" ? "40px 20px 0" : "24px 20px 0" }}>
               {viewedTitle && <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: "12px" }}>{viewedTitle}</Heading>}
-              <AutomationFeaturedDeal deal={viewed} cta="Bekijk arrangement" />
+              <AutomationFeaturedDeal deal={viewed} cta={viewedCta} allIncludes={allIncludes} />
             </Section>
           )}
 
@@ -116,7 +143,7 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
           {viewedAtBottom && (
             <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
               {viewedTitle && <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: "12px" }}>{viewedTitle}</Heading>}
-              <AutomationDealRow deal={viewed} />
+              <AutomationDealRow deal={viewed} cta={viewedCta} />
             </Section>
           )}
 
@@ -148,35 +175,51 @@ const base = { recipientEmail: "sanne.devries@example.com", firstName: "Sanne", 
 export const browse1Props = {
   ...base,
   preheader: "Nog steeds zin in dit verblijf?",
-  // Feedback 24-11-2026: kop met de voornaam bovenaan, daaronder de brief. Twee varianten,
+  // Feedback 24-11-2026: kop met de voornaam bovenaan, daaronder de tekst. Twee varianten,
   // zie browse1ZonderNaamProps.
-  heading: `${base.firstName}, dit vonden we voor jou`,
+  heading: `${base.firstName}, we hebben het voor je klaargezet`,
   headingAt: "top" as const,
   // De voornaam staat in de kop, dus geen aanhef eronder.
   opening: "direct" as const,
-  intro: `Je bekeek net ${HOTEL}. Een mooie keuze! We hebben het voor je klaargezet.`,
-  alternativesTitle: "Anderen bekeken ook",
+  // Feedback Joris 7-12-2026: de mail hinkte op twee gedachten (de link naar wat je bekeek én een
+  // lijst met nieuwe dingen). Nu de opzet van winkelmandje 1: wat je bekeek, de knop eronder en
+  // daarna pas de alternatieven.
+  intro: `Je bekeek ${HOTEL}. Een mooie keuze. Hierbij nog de link, voor als je verder wilt gaan.`,
+  viewedStyle: "compact" as const,
+  viewedTitle: "Door jou bekeken:",
+  alternativesTitle: "Geselecteerd voor jou",
 } satisfies Props;
 
 /** Variant voor als de voornaam niet bekend is: de kop en de aanhef zonder naam. */
 export const browse1ZonderNaamProps = {
   ...browse1Props,
   firstName: undefined,
-  heading: "Dit vonden we voor jou",
+  heading: "We hebben het voor je klaargezet",
 } satisfies Props;
 
 /** v01_tf026_fl012_nl-NL_2_abandoned_browse — 1 dag na het bekijken. */
 export const browse2Props = {
   ...base,
-  preheader: "Dit maakt het verblijf bijzonder.",
-  // Feedback 24-11-2026: kop bovenaan, daaronder de brief. Het bekeken arrangement krijgt een
-  // subtitel, het merkblok staat op een beige band met een groet en daaronder een tekstlink.
-  heading: `Dit maakt ${HOTEL} bijzonder`,
+  preheader: "Kijk wat er allemaal bij zit.",
+  // Feedback Joris 7-12-2026: geen titel, dus de mail leest als een persoonlijk bericht. De tekst
+  // geeft antwoord op het onderwerp en in de kaart staan alle inclusies.
   headingAt: "top" as const,
   opening: "brief" as const,
-  intro: "Er is al veel inbegrepen, dus jij hoeft alleen te genieten. Vragen? We denken graag mee.",
+  intro: `Wist je dat er van alles bij zit in ${HOTEL}? Bekijk hieronder wat er allemaal inbegrepen is.`,
   viewedTitle: "Door jou bekeken:",
-  alternativesTitle: "Anderen bekeken ook",
+  allIncludes: true,
+  viewedCta: "Bekijk arrangement",
+  viewed: { ...viewed, includes: [
+    "1 x Overnachting",
+    "Kamerupgrade naar Junior Suite",
+    "Champagne ontbijt",
+    "3-Gangen-Michelin-diner bij De Heeren van Harinxma",
+    "Welkomstkoffie met Fries suikerbrood",
+    "Gebruik van wellness & zwembad",
+    "Gebruik van stadsfietsen (1 dag)",
+    "Valetparking",
+  ] },
+  alternativesTitle: "Geselecteerd voor jou",
   brand: "Een bijzondere ervaring begint vóór aankomst. Daarom stellen we elk arrangement persoonlijk samen, tot het laatste detail.",
   brandGreeting: "Groetjes,\nteam ViaLuxury",
   footerLink: { href: "https://www.vialuxury.com/nl-NL/", label: "Ontdek onze hotelervaringen" },
@@ -187,24 +230,21 @@ export const browse3Props = {
   ...base,
   // Letterlijk uit de sheet. Let op: de sheet zegt drie, maar deze template heeft twee
   // dealplekken (rij 20 Hoteldeal 3 is leeg voor deze flow).
-  preheader: "Drie alternatieven in dezelfde sfeer.",
-  // Feedback 24-11-2026: kop met de voornaam bovenaan, daaronder de brief. De alternatieven staan
-  // bovenaan (de eerste als grote kaart) en het bekeken arrangement onderaan als dealrij, de opzet
-  // van crm-winkelmandje-2-dagen. Twee varianten, zie browse3ZonderNaamProps.
-  heading: `${base.firstName}, misschien past deze jou nog beter`,
+  preheader: "Gasten met dezelfde interesse boekten deze.",
+  // Feedback Joris 7-12-2026: geen titel, maar een aanhef met de tekst eronder, en bij het bekeken
+  // arrangement de CTA "Ga verder" (je hebt het immers al bekeken).
   headingAt: "top" as const,
-  // De voornaam staat in de kop, dus geen aanhef eronder.
-  opening: "direct" as const,
+  opening: "brief" as const,
   intro: `Gasten die interesse hadden in ${HOTEL}, boekten vaak ook de volgende deals. Misschien interessant voor jou!`,
+  alternativesTitle: "Geselecteerd voor jou",
   viewedTitle: "Door jou bekeken",
   viewedAtBottom: true,
 } satisfies Props;
 
-/** Variant voor als de voornaam niet bekend is: de kop en de aanhef zonder naam. */
+/** Variant voor als de voornaam niet bekend is: de aanhef zonder naam. */
 export const browse3ZonderNaamProps = {
   ...browse3Props,
   firstName: undefined,
-  heading: "Misschien past deze jou nog beter",
 } satisfies Props;
 
 AutomationBrowse.PreviewProps = browse1Props;
