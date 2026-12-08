@@ -53,7 +53,7 @@ arrangement), ook met "Arrangement, 2 nachten" op de kaart. Juridisch "Risico" (
 H (was G, `ref: true` op de kolom) is D met bóven de prijsregel (onder "2 nachten, 2 personen") de regel
 "Los boeken" (13 px grijs, het font van "Vanaf") met het los-boekenbedrag doorgestreept in de grootte en kleur van de
 doorgestreepte prijs van "Huidig" (13 px, rood) en een eigen i-tje met de besparing als rekensom; samen met het i-tje
-achter "alles inbegrepen" dus twee i-tjes. Bewuste uitzondering op "los boeken staat nergens als bedrag bij de prijs".
+achter "alles inbegrepen" dus twee i-tjes. Bewuste uitzondering op "los boeken staat nergens als bedrag bij de prijs". Met ledenkorting aan toont H de doorgestreepte niet-ledenprijs niet (twee doorgestreepte bedragen botsen); "ledenprijs" en de badge blijven.
 Juridisch "Risico": de ACM zegt een andere referentieprijs niet door te strepen. Het
 overzicht heeft negen kaarten (drie rijen van drie). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
 voordeliger dan los boeken, 3 besparing) is geen eigen variant meer maar een add-on, de schakelaar "Nudge" (`nudge` /

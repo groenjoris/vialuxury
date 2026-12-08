@@ -76,7 +76,8 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     </p>
     <p class="pcp__main">
       <span v-if="from" class="pcp__word">Vanaf</span>
-      <span v-if="q.was != null" class="pcp__was">{{ fmt(q.shownWas ?? q.was) }}</span>
+      <!-- In H staat er al een doorgestreept bedrag (los boeken); een tweede, de niet-ledenprijs, botst daarmee. -->
+      <span v-if="q.was != null && !col?.ref" class="pcp__was">{{ fmt(q.shownWas ?? q.was) }}</span>
       <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
       <span v-if="q.isPp" class="pcp__unit">{{ q.unitLabel }}</span>
       <!-- Een prijs waar alles in zit heeft een i-tje met de prijsopbouw: daar is niet te zien wat erin zit.
