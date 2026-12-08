@@ -65,8 +65,9 @@ type Props = {
   /** De themasectie bovenaan de mail zetten, direct onder de intro (tf016: daar is de keuze de
    *  hoofdboodschap). */
   themeAtTop?: boolean;
-  /** Sfeerfoto bovenaan de mail, boven de kop, over de hele breedte (tf020: eerst het beeld en
-   *  de datum, dan de herinnering). */
+  /** Sfeerfoto bovenaan de mail, boven de kop (tf020: eerst het beeld en de datum, dan de
+   *  herinnering). Staat in de kolom, net als het sfeerbeeld van de seizoenssectie: 20 px van de
+   *  rand met hoeken van 6 px. Alleen de kopbalk zelf loopt van rand tot rand. */
   hero?: string;
   /** Vraag met keuzeknoppen op een beige band, direct onder de intro (tf011: wanneer gaat je
    *  volgende vakantie in?). */
@@ -91,15 +92,17 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
       <Preview>{preheader}</Preview>
       <Body className="d-bg" style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
         <AutomationHeader />
-        {/* Sfeerfoto bovenaan, over de hele breedte van de mail */}
+        {/* Sfeerfoto bovenaan, in de kolom zoals het sfeerbeeld van de seizoenssectie */}
         {hero && (
           <Container style={{ width: "100%", maxWidth: "626px" }}>
-            <Img src={hero} alt="" width="626" height="352" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
+            <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
+              <Img src={hero} alt="" width="586" height="330" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "6px" }} />
+            </Section>
           </Container>
         )}
         <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* Kop en intro */}
-          <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
+          <Section className="m-pad" style={{ padding: hero ? "24px 20px 0" : "32px 20px 0" }}>
             <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "16px" }}>{heading}</Heading>
             <Text className="d-text" style={{ ...s.body, margin: 0 }}>{intro}</Text>
           </Section>
