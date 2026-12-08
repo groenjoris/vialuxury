@@ -302,7 +302,7 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
         {d.secondImage && rich ? (
           <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top" }}>
             {[d.image, d.secondImage].map((src, i) => (
-              <Section key={src} className={`m-halfphoto${i ? " m-hide" : ""}`} style={{ height: i ? "212px" : "211px", borderTop: i ? "3px solid #FFFFFF" : undefined, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+              <Section key={src} className={`m-halfphoto${i ? " m-hide" : ""}`} style={{ height: i ? "210px" : "209px", borderTop: i ? "6px solid #FFFFFF" : undefined, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }}>
                 <Link href={d.url} aria-label={d.hotelName ?? cta ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "190px", minHeight: "107px" }} />
               </Section>
             ))}

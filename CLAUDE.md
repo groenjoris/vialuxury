@@ -551,7 +551,7 @@ zodat de knop "Light | Dark" in de previewkop beide standen laat zien, los van h
 de kijker staat. Wat naar Klaviyo gaat is altijd `<slug>.html`.
 
 Dealrij: de fotokolom toont twee foto's van hetzelfde arrangement onder elkaar (hoofdbeeld boven,
-`image` en `secondImage` uit deals.json) met 3 px wit ertussen, samen de volle kaarthoogte. Op
+`image` en `secondImage` uit deals.json) met 6 px wit ertussen, net als in de commerciële mails, samen de volle kaarthoogte. Op
 mobiel valt de tweede foto weg en blijft de hoofdfoto op 16:9 boven de tekst, zoals bij elke kaart.
 
 Voor Figma staat er een tweede versie van dezelfde elf mails in `public/figma/` (met een
