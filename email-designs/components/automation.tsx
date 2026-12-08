@@ -87,9 +87,7 @@ body { margin: 0 !important; padding: 0 !important; }
   .m-pricetext-cell { display: block !important; }
   .m-badge { font-size: 14px !important; padding: 9px 10px !important; }
   .m-price { white-space: normal !important; }
-  .m-cta { font-size: 14px !important; padding: 10px 14px !important; }
-  .m-stackrow { display: block !important; width: 100% !important; }
-  .m-cta-onder { text-align: left !important; padding: 14px 0 0 !important; }
+  .m-cta { white-space: normal !important; text-align: center !important; font-size: 14px !important; padding: 10px 12px !important; }
 }
 `;
 
@@ -234,8 +232,6 @@ function DealText({ d, allIncludes }: { d: AutomationDeal; /** Alle inclusies to
  *  kortingsblokje, de vanafprijs en de knop. Op mobiel krimpt die regel, zodat hij op één regel
  *  blijft en binnen de kaart past. */
 function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
-  // Een knoptekst van meer dan tien tekens past op een telefoon niet naast de prijs.
-  const langeCta = cta.length > 10;
   return (
     <>
       {d.lines?.map((l, i) => (
@@ -243,11 +239,10 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
       ))}
       {d.priceFor && <Text className="d-text" style={{ ...s.name, margin: "14px 0 0" }}>{d.priceFor}</Text>}
       {/* Prijsrij: links het kortingsblokje met de prijs, rechts de knop. Op een telefoon blijft de
-          knop naast de prijs staan; daar schuift het kortingsblokje boven de prijs (`m-badge-cell`).
-          Past de knoptekst daar niet naast (meer dan tien tekens, zoals "Check beschikbaarheid"),
-          dan zakt de knop op een telefoon naar de regel eronder in plaats van af te breken. */}
+          knop naast de prijs staan; daar schuift het kortingsblokje boven de prijs (`m-badge-cell`)
+          en mag de tekst van de knop afbreken, zodat de rij ook op 320 px past. */}
       <Row style={{ marginTop: "8px" }}>
-        <Column className={`m-pricecell${langeCta ? " m-stackrow" : ""}`} style={{ verticalAlign: "middle" }}>
+        <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
           <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: "collapse" }}>
             <tbody>
               <tr>
@@ -266,7 +261,7 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
             </tbody>
           </table>
         </Column>
-        <Column className={`m-cta-cell${langeCta ? " m-stackrow m-cta-onder" : ""}`} style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
+        <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
           <span className="m-cta" style={{ ...priceRowBox, display: "inline-block", backgroundColor: c.cta, fontFamily: font.body, padding: "11px 20px", whiteSpace: "nowrap" }}>{cta}</span>
         </Column>
       </Row>
