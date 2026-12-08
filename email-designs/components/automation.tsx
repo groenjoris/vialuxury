@@ -68,6 +68,9 @@ body { margin: 0 !important; padding: 0 !important; }
   /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
      gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
   .m-legal { margin-top: 18px !important; }
+  /* Keuzeknoppen onder elkaar: overal evenveel ruimte ertussen, en onder de laatste niets. */
+  .m-flatrow { margin-top: 0 !important; }
+  .m-pill-last { padding-bottom: 0 !important; }
   /* De sterknoppen blijven op een telefoon naast elkaar, met 6 px ertussen. */
   .m-stars { padding-right: 6px !important; }
   .m-stars-last { padding-right: 0 !important; }
@@ -544,11 +547,17 @@ export function AutomationPillGrid({ items }: { items: Pill[] }) {
   return (
     <Section style={{ marginTop: "8px" }}>
       {rows.map((row, ri) => (
-        <Row key={ri} style={{ marginTop: "8px" }}>
+        /* Op een telefoon staan de knoppen onder elkaar en zorgt `stack` zelf voor 12 px tussen
+           twee knoppen; de 8 px tussen de rijen zou daar bovenop komen, waardoor het gat na elke
+           tweede knop groter was (`m-flatrow` haalt hem weg). De laatste rij laat zijn ruimte
+           eronder vallen, zodat de afstand tot de rand van de band klopt. */
+        <Row key={ri} className={ri ? "m-flatrow" : undefined} style={{ marginTop: "8px" }}>
           {Array.from({ length: perRow }, (_, i) => {
             const t = row[i];
+            // Alleen de allerlaatste knop laat zijn ruimte eronder vallen.
+            const laatste = ri === rows.length - 1 && (i === perRow - 1 || !row[i + 1]);
             return (
-              <Column key={i} className="stack" style={{ width: `${100 / perRow}%`, verticalAlign: "top", paddingLeft: i ? "4px" : 0, paddingRight: i < perRow - 1 ? "4px" : 0 }}>
+              <Column key={i} className={`stack${laatste ? " m-pill-last" : ""}`} style={{ width: `${100 / perRow}%`, verticalAlign: "top", paddingLeft: i ? "4px" : 0, paddingRight: i < perRow - 1 ? "4px" : 0 }}>
                 {t && (
                   <Link href={t.href} className="d-card" style={{ display: "block", backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "4px", padding: "13px 16px", fontFamily: font.body, fontSize: "16px", lineHeight: "20px", color: c.text, textDecoration: "none" }}>
                     <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ width: "100%", borderCollapse: "collapse" }}>

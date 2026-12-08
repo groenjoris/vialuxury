@@ -470,7 +470,9 @@ Feedback van Joris op de herhaalboekingflow (7-12-2026, verwerkt):
 - Boven élke lijst suggesties staat een titel (`dealsTitle`), liefst een die nieuwsgierig maakt.
 - De themakiezer heet overal "Waar wil je meer van zien?"; "Niet jouw ding?" legde de lezer een
   negatief oordeel in de mond. De keuzeknoppen hebben rechts een chevron, zodat ze als knop lezen
-  (`AutomationPillGrid`, eigen kopie van `PillGrid`; bewuste uitzondering op "geen chevron").
+  (`AutomationPillGrid`, eigen kopie van `PillGrid`; bewuste uitzondering op "geen chevron"). Op
+  een telefoon staan die knoppen onder elkaar met overal 12 px ertussen (8-12-2026): de 8 px tussen
+  de rijen kwam bovenop de 12 px van `stack`, waardoor het gat na elke tweede knop groter was.
 
 Fase 1 = de drie abandoned-flows, elf mails: `fl011` winkelmandje (4, waarvan `tf024` met een
 code van €10), `fl012` bekeken arrangement (3) en `fl013` zoekopdracht (4). Drie componenten, één per flow — `email-designs/emails/automation-
