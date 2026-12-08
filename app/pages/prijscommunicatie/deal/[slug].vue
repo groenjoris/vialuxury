@@ -1271,13 +1271,25 @@ const hotel = ref(initialHotel)
 const currentDeal = computed(() => store.currentDeal)
 // Gallery = hotel photos + the two example cycling-route maps (with captions)
 // on cycling deals — see ~/data/fietskaarten.ts.
-const galleryImages = computed(() => withFietskaarten(hotel.value.images, currentDeal.value))
 // The SearchHotel + SearchHotelDeal that back this deal page — looked up
 // by the route's deal permalink, i.e. the exact card the user came from.
 // Drives the gallery stickers so they match the search card.
 const dealSearchHotel = computed(() =>
   mappedHotels.find(h => h.deals.some(d => d.slug === routeSlug.value)) ?? null,
 )
+// Prijscommunicatie: de galerij begint met de hotelfoto van de dealkaart (zachte landing: je ziet
+// dezelfde foto als waar je op klikte), daarna de foto's van het arrangement zelf.
+const galleryImages = computed(() => {
+  const own = hotel.value.images
+  const hero = dealSearchHotel.value?.heroImage
+  const id = (src: string) => src.split('/assets/')[1]?.slice(0, 36) ?? src
+  const first = hero && own.find(i => id(i.url) === id(hero))
+  const rest = own.filter(i => i !== first).map(i => ({ ...i, position: 'gallery' as const }))
+  const ordered = !hero || !own.length
+    ? own
+    : [first ? { ...first, position: 'hero' as const } : { ...own[0], id: 'pc-hotel-hero', url: hero, position: 'hero' as const }, ...rest]
+  return withFietskaarten(ordered, currentDeal.value)
+})
 const dealSearchDeal = computed(() =>
   dealSearchHotel.value?.deals.find(d => d.slug === routeSlug.value) ?? null,
 )

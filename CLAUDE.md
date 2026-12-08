@@ -54,7 +54,7 @@ H (was G, `ref: true` op de kolom) is D met bóven de prijsregel (onder "2 nacht
 "Los boeken" (13 px grijs, het font van "Vanaf") met het los-boekenbedrag doorgestreept in de grootte en kleur van de
 doorgestreepte prijs van "Huidig" (13 px, rood) en een eigen i-tje met de besparing als rekensom; samen met het i-tje
 achter "alles inbegrepen" dus twee i-tjes. Bewuste uitzondering op "los boeken staat nergens als bedrag bij de prijs". Met ledenkorting aan toont H de doorgestreepte niet-ledenprijs niet (twee doorgestreepte bedragen botsen); "ledenprijs" en de badge blijven.
-Juridisch "Risico": de ACM zegt een andere referentieprijs niet door te strepen. Het
+Juridisch "Risico": de ACM zegt een andere referentieprijs niet door te strepen. De dealpagina van Prijscommunicatie begint sinds 2026-12-08 altijd met de hotelfoto van de dealkaart (`galleryImages` in `deal/[slug].vue`: de `heroImage` van het hotel vooraan, daarna de foto's van het arrangement; in R1 begint de pagina met de foto van het arrangement zelf, bij een culinair arrangement dus het diner). Het
 overzicht heeft negen kaarten (drie rijen van drie). Verder: de nudge (het cijfer van de variantcode: 1 niets, 2 percentage
 voordeliger dan los boeken, 3 besparing) is geen eigen variant meer maar een add-on, de schakelaar "Nudge" (`nudge` /
 `setNudge`, cookie `vl_pc_nudge`; een gekozen variant volgt de schakelaar, C1 wordt C2). De variantcodes (C2) en
