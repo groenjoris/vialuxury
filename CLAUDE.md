@@ -519,7 +519,8 @@ telefoonnummers rechtsboven is dus vervallen. Dat is de opzet uit het ontwerp va
 Joris (`CrmFooter` met `help={1}` en `quote="in"` op `main`), nagebouwd in een eigen
 `AutomationFooter` in `components/automation.tsx` (vorm vastgelegd 26-11-2026); de CRM-mails houden
 `CrmFooter` zoals hij was. Beige banden zijn er twee: de themategels in `tf031` (een keuzeblok staat altijd op
-beige) en het merkblok in `tf026`.
+beige) en het merkblok in `tf026`. Eindigt een mail op zo'n band, dan vervalt de witruimte van 44 px voor de
+footer en sluit de band tegen het klantenserviceblok aan (geldt ook voor de herhaalboekingflow).
 
 Donkere modus (sinds 25-11-2026, alleen `tf021`): één HTML die in beide standen werkt.
 De inline stijlen blijven licht; in `automationCss` staat een blok
