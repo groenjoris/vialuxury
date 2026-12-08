@@ -460,10 +460,10 @@ Feedback van Joris op de herhaalboekingflow (7-12-2026, verwerkt):
 - `tf013`: zonder het vorige verblijf, het gaat om de coupon.
 - `tf016`: de keuzeknoppen staan bovenaan (`themeAtTop`), want de keuze is de hoofdboodschap.
 - `tf017`: CTA op het vorige verblijf "Nog een keer beleven"; `tf020`: "Check beschikbaarheid", met
-  de sfeerfoto bovenaan (`hero`) en de datum als titel, zodat de herinnering eerst komt. Die foto
-  staat in de kolom, net als het sfeerbeeld van de seizoenssectie in `tf015`: 20 px van de rand met
-  hoeken van 6 px (8-12-2026). Regel: in de automation- en repeat-mails staat élke foto 20 px van
-  de rand; alleen de zwarte kopbalk loopt van rand tot rand.
+  de sfeerfoto bovenaan (`hero`) en de datum als titel, zodat de herinnering eerst komt. Regel
+  (8-12-2026): een headerbeeld, de foto direct onder de kopbalk, loopt over de hele breedte van de
+  mail en sluit zonder ruimte aan op die balk, zoals in de commerciële mails; elke andere foto
+  staat 20 px van de rand (het seizoensbeeld van `tf015` heeft daar ook hoeken van 6 px).
 - Boven élke lijst suggesties staat een titel (`dealsTitle`), liefst een die nieuwsgierig maakt.
 - De themakiezer heet overal "Waar wil je meer van zien?"; "Niet jouw ding?" legde de lezer een
   negatief oordeel in de mond. De keuzeknoppen hebben rechts een chevron, zodat ze als knop lezen
