@@ -171,7 +171,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
                   boven, dan is dát de grote kaart en zijn deze alle drie dealrijen. */}
               {!stay && <AutomationFeaturedDeal deal={deals[0]!} />}
               {(stay ? deals : deals.slice(1)).map((d, i) => (
-                <AutomationDealRow key={d.url} deal={d} top={stay && i === 0 ? "0" : cardGap} />
+                <AutomationDealRow key={d.url} deal={d} top={stay && i === 0 ? undefined : cardGap} />
               ))}
             </Section>
           )}
