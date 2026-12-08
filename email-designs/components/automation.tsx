@@ -77,11 +77,17 @@ body { margin: 0 !important; padding: 0 !important; }
   .m-cta-block a { display: block !important; text-align: center !important; }
 }
 /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
-   lazen als een andere kaart. In plaats daarvan gaat de knop onder het blokje met de prijs staan,
-   want samen op één regel vragen ze ruim 440 px en dan wordt de hele mail breder dan het scherm. */
+   lazen als een andere kaart. De knop staat ook op een telefoon naast de prijs op één rij
+   (8-12-2026); hij paste daar eerst niet omdat de prijs en een lange knoptekst ("Check
+   beschikbaarheid") niet mochten afbreken. Nu mogen ze dat allebei wel, en zijn de ruimte ernaast
+   en de knop zelf iets smaller. */
 @media only screen and (max-width: 600px) {
-  .m-pricecell, .m-cta-cell { display: block !important; width: 100% !important; text-align: left !important; padding: 0 !important; }
-  .m-cta-cell { padding-top: 14px !important; }
+  .m-pricecell { padding-right: 8px !important; }
+  .m-badge-cell { display: block !important; padding: 0 0 6px !important; }
+  .m-pricetext-cell { display: block !important; }
+  .m-badge { font-size: 14px !important; padding: 9px 10px !important; }
+  .m-price { white-space: normal !important; }
+  .m-cta { white-space: normal !important; text-align: center !important; font-size: 14px !important; padding: 10px 12px !important; }
 }
 `;
 
@@ -232,9 +238,9 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
         <Text key={l} className="d-text" style={{ ...s.title, margin: i ? "2px 0 0" : "14px 0 0" }}>{l}</Text>
       ))}
       {d.priceFor && <Text className="d-text" style={{ ...s.name, margin: "14px 0 0" }}>{d.priceFor}</Text>}
-      {/* Prijsrij: links het kortingsblokje met de prijs, rechts de knop. Op een telefoon past die
-          rij niet op één regel (de prijs en de knop mogen niet afbreken), dus daar komt de knop
-          eronder te staan in plaats van dat de letters kleiner worden. */}
+      {/* Prijsrij: links het kortingsblokje met de prijs, rechts de knop. Op een telefoon blijft de
+          knop naast de prijs staan; daar schuift het kortingsblokje boven de prijs (`m-badge-cell`)
+          en mag de tekst van de knop afbreken, zodat de rij ook op 320 px past. */}
       <Row style={{ marginTop: "8px" }}>
         <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
           <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: "collapse" }}>
@@ -245,7 +251,7 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
                     <span className="m-badge d-badge" style={{ ...priceRowBox, display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, fontFamily: font.body, padding: "11px 12px" }}>{d.discount}</span>
                   </td>
                 )}
-                <td style={{ verticalAlign: "middle" }}>
+                <td className="m-pricetext-cell" style={{ verticalAlign: "middle" }}>
                   <Text className="m-price d-muted" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.muted, margin: 0, whiteSpace: "nowrap" }}>
                     Vanaf <span className="m-price-big d-text" style={{ fontSize: "20px", fontWeight: 700, color: c.text }}>{d.price}</span>
                     {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginLeft: "8px" }}>{d.original}</span>}

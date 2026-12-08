@@ -702,14 +702,15 @@ en browsemails is die bovenste kaart het achtergelaten of bekeken arrangement, d
 zijn rijen; in de zoekmails is het het eerste zoekresultaat.
 
 Breekpunt: onder 600 px stapelen de kolommen (`stack`) — een dealrij heeft dan de foto boven de
-tekst — en gaat in de prijsrij de knop onder het blokje met de prijs staan (`m-pricecell` en
-`m-cta-cell` worden blokken). De prijsrij houdt daarbij zijn eigen groottes (16 px, prijs 20 px),
-net als op de kaarten van de CRM- en commerciële mails. Eerst krompen die letters op een telefoon;
-toen dat op 2-12-2026 verviel bleek de rij met de knop ernaast ruim 440 px te vragen, waardoor de
-hele mail breder werd dan het scherm (de collega zag dat als "de wrapping klopt niet"). Onder 600 px
+tekst. De prijsrij blijft sinds 8-12-2026 op één regel: de knop staat ook op een telefoon naast de
+prijs. Om dat op 320 px te laten passen schuift het kortingsblokje daar bóven de prijs
+(`m-badge-cell` en `m-pricetext-cell` worden blokken) en mag de tekst van de knop afbreken (14 px,
+`m-cta`); de prijs zelf houdt zijn groottes (16 px, prijs 20 px), net als op de kaarten van de CRM-
+en commerciële mails. Daarvóór stond de knop ónder de prijs, want met de knop ernaast en alles op
+één regel vroeg de rij ruim 440 px en werd de hele mail breder dan het scherm. Onder 600 px
 worden ook het logo (160 px) en het Trustpilot-blokje (85 px) in de kopbalk kleiner, anders is die
-balk op 320 px met 347 px de beperking. Getest op 320, 360, 390 en 430 px: geen enkele mail is
-breder dan het scherm. De tekst van een
+balk op 320 px met 347 px de beperking. Getest op 320, 360, 390 en 430 px: in alle 26 mails staat
+de knop naast de prijs en is geen enkele mail breder dan het scherm. De tekst van een
 dealrij houdt daarbij zijn ruimte tot de rand (`m-cardtext`, met `box-sizing: border-box`, anders
 telt `stack`'s `width: 100%` de padding er nog bij op). Getest van 360 tot 900 px: niets steekt
 buiten een kaart en geen mail is breder dan het scherm. Op 320 px is de kop (logo 201 + Trustpilot
