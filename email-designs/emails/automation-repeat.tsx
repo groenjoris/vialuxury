@@ -75,7 +75,14 @@ type Props = {
 
 export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, themeSection, themeAtTop, hero, question }: Props) {
   const c = newsletter.light;
-  const eindigtOpBand = !!themeSection && !themeAtTop;
+  // Eindigt de mail op een beige band, dan vervalt de witruimte eronder en sluit die band aan op
+  // het klantenserviceblok. De laatste sectie is de themakiezer, anders het laatste blok in de
+  // kolom (deals, seizoen, code of het vorige verblijf), anders de reviewsectie of de vraag.
+  const eindigtOpBand = themeSection && !themeAtTop
+    ? true
+    : (deals && deals.length > 0) || !!code || !!season || !!stay
+      ? false
+      : !!review || (!!themeSection && !!themeAtTop) || !!question;
   const themeBand = themeSection && (
     <AutomationBand top={themeAtTop ? "32px" : "44px"}>
       <ThemeSection title={themeSection.title} note={themeSection.note} items={themeSection.items} />
