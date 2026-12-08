@@ -279,7 +279,11 @@ Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
    kan oplopen tot acht à tien; elders maximaal vier). Onder de kaart een beige band "Meer van [hotel]" met witte
    knoppen naar het andere aanbod van het hotel (1 nacht, 3 nachten; echte arrangementen uit `deals.json`). Die
    knoppen zijn zo breed als hun tekst (niet over de hele breedte) en hebben rechts van de tekst een chevron, zodat ze
-   klikbaar ogen; bewuste uitzondering op "geen chevron in de mails". Geen "Snel
+   klikbaar ogen; bewuste uitzondering op "geen chevron in de mails". Tussen de kaart en die band staat sinds
+   8-12-2026 het blok "Inbegrepen in dit arrangement" (`highlights`): de subtitel van 20 px en daaronder drie
+   foto's van het hotel op 16:9 naast elkaar (hoeken 6 px, 12 px ertussen) met het woord eronder in de bodytekst
+   van 16 px ("Relax Room", "3-Gangendiner", "Buitenzwembad"). De rij heeft `table-layout: fixed`, anders maakt
+   een langer woord zijn kolom breder; op een telefoon blijven de drie foto's naast elkaar staan. Geen "Snel
    zoeken". Voorbeeld: Veluwe Hotel de Beyaerd (Stakenberg staat niet in `deals.json`). De oude schakelaars "Met prijs |
    Zonder prijs" en "Zonder titel | Met titel" zijn vervallen.
 3. `commercieel-actie` ("Actie (Goodiebox)"): een cadeau of extra bij een boeking. Actiegraphic direct onder de header over de hele breedte van de mail,
