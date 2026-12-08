@@ -35,14 +35,45 @@ type Props = {
   /** De rest van de alinea: waarom dit hotel. */
   pitch: string;
   deal: RowDeal;
-  /** Drie inclusies in beeld, onder de kaart: foto 16:9 met het woord eronder. */
-  highlights?: { image: string; label: string }[];
+  /** Foto van dit hotel per inclusie die we in beeld kunnen brengen. De mail toont er maximaal
+   *  drie, in de volgorde hieronder, en alleen die in dit arrangement zitten. */
+  highlightImages?: Partial<Record<HighlightKey, string>>;
   /** Het andere aanbod van dit hotel, als knoppen onder de kaart. */
   others: Pill[];
 };
 
-export default function CommercieelDedicatedHotel({ variant = "native", mobile, recipientEmail, firstName, hero, heroAlt, title, lead, offer, pitch, deal, highlights, others }: Props) {
+/** De inclusies die we in beeld brengen, in de volgorde waarin ze voorgaan. Nooit meer dan drie in
+ *  de mail: wat er niet in het arrangement zit valt af, en van wat overblijft tellen de eerste drie. */
+const HIGHLIGHTS = [
+  { key: "kamerupgrade", label: "Kamerupgrade", woorden: ["kamerupgrade", "upgrade"] },
+  { key: "diner", label: "3-Gangendiner", woorden: ["gangendiner", "gangen diner", "diner"] },
+  { key: "wellness", label: "Wellness", woorden: ["wellness", "spa", "sauna", "zwembad", "hottub", "hot tub"] },
+  { key: "late-check-out", label: "Late check-out", woorden: ["late check-out", "late check out", "late checkout"] },
+  { key: "parkeren", label: "Gratis parkeren", woorden: ["parkeren", "parking"] },
+] as const;
+
+export type HighlightKey = (typeof HIGHLIGHTS)[number]["key"];
+
+/** Zoekt per inclusie van het arrangement op of we er een foto voor hebben. Het diner neemt het
+ *  aantal gangen over uit de inclusie zelf (3-, 4- of 5-gangendiner). */
+function kiesHighlights(includes: string[] | undefined, images: Partial<Record<HighlightKey, string>> | undefined) {
+  if (!includes || !images) return [];
+  const gevonden: { image: string; label: string }[] = [];
+  for (const h of HIGHLIGHTS) {
+    const image = images[h.key];
+    if (!image) continue;
+    const inclusie = includes.find((i) => h.woorden.some((w) => i.toLowerCase().includes(w)));
+    if (!inclusie) continue;
+    const gangen = h.key === "diner" ? inclusie.match(/(\d)[- ]?gangen/i) : null;
+    gevonden.push({ image, label: gangen ? `${gangen[1]}-Gangendiner` : h.label });
+    if (gevonden.length === 3) break;
+  }
+  return gevonden;
+}
+
+export default function CommercieelDedicatedHotel({ variant = "native", mobile, recipientEmail, firstName, hero, heroAlt, title, lead, offer, pitch, deal, highlightImages, others }: Props) {
   const c = newsletter.light;
+  const highlights = kiesHighlights(deal.includes, highlightImages);
   return (
     <Html lang="nl">
       <Head>
@@ -148,11 +179,15 @@ CommercieelDedicatedHotel.PreviewProps = {
     original: "€449",
     priceFor: "2 personen, 2 nachten",
   },
-  highlights: [
-    { image: asset("5a1cd0b3-87ad-4db8-ae4b-1743e935c3ea"), label: "Relax Room" },
-    { image: asset("e6964b7a-5962-4a52-8542-41d13722d54b"), label: "3-Gangendiner" },
-    { image: asset("c1f06fca-c0a8-4d46-8ab9-4e879db87513"), label: "Buitenzwembad" },
-  ],
+  // Foto's van dit hotel per inclusie; de mail kiest er zelf maximaal drie uit op wat in het
+  // arrangement zit (hier: kamerupgrade, 3-gangendiner en het buitenzwembad als wellness).
+  highlightImages: {
+    kamerupgrade: asset("5a1cd0b3-87ad-4db8-ae4b-1743e935c3ea"),
+    diner: asset("e6964b7a-5962-4a52-8542-41d13722d54b"),
+    wellness: asset("c1f06fca-c0a8-4d46-8ab9-4e879db87513"),
+    "late-check-out": asset("fb2d11b7-1881-40cb-98f4-28a384b8c3f6"),
+    parkeren: asset("1503e7ca-fe15-40c8-82dd-4a705dea1254"),
+  },
   others: [
     { label: "1 nacht met wellness, vanaf €194", href: dealUrl("veluwe-hotel-de-beyaerd-kom-tot-rust-op-de-veluwe-incl-dag-wellness-bij-de-zwaluwhoeve") },
     { label: "3 nachten met diner, vanaf €444", href: dealUrl("veluwe-hotel-de-beyaerd-4-daags-verblijf-in-een-natuurparadijs-op-de-veluwe-incl-diner") },

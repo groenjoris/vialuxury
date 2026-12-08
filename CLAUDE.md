@@ -459,9 +459,12 @@ Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
    knoppen naar het andere aanbod van het hotel (1 nacht, 3 nachten; echte arrangementen uit `deals.json`). Die
    knoppen zijn zo breed als hun tekst (niet over de hele breedte) en hebben rechts van de tekst een chevron, zodat ze
    klikbaar ogen; bewuste uitzondering op "geen chevron in de mails". Tussen de kaart en die band staat sinds
-   8-12-2026 het blok "Inbegrepen in dit arrangement" (`highlights`): de subtitel van 20 px en daaronder drie
+   8-12-2026 het blok "Inbegrepen in dit arrangement": de subtitel van 20 px en daaronder maximaal drie
    foto's van het hotel op 16:9 naast elkaar (hoeken 6 px, 12 px ertussen) met het woord eronder in de bodytekst
-   van 16 px ("Relax Room", "3-Gangendiner", "Buitenzwembad"). De rij heeft `table-layout: fixed`, anders maakt
+   van 16 px. De mail kiest ze zelf uit de inclusies van het arrangement, in deze vaste volgorde: Kamerupgrade,
+   3-Gangendiner (het aantal gangen komt uit de inclusie, dus ook 4- of 5-gangen), Wellness (ook een zwembad,
+   sauna of spa), Late check-out en Gratis parkeren. Wat niet in het arrangement zit valt af, en van wat
+   overblijft tellen de eerste drie; `highlightImages` geeft per inclusie de foto van dát hotel. De rij heeft `table-layout: fixed`, anders maakt
    een langer woord zijn kolom breder; op een telefoon blijven de drie foto's naast elkaar staan. Geen "Snel
    zoeken". Voorbeeld: Veluwe Hotel de Beyaerd (Stakenberg staat niet in `deals.json`). De oude schakelaars "Met prijs |
    Zonder prijs" en "Zonder titel | Met titel" zijn vervallen.
