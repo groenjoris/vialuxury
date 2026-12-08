@@ -702,15 +702,18 @@ en browsemails is die bovenste kaart het achtergelaten of bekeken arrangement, d
 zijn rijen; in de zoekmails is het het eerste zoekresultaat.
 
 Breekpunt: onder 600 px stapelen de kolommen (`stack`) — een dealrij heeft dan de foto boven de
-tekst. De prijsrij blijft sinds 8-12-2026 op één regel: de knop staat ook op een telefoon naast de
+tekst. De prijsrij staat sinds 8-12-2026 op één regel: de knop staat ook op een telefoon naast de
 prijs. Om dat op 320 px te laten passen schuift het kortingsblokje daar bóven de prijs
-(`m-badge-cell` en `m-pricetext-cell` worden blokken) en mag de tekst van de knop afbreken (14 px,
-`m-cta`); de prijs zelf houdt zijn groottes (16 px, prijs 20 px), net als op de kaarten van de CRM-
-en commerciële mails. Daarvóór stond de knop ónder de prijs, want met de knop ernaast en alles op
+(`m-badge-cell` en `m-pricetext-cell` worden blokken) en is de knop 14 px (`m-cta`); de prijs zelf
+houdt zijn groottes (16 px, prijs 20 px), net als op de kaarten van de CRM- en commerciële mails.
+Past de knoptekst er niet naast (meer dan tien tekens, zoals "Check beschikbaarheid", "Nog een keer
+beleven", "Bekijk arrangement" en "Rond je boeking af"), dan zakt de knop naar de regel onder de
+prijs in plaats van over twee regels af te breken (`m-stackrow` op beide kolommen, `m-cta-onder`);
+hij blijft daar links staan en zo breed als zijn tekst. Daarvóór stond de knop ónder de prijs, want met de knop ernaast en alles op
 één regel vroeg de rij ruim 440 px en werd de hele mail breder dan het scherm. Onder 600 px
 worden ook het logo (160 px) en het Trustpilot-blokje (85 px) in de kopbalk kleiner, anders is die
-balk op 320 px met 347 px de beperking. Getest op 320, 360, 390 en 430 px: in alle 26 mails staat
-de knop naast de prijs en is geen enkele mail breder dan het scherm. De tekst van een
+balk op 320 px met 347 px de beperking. Getest op 320, 360, 390 en 430 px: in alle 26 mails is
+elke knop één regel hoog en is geen enkele mail breder dan het scherm. De tekst van een
 dealrij houdt daarbij zijn ruimte tot de rand (`m-cardtext`, met `box-sizing: border-box`, anders
 telt `stack`'s `width: 100%` de padding er nog bij op). Getest van 360 tot 900 px: niets steekt
 buiten een kaart en geen mail is breder dan het scherm. Op 320 px is de kop (logo 201 + Trustpilot
