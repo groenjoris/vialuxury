@@ -36,15 +36,13 @@ function applyBase() {
   exampleBase.value = draftValue.value
   draftBase.value = String(draftValue.value)
 }
-// Een echte dealkaart (hotel, foto's, inclusies) met de bedragen van het voorbeeld. Het is een
-// arrangement dat ook echt 2 nachten duurt (met diner, en met een prijs zo dicht mogelijk bij het
-// voorbeeld), zodat titel en inclusies kloppen met "2 nachten" en de kaart in het prototype
-// hetzelfde arrangement met hetzelfde aantal nachten toont.
-const examplePick = mappedHotels
-  .flatMap(h => h.deals.filter(d => d.nights === NIGHTS).map(d => ({ hotel: h, deal: d })))
-  .sort((x, y) => Number(!!y.deal.hasDinner) - Number(!!x.deal.hasDinner) || Math.abs(x.deal.basePrice - 329) - Math.abs(y.deal.basePrice - 329))[0]
-const exampleHotel = examplePick?.hotel ?? mappedHotels[0]
-const exampleSource = examplePick?.deal ?? pickPrimaryDeal(exampleHotel.deals)
+// Een echte dealkaart (hotel, foto's, inclusies) met de bedragen van het voorbeeld: Hotel Des Indes
+// (de hotelfoto met de trap), met het arrangement van dat hotel dat ook echt 2 nachten duurt en in
+// prijs het dichtst bij het voorbeeld ligt, zodat titel en inclusies kloppen met "2 nachten".
+const exampleHotel = mappedHotels.find(h => /des.indes/i.test(h.name)) ?? mappedHotels[0]
+const exampleSource = [...exampleHotel.deals]
+  .filter(d => d.nights === NIGHTS)
+  .sort((x, y) => Math.abs(x.basePrice - 329) - Math.abs(y.basePrice - 329))[0] ?? pickPrimaryDeal(exampleHotel.deals)
 const exampleDeal = computed(() => ({
   ...exampleSource,
   nights: NIGHTS,
@@ -230,12 +228,9 @@ function openVariant(e: MouseEvent, variant: string) {
       </div>
 
       <section class="pco__rules">
-        <h2>A/B-teststrategie</h2>
-        <ol>
-          <li><strong>Ronde 1: de prijsvorm.</strong> Huidig (A) tegen C (B) en D (C), beide met de nudge "x% voordeliger dan los boeken". Huidig toont al een kortingspercentage op de foto; dat houden we in alle drie, zodat alleen de prijsvorm verschilt. Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</li>
-          <li><strong>Ronde 2: de nudge.</strong> De winnaar met het percentage tegen dezelfde variant met de besparing als bedrag en zonder nudge. Dat beantwoordt of het percentage, "Je bespaart" of niets het beste werkt.</li>
-        </ol>
-        <p class="pco__note">Zo verandert er per ronde één ding. De schakelaars (charmprijs, ledenkorting, punten) blijven in beide rondes gelijk en zijn kandidaten voor een latere ronde.</p>
+        <h2>Voorgestelde A/B-test</h2>
+        <p class="pco__note pco__note--first">Huidig (A) tegen C (B) en D (C), beide met de nudge "x% voordeliger dan los boeken". Huidig toont al een kortingspercentage op de foto; dat houden we in alle drie, zodat alleen de prijsvorm verschilt. Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</p>
+        <p class="pco__note">De schakelaars (charmprijs, ledenkorting, punten) blijven gelijk en zijn kandidaten voor een latere test.</p>
       </section>
 
       <section class="pco__rules">
@@ -345,6 +340,7 @@ function openVariant(e: MouseEvent, variant: string) {
 .pco__rules h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 600; }
 .pco__rules ul, .pco__rules ol { margin: 0; padding-left: 18px; }
 .pco__psy li strong, .pco__rules li strong { color: #141414; }
+.pco__note--first { margin-top: 0 !important; }
 .pco__note { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #555; }
 .pco__rules li { margin-bottom: 6px; font-size: 14px; line-height: 1.5; color: #555; }
 </style>

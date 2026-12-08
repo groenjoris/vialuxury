@@ -46,8 +46,8 @@ van wat de gast betaalt en diner en extra's zijn er niet per nacht. In F staat h
 charmprijs op de prijs per persoon per nacht zelf (`calcDiv`), dus die eindigt op een 9: F "€99 p.p. per nacht", totaal
 €396 (marge €31,60, tegen €378 bij E); G "€89 p.p. per nacht" (marge €27). De nudge staat standaard op Percentage
 (cookie `vl_pc_nudge` standaard 2) en de A/B-teststrategie is: ronde 1 Huidig tegen C en D, beide met het percentage
-(Huidig toont ook een kortingspercentage, dat houden we gelijk); ronde 2 de winnaar met het percentage tegen dezelfde
-variant met de besparing en zonder nudge. G (sinds 2026-12-07, unit `ppn`, kosten los) is F zonder totaalprijs, analoog aan A: "Vanaf €85 p.p. per nacht", "op
+(Huidig toont ook een kortingspercentage, dat houden we gelijk). De sectie heet sinds 2026-12-08 "Voorgestelde A/B-test"
+en heeft geen ronde 2 meer. G (sinds 2026-12-07, unit `ppn`, kosten los) is F zonder totaalprijs, analoog aan A: "Vanaf €85 p.p. per nacht", "op
 basis van 2 personen, 2 nachten", "+ €35,40 servicefee en belasting"; rekent als A (charmprijs per persoon op het
 arrangement), ook met "Arrangement, 2 nachten" op de kaart. Juridisch "Risico" (twee keer rekenen, geen totaal).
 H (was G, `ref: true` op de kolom) is D met bóven de prijsregel (onder "2 nachten, 2 personen") de regel
@@ -65,7 +65,7 @@ het prijsblok en de kassabon op plekken zonder foto. Het arrangementsbedrag van 
 passen (veld met de knop "Update", `exampleBase` / `applyBase` in `index.vue`); "los boeken" rekent mee in de vaste
 verhouding 597/329 (45% korting) en alle kaarten volgen na Update. Met ledenkorting aan staat ook bij kosten los (A en B)
 een i-tje met de prijsopbouw achter de prijs. Het overzicht is geen tabel meer: volledige dealkaarten (`PrijscommunicatieDealCard`
-met de prop `pc-variant`, steeds hetzelfde echte arrangement van 2 nachten met diner, gekozen op de prijs het dichtst bij €329 (nu Hotel Villa Ruimzicht), met de voorbeeldbedragen; eerst Hotel Des Indes, maar dat arrangement is in het echt 1 nacht en dat verwarde), drie naast elkaar, elk met een beschrijving
+met de prop `pc-variant`, steeds Hotel Des Indes met de hotelfoto (de trap) en het arrangement van dat hotel dat echt 2 nachten duurt, "Verblijf 3 dagen in luxe 5*-hotel in hartje centrum", met de voorbeeldbedragen; niet het culinaire arrangement, dat is in het echt 1 nacht, en geen ander hotel, want Joris wil de hotelfoto van Des Indes), drie naast elkaar, elk met een beschrijving
 erboven (code, naam, juridisch bolletje, charm-marge, A/B-notitie: Huidig = A, C = B, D = C); "Huidig" is de eerste
 kaart, volledig. Geen kolomkoppen meer. De schakelaars staan als één rij over de hele breedte boven de kaarten en
 plakken bovenaan; "Nudge" en "Vorm percentage" (was "Percentage") staan vooraan. Een klik op een kaart opent het
