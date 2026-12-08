@@ -153,8 +153,9 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
         {brand && <BrandSection greeting={brandGreeting} link={footerLink}>{brand}</BrandSection>}
 
         <Container style={{ width: "100%", maxWidth: "626px" }}>
-          {/* Witruimte tussen de inhoud en de footer */}
-          <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>
+          {/* Witruimte tussen de inhoud en de footer. Eindigt de mail op een band (het merkblok),
+              dan vervalt hij, zodat de band tegen het klantenserviceblok aan sluit. */}
+          {!brand && <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>}
         </Container>
         <AutomationFooter recipientEmail={recipientEmail} reason="omdat je je hebt aangemeld voor de nieuwsbrief van ViaLuxury" />
       </Body>

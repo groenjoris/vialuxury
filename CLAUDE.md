@@ -458,7 +458,11 @@ Bronnen `email-designs/emails/commercieel-*.tsx`, foto's in
    kan oplopen tot acht à tien; elders maximaal vier). Onder de kaart een beige band "Meer van [hotel]" met witte
    knoppen naar het andere aanbod van het hotel (1 nacht, 3 nachten; echte arrangementen uit `deals.json`). Die
    knoppen zijn zo breed als hun tekst (niet over de hele breedte) en hebben rechts van de tekst een chevron, zodat ze
-   klikbaar ogen; bewuste uitzondering op "geen chevron in de mails". Geen "Snel
+   klikbaar ogen; bewuste uitzondering op "geen chevron in de mails". Tussen de kaart en die band staat sinds
+   8-12-2026 het blok "Inbegrepen in dit arrangement" (`highlights`): de subtitel van 20 px en daaronder drie
+   foto's van het hotel op 16:9 naast elkaar (hoeken 6 px, 12 px ertussen) met het woord eronder in de bodytekst
+   van 16 px ("Relax Room", "3-Gangendiner", "Buitenzwembad"). De rij heeft `table-layout: fixed`, anders maakt
+   een langer woord zijn kolom breder; op een telefoon blijven de drie foto's naast elkaar staan. Geen "Snel
    zoeken". Voorbeeld: Veluwe Hotel de Beyaerd (Stakenberg staat niet in `deals.json`). De oude schakelaars "Met prijs |
    Zonder prijs" en "Zonder titel | Met titel" zijn vervallen.
 3. `commercieel-actie` ("Actie (Goodiebox)"): een cadeau of extra bij een boeking. Actiegraphic direct onder de header over de hele breedte van de mail,
@@ -585,6 +589,8 @@ Regels voor elke CRM-mail:
   3 regels; de preview toont zo'n blad zonder inboxframe en schaalt het in de breedte, maten in `sheets` in
   `app/pages/crm/[slug].vue`).
 - Tussen twee dealkaarten onder elkaar staat 24 px (`cardGap`), tussen een titel en de eerste kaart 12 px.
+  Dat geldt overal: CRM-, commerciële en automationmails, op desktop én op een telefoon. Staat er geen titel
+  boven de lijst (zoals in `tf029`), dan vervalt die 12 px en staat de eerste kaart 44 px onder het blok erboven.
 - Preheaders zonder gegevens die lastig te automatiseren zijn of niet altijd bestaan (geen plaatsen of prijzen van de
   suggesties, geen datum uit de zoekopdracht).
 - Prijzen uit `deals.json` zijn het totaal voor 2 personen: "Vanaf €319 voor 2 personen", nooit p.p.
@@ -631,7 +637,10 @@ is "Spa kamers" uit het tabblad Seizoensthema's. Open punt: de slugs van `tf018`
 `discount_25euro`, maar de copy in de sheet noemt €20; de mails volgen de copy.
 
 Feedback van Joris op de herhaalboekingflow (7-12-2026, verwerkt):
-- `tf010`: de vijf sterknoppen staan 30 px uit elkaar (richtlijn, anders tik je er naast) en de knop
+- `tf010`: de vijf sterknoppen staan op desktop 30 px uit elkaar (richtlijn, anders tik je er
+  naast); op een telefoon blijven ze naast elkaar als één rij met 6 px ertussen (knop 52 tot 72 px
+  breed, 48 px hoog, 8-12-2026) in plaats van vijf knoppen onder elkaar, want zo leest het als een
+  schaal van 1 tot 5 en zweven "Slecht" en "Uitstekend" er niet los onder. De knop
   eronder is een tekstlink "Beoordeel je verblijf" geworden; "schrijf een review" klonk als werk en
   een knop concurreerde met de sterren. In `AutomationFooter` staat de quote rechtsboven nu dicht op
   de kleine letters (20 px in plaats van 54), want het gat ertussen maakte de footer visueel scheef.
@@ -643,12 +652,16 @@ Feedback van Joris op de herhaalboekingflow (7-12-2026, verwerkt):
 - `tf013`: zonder het vorige verblijf, het gaat om de coupon.
 - `tf016`: de keuzeknoppen staan bovenaan (`themeAtTop`), want de keuze is de hoofdboodschap.
 - `tf017`: CTA op het vorige verblijf "Nog een keer beleven"; `tf020`: "Check beschikbaarheid", met
-  de sfeerfoto bovenaan over de hele breedte (`hero`) en de datum als titel, zodat de herinnering
-  eerst komt.
+  de sfeerfoto bovenaan (`hero`) en de datum als titel, zodat de herinnering eerst komt. Regel
+  (8-12-2026): een headerbeeld, de foto direct onder de kopbalk, loopt over de hele breedte van de
+  mail en sluit zonder ruimte aan op die balk, zoals in de commerciële mails; elke andere foto
+  staat 20 px van de rand (het seizoensbeeld van `tf015` heeft daar ook hoeken van 6 px).
 - Boven élke lijst suggesties staat een titel (`dealsTitle`), liefst een die nieuwsgierig maakt.
 - De themakiezer heet overal "Waar wil je meer van zien?"; "Niet jouw ding?" legde de lezer een
   negatief oordeel in de mond. De keuzeknoppen hebben rechts een chevron, zodat ze als knop lezen
-  (`AutomationPillGrid`, eigen kopie van `PillGrid`; bewuste uitzondering op "geen chevron").
+  (`AutomationPillGrid`, eigen kopie van `PillGrid`; bewuste uitzondering op "geen chevron"). Op
+  een telefoon staan die knoppen onder elkaar met overal 12 px ertussen (8-12-2026): de 8 px tussen
+  de rijen kwam bovenop de 12 px van `stack`, waardoor het gat na elke tweede knop groter was.
 
 Fase 1 = de drie abandoned-flows, elf mails: `fl011` winkelmandje (4, waarvan `tf024` met een
 code van €10), `fl012` bekeken arrangement (3) en `fl013` zoekopdracht (4). Drie componenten, één per flow — `email-designs/emails/automation-
@@ -695,7 +708,8 @@ telefoonnummers rechtsboven is dus vervallen. Dat is de opzet uit het ontwerp va
 Joris (`CrmFooter` met `help={1}` en `quote="in"` op `main`), nagebouwd in een eigen
 `AutomationFooter` in `components/automation.tsx` (vorm vastgelegd 26-11-2026); de CRM-mails houden
 `CrmFooter` zoals hij was. Beige banden zijn er twee: de themategels in `tf031` (een keuzeblok staat altijd op
-beige) en het merkblok in `tf026`.
+beige) en het merkblok in `tf026`. Eindigt een mail op zo'n band, dan vervalt de witruimte van 44 px voor de
+footer en sluit de band tegen het klantenserviceblok aan (geldt ook voor de herhaalboekingflow).
 
 Donkere modus (sinds 25-11-2026, alleen `tf021`): één HTML die in beide standen werkt.
 De inline stijlen blijven licht; in `automationCss` staat een blok
@@ -726,7 +740,7 @@ zodat de knop "Light | Dark" in de previewkop beide standen laat zien, los van h
 de kijker staat. Wat naar Klaviyo gaat is altijd `<slug>.html`.
 
 Dealrij: de fotokolom toont twee foto's van hetzelfde arrangement onder elkaar (hoofdbeeld boven,
-`image` en `secondImage` uit deals.json) met 3 px wit ertussen, samen de volle kaarthoogte. Op
+`image` en `secondImage` uit deals.json) met 6 px wit ertussen, net als in de commerciële mails, samen de volle kaarthoogte. Op
 mobiel valt de tweede foto weg en blijft de hoofdfoto op 16:9 boven de tekst, zoals bij elke kaart.
 
 Voor Figma staat er een tweede versie van dezelfde elf mails in `public/figma/` (met een
@@ -829,6 +843,10 @@ boven een lijst arrangementen of een themablok is `h2`, een subtitel van 20 px b
 nodig?") en de dealtitel in een kaart `h4`. De hotelnaam erboven blijft gewone tekst, want de
 dealtitel is de titel van het aanbod.
 
+Afstand onder de laatste dealkaart (8-12-2026): een afsluitende knop én een afsluitende tekstlink
+staan er allebei 28 px onder, en daaronder volgt 44 px tot het klantenserviceblok. `TextLink` brengt
+zelf 10 px marge mee, dus in de code staat daar 18 px padding en bij een knop 28 px.
+
 Titelgroottes in de automationmails, zoals in de CRM-mails: de titel van de mail en de titel boven een
 lijst arrangementen of een themablok zijn 32 px serif, de regel boven één losse kaart ("Door jou
 bekeken") 20 px serif.
@@ -878,14 +896,15 @@ en browsemails is die bovenste kaart het achtergelaten of bekeken arrangement, d
 zijn rijen; in de zoekmails is het het eerste zoekresultaat.
 
 Breekpunt: onder 600 px stapelen de kolommen (`stack`) — een dealrij heeft dan de foto boven de
-tekst — en gaat in de prijsrij de knop onder het blokje met de prijs staan (`m-pricecell` en
-`m-cta-cell` worden blokken). De prijsrij houdt daarbij zijn eigen groottes (16 px, prijs 20 px),
-net als op de kaarten van de CRM- en commerciële mails. Eerst krompen die letters op een telefoon;
-toen dat op 2-12-2026 verviel bleek de rij met de knop ernaast ruim 440 px te vragen, waardoor de
-hele mail breder werd dan het scherm (de collega zag dat als "de wrapping klopt niet"). Onder 600 px
+tekst. De prijsrij blijft sinds 8-12-2026 op één regel: de knop staat ook op een telefoon naast de
+prijs. Om dat op 320 px te laten passen schuift het kortingsblokje daar bóven de prijs
+(`m-badge-cell` en `m-pricetext-cell` worden blokken) en mag de tekst van de knop afbreken (14 px,
+`m-cta`); de prijs zelf houdt zijn groottes (16 px, prijs 20 px), net als op de kaarten van de CRM-
+en commerciële mails. Daarvóór stond de knop ónder de prijs, want met de knop ernaast en alles op
+één regel vroeg de rij ruim 440 px en werd de hele mail breder dan het scherm. Onder 600 px
 worden ook het logo (160 px) en het Trustpilot-blokje (85 px) in de kopbalk kleiner, anders is die
-balk op 320 px met 347 px de beperking. Getest op 320, 360, 390 en 430 px: geen enkele mail is
-breder dan het scherm. De tekst van een
+balk op 320 px met 347 px de beperking. Getest op 320, 360, 390 en 430 px: in alle 26 mails staat
+de knop naast de prijs en is geen enkele mail breder dan het scherm. De tekst van een
 dealrij houdt daarbij zijn ruimte tot de rand (`m-cardtext`, met `box-sizing: border-box`, anders
 telt `stack`'s `width: 100%` de padding er nog bij op). Getest van 360 tot 900 px: niets steekt
 buiten een kaart en geen mail is breder dan het scherm. Op 320 px is de kop (logo 201 + Trustpilot

@@ -83,7 +83,8 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
           {results && results.length > 0 && (
             <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
               {heading && <Heading as={topHeading ? "h2" : "h1"} className="m-h1 d-head" style={s.h1}>{heading}</Heading>}
-              <AutomationDealList deals={results} />
+              {/* Zonder kop erboven staat de eerste kaart direct onder de ruimte van 44 px */}
+              <AutomationDealList deals={results} top={heading ? undefined : "0"} />
             </Section>
           )}
 
@@ -97,16 +98,17 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
         )}
 
         <Container style={{ width: "100%", maxWidth: "626px" }}>
-          {/* Knop onderaan */}
+          {/* Knop onderaan: 28 px onder de laatste kaart */}
           {footerCta && (
             <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
               <PrimaryButton href={footerCta.href}>{footerCta.label}</PrimaryButton>
             </Section>
           )}
 
-          {/* Tekstlink onderaan */}
+          {/* Tekstlink onderaan: ook 28 px onder de laatste kaart. `TextLink` brengt zelf 10 px
+              marge mee, dus hier staat 18 px. */}
           {footerLink && (
-            <Section className="m-pad" style={{ padding: "24px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "18px 20px 0" }}>
               <TextLink href={footerLink.href}>{footerLink.label}</TextLink>
             </Section>
           )}

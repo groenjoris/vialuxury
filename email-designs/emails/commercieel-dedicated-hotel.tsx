@@ -1,4 +1,4 @@
-import { Body, Container, Head, Html, Link, Preview, Section, Text } from "@react-email/components";
+import { Body, Column, Container, Head, Html, Img, Link, Preview, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 import CrmFooter from "../components/CrmFooter";
 import CrmHeader from "../components/CrmHeader";
@@ -35,11 +35,13 @@ type Props = {
   /** De rest van de alinea: waarom dit hotel. */
   pitch: string;
   deal: RowDeal;
+  /** Drie inclusies in beeld, onder de kaart: foto 16:9 met het woord eronder. */
+  highlights?: { image: string; label: string }[];
   /** Het andere aanbod van dit hotel, als knoppen onder de kaart. */
   others: Pill[];
 };
 
-export default function CommercieelDedicatedHotel({ variant = "native", mobile, recipientEmail, firstName, hero, heroAlt, title, lead, offer, pitch, deal, others }: Props) {
+export default function CommercieelDedicatedHotel({ variant = "native", mobile, recipientEmail, firstName, hero, heroAlt, title, lead, offer, pitch, deal, highlights, others }: Props) {
   const c = newsletter.light;
   return (
     <Html lang="nl">
@@ -70,6 +72,30 @@ export default function CommercieelDedicatedHotel({ variant = "native", mobile, 
           <Section className="m-pad" style={{ padding: "20px 32px 0" }}>
             <FeaturedDeal allIncludes deal={deal} cta={mobile ? "Bekijk" : "Bekijk aanbieding"} />
           </Section>
+
+          {/* Drie inclusies in beeld, onder de kaart: de subtitel van 20 px en daaronder drie foto's
+              op 16:9 naast elkaar met het woord eronder in de bodytekst. Ook op een telefoon blijven
+              ze naast elkaar (drie smalle foto's lezen daar nog prima). */}
+          {highlights && highlights.length > 0 && (
+            <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
+              <Text style={s.kop}>Inbegrepen in dit arrangement</Text>
+              <Section style={{ marginTop: "12px" }}>
+                {/* Vaste kolombreedte, anders maakt een langer woord onder een foto die kolom
+                    breder en worden de foto's op een telefoon ongelijk. */}
+                <Row style={{ tableLayout: "fixed", width: "100%" }}>
+                  {highlights.map((h, i) => (
+                    // Elke kolom draagt evenveel padding (12 px), zodat de drie foto's precies even
+                    // breed en dus even hoog zijn: buitenste kolommen 12 px aan de binnenkant, de
+                    // middelste 6 px aan weerszijden.
+                    <Column key={h.image} style={{ width: "33.33%", verticalAlign: "top", paddingLeft: i === 0 ? 0 : i === highlights.length - 1 ? "12px" : "6px", paddingRight: i === highlights.length - 1 ? 0 : i === 0 ? "12px" : "6px" }}>
+                      <Img src={h.image} alt={h.label} width="179" height="101" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "6px" }} />
+                      <Text style={{ ...s.name, margin: "8px 0 0" }}>{h.label}</Text>
+                    </Column>
+                  ))}
+                </Row>
+              </Section>
+            </Section>
+          )}
         </Container>
 
         {/* Het andere aanbod van dit hotel: witte knoppen op een beige band over de hele breedte */}
@@ -122,6 +148,11 @@ CommercieelDedicatedHotel.PreviewProps = {
     original: "€449",
     priceFor: "2 personen, 2 nachten",
   },
+  highlights: [
+    { image: asset("5a1cd0b3-87ad-4db8-ae4b-1743e935c3ea"), label: "Relax Room" },
+    { image: asset("e6964b7a-5962-4a52-8542-41d13722d54b"), label: "3-Gangendiner" },
+    { image: asset("c1f06fca-c0a8-4d46-8ab9-4e879db87513"), label: "Buitenzwembad" },
+  ],
   others: [
     { label: "1 nacht met wellness, vanaf €194", href: dealUrl("veluwe-hotel-de-beyaerd-kom-tot-rust-op-de-veluwe-incl-dag-wellness-bij-de-zwaluwhoeve") },
     { label: "3 nachten met diner, vanaf €444", href: dealUrl("veluwe-hotel-de-beyaerd-4-daags-verblijf-in-een-natuurparadijs-op-de-veluwe-incl-diner") },

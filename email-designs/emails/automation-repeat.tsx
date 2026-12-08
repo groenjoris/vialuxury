@@ -65,8 +65,8 @@ type Props = {
   /** De themasectie bovenaan de mail zetten, direct onder de intro (tf016: daar is de keuze de
    *  hoofdboodschap). */
   themeAtTop?: boolean;
-  /** Sfeerfoto bovenaan de mail, boven de kop, over de hele breedte (tf020: eerst het beeld en
-   *  de datum, dan de herinnering). */
+  /** Headerbeeld: sfeerfoto over de hele breedte van de mail, direct tegen de kopbalk en boven de
+   *  kop (tf020: eerst het beeld en de datum, dan de herinnering). */
   hero?: string;
   /** Vraag met keuzeknoppen op een beige band, direct onder de intro (tf011: wanneer gaat je
    *  volgende vakantie in?). */
@@ -75,7 +75,14 @@ type Props = {
 
 export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, themeSection, themeAtTop, hero, question }: Props) {
   const c = newsletter.light;
-  const eindigtOpBand = !!themeSection && !themeAtTop;
+  // Eindigt de mail op een beige band, dan vervalt de witruimte eronder en sluit die band aan op
+  // het klantenserviceblok. De laatste sectie is de themakiezer, anders het laatste blok in de
+  // kolom (deals, seizoen, code of het vorige verblijf), anders de reviewsectie of de vraag.
+  const eindigtOpBand = themeSection && !themeAtTop
+    ? true
+    : (deals && deals.length > 0) || !!code || !!season || !!stay
+      ? false
+      : !!review || (!!themeSection && !!themeAtTop) || !!question;
   const themeBand = themeSection && (
     <AutomationBand top={themeAtTop ? "32px" : "44px"}>
       <ThemeSection title={themeSection.title} note={themeSection.note} items={themeSection.items} />
@@ -91,7 +98,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
       <Preview>{preheader}</Preview>
       <Body className="d-bg" style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
         <AutomationHeader />
-        {/* Sfeerfoto bovenaan, over de hele breedte van de mail */}
+        {/* Headerbeeld: over de hele breedte van de mail, direct tegen de kopbalk */}
         {hero && (
           <Container style={{ width: "100%", maxWidth: "626px" }}>
             <Img src={hero} alt="" width="626" height="352" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
@@ -164,7 +171,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
                   boven, dan is dát de grote kaart en zijn deze alle drie dealrijen. */}
               {!stay && <AutomationFeaturedDeal deal={deals[0]!} />}
               {(stay ? deals : deals.slice(1)).map((d, i) => (
-                <AutomationDealRow key={d.url} deal={d} top={stay && i === 0 ? "0" : cardGap} />
+                <AutomationDealRow key={d.url} deal={d} top={stay && i === 0 ? undefined : cardGap} />
               ))}
             </Section>
           )}

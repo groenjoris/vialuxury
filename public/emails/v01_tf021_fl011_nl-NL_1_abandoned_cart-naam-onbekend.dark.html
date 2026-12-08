@@ -24,16 +24,26 @@
         /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
            gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
         .m-legal { margin-top: 18px !important; }
-        /* Gestapelde keuzeknoppen houden ruimte tussen zich, zodat je er niet naast tikt. */
-        .m-gap { padding-right: 0 !important; margin-bottom: 16px !important; }
+        /* Keuzeknoppen onder elkaar: overal evenveel ruimte ertussen, en onder de laatste niets. */
+        .m-flatrow { margin-top: 0 !important; }
+        .m-pill-last { padding-bottom: 0 !important; }
+        /* De sterknoppen blijven op een telefoon naast elkaar, met 6 px ertussen. */
+        .m-stars { padding-right: 6px !important; }
+        .m-stars-last { padding-right: 0 !important; }
         .m-cta-block a { display: block !important; text-align: center !important; }
       }
       /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
-         lazen als een andere kaart. In plaats daarvan gaat de knop onder het blokje met de prijs staan,
-         want samen op één regel vragen ze ruim 440 px en dan wordt de hele mail breder dan het scherm. */
+         lazen als een andere kaart. De knop staat ook op een telefoon naast de prijs op één rij
+         (8-12-2026); hij paste daar eerst niet omdat de prijs en een lange knoptekst ("Check
+         beschikbaarheid") niet mochten afbreken. Nu mogen ze dat allebei wel, en zijn de ruimte ernaast
+         en de knop zelf iets smaller. */
       @media only screen and (max-width: 600px) {
-        .m-pricecell, .m-cta-cell { display: block !important; width: 100% !important; text-align: left !important; padding: 0 !important; }
-        .m-cta-cell { padding-top: 14px !important; }
+        .m-pricecell { padding-right: 8px !important; }
+        .m-badge-cell { display: block !important; padding: 0 0 6px !important; }
+        .m-pricetext-cell { display: block !important; }
+        .m-badge { font-size: 14px !important; padding: 9px 10px !important; }
+        .m-price { white-space: normal !important; }
+        .m-cta { white-space: normal !important; text-align: center !important; font-size: 14px !important; padding: 10px 12px !important; }
       }
     </style><style>
       html, body, .d-bg { background-color: #161616 !important; }

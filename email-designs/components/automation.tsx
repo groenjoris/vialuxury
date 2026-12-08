@@ -68,16 +68,26 @@ body { margin: 0 !important; padding: 0 !important; }
   /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
      gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
   .m-legal { margin-top: 18px !important; }
-  /* Gestapelde keuzeknoppen houden ruimte tussen zich, zodat je er niet naast tikt. */
-  .m-gap { padding-right: 0 !important; margin-bottom: 16px !important; }
+  /* Keuzeknoppen onder elkaar: overal evenveel ruimte ertussen, en onder de laatste niets. */
+  .m-flatrow { margin-top: 0 !important; }
+  .m-pill-last { padding-bottom: 0 !important; }
+  /* De sterknoppen blijven op een telefoon naast elkaar, met 6 px ertussen. */
+  .m-stars { padding-right: 6px !important; }
+  .m-stars-last { padding-right: 0 !important; }
   .m-cta-block a { display: block !important; text-align: center !important; }
 }
 /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
-   lazen als een andere kaart. In plaats daarvan gaat de knop onder het blokje met de prijs staan,
-   want samen op één regel vragen ze ruim 440 px en dan wordt de hele mail breder dan het scherm. */
+   lazen als een andere kaart. De knop staat ook op een telefoon naast de prijs op één rij
+   (8-12-2026); hij paste daar eerst niet omdat de prijs en een lange knoptekst ("Check
+   beschikbaarheid") niet mochten afbreken. Nu mogen ze dat allebei wel, en zijn de ruimte ernaast
+   en de knop zelf iets smaller. */
 @media only screen and (max-width: 600px) {
-  .m-pricecell, .m-cta-cell { display: block !important; width: 100% !important; text-align: left !important; padding: 0 !important; }
-  .m-cta-cell { padding-top: 14px !important; }
+  .m-pricecell { padding-right: 8px !important; }
+  .m-badge-cell { display: block !important; padding: 0 0 6px !important; }
+  .m-pricetext-cell { display: block !important; }
+  .m-badge { font-size: 14px !important; padding: 9px 10px !important; }
+  .m-price { white-space: normal !important; }
+  .m-cta { white-space: normal !important; text-align: center !important; font-size: 14px !important; padding: 10px 12px !important; }
 }
 `;
 
@@ -228,9 +238,9 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
         <Text key={l} className="d-text" style={{ ...s.title, margin: i ? "2px 0 0" : "14px 0 0" }}>{l}</Text>
       ))}
       {d.priceFor && <Text className="d-text" style={{ ...s.name, margin: "14px 0 0" }}>{d.priceFor}</Text>}
-      {/* Prijsrij: links het kortingsblokje met de prijs, rechts de knop. Op een telefoon past die
-          rij niet op één regel (de prijs en de knop mogen niet afbreken), dus daar komt de knop
-          eronder te staan in plaats van dat de letters kleiner worden. */}
+      {/* Prijsrij: links het kortingsblokje met de prijs, rechts de knop. Op een telefoon blijft de
+          knop naast de prijs staan; daar schuift het kortingsblokje boven de prijs (`m-badge-cell`)
+          en mag de tekst van de knop afbreken, zodat de rij ook op 320 px past. */}
       <Row style={{ marginTop: "8px" }}>
         <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
           <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: "collapse" }}>
@@ -241,7 +251,7 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
                     <span className="m-badge d-badge" style={{ ...priceRowBox, display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, fontFamily: font.body, padding: "11px 12px" }}>{d.discount}</span>
                   </td>
                 )}
-                <td style={{ verticalAlign: "middle" }}>
+                <td className="m-pricetext-cell" style={{ verticalAlign: "middle" }}>
                   <Text className="m-price d-muted" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.muted, margin: 0, whiteSpace: "nowrap" }}>
                     Vanaf <span className="m-price-big d-text" style={{ fontSize: "20px", fontWeight: 700, color: c.text }}>{d.price}</span>
                     {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginLeft: "8px" }}>{d.original}</span>}
@@ -292,7 +302,7 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
         {d.secondImage && rich ? (
           <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top" }}>
             {[d.image, d.secondImage].map((src, i) => (
-              <Section key={src} className={`m-halfphoto${i ? " m-hide" : ""}`} style={{ height: i ? "212px" : "211px", borderTop: i ? "3px solid #FFFFFF" : undefined, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+              <Section key={src} className={`m-halfphoto${i ? " m-hide" : ""}`} style={{ height: i ? "210px" : "209px", borderTop: i ? "6px solid #FFFFFF" : undefined, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }}>
                 <Link href={d.url} aria-label={d.hotelName ?? cta ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "190px", minHeight: "107px" }} />
               </Section>
             ))}
@@ -327,10 +337,10 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
 
 /** Grote kaart: foto over de hele breedte op 16:9, daaronder de tekst en de prijsrij.
  *  `priceRow={false}`: zonder de prijsrij (het winkelmandje; die staan erboven). */
-export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true, allIncludes }: { deal: AutomationDeal; cta?: string; priceRow?: boolean; /** Alle inclusies tonen in plaats van de eerste vier. */ allIncludes?: boolean }) {
+export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true, allIncludes, top = "12px" }: { deal: AutomationDeal; cta?: string; priceRow?: boolean; /** Alle inclusies tonen in plaats van de eerste vier. */ allIncludes?: boolean; /** Ruimte boven de kaart: 12 px onder een titel (standaard), 0 als er geen titel boven staat. */ top?: string }) {
   const fixed = !!d.price && priceRow && !!d.includes?.length;
   return (
-    <Section className="d-card" style={{ ...cardStyle, marginTop: "12px", overflow: "hidden" }}>
+    <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden" }}>
       <Link href={d.url}>
         <Img src={d.image} alt={d.packageTitle ?? d.hotelName ?? ""} width="560" height="315" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
       </Link>
@@ -348,11 +358,11 @@ export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true, allInclu
 }
 
 /** Eén groot, de rest als rij. */
-export function AutomationDealList({ deals }: { deals: AutomationDeal[] }) {
+export function AutomationDealList({ deals, top }: { deals: AutomationDeal[]; /** Ruimte boven de eerste kaart; standaard 12 px (onder een titel). */ top?: string }) {
   const [first, ...rest] = deals;
   return (
     <>
-      {first && <AutomationFeaturedDeal deal={first} />}
+      {first && <AutomationFeaturedDeal deal={first} top={top} />}
       {rest.map((d, i) => (
         <AutomationDealRow key={d.url} deal={d} top={i ? cardGap : cardGap} />
       ))}
@@ -450,13 +460,15 @@ export function ReviewSection({ question, note = "Selecteer het gewenste aantal 
       <Row>
         {[1, 2, 3, 4, 5].map((n) => (
           /* Minstens 30 px tussen twee knoppen, zodat je er niet naast tikt (richtlijn, feedback
-             Joris 7-12-2026). Op een telefoon staan ze onder elkaar met dezelfde ruimte. */
-          <Column key={n} className="stack m-gap" style={{ width: "20%", paddingRight: n < 5 ? "30px" : 0 }}>
+             Joris 7-12-2026). Op een telefoon blijven ze naast elkaar (geen `stack`) met 6 px
+             ertussen: vijf knoppen onder elkaar was een lange lijst en liet "Slecht" en
+             "Uitstekend" eronder zweven, terwijl een rij meteen als schaal van 1 tot 5 leest. */
+          <Column key={n} className={`m-stars${n === 5 ? " m-stars-last" : ""}`} style={{ width: "20%", paddingRight: n < 5 ? "30px" : 0 }}>
             <Link
               href={`${url}${sep}rating=${n}`}
               aria-label={`${n} ${n === 1 ? "ster" : "sterren"}`}
               className="d-card"
-              style={{ display: "block", backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "4px", padding: "13px 0", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.text, textAlign: "center", textDecoration: "none" }}
+              style={{ display: "block", backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "6px", padding: "13px 0", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.text, textAlign: "center", textDecoration: "none" }}
             >
               {n} &#9733;
             </Link>
@@ -541,11 +553,17 @@ export function AutomationPillGrid({ items }: { items: Pill[] }) {
   return (
     <Section style={{ marginTop: "8px" }}>
       {rows.map((row, ri) => (
-        <Row key={ri} style={{ marginTop: "8px" }}>
+        /* Op een telefoon staan de knoppen onder elkaar en zorgt `stack` zelf voor 12 px tussen
+           twee knoppen; de 8 px tussen de rijen zou daar bovenop komen, waardoor het gat na elke
+           tweede knop groter was (`m-flatrow` haalt hem weg). De laatste rij laat zijn ruimte
+           eronder vallen, zodat de afstand tot de rand van de band klopt. */
+        <Row key={ri} className={ri ? "m-flatrow" : undefined} style={{ marginTop: "8px" }}>
           {Array.from({ length: perRow }, (_, i) => {
             const t = row[i];
+            // Alleen de allerlaatste knop laat zijn ruimte eronder vallen.
+            const laatste = ri === rows.length - 1 && (i === perRow - 1 || !row[i + 1]);
             return (
-              <Column key={i} className="stack" style={{ width: `${100 / perRow}%`, verticalAlign: "top", paddingLeft: i ? "4px" : 0, paddingRight: i < perRow - 1 ? "4px" : 0 }}>
+              <Column key={i} className={`stack${laatste ? " m-pill-last" : ""}`} style={{ width: `${100 / perRow}%`, verticalAlign: "top", paddingLeft: i ? "4px" : 0, paddingRight: i < perRow - 1 ? "4px" : 0 }}>
                 {t && (
                   <Link href={t.href} className="d-card" style={{ display: "block", backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "4px", padding: "13px 16px", fontFamily: font.body, fontSize: "16px", lineHeight: "20px", color: c.text, textDecoration: "none" }}>
                     <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ width: "100%", borderCollapse: "collapse" }}>
