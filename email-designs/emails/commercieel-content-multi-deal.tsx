@@ -83,7 +83,7 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
                 <Section key={d.url + i} style={{ marginTop: i ? "12px" : 0 }}><FeaturedDeal deal={d} /></Section>
               ) : (
                 <React.Fragment key={d.url + i}>
-                  <Section className="c-row" style={{ marginTop: "12px" }}><DealRow deal={d} top="0" /></Section>
+                  <Section className="c-row" style={{ marginTop: "24px" }}><DealRow deal={d} top="0" /></Section>
                   <Section className="c-card" style={{ display: "none", marginTop: "12px" }}><FeaturedDeal deal={d} /></Section>
                 </React.Fragment>
               ),

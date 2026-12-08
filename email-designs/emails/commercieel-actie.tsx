@@ -88,11 +88,11 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
                 versie blijft elke deal een grote kaart, want een rij valt op die breedte uit elkaar. */}
             {deals.map((d, i) =>
               mobile || i === 0 ? (
-                <Section key={d.url} style={{ marginTop: i ? "4px" : "12px" }}><FeaturedDeal deal={d} /></Section>
+                <Section key={d.url} style={{ marginTop: "12px" }}><FeaturedDeal deal={d} /></Section>
               ) : (
                 <React.Fragment key={d.url}>
                   <Section className="c-row"><DealRow deal={d} top={cardGap} /></Section>
-                  <Section className="c-card" style={{ display: "none", marginTop: "4px" }}><FeaturedDeal deal={d} /></Section>
+                  <Section className="c-card" style={{ display: "none", marginTop: "12px" }}><FeaturedDeal deal={d} /></Section>
                 </React.Fragment>
               ),
             )}
