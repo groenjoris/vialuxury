@@ -402,7 +402,8 @@ Regels voor elke CRM-mail:
   3 regels; de preview toont zo'n blad zonder inboxframe en schaalt het in de breedte, maten in `sheets` in
   `app/pages/crm/[slug].vue`).
 - Tussen twee dealkaarten onder elkaar staat 24 px (`cardGap`), tussen een titel en de eerste kaart 12 px.
-  Dat geldt overal: CRM-, commerciële en automationmails, op desktop én op een telefoon.
+  Dat geldt overal: CRM-, commerciële en automationmails, op desktop én op een telefoon. Staat er geen titel
+  boven de lijst (zoals in `tf029`), dan vervalt die 12 px en staat de eerste kaart 44 px onder het blok erboven.
 - Preheaders zonder gegevens die lastig te automatiseren zijn of niet altijd bestaan (geen plaatsen of prijzen van de
   suggesties, geen datum uit de zoekopdracht).
 - Prijzen uit `deals.json` zijn het totaal voor 2 personen: "Vanaf €319 voor 2 personen", nooit p.p.

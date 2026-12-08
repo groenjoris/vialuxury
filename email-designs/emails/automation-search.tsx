@@ -83,7 +83,8 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
           {results && results.length > 0 && (
             <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
               {heading && <Heading as={topHeading ? "h2" : "h1"} className="m-h1 d-head" style={s.h1}>{heading}</Heading>}
-              <AutomationDealList deals={results} />
+              {/* Zonder kop erboven staat de eerste kaart direct onder de ruimte van 44 px */}
+              <AutomationDealList deals={results} top={heading ? undefined : "0"} />
             </Section>
           )}
 

@@ -337,10 +337,10 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
 
 /** Grote kaart: foto over de hele breedte op 16:9, daaronder de tekst en de prijsrij.
  *  `priceRow={false}`: zonder de prijsrij (het winkelmandje; die staan erboven). */
-export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true, allIncludes }: { deal: AutomationDeal; cta?: string; priceRow?: boolean; /** Alle inclusies tonen in plaats van de eerste vier. */ allIncludes?: boolean }) {
+export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true, allIncludes, top = "12px" }: { deal: AutomationDeal; cta?: string; priceRow?: boolean; /** Alle inclusies tonen in plaats van de eerste vier. */ allIncludes?: boolean; /** Ruimte boven de kaart: 12 px onder een titel (standaard), 0 als er geen titel boven staat. */ top?: string }) {
   const fixed = !!d.price && priceRow && !!d.includes?.length;
   return (
-    <Section className="d-card" style={{ ...cardStyle, marginTop: "12px", overflow: "hidden" }}>
+    <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden" }}>
       <Link href={d.url}>
         <Img src={d.image} alt={d.packageTitle ?? d.hotelName ?? ""} width="560" height="315" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />
       </Link>
@@ -358,11 +358,11 @@ export function AutomationFeaturedDeal({ deal: d, cta, priceRow = true, allInclu
 }
 
 /** Eén groot, de rest als rij. */
-export function AutomationDealList({ deals }: { deals: AutomationDeal[] }) {
+export function AutomationDealList({ deals, top }: { deals: AutomationDeal[]; /** Ruimte boven de eerste kaart; standaard 12 px (onder een titel). */ top?: string }) {
   const [first, ...rest] = deals;
   return (
     <>
-      {first && <AutomationFeaturedDeal deal={first} />}
+      {first && <AutomationFeaturedDeal deal={first} top={top} />}
       {rest.map((d, i) => (
         <AutomationDealRow key={d.url} deal={d} top={i ? cardGap : cardGap} />
       ))}
