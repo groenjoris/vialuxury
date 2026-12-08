@@ -448,7 +448,10 @@ is "Spa kamers" uit het tabblad Seizoensthema's. Open punt: de slugs van `tf018`
 `discount_25euro`, maar de copy in de sheet noemt €20; de mails volgen de copy.
 
 Feedback van Joris op de herhaalboekingflow (7-12-2026, verwerkt):
-- `tf010`: de vijf sterknoppen staan 30 px uit elkaar (richtlijn, anders tik je er naast) en de knop
+- `tf010`: de vijf sterknoppen staan op desktop 30 px uit elkaar (richtlijn, anders tik je er
+  naast); op een telefoon blijven ze naast elkaar als één rij met 6 px ertussen (knop 52 tot 72 px
+  breed, 48 px hoog, 8-12-2026) in plaats van vijf knoppen onder elkaar, want zo leest het als een
+  schaal van 1 tot 5 en zweven "Slecht" en "Uitstekend" er niet los onder. De knop
   eronder is een tekstlink "Beoordeel je verblijf" geworden; "schrijf een review" klonk als werk en
   een knop concurreerde met de sterren. In `AutomationFooter` staat de quote rechtsboven nu dicht op
   de kleine letters (20 px in plaats van 54), want het gat ertussen maakte de footer visueel scheef.

@@ -68,8 +68,9 @@ body { margin: 0 !important; padding: 0 !important; }
   /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
      gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
   .m-legal { margin-top: 18px !important; }
-  /* Gestapelde keuzeknoppen houden ruimte tussen zich, zodat je er niet naast tikt. */
-  .m-gap { padding-right: 0 !important; margin-bottom: 16px !important; }
+  /* De sterknoppen blijven op een telefoon naast elkaar, met 6 px ertussen. */
+  .m-stars { padding-right: 6px !important; }
+  .m-stars-last { padding-right: 0 !important; }
   .m-cta-block a { display: block !important; text-align: center !important; }
 }
 /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
@@ -450,13 +451,15 @@ export function ReviewSection({ question, note = "Selecteer het gewenste aantal 
       <Row>
         {[1, 2, 3, 4, 5].map((n) => (
           /* Minstens 30 px tussen twee knoppen, zodat je er niet naast tikt (richtlijn, feedback
-             Joris 7-12-2026). Op een telefoon staan ze onder elkaar met dezelfde ruimte. */
-          <Column key={n} className="stack m-gap" style={{ width: "20%", paddingRight: n < 5 ? "30px" : 0 }}>
+             Joris 7-12-2026). Op een telefoon blijven ze naast elkaar (geen `stack`) met 6 px
+             ertussen: vijf knoppen onder elkaar was een lange lijst en liet "Slecht" en
+             "Uitstekend" eronder zweven, terwijl een rij meteen als schaal van 1 tot 5 leest. */
+          <Column key={n} className={`m-stars${n === 5 ? " m-stars-last" : ""}`} style={{ width: "20%", paddingRight: n < 5 ? "30px" : 0 }}>
             <Link
               href={`${url}${sep}rating=${n}`}
               aria-label={`${n} ${n === 1 ? "ster" : "sterren"}`}
               className="d-card"
-              style={{ display: "block", backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "4px", padding: "13px 0", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.text, textAlign: "center", textDecoration: "none" }}
+              style={{ display: "block", backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "6px", padding: "13px 0", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.text, textAlign: "center", textDecoration: "none" }}
             >
               {n} &#9733;
             </Link>
