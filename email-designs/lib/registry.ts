@@ -643,10 +643,10 @@ export const emails: EmailEntry[] = [
   {
     slug: "v01_tf023_fl011_nl-NL_3_abandoned_cart",
     title: "Winkelmandje 3 (3 dagen na verlaten)",
-    description: "Sociale bevestiging: het winkelmandje, daarna het gastenoordeel met de Trustpilot-score en één review, en twee alternatieven.",
+    description: "Hulpmail: titel en brief met de link naar de veelgestelde vragen, de samenvatting van het winkelmandje met de knop en de volledige hotelkaart met de prijs, daaronder de ViaLuxury-reviews en twee alternatieven.",
     section: "automation",
-    subject: "Dit vonden gasten van Hotel Des Indes",
-    preheader: "Lees wat gasten van je hotel vinden.",
+    subject: "Sanne, we denken graag met je mee",
+    preheader: "Je verblijf in Hotel Des Indes staat nog klaar, en lees hoe onze gasten genoten.",
     Component: AutomationCart,
     props: cart3Props,
   },
