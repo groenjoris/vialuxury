@@ -41,7 +41,7 @@ ViaLuxury" (tussentotaal), de toeristenbelasting "Later bij het hotel", daaronde
 eindigt met een kleine toelichting dat de toeristenbelasting bij het hotel wordt betaald (`PriceLine.note`). De kassabon
 van de varianten (`PrijscommunicatieCheckoutTotals`) heeft dezelfde splitsing: na de servicefee het tussentotaal "Nu online
 bij ViaLuxury", dan "Later bij het hotel" (toeristenbelasting), dan de totaalprijs; de kleine tekst eronder zegt het ook. Sinds 2026-12-09 staat bij E geen "op basis van 2 personen" meer (het totaal staat er
-direct onder) en staat er bij C "minimaal 2 personen" in plaats van "op basis van 2 personen". Op het overzicht staan bovenaan alleen Huidig, C, D, E, H en I; A, B, F en
+direct onder) en staat er bij C "minimaal 2 personen" in plaats van "op basis van 2 personen". E toont het totaal sinds 2026-12-09 als "Totaal €378 voor 2 personen" met eronder in het groen "inclusief toeristenbelasting en servicefee" en daarachter het i-tje (`.pcp__incl`); I en F houden "Totaal … alles inbegrepen". Op het overzicht staan bovenaan alleen Huidig, C, D, E, H en I; A, B, F en
 G staan helemaal onderaan in de sectie "Concepten die het niet worden" (`REJECTED` in `index.vue`), ze werken nog wel in
 het prototype.
 

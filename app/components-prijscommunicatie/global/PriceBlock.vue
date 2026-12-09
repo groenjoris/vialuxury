@@ -96,7 +96,15 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     </p>
     <!-- E en I: geen regel over de basis, want het totaal staat er direct onder. C: "minimaal 2 personen". -->
     <p v-if="q.isPp && basis && col?.unit !== 'pp-total'" class="pcp__sub">{{ col?.code === 'C' ? `minimaal ${basis}` : `op basis van ${basis}` }}</p>
-    <p v-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
+    <!-- E: het totaal voor 2 personen, met eronder in het groen wat erin zit; het i-tje staat achter die groene regel. -->
+    <template v-if="col?.code === 'E'">
+      <p class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.shownPaid) }} voor {{ q.persons }} personen</p>
+      <p class="pcp__incl pcp__tail">
+        <span>inclusief toeristenbelasting en servicefee</span>
+        <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
+      </p>
+    </template>
+    <p v-else-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
       <span>Totaal {{ fmt(q.shownPaid) }} alles inbegrepen</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
@@ -141,6 +149,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 .pcp--bar .pcp__ref, .pcp--table .pcp__ref { font-size: 11px; }
 /* Disclaimers: klein, maar goed leesbaar. */
 .pcp__sub { font-size: 12px; line-height: 1.3; color: #444; }
+.pcp__incl { font-size: 12px; line-height: 1.3; font-weight: 600; color: var(--color-discount, #27C88D); }
 .pcp__sub--total { font-size: 14px; font-weight: 600; color: var(--color-text-primary, #141414); }
 /* De ene positieve regel onderaan: vriendelijk groen (de kleur van voordeel op de site), vet. */
 .pcp__good {
