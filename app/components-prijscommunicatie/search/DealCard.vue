@@ -115,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star }]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot }]">
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="true">
@@ -1630,9 +1630,18 @@ const includesBullets = computed<string[]>(() => {
 .pcl.pcl--deal-first .pcl__foot { grid-row: 7; grid-column: 1; align-self: end; }
 .pcl.pcl--deal-first[class] .pcl__right { display: contents; }
 .pcl.pcl--deal-first[class] .pcl__right > .pcl-label { grid-column: 2; grid-row: 3; align-self: start; margin: 0; }
-.pcl.pcl--deal-first.pcl--pos-1[class] .pcl__right > .pcl-label { grid-row: 1; margin-top: -100px; margin-bottom: 8px; position: relative; z-index: 2; }
-.pcl.pcl--deal-first.pcl--pos-3[class] .pcl__right > .pcl-label { align-self: end; }
+/* Boven: de rechteronderhoek van het label gelijk met de onderkant van de eyebrow (die heeft 6 px marge eronder). */
+.pcl.pcl--deal-first.pcl--pos-1[class] .pcl__right > .pcl-label { grid-row: 1; align-self: end; margin-top: -90px; margin-bottom: 6px; position: relative; z-index: 2; }
+/* De eyebrow staat dan naast het label, dus alleen in de linkerkolom (een lange breekt af op twee regels). */
+.pcl.pcl--deal-first.pcl--pos-1 .pcl__eyebrow { grid-column: 1; }
+/* Onder: de lijn en het hotel alleen in de linkerkolom; de rechteronderhoek van het label gelijk met de plaatsnaam. */
+.pcl.pcl--deal-first.pcl--pos-3[class] .pcl__right > .pcl-label { grid-row: 3 / 6; align-self: end; }
+.pcl.pcl--deal-first.pcl--pos-3 .pcl__divider, .pcl.pcl--deal-first.pcl--pos-3 .pcl__hotel { grid-column: 1; }
 .pcl.pcl--deal-first[class] .pcl__right > .pcl__cta { grid-column: 2; grid-row: 7; align-self: end; margin-top: 12px; }
+/* Boven en Midden zonder tekst linksonder (variant 2): de knop gelijk met de plaatsnaam, dus een lagere kaart. */
+.pcl.pcl--deal-first.pcl--nofoot.pcl--pos-1[class] .pcl__right > .pcl__cta,
+.pcl.pcl--deal-first.pcl--nofoot.pcl--pos-2[class] .pcl__right > .pcl__cta { grid-row: 5; margin-top: 0; }
+.pcl.pcl--deal-first.pcl--nofoot.pcl--pos-1 .pcl__hotel, .pcl.pcl--deal-first.pcl--nofoot.pcl--pos-2 .pcl__hotel { grid-column: 1; }
 
 /* Compact: het enige verschil is dat de inclusies naast elkaar staan, elk met een eigen vinkje. */
 .pcl__inline-includes { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-text-secondary); }
