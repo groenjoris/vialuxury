@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -115,20 +115,35 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   // De nudge eerst; Flexibel reisgezelschap blijft achteraan.
   const labelSwitch = {
     label: 'Prijslabel',
+    group: 'Vormgeving',
     help: [
       'Uit: de gewone dealkaart, met de prijs als regels onder de inclusies.',
-      'Aan: onder de foto twee kolommen. Links de inhoud, rechts de prijs als zwart label in de vorm van de kortingsbadge, met de knop eronder.',
-      'Drie indelingen van de linkerkolom. Titel boven: de dealtitel eerst, dan het hotel. Zoals nu: de volgorde van de gewone kaart. Compact: één regel voor het hotel en één voor de inclusies.',
+      'Aan: de prijs staat rechts als zwart label in de vorm van de kortingsbadge, met de knop "Bekijk" erbij. De drie standen zeggen waar het label staat.',
+      'Boven: het label valt over de foto; de linkerbovenhoek ligt precies op de onderrand van de foto. De knop staat onderaan, gelijk met de onderste inclusie.',
+      'Midden: het label staat naast de inclusies, de knop er direct onder.',
+      'Onder: de rechteronderhoek van het label lijnt uit met de onderste inclusie. De knop staat daaronder, met de tekst van het sterretje links ervan.',
       'Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
       { label: 'Uit', on: priceLabel.value === 0, pick: () => setPriceLabel(0) },
-      { label: 'Titel boven', on: priceLabel.value === 1, pick: () => setPriceLabel(1) },
-      { label: 'Zoals nu', on: priceLabel.value === 2, pick: () => setPriceLabel(2) },
-      { label: 'Compact', on: priceLabel.value === 3, pick: () => setPriceLabel(3) },
+      { label: 'Boven', on: priceLabel.value === 1, pick: () => setPriceLabel(1) },
+      { label: 'Midden', on: priceLabel.value === 2, pick: () => setPriceLabel(2) },
+      { label: 'Onder', on: priceLabel.value === 3, pick: () => setPriceLabel(3) },
     ],
   }
-  return [nudgeSwitch, ...list, { ...labelSwitch, group: 'Vormgeving' }]
+  const compactSwitch = {
+    label: 'Compact',
+    group: 'Vormgeving',
+    help: [
+      'Aan: een lagere kaart. Bovenaan een oranje regeltje ("Arrangement · 2 nachten"), dan de dealtitel, het hotel met sterren en plaats op één regel en de inclusies als één doorlopende regel.',
+      'Werkt met en zonder prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
+    ],
+    options: [
+      { label: 'Aan', on: compact.value, pick: () => setCompact(true) },
+      { label: 'Uit', on: !compact.value, pick: () => setCompact(false) },
+    ],
+  }
+  return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
 // zachter maakt) en "Vormgeving" (hoe de kaart eruitziet; daar komen er nog meer bij).
