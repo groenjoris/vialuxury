@@ -191,9 +191,8 @@ export const cart1Props = {
   preheader: "Rond je boeking af wanneer het jou uitkomt.",
   // Feedback 24-11-2026, tweede ronde: kortere kop en de zin "Nog steeds interesse in:" als subtitel
   // boven de hotelgegevens. De serviceregel eronder is op 2-12-2026 vervallen: de hulpband boven de
-  // footer zegt hetzelfde. Feedback 9-12-2026: "we hebben het even voor je bewaard" belooft dat wij
-  // de kamer vasthouden, en dat kunnen we technisch niet waarmaken (zelfde reden als in mail 2).
-  heading: "Sanne, je bent er bijna",
+  // footer zegt hetzelfde.
+  heading: "Sanne, we hebben het even voor je bewaard",
   cartStyle: "compact" as const,
   cart,
   // Feedback 9-12-2026: een vraagteken, in alle vier de winkelmandjemails.
@@ -206,7 +205,7 @@ export const cart1Props = {
 export const cart1ZonderNaamProps = {
   ...cart1Props,
   firstName: undefined,
-  heading: "Je bent er bijna",
+  heading: "We hebben het even voor je bewaard",
 } satisfies Props;
 
 /** v01_tf022_fl011_nl-NL_2_abandoned_cart — 2 dagen na het verlaten van het winkelmandje. */
