@@ -779,13 +779,28 @@ introtekst meer onder, boven de hotelgegevens staat de subtitel "Nog steeds inte
 (`cartTitle`), de kaart toont de inclusies en er staat geen prijs en geen korting in de mail. De
 serviceregel (S15) die er eerst onder het hotelblok stond is op 2-12-2026 weg.
 
-`tf022` wijkt af van de sheet: sinds 7-12-2026 is de kop "Je datums zijn nog beschikbaar" met
-daaronder de brief ("Bij het schrijven van deze mail is [datum] in [hotelnaam] nog vrij. Rond je
-boeking af, dan staan je kamer en je datums vast."). De eerdere versies ("Kijk of je data nog vrij
-zijn", "We helpen je graag") zijn vervallen: de eerste vroeg aan de gast wat wij horen te weten, de
-tweede was met "Twijfel je" negatief en met "laat het ons weten" onduidelijk. Het winkelmandje is het standaard hotelblok: met inclusies en met "2 personen,
-2 nachten", zonder de datumregel. Boven de alternatieven staat sinds 7-12-2026 overal in deze flow
-"Geselecteerd voor jou" in plaats van "Anderen boekten ook": dat beloven we bovenin.
+Hoeveel van het arrangement je ziet (feedback 9-12-2026): `tf021` toont het beperkt, zonder prijs en
+zonder korting, want je hebt het een uur eerder nog bekeken. `tf022`, `tf023` en `tf024` tonen het
+volledig, met prijs en korting, want dan is het dagen geleden en weet je de details niet meer. De
+knop moet wel boven de vouw blijven, dus staat overal eerst de korte samenvatting van mail 1
+(hotelnaam met sterren, plaats, de datumregel en de knop "Rond je boeking af") en pas daaronder de
+kaart (`cartStyle: "compact"` met `cartPrice`). In de prijsrij van die kaart staat dezelfde knop
+"Rond je boeking af": dat hij twee keer in beeld staat is geen bezwaar. Een knop van meer dan één
+woord krijgt op een telefoon een minimumbreedte van 104 px (`m-cta-wide`), anders wordt de tekst
+afgebroken in een knopje zo breed als het langste woord. Onder 340 px vervalt die minimumbreedte,
+want daar is de ruimte naast de prijs er niet. De titel van de samenvatting
+is in alle vier de mails "Nog steeds interesse in?", met vraagteken.
+
+`tf022` wijkt af van de sheet: sinds 9-12-2026 is de kop "Je verblijf in [hotelnaam] wacht op je" met
+daaronder de brief ("[datum] in [hotelnaam] klinkt als een mooi moment om naar uit te kijken! Boek je
+verblijf en geniet straks volop. Heb je een vraag? We helpen je graag."), onderwerp "Je verblijf in
+[hotelnaam] wacht op je" en preheader "Boek je verblijf en kijk er straks naar uit." De versie van
+7-12-2026 ("Je datums zijn nog beschikbaar", met de regel dat de datum bij het schrijven nog vrij
+was) is vervallen: techniek kan de beschikbaarheid niet vaststellen, dus mag de mail niet melden dat
+de kamer er nog is. Daarvoor waren "Kijk of je data nog vrij zijn" en "We helpen je graag" al
+vervallen: de eerste vroeg aan de gast wat wij horen te weten, de tweede was met "Twijfel je" negatief
+en met "laat het ons weten" onduidelijk. Boven de alternatieven staat sinds 7-12-2026 overal in deze
+flow "Geselecteerd voor jou" in plaats van "Anderen boekten ook": dat beloven we bovenin.
 
 `tf023` wijkt af van de sheet: sinds 7-12-2026 is de kop "Dit vonden gasten van [hotelnaam]" met de
 brief eronder, daarná direct de drie reviews (`ratingFirst`, `GuestRating.reviews` zoals de eerste
@@ -797,8 +812,8 @@ boven het hotelblok viel de mail niet te volgen; twijfelcopy is eruit.
 bovenaan, daaronder de brief ("We zien je graag binnenkort genieten als gast in [hotelnaam]. Daarom
 krijg je €10 cadeau met jouw unieke code."), dan de codesectie (`codeFirst`) met de adviesregel "Je
 code staat klaar voor [hotelnaam]. Toch liever een ander arrangement? Ook dan kun je je code gewoon
-gebruiken." en pas daarna het winkelmandje, sinds 7-12-2026 in de compacte weergave van mail 1
-(`cartStyle: "compact"`).
+gebruiken." en pas daarna het winkelmandje, sinds 7-12-2026 in de weergave van mail 1
+(`cartStyle: "compact"`) en sinds 9-12-2026 met de volledige kaart eronder (`cartPrice`).
 
 `tf025` heeft sinds 7-12-2026 de opzet van winkelmandje 1, want de mail hinkte op twee gedachten (de
 link naar wat je bekeek én een lijst met nieuwe dingen): de kop "[Voornaam], we hebben het voor je
