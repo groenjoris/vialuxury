@@ -100,7 +100,8 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
          totaal; I heeft daar geen i-tje, dat staat al achter de prijs per persoon. -->
     <template v-if="col?.unit === 'pp-total'">
       <p class="pcp__sub pcp__sub--total pcp__tail">
-        <span>Totaal {{ fmt(q.shownPaid) }} voor {{ q.persons }} personen</span>
+        <!-- I: het totaal hier naar boven afgerond op hele euro's (alleen de weergave; i-tje en checkout tonen de centen). -->
+        <span>Totaal {{ fmt(isPpPlusTotal ? Math.ceil(q.shownPaid) : q.shownPaid) }} voor {{ q.persons }} personen</span>
         <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
       </p>
       <p class="pcp__incl">Incl. toeristenbelasting en servicefee</p>
