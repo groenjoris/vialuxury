@@ -113,7 +113,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     <p v-if="col && !col.costsIn && !isPpPlusTotal" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="claim && row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
-      <span>Je bespaart {{ fmtEuro(q.savingShown) }}{{ pp }}!</span>
+      <span>Je bespaart gemiddeld {{ fmtEuro(q.savingShown) }}{{ pp }}!</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
     <!-- Vorm volgt de schakelaar "Percentage": badge (zwarte kortingsbadge, groene tekst) of een

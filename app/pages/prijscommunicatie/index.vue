@@ -99,7 +99,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     label: 'Nudge',
     help: [
       'Een add-on bij elke variant, op de foto op de plek van de kortingsbadge: een zwart vlak met wit font.',
-      'Percentage: "39% voordeliger dan los boeken". Besparing: "Je bespaart €241!" met smiley.',
+      'Percentage: "39% gemiddeld voordeliger dan los boeken". Besparing: "Je bespaart gemiddeld €241!" met smiley.',
       nudgeRisk,
     ],
     options: [

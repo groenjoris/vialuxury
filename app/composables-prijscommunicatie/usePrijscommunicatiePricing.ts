@@ -198,11 +198,11 @@ export function savingLinesFor(viaHotel: number, paidNonMember: number, memberDi
     { label: 'Hetzelfde als arrangement bij ViaLuxury', amount: paidNonMember },
   ]
   if (!memberDiscount) {
-    out.push({ label: 'Je bespaart', amount: arrangementSaving, total: true }, ...taxNote)
+    out.push({ label: 'Je bespaart gemiddeld', amount: arrangementSaving, total: true }, ...taxNote)
     return out
   }
   out.push(
-    { label: 'Je bespaart', amount: arrangementSaving, strong: true },
+    { label: 'Je bespaart gemiddeld', amount: arrangementSaving, strong: true },
     { label: 'Extra 10% ledenkorting', amount: -memberDiscount, rule: true },
     { label: 'Jouw prijs', amount: round2(paidNonMember - memberDiscount), strong: true },
     { label: 'Totale besparing', amount: arrangementSaving + memberDiscount, total: true },
