@@ -96,14 +96,14 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     </p>
     <!-- E en I: geen regel over de basis, want het totaal staat er direct onder. C: "minimaal 2 personen". -->
     <p v-if="q.isPp && basis && col?.unit !== 'pp-total'" class="pcp__sub">{{ col?.code === 'C' ? `Minimaal ${basis}` : `op basis van ${basis}` }}</p>
-    <!-- E en I: het totaal voor 2 personen, met eronder in het groen wat erin zit; het i-tje staat achter die groene regel. -->
+    <!-- E en I: het totaal voor 2 personen, met eronder in het groen wat erin zit. Bij E staat het i-tje achter het
+         totaal; I heeft daar geen i-tje, dat staat al achter de prijs per persoon. -->
     <template v-if="col?.unit === 'pp-total'">
-      <p class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.shownPaid) }} voor {{ q.persons }} personen</p>
-      <p class="pcp__incl pcp__tail">
-        <span>Incl. toeristenbelasting en servicefee</span>
-        <!-- I heeft hier geen i-tje: dat staat al achter de prijs per persoon. -->
+      <p class="pcp__sub pcp__sub--total pcp__tail">
+        <span>Totaal {{ fmt(q.shownPaid) }} voor {{ q.persons }} personen</span>
         <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
       </p>
+      <p class="pcp__incl">Incl. toeristenbelasting en servicefee</p>
     </template>
     <p v-else-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
       <span>Totaal {{ fmt(q.shownPaid) }} alles inbegrepen</span>
