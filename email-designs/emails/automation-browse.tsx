@@ -189,7 +189,7 @@ export const browse1Props = {
   intro: `Je bekeek ${HOTEL}. Een mooie keuze. Hierbij nog de link, voor als je verder wilt gaan.`,
   viewedStyle: "compact" as const,
   viewedTitle: "Door jou bekeken:",
-  alternativesTitle: "Geselecteerd voor jou",
+  alternativesTitle: "Anderen boekten ook",
 } satisfies Props;
 
 /** Variant voor als de voornaam niet bekend is: de kop en de aanhef zonder naam. */
@@ -221,7 +221,7 @@ export const browse2Props = {
     "Gebruik van stadsfietsen (1 dag)",
     "Valetparking",
   ] },
-  alternativesTitle: "Geselecteerd voor jou",
+  alternativesTitle: "Anderen boekten ook",
   brand: "Een bijzondere ervaring begint vóór aankomst. Daarom stellen we elk arrangement persoonlijk samen, tot het laatste detail.",
   brandGreeting: "Groetjes,\nteam ViaLuxury",
   footerLink: { href: "https://www.vialuxury.com/nl-NL/", label: "Ontdek onze hotelervaringen" },
@@ -238,7 +238,7 @@ export const browse3Props = {
   headingAt: "top" as const,
   opening: "brief" as const,
   intro: `Gasten die interesse hadden in ${HOTEL}, boekten vaak ook de volgende deals. Misschien interessant voor jou!`,
-  alternativesTitle: "Geselecteerd voor jou",
+  alternativesTitle: "Anderen boekten ook",
   viewedTitle: "Door jou bekeken",
   viewedAtBottom: true,
 } satisfies Props;
