@@ -135,7 +135,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     label: 'Compact',
     group: 'Vormgeving',
     help: [
-      'Aan: een lagere kaart. Het hotel met sterren en plaats op één regel, dan de dealtitel, en de inclusies naast elkaar in plaats van onder elkaar, elk met een eigen vinkje.',
+      'Aan: de inclusies staan naast elkaar in plaats van onder elkaar, elk met een eigen vinkje. Verder is de kaart gelijk.',
       'Werkt met en zonder prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
@@ -148,7 +148,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     group: 'Vormgeving',
     help: [
       'Uit: het hotel staat bovenaan, de dealtitel eronder.',
-      'Aan: de kaart begint met de dealtitel. Het hotel (naam, sterren en plaats op één regel) staat onder de inclusies.',
+      'Aan: de kaart begint met de dealtitel. Het hotel staat eronder, met de lijn onder het hotel.',
       'Werkt met en zonder prijslabel en Compact. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [

@@ -118,24 +118,8 @@
     <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn }]">
       <div class="pcl__cols">
         <div class="pcl__left">
-          <!-- Compact of "Dealtitel eerst": het hotel als één regel (naam, sterren, plaats). Compact: boven de
-               dealtitel. Dealtitel eerst: onder de inclusies. -->
-          <template v-if="pcCompactOn || pcDealFirstOn">
-            <p v-if="showHotelInfo && hotel" class="pcl__hotel-line">
-              <strong>{{ hotel.name }}</strong>
-              <span class="deal-card-v2__stars" aria-hidden="true"><span v-for="n in hotel.starRating" :key="n"><svg class="icon-star" viewBox="0 0 18 18" width="1em" height="1em" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M16.963,6.786c-.088-.271-.323-.469-.605-.51l-4.62-.671L9.672,1.418c-.252-.512-1.093-.512-1.345,0l-2.066,4.186-4.62,.671c-.282,.041-.517,.239-.605,.51-.088,.271-.015,.57,.19,.769l3.343,3.258-.79,4.601c-.048,.282,.067,.566,.298,.734,.231,.167,.538,.189,.79,.057l4.132-2.173,4.132,2.173c.11,.058,.229,.086,.349,.086,.155,0,.31-.048,.441-.143,.231-.168,.347-.452,.298-.734l-.79-4.601,3.343-3.258c.205-.199,.278-.498,.19-.769Z"/></svg></span></span>
-              <span class="pcl__city">{{ hotel.city }}</span>
-            </p>
-          </template>
-          <template v-if="pcCompactOn">
-            <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
-            <p class="pcl__kicker">{{ packageLabel }} · {{ pcLabelMeta }}</p>
-            <p class="pcl__inline-includes">
-              <span v-for="item in includesBullets" :key="item" class="pcl__inline-item"><span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>{{ item }}</span>
-            </p>
-          </template>
-          <template v-else>
-            <div v-if="showHotelInfo && hotel && !pcDealFirstOn" class="deal-card-v2__hotel-info pcl__hotel">
+          <template v-if="true">
+            <div v-if="showHotelInfo && hotel" class="deal-card-v2__hotel-info pcl__hotel">
               <NuxtLink :to="`/prijscommunicatie/hotel/${hotel.slug}`" :target="linkTarget" class="deal-card-v2__name-link" @click.stop>
                 <h3 class="deal-card-v2__name-row">
                   <span class="deal-card-v2__name">{{ hotel.name }}</span>
@@ -154,14 +138,17 @@
                 </span>
               </div>
             </div>
-            <hr v-if="showHotelInfo && hotel && !pcDealFirstOn" class="deal-card-v2__divider pcl__divider" />
+            <hr v-if="showHotelInfo && hotel" class="deal-card-v2__divider pcl__divider" />
             <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
             <div class="deal-card-v2__includes pcl__includes">
               <!-- Waar de prijs voor is staat in het oranje titeltje. Midden: op een eigen regel ("Arrangement" en
                    eronder "2 nachten, 2 personen"), want het label staat ernaast. Boven en Onder: op één regel
                    ("Arrangement voor 2 nachten, 2 personen"), daar is de ruimte ervoor. -->
               <span class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 2 }">{{ pcLabelLayout !== 2 ? ` voor ${pcLabelMeta}` : pcLabelMeta }}</span></span>
-              <div class="deal-card-v2__includes-list">
+              <p v-if="pcCompactOn" class="pcl__inline-includes">
+                <span v-for="item in includesBullets" :key="item" class="pcl__inline-item"><span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>{{ item }}</span>
+              </p>
+              <div v-else class="deal-card-v2__includes-list">
                 <span v-for="item in includesBullets" :key="item" class="deal-card-v2__include">
                   <span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>
                   <span class="deal-card-v2__include-text">{{ item }}</span>
@@ -180,7 +167,7 @@
     <div v-else class="deal-card-v2__content" :class="{ 'pcc': pcCompactOn, 'pcc--deal-first': pcDealFirstOn }">
       <!-- TOP ROW — full content width: hotel name + stars on line 1,
            location on line 2 -->
-      <div v-if="showHotelInfo && hotel && !pcCompactOn && !pcDealFirstOn" class="deal-card-v2__hotel-info">
+      <div v-if="showHotelInfo && hotel" class="deal-card-v2__hotel-info">
         <NuxtLink :to="`/prijscommunicatie/hotel/${hotel.slug}`" :target="linkTarget" class="deal-card-v2__name-link" @click.stop>
           <h3 class="deal-card-v2__name-row">
             <span class="deal-card-v2__name">{{ hotel.name }}</span>
@@ -201,13 +188,7 @@
       </div>
 
       <!-- Full-width divider (spans both cols in list view) -->
-      <hr v-if="showHotelInfo && hotel && !pcCompactOn && !pcDealFirstOn" class="deal-card-v2__divider" />
-      <!-- Prijscommunicatie, schakelaar "Compact": het hotel als één regel boven de dealtitel. -->
-      <p v-if="pcCompactOn && !pcDealFirstOn && showHotelInfo && hotel" class="pcl__hotel-line">
-        <strong>{{ hotel.name }}</strong>
-        <span class="deal-card-v2__stars" aria-hidden="true"><span v-for="n in hotel.starRating" :key="n"><svg class="icon-star" viewBox="0 0 18 18" width="1em" height="1em" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M16.963,6.786c-.088-.271-.323-.469-.605-.51l-4.62-.671L9.672,1.418c-.252-.512-1.093-.512-1.345,0l-2.066,4.186-4.62,.671c-.282,.041-.517,.239-.605,.51-.088,.271-.015,.57,.19,.769l3.343,3.258-.79,4.601c-.048,.282,.067,.566,.298,.734,.231,.167,.538,.189,.79,.057l4.132-2.173,4.132,2.173c.11,.058,.229,.086,.349,.086,.155,0,.31-.048,.441-.143,.231-.168,.347-.452,.298-.734l-.79-4.601,3.343-3.258c.205-.199,.278-.498,.19-.769Z"/></svg></span></span>
-        <span class="pcl__city">{{ hotel.city }}</span>
-      </p>
+      <hr v-if="showHotelInfo && hotel" class="deal-card-v2__divider" />
 
       <!-- Deal pitch (full content width — spans both cols in list).
            v6 panel mode swaps the localised title for the compact
@@ -228,12 +209,6 @@
                 <span class="deal-card-v2__include-text">{{ item }}</span>
               </span>
             </div>
-            <!-- Prijscommunicatie, schakelaar "Dealtitel eerst": het hotel onder de inclusies. -->
-            <p v-if="pcDealFirstOn && showHotelInfo && hotel" class="pcl__hotel-line pcl__hotel-line--below">
-              <strong>{{ hotel.name }}</strong>
-              <span class="deal-card-v2__stars" aria-hidden="true"><span v-for="n in hotel.starRating" :key="n"><svg class="icon-star" viewBox="0 0 18 18" width="1em" height="1em" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M16.963,6.786c-.088-.271-.323-.469-.605-.51l-4.62-.671L9.672,1.418c-.252-.512-1.093-.512-1.345,0l-2.066,4.186-4.62,.671c-.282,.041-.517,.239-.605,.51-.088,.271-.015,.57,.19,.769l3.343,3.258-.79,4.601c-.048,.282,.067,.566,.298,.734,.231,.167,.538,.189,.79,.057l4.132-2.173,4.132,2.173c.11,.058,.229,.086,.349,.086,.155,0,.31-.048,.441-.143,.231-.168,.347-.452,.298-.734l-.79-4.601,3.343-3.258c.205-.199,.278-.498,.19-.769Z"/></svg></span></span>
-              <span class="pcl__city">{{ hotel.city }}</span>
-            </p>
             <!-- LIST ONLY: scarcity sticker below the checkmarks, left-aligned
                  with them. (Grid view shows it on the photo instead — above.) -->
             <span v-if="!gridMode && roomsLeft < 4 && !isMismatch && !unavailable" class="deal-card-v2__rooms-sticker">Nog {{ roomsLeft }} beschikbaar</span>
@@ -1594,74 +1569,60 @@ const includesBullets = computed<string[]>(() => {
    blok eronder, en staan inclusies, prijzen en knoppen van alle kaarten in een rij op gelijke hoogte. */
 .pcl__left { display: contents; }
 .pcl__left > * { grid-column: 1; min-width: 0; }
-/* Zeven rijen: hotel (1), lijn (2), dealtitel (3, rekt mee), oranje regeltje van Compact (4), inclusies (5),
-   hotel bij "Dealtitel eerst" (6), voetnoot (7). */
+/* Rijen: hotel (1), lijn (2), dealtitel (3, rekt mee), inclusies (5), voetnoot (7). Bij "Dealtitel eerst":
+   dealtitel (1), hotel (2), lijn (3, bovenaan in de rij die meerekt). */
 .pcl__cols { grid-template-rows: auto auto 1fr auto auto auto auto; }
-.pcl .pcl__pitch { grid-row: 3; align-self: start; margin-bottom: 20px; }
+.pcl .pcl__hotel { grid-row: 1; }
 .pcl__divider { width: 100%; grid-row: 2; }
+.pcl .pcl__pitch { grid-row: 3; align-self: start; margin-bottom: 20px; }
+.pcl .pcl__includes { grid-row: 5; align-self: end; }
+.pcl--deal-first .pcl__pitch { grid-row: 1; margin-top: 0; margin-bottom: 12px; }
+.pcl--deal-first .pcl__hotel { grid-row: 2; }
+.pcl--deal-first .pcl__divider { grid-row: 3; align-self: start; margin-bottom: 20px; }
 .pcl__package { margin-bottom: 6px; }
 .pcl__for { display: block; }
 /* Boven en Onder: op één regel achter "Arrangement"; de regel mag onder het begin van de rechterkolom doorlopen. */
 .pcl__for--inline { display: inline; }
 .pcl--pos-1 .pcl__package, .pcl--pos-3 .pcl__package { white-space: nowrap; }
-.pcl .pcl__hotel, .pcl .pcl__hotel-line { grid-row: 1; }
-.pcl .pcl__includes, .pcl .pcl__inline-includes { grid-row: 5; align-self: end; }
-.pcl .pcl__kicker { grid-row: 4; align-self: end; }
-.pcl--compact .pcl__pitch { margin-top: 8px; margin-bottom: 14px; }
-.pcl--compact .pcl__hotel-line { margin-top: 0; }
-/* Dealtitel eerst: geen hotel boven de titel; het hotel staat als één regel onder de inclusies. */
-.pcl.pcl--deal-first .pcl__hotel-line { grid-row: 6; grid-column: 1 / -1; margin-top: 10px; }
-.pcl--deal-first .pcl__pitch { margin-top: 0; }
 .pcl__foot { grid-row: 7; grid-column: 1 / -1; }
 /* Rechts: label en knop. */
 .pcl__right { grid-column: 2; display: flex; flex-direction: column; row-gap: 10px; min-width: 0; }
 
 /* BOVEN: het label staat rechts naast het hotel en valt voor het grootste deel over de foto; de onderkant staat
-   gelijk met de onderkant van die eerste rij, dus de lijn eronder is helemaal zichtbaar. De negatieve marge
-   houdt de rij zo hoog als het hotel. Lijn en dealtitel lopen over de hele breedte; de knop staat onderaan,
-   gelijk met de onderste inclusie. Label en knop zijn elk een eigen vak van het raster. Bij "Dealtitel eerst"
-   is de eerste rij leeg: het label hangt dan 8 px boven de dealtitel. */
+   gelijk met de onderkant van die eerste rij, dus de lijn eronder is helemaal zichtbaar. Lijn en dealtitel
+   lopen over de hele breedte; de knop staat onderaan, gelijk met de onderste inclusie. Bij "Dealtitel eerst"
+   begint de kaart met de titel over de hele breedte: het label hangt dan 8 px erboven, op de foto. */
 .pcl--pos-1 .pcl__right { display: contents; }
 .pcl--pos-1 .pcl__right > .pcl-label { grid-column: 2; grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; }
-.pcl--pos-1.pcl--deal-first .pcl__right > .pcl-label { margin-top: -110px; margin-bottom: 8px; }
+.pcl--pos-1.pcl--deal-first .pcl__right > .pcl-label { align-self: start; margin-top: -100px; margin-bottom: 8px; }
 .pcl--pos-1 .pcl__right > .pcl__cta { grid-column: 2; grid-row: 5; align-self: end; }
 .pcl--pos-1 .pcl__divider, .pcl--pos-1 .pcl__pitch { grid-column: 1 / -1; }
+.pcl--pos-1.pcl--deal-first .pcl__hotel { grid-column: 1 / -1; }
 .deal-card-v2:has(.pcl--pos-1) .deal-card-v2__rooms-sticker--photo { bottom: 64px; }
 
-/* MIDDEN: alles tot en met de dealtitel over de hele breedte. Het label staat naast de inclusies, de knop er
-   direct onder, gelijk met de onderste inclusie. De hoek van het label staat op de hoogte van "Arrangement". */
-.pcl--pos-2 .pcl__right { justify-content: flex-end; }
-.pcl--pos-2.pcl--full .pcl__right { grid-row: 5; margin-top: -17px; }
-.pcl--pos-2.pcl--compact .pcl__right { grid-row: 4 / 6; }
+/* MIDDEN: het label staat naast de inclusies, de knop er direct onder, gelijk met de onderste inclusie. De
+   hoek van het label staat op de hoogte van "Arrangement". */
+.pcl--pos-2 .pcl__right { grid-row: 5; justify-content: flex-end; margin-top: -17px; }
 
 /* ONDER: het label staat naast de inclusies, met de rechteronderhoek gelijk met de onderste inclusie. De knop
-   staat onderaan, met de tekst van het sterretje links ervan (alleen in de linkerkolom). Label en knop
-   zijn hier elk een eigen vak van het raster. */
+   staat onderaan, met de tekst van het sterretje links ervan (alleen in de linkerkolom). */
 .pcl--pos-3 .pcl__right { display: contents; }
-.pcl--pos-3 .pcl__right > .pcl-label { grid-column: 2; align-self: end; }
-.pcl--pos-3.pcl--full .pcl__right > .pcl-label { grid-row: 5; }
-.pcl--pos-3.pcl--compact .pcl__right > .pcl-label { grid-row: 4 / 6; }
+.pcl--pos-3 .pcl__right > .pcl-label { grid-column: 2; grid-row: 5; align-self: end; }
 .pcl--pos-3 .pcl__right > .pcl__cta { grid-row: 7; grid-column: 2; align-self: start; margin-top: 12px; }
 .pcl--pos-3 .pcl__foot { grid-column: 1; }
 /* Midden en Onder: hotel, lijn en titel over de hele breedte. */
-.pcl--pos-2 .pcl__hotel, .pcl--pos-2 .pcl__hotel-line, .pcl--pos-2 .pcl__divider, .pcl--pos-2 .pcl__pitch,
-.pcl--pos-3 .pcl__hotel, .pcl--pos-3 .pcl__hotel-line, .pcl--pos-3 .pcl__divider, .pcl--pos-3 .pcl__pitch { grid-column: 1 / -1; }
+.pcl--pos-2 .pcl__hotel, .pcl--pos-2 .pcl__divider, .pcl--pos-2 .pcl__pitch,
+.pcl--pos-3 .pcl__hotel, .pcl--pos-3 .pcl__divider, .pcl--pos-3 .pcl__pitch { grid-column: 1 / -1; }
 
-.pcl__kicker { margin: 0 0 4px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-primary, #FB862C); }
-.pcl__hotel-line { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--color-text-primary, #141414); }
-.pcl__hotel-line .deal-card-v2__stars { margin: 0 6px 0 4px; font-size: 11px; }
-.pcl__city { color: #555; }
-.pcl__inline-includes { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #555; }
-.pcl__inline-includes .deal-card-v2__check { margin-right: 4px; }
+/* Compact: het enige verschil is dat de inclusies naast elkaar staan, elk met een eigen vinkje. */
+.pcl__inline-includes { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-text-secondary); }
+.pcl__inline-includes .deal-card-v2__check { margin-right: 8px; }
 /* Elke inclusie met een eigen vinkje; een inclusie breekt niet af, de regel wel tussen twee inclusies. */
 .pcl__inline-item { display: inline-block; white-space: nowrap; margin-right: 12px; }
 /* Altijd twee regels hoog, zodat een voetnoot van één regel de knoppen in de rij niet verschuift. */
 .pcl__foot { margin: 12px 0 0; min-height: 2.8em; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
 .pcl__foot--ref { font-size: 13px; color: #555; }
 .pcl__foot-good { color: var(--color-discount, #27C88D); font-weight: 600; }
-/* Schakelaars "Compact" en "Dealtitel eerst" op de gewone kaart (zonder prijslabel). */
-.pcc .pcl__hotel-line { margin-top: 0; }
-.pcc .deal-card-v2__pitch { margin-top: 8px; }
-.pcc--deal-first .deal-card-v2__pitch { margin-top: 0; }
-.pcl__hotel-line--below { margin: 10px 0 10px; }
+/* Schakelaar "Dealtitel eerst" op de gewone kaart (zonder prijslabel): de dealtitel schuift boven het hotel. */
+.pcc--deal-first .deal-card-v2__pitch { order: -1; margin-top: 0; margin-bottom: 12px; }
 </style>
