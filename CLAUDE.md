@@ -602,7 +602,10 @@ volledig, met prijs en korting, want dan is het dagen geleden en weet je de deta
 knop moet wel boven de vouw blijven, dus staat overal eerst de korte samenvatting van mail 1
 (hotelnaam met sterren, plaats, de datumregel en de knop "Rond je boeking af") en pas daaronder de
 kaart (`cartStyle: "compact"` met `cartPrice`). In de prijsrij van die kaart staat dezelfde knop
-"Rond je boeking af": dat hij twee keer in beeld staat is geen bezwaar. De titel van de samenvatting
+"Rond je boeking af": dat hij twee keer in beeld staat is geen bezwaar. Een knop van meer dan één
+woord krijgt op een telefoon een minimumbreedte van 104 px (`m-cta-wide`), anders wordt de tekst
+afgebroken in een knopje zo breed als het langste woord. Onder 340 px vervalt die minimumbreedte,
+want daar is de ruimte naast de prijs er niet. De titel van de samenvatting
 is in alle vier de mails "Nog steeds interesse in?", met vraagteken.
 
 `tf022` wijkt af van de sheet: sinds 9-12-2026 is de kop "Je verblijf in [hotelnaam] wacht op je" met

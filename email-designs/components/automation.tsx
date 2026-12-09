@@ -89,6 +89,13 @@ body { margin: 0 !important; padding: 0 !important; }
   .m-badge { font-size: 14px !important; padding: 9px 10px !important; }
   .m-price { white-space: normal !important; }
   .m-cta { white-space: normal !important; text-align: center !important; font-size: 14px !important; padding: 10px 12px !important; }
+  /* Een knop van meer dan één woord ("Rond je boeking af") werd anders over drie regels
+     afgebroken in een knopje zo breed als het langste woord. Onder 340 px (iPhone SE) gaat de
+     minimumbreedte er weer af, want daar moet de prijs ernaast nog op één regel passen. */
+  .m-cta-wide { min-width: 104px !important; }
+}
+@media only screen and (max-width: 339px) {
+  .m-cta-wide { min-width: 0 !important; }
 }
 `;
 
@@ -268,7 +275,7 @@ function DealPrice({ d, cta }: { d: AutomationDeal; cta: string }) {
           </table>
         </Column>
         <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
-          <span className="m-cta" style={{ ...priceRowBox, display: "inline-block", backgroundColor: c.cta, fontFamily: font.body, padding: "11px 20px", whiteSpace: "nowrap" }}>{cta}</span>
+          <span className={cta.includes(" ") ? "m-cta m-cta-wide" : "m-cta"} style={{ ...priceRowBox, display: "inline-block", backgroundColor: c.cta, fontFamily: font.body, padding: "11px 20px", whiteSpace: "nowrap" }}>{cta}</span>
         </Column>
       </Row>
     </>
