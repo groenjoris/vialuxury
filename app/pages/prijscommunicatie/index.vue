@@ -134,14 +134,14 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   const compactSwitch = {
     label: 'Compact',
     group: 'Vormgeving',
-    disabled: priceLabel.value !== 0,
+    disabled: priceLabel.value > 1,
     help: [
       'Aan: de inclusies staan naast elkaar in plaats van onder elkaar, elk met een eigen vinkje. Verder is de kaart gelijk.',
-      'Alleen zonder prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
+      'Alleen zonder prijslabel of met het prijslabel Boven. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
-      { label: 'Aan', on: compact.value && priceLabel.value === 0, pick: () => setCompact(true) },
-      { label: 'Uit', on: !compact.value || priceLabel.value !== 0, pick: () => setCompact(false) },
+      { label: 'Aan', on: compact.value && priceLabel.value <= 1, pick: () => setCompact(true) },
+      { label: 'Uit', on: !compact.value || priceLabel.value > 1, pick: () => setCompact(false) },
     ],
   }
   const dealFirstSwitch = {

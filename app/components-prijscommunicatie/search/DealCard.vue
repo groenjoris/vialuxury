@@ -594,8 +594,8 @@ const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
 /** Schakelaar "Compact": alleen de rasterkaart van een variant, niet in het zijpaneel. */
-// Afhankelijkheden: Compact bestaat alleen zonder prijslabel, Dealtitel eerst alleen mét prijslabel.
-const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value === 0 && !pcCurrent.value && !!props.gridMode && !props.panelMode)
+// Afhankelijkheden: Compact bestaat alleen zonder prijslabel of met het label Boven, Dealtitel eerst alleen mét prijslabel.
+const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value <= 1 && !pcCurrent.value && !!props.gridMode && !props.panelMode)
 /** Schakelaar "Dealtitel eerst": de dealtitel bovenaan, het hotel onder de inclusies. */
 const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0)
 // Schakelaar "Prijslabel": alleen de rasterkaart van een variant, niet in het zijpaneel en niet als de kaart
@@ -1580,12 +1580,6 @@ const includesBullets = computed<string[]>(() => {
 .pcl__divider { width: 100%; grid-row: 2; }
 .pcl .pcl__pitch { grid-row: 3; align-self: start; margin-bottom: 20px; }
 .pcl .pcl__includes { grid-row: 5; align-self: end; }
-/* Dealtitel eerst: eyebrow (1), dealtitel (2), [rij 3 rekt mee], inclusies (5), lijn (6), hotel (7). Lijn en
-   hotel staan alleen in de linkerkolom. */
-.pcl--deal-first .pcl__eyebrow { grid-row: 1; grid-column: 1 / -1; }
-.pcl--deal-first .pcl__pitch { grid-row: 2; margin-top: 0; margin-bottom: 14px; }
-.pcl.pcl--deal-first .pcl__divider { grid-row: 6; grid-column: 1; margin: 12px 0; }
-.pcl.pcl--deal-first .pcl__hotel { grid-row: 7; grid-column: 1; }
 .pcl__package { margin-bottom: 6px; }
 .pcl__for { display: block; }
 /* Boven en Onder: op één regel achter "Arrangement"; de regel mag onder het begin van de rechterkolom doorlopen. */
@@ -1621,6 +1615,24 @@ const includesBullets = computed<string[]>(() => {
 /* Midden en Onder: hotel, lijn en titel over de hele breedte. */
 .pcl--pos-2 .pcl__hotel, .pcl--pos-2 .pcl__divider, .pcl--pos-2 .pcl__pitch,
 .pcl--pos-3 .pcl__hotel, .pcl--pos-3 .pcl__divider, .pcl--pos-3 .pcl__pitch { grid-column: 1 / -1; }
+
+/* DEALTITEL EERST (alleen met prijslabel): eyebrow (1), dealtitel (2), direct de inclusies (3), lijn (4) en
+   hotel (5) over de hele breedte; rij 6 rekt mee, dus extra hoogte komt onder het hotel. De knop staat altijd
+   onderaan (rij 7, rechts), met de tekst van het sterretje of de los-boekenregel links ervan. Label en knop zijn
+   elk een eigen vak van het raster. Het label: Boven op de foto, Midden bovenaan naast de inclusies, Onder met
+   de onderkant gelijk met de onderste inclusie. */
+.pcl.pcl--deal-first .pcl__cols { grid-template-rows: auto auto auto auto auto 1fr auto; }
+.pcl.pcl--deal-first .pcl__eyebrow { grid-row: 1; grid-column: 1 / -1; }
+.pcl.pcl--deal-first .pcl__pitch { grid-row: 2; grid-column: 1 / -1; margin-top: 0; margin-bottom: 10px; }
+.pcl.pcl--deal-first .pcl__includes { grid-row: 3; grid-column: 1; align-self: start; }
+.pcl.pcl--deal-first .pcl__divider { grid-row: 4; grid-column: 1 / -1; margin: 12px 0; }
+.pcl.pcl--deal-first .pcl__hotel { grid-row: 5; grid-column: 1 / -1; }
+.pcl.pcl--deal-first .pcl__foot { grid-row: 7; grid-column: 1; align-self: end; }
+.pcl.pcl--deal-first[class] .pcl__right { display: contents; }
+.pcl.pcl--deal-first[class] .pcl__right > .pcl-label { grid-column: 2; grid-row: 3; align-self: start; margin: 0; }
+.pcl.pcl--deal-first.pcl--pos-1[class] .pcl__right > .pcl-label { grid-row: 1; margin-top: -100px; margin-bottom: 8px; position: relative; z-index: 2; }
+.pcl.pcl--deal-first.pcl--pos-3[class] .pcl__right > .pcl-label { align-self: end; }
+.pcl.pcl--deal-first[class] .pcl__right > .pcl__cta { grid-column: 2; grid-row: 7; align-self: end; margin-top: 12px; }
 
 /* Compact: het enige verschil is dat de inclusies naast elkaar staan, elk met een eigen vinkje. */
 .pcl__inline-includes { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-text-secondary); }
