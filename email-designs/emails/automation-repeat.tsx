@@ -11,6 +11,7 @@ import {
   AutomationPillGrid,
   automationCss,
   cardGap,
+  h2Style,
   ReviewSection,
   SeasonSection,
   ThemeSection,
@@ -166,7 +167,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
           {/* S4 Hoteldeals: de bovenste als grote kaart, de rest als dealrij */}
           {deals && deals.length > 0 && (
             <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : "44px 20px 0" }}>
-              {dealsTitle && <Heading as="h2" className="m-h1 d-head" style={s.h1}>{dealsTitle}</Heading>}
+              {dealsTitle && <Heading as="h2" className="m-h2 d-head" style={h2Style}>{dealsTitle}</Heading>}
               {/* De bovenste kaart van een mail is de grote kaart. Staat het vorige verblijf er al
                   boven, dan is dát de grote kaart en zijn deze alle drie dealrijen. */}
               {!stay && <AutomationFeaturedDeal deal={deals[0]!} />}

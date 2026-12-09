@@ -82,7 +82,7 @@ export default function CommercieelActie({ mobile, recipientEmail, firstName, he
 
           {/* De lijst: titel en subtitel direct erboven, vier dealrijen */}
           <Section className="m-pad" style={{ padding: "40px 32px 48px" }}>
-            <Heading as="h2" className="m-h1" style={s.h1}>{listTitle}</Heading>
+            <Heading as="h2" style={{ ...s.h1, fontSize: "24px" }}>{listTitle}</Heading>
             <Text style={{ ...s.body, margin: "2px 0 0" }}>{listSubtitle}</Text>
             {/* De bovenste deal als grote kaart, de rest als dealrij met de foto links. In de mobiele
                 versie blijft elke deal een grote kaart, want een rij valt op die breedte uit elkaar. */}

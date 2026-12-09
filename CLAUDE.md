@@ -850,9 +850,14 @@ Afstand onder de laatste dealkaart (8-12-2026): een afsluitende knop én een afs
 staan er allebei 28 px onder, en daaronder volgt 44 px tot het klantenserviceblok. `TextLink` brengt
 zelf 10 px marge mee, dus in de code staat daar 18 px padding en bij een knop 28 px.
 
-Titelgroottes in de automationmails, zoals in de CRM-mails: de titel van de mail en de titel boven een
-lijst arrangementen of een themablok zijn 32 px serif, de regel boven één losse kaart ("Door jou
-bekeken") 20 px serif.
+Titelgroottes in de automationmails en de commerciële mails (feedback 9-12-2026): ze volgen de
+koppenschaal van de site, h1 32, h2 24, h3 20. Alleen de eerste titel van een mail is 32 px serif; een
+kop boven een lijst arrangementen of een themablok ("Geselecteerd voor jou") is 24 px (`h2Style` in
+`components/automation.tsx`, op een telefoon 22 px via `m-h2`) en de regel boven één losse kaart
+("Door jou bekeken") 20 px serif. Heeft een mail geen eigen titel (`tf026`, `tf027`, `tf029`), dan is
+de eerste kop die er wel staat de `h1` van 32 px. In de commerciële mails staat de maat inline, want
+hun CSS is gedeeld met de CRM-mails. Het bedrag in een couponblok blijft groot: dat is een
+beeldelement, geen titel.
 
 Feedback 24-11-2026 (Anoeska, na de meeting met Bart): in `tf021` staan boven de knop geen prijs en
 geen korting meer. Dat wijkt af van de sheet, die bij S17 ook "en de prijs" noemt.

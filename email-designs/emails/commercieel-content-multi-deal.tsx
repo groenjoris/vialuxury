@@ -75,7 +75,7 @@ export default function CommercieelContentMultiDeal({ variant = "native", recipi
 
           {/* De titel van de lijst staat er direct boven; vier deals onder elkaar */}
           <Section className="m-pad" style={{ padding: "40px 32px 0" }}>
-            <Heading as="h2" className="m-h1" style={s.h1}>{listTitle}</Heading>
+            <Heading as="h2" style={{ ...s.h1, fontSize: "24px" }}>{listTitle}</Heading>
             {/* De bovenste deal als grote kaart (foto boven de tekst), de rest als dealrij met de
                 foto links. Op mobiel valt elke rij vanzelf terug op foto boven tekst. */}
             {deals.map((d, i) =>
