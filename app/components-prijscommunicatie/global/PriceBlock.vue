@@ -101,7 +101,8 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <p class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.shownPaid) }} voor {{ q.persons }} personen</p>
       <p class="pcp__incl pcp__tail">
         <span>Incl. toeristenbelasting en servicefee</span>
-        <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
+        <!-- I heeft hier geen i-tje: dat staat al achter de prijs per persoon. -->
+        <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
       </p>
     </template>
     <p v-else-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
