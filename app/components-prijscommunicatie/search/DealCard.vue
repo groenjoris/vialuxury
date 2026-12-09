@@ -119,7 +119,7 @@
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="pcLabelLayout === 3">
-            <p class="pcl__kicker">{{ packageLabel }} {{ pcLabelMeta }}</p>
+            <p class="pcl__kicker">{{ packageLabel }} · {{ pcLabelMeta }}</p>
             <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
             <p v-if="showHotelInfo && hotel" class="pcl__hotel-line">
               <strong>{{ hotel.name }}</strong>
@@ -156,8 +156,9 @@
             <hr v-if="showHotelInfo && hotel" class="deal-card-v2__divider pcl__divider" />
             <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
             <div class="deal-card-v2__includes pcl__includes">
-              <!-- Waar de prijs voor is staat in het oranje titeltje: "Arrangement voor 2 nachten, 2 personen". -->
-              <span class="deal-card-v2__package-label">{{ packageLabel }} {{ pcLabelMeta }}</span>
+              <!-- Waar de prijs voor is staat in het oranje titeltje, op een eigen regel: "Arrangement" en eronder
+                   "2 nachten, 2 personen". Op één regel breekt het af op een kaart van de echte breedte. -->
+              <span class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span class="pcl__for">{{ pcLabelMeta }}</span></span>
               <div class="deal-card-v2__includes-list">
                 <span v-for="item in includesBullets" :key="item" class="deal-card-v2__include">
                   <span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>
@@ -604,11 +605,11 @@ const pcLabelLayout = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
     && !(props.mismatchMessages && props.mismatchMessages.length) ? pcPriceLabel.value : 0))
 const pcLabelQuote = computed(() => quoteFor(props.pcVariant ?? pcGlobalVariant.value, { base: price.value, original: originalPrice.value, nights: props.deal.nights }, pcOpts.value))
-/** Achter het oranje titeltje: "voor 2 nachten" (prijs per persoon) of "voor 2 nachten, 2 personen" (totaal). */
+/** Bij het oranje titeltje: "2 nachten" (prijs per persoon) of "2 nachten, 2 personen" (totaal). */
 const pcLabelMeta = computed(() => {
   const q = pcLabelQuote.value
   const nights = `${props.deal.nights} ${props.deal.nights === 1 ? 'nacht' : 'nachten'}`
-  return `voor ${nights}${q.isPp ? '' : `, ${q.persons} personen`}`
+  return `${nights}${q.isPp ? '' : `, ${q.persons} personen`}`
 })
 /** De voetnoot onder de twee kolommen: wat er in de vanaf-prijs zit, met het goede nieuws in het groen. `star`
  *  zegt bij welk bedrag in het label het sterretje staat: de prijs of het totaal. Geen voetnoot bij een
@@ -1569,29 +1570,35 @@ const includesBullets = computed<string[]>(() => {
    erboven staat) over de hele breedte lopen en begint het prijslabel rechts direct onder de titel. */
 .pcl__left { display: contents; }
 .pcl__left > * { grid-column: 1; min-width: 0; }
-/* Rechts: het label bovenaan, tegen de onderrand van de titel; de knop onderaan, gelijk met de onderste
-   inclusie. Is de inhoud links korter dan label en knop samen, dan wordt de kaart zoveel langer. */
+/* Rechts: het label bovenaan en de knop onderaan, gelijk met de onderste inclusie. Is de inhoud links korter
+   dan label en knop samen, dan wordt de kaart zoveel langer. */
 .pcl__right { grid-column: 2; display: flex; flex-direction: column; justify-content: space-between; row-gap: 10px; min-width: 0; }
 .pcl .pcl__pitch { grid-column: 1 / -1; margin-bottom: 6px; }
-.pcl .pcl__includes, .pcl .pcl__inline-includes { align-self: end; }
 .pcl__divider { width: 100%; }
-/* 1: de dealtitel bovenaan over de hele breedte; eronder links het hotel en de inclusies. Geen lijn. */
-.pcl--1 .pcl__pitch { grid-row: 1; margin-top: 0; }
+.pcl__package { margin-bottom: 6px; }
+.pcl__for { display: block; }
+/* 1 en 2: het label staat naast de inclusies. De linkerbovenhoek van de schuine vorm ligt op 18% van de hoogte;
+   het label schuift zoveel omhoog dat die hoek gelijk staat met de bovenkant van het woord "Arrangement".
+   Daarom ook iets meer wit onder de titel (of het hotel), anders raakt de hoge rechterpunt de regel erboven. */
+.pcl--1 .pcl__right, .pcl--2 .pcl__right { margin-top: -17px; }
+.pcl--1 .pcl__includes, .pcl--2 .pcl__includes { align-self: start; }
+/* 1: de dealtitel bovenaan over de hele breedte, dan het hotel; eronder links de inclusies. Geen lijn. */
+.pcl--1 .pcl__pitch { grid-row: 1; margin-top: 0; margin-bottom: 10px; }
 .pcl--1 .pcl__divider { display: none; }
-.pcl--1 .pcl__hotel { grid-row: 2; align-self: start; margin-bottom: 10px; }
+.pcl--1 .pcl__hotel { grid-row: 2; grid-column: 1 / -1; margin-bottom: 20px; }
 .pcl--1 .pcl__includes { grid-row: 3; }
-.pcl--1 .pcl__right { grid-row: 2 / 4; }
+.pcl--1 .pcl__right { grid-row: 3; }
 /* 2: hotel, lijn en dealtitel over de hele breedte, zoals op de gewone kaart; eronder links de inclusies. */
 .pcl--2 .pcl__hotel { grid-row: 1; grid-column: 1 / -1; }
 .pcl--2 .pcl__divider { grid-row: 2; grid-column: 1 / -1; }
-.pcl--2 .pcl__pitch { grid-row: 3; }
+.pcl--2 .pcl__pitch { grid-row: 3; margin-bottom: 20px; }
 .pcl--2 .pcl__includes { grid-row: 4; }
 .pcl--2 .pcl__right { grid-row: 4; }
 /* 3: het oranje regeltje en de dealtitel over de hele breedte; eronder links het hotel en de inclusies. */
 .pcl--3 .pcl__kicker { grid-row: 1; grid-column: 1 / -1; }
 .pcl--3 .pcl__pitch { grid-row: 2; margin-top: 0; }
 .pcl--3 .pcl__hotel-line { grid-row: 3; align-self: start; margin-top: 2px; }
-.pcl--3 .pcl__inline-includes { grid-row: 4; }
+.pcl--3 .pcl__inline-includes { grid-row: 4; align-self: end; }
 .pcl--3 .pcl__right { grid-row: 3 / 5; }
 /* 3: compact. Bovenaan een oranje regel met wat het is en voor hoe lang, de titel, en hotel en inclusies elk op één regel. */
 .pcl__kicker { margin: 0 0 4px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-primary, #FB862C); }

@@ -373,7 +373,9 @@ function openVariant(e: MouseEvent, variant: string) {
 
 /* Drie dealkaarten naast elkaar, elk met de beschrijving erboven. De beschrijvingen van één rij
    zijn even hoog (subgrid), zodat de kaarten op één lijn beginnen. */
-.pco__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; max-width: 1320px; }
+/* De kaarten zijn zo breed als op de site zelf: 368 px, de kaart van het raster met drie kolommen op de
+   homepage op een breed scherm. Op een groter scherm worden ze dus niet breder. */
+.pco__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 368px)); gap: 40px 28px; }
 .pco__item { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 12px; min-width: 0; }
 .pco__desc { min-width: 0; }
 .pco__desc-title { position: relative; margin: 0; font-family: var(--font-heading, inherit); font-size: 18px; line-height: 1.3; font-weight: 600; }
@@ -394,8 +396,8 @@ function openVariant(e: MouseEvent, variant: string) {
   display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 4px;
   background: #E3F7EE; color: #0B7A55; font-size: 11px; font-weight: 600; line-height: 1.3;
 }
-@media (max-width: 1100px) { .pco__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .pco__grid { grid-template-columns: minmax(0, 1fr); } .pco__switches { position: static; } .pco__switch-group { grid-template-columns: minmax(0, 1fr); row-gap: 6px; } .pco__switch-group-name { padding-top: 0; } }
+@media (max-width: 1100px) { .pco__grid { grid-template-columns: repeat(2, minmax(0, 368px)); } }
+@media (max-width: 720px) { .pco__grid { grid-template-columns: minmax(0, 368px); } .pco__switches { position: static; } .pco__switch-group { grid-template-columns: minmax(0, 1fr); row-gap: 6px; } .pco__switch-group-name { padding-top: 0; } }
 
 .pco__rules { margin-top: 32px; max-width: 760px; }
 .pco__rejected { margin-top: 56px; padding-top: 28px; border-top: 1px solid #E5E5E5; }
