@@ -119,7 +119,7 @@
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="pcLabelLayout === 3">
-            <p class="pcl__kicker">{{ packageLabel }}<template v-if="pcLabelMeta"> · {{ pcLabelMeta }}</template></p>
+            <p class="pcl__kicker">{{ packageLabel }} {{ pcLabelMeta }}</p>
             <h2 class="deal-card-v2__pitch">{{ panelTitle }}</h2>
             <p v-if="showHotelInfo && hotel" class="pcl__hotel-line">
               <strong>{{ hotel.name }}</strong>
@@ -156,7 +156,8 @@
             <hr v-if="showHotelInfo && hotel" class="deal-card-v2__divider pcl__divider" />
             <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
             <div class="deal-card-v2__includes pcl__includes">
-              <span class="deal-card-v2__package-label">{{ packageLabel }}<template v-if="pcPerNight">, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}</template></span>
+              <!-- Waar de prijs voor is staat in het oranje titeltje: "Arrangement voor 2 nachten, 2 personen". -->
+              <span class="deal-card-v2__package-label">{{ packageLabel }} {{ pcLabelMeta }}</span>
               <div class="deal-card-v2__includes-list">
                 <span v-for="item in includesBullets" :key="item" class="deal-card-v2__include">
                   <span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>
@@ -164,15 +165,14 @@
                 </span>
               </div>
             </div>
-            <p v-if="pcLabelMeta && !pcPerNight" class="deal-card-v2__meta-line pcl__meta">{{ pcLabelMeta }}</p>
           </template>
         </div>
         <div class="pcl__right">
-          <PrijscommunicatiePriceLabel :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
+          <PrijscommunicatiePriceLabel :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
       </div>
-      <p class="pcl__foot">* {{ pcLabelFoot.before }}<span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
+      <p v-if="pcLabelFoot" class="pcl__foot">* {{ pcLabelFoot.before }}<span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
     </div>
     <div v-else class="deal-card-v2__content">
       <!-- TOP ROW — full content width: hotel name + stars on line 1,
@@ -604,21 +604,23 @@ const pcLabelLayout = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
     && !(props.mismatchMessages && props.mismatchMessages.length) ? pcPriceLabel.value : 0))
 const pcLabelQuote = computed(() => quoteFor(props.pcVariant ?? pcGlobalVariant.value, { base: price.value, original: originalPrice.value, nights: props.deal.nights }, pcOpts.value))
-/** "2 nachten" of "2 nachten, 2 personen", met de schakelaar "Prijs voor" ervoor; leeg bij een prijs per nacht. */
+/** Achter het oranje titeltje: "voor 2 nachten" (prijs per persoon) of "voor 2 nachten, 2 personen" (totaal). */
 const pcLabelMeta = computed(() => {
   const q = pcLabelQuote.value
   const nights = `${props.deal.nights} ${props.deal.nights === 1 ? 'nacht' : 'nachten'}`
-  if (pcPerNight.value && pcLabelLayout.value !== 3) return ''
-  return `${pcPriceFor.value ? 'Prijs voor ' : ''}${nights}${q.isPp ? '' : `, ${q.persons} personen`}`
+  return `voor ${nights}${q.isPp ? '' : `, ${q.persons} personen`}`
 })
-/** De voetnoot onder de twee kolommen: wat er in de vanaf-prijs zit, met het goede nieuws in het groen. */
-const pcLabelFoot = computed(() => {
+/** De voetnoot onder de twee kolommen: wat er in de vanaf-prijs zit, met het goede nieuws in het groen. `star`
+ *  zegt bij welk bedrag in het label het sterretje staat: de prijs of het totaal. Geen voetnoot bij een
+ *  totaalprijs waar alles in zit (H en D): het label zegt daar al "alles inbegrepen" en er valt niets toe te lichten. */
+const pcLabelFoot = computed<{ before: string; good: string; after: string; star: 'price' | 'total' } | null>(() => {
   const q = pcLabelQuote.value
   const col = q.config?.col
   const basis = q.isPp ? ` op basis van ${q.persons} personen` : ` voor ${q.persons} personen`
-  if (col?.costsIn) return { before: 'Deze vanaf-prijs is ', good: 'incl. toeristenbelasting en servicefee', after: `,${basis}.` }
-  if (col?.unit === 'pp-total') return { before: 'Het totaal is ', good: 'incl. toeristenbelasting en servicefee', after: `; de vanaf-prijs is het arrangement${basis}.` }
-  return { before: `Deze vanaf-prijs is excl. ${pcFmt(q.costs)} servicefee en toeristenbelasting,${basis}.`, good: '', after: '' }
+  if (col?.costsIn && !q.isPp) return null
+  if (col?.costsIn) return { before: 'Deze vanaf-prijs is ', good: 'incl. toeristenbelasting en servicefee', after: `,${basis}.`, star: 'price' }
+  if (col?.unit === 'pp-total') return { before: 'Het totaal is ', good: 'incl. toeristenbelasting en servicefee', after: `; de vanaf-prijs is het arrangement${basis}.`, star: 'total' }
+  return { before: `Deze vanaf-prijs is excl. ${pcFmt(q.costs)} servicefee en toeristenbelasting,${basis}.`, good: '', after: '', star: 'price' }
 })
 const price = computed(() =>
   priceForArrival(props.deal.basePrice, props.deal.id, effectiveArrival.value, PRICED_PERSONS),
@@ -1562,13 +1564,12 @@ const includesBullets = computed<string[]>(() => {
 
 /* Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto, links de inhoud (75%) en rechts
    het zwarte prijslabel met de knop (25%); onderaan over de hele breedte de voetnoot. */
-.pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); column-gap: 14px; flex: 1; }
+.pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); column-gap: 14px; }
 .pcl__left { display: flex; flex-direction: column; min-width: 0; }
 .pcl__right { display: flex; flex-direction: column; row-gap: 10px; min-width: 0; }
-/* Het label steekt een stukje over de foto, zoals een prijskaartje dat aan de foto hangt. */
-.pcl__right { position: relative; z-index: 2; margin-top: -34px; }
+/* Label en knop staan onderaan de kolom: de onderkant van de knop lijnt uit met de onderste inclusie. */
+.pcl__right { justify-content: flex-end; }
 .deal-card-v2__cta.pcl__cta { width: 100%; box-sizing: border-box; padding-left: 8px; padding-right: 8px; }
-.pcl__meta { margin-top: 10px; }
 .pcl__divider { width: 100%; }
 /* 1: de dealtitel bovenaan, dan het hotel; geen lijn ertussen. */
 .pcl--1 .pcl__pitch { order: -1; margin-top: 0; margin-bottom: 8px; }
@@ -1582,8 +1583,6 @@ const includesBullets = computed<string[]>(() => {
 .pcl__inline-includes { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #555; }
 .pcl__inline-includes .deal-card-v2__check { margin-right: 4px; }
 .pcl__inline-item { white-space: nowrap; }
-/* "Nog x beschikbaar" staat rechtsonder op de foto, waar het label overheen steekt: een stukje omhoog. */
-.deal-card-v2:has(.pcl) .deal-card-v2__rooms-sticker--photo { bottom: 44px; }
 .pcl__foot { margin: 12px 0 0; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
 .pcl__foot-good { color: var(--color-discount, #27C88D); font-weight: 600; }
 </style>

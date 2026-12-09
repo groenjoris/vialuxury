@@ -12,6 +12,8 @@ const props = defineProps<{
   nights: number
   /** Vaste variant (celcode) in plaats van de gekozen variant: voor het overzicht. */
   variant?: string
+  /** Bij welk bedrag het sterretje van de voetnoot op de kaart staat. */
+  star?: 'price' | 'total'
 }>()
 
 const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
@@ -32,9 +34,9 @@ const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownP
       <span>v.a.<template v-if="q.isPp"> p.p.</template></span>
     </p>
     <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
-    <p class="pcl-label__price">{{ fmt(q.shownPrice) }}</p>
+    <p class="pcl-label__price">{{ fmt(q.shownPrice) }}<sup v-if="star === 'price'" class="pcl-label__star">*</sup></p>
     <p v-if="perNight" class="pcl-label__sub">per nacht</p>
-    <p v-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}</p>
+    <p v-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template></p>
     <p v-else-if="col?.costsIn" class="pcl-label__sub">alles inbegrepen</p>
     <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
   </div>
@@ -52,6 +54,7 @@ const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownP
 .pcl-label__top { display: inline-flex; align-items: center; column-gap: 4px; font-size: 11px; line-height: 1.2; font-weight: 600; white-space: nowrap; }
 .pcl-label__was { font-size: 11px; line-height: 1.2; color: rgba(255, 255, 255, 0.7); }
 .pcl-label__price { font-family: var(--font-heading, inherit); font-size: 26px; line-height: 1.05; font-weight: 700; white-space: nowrap; }
+.pcl-label__star { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 600; vertical-align: top; line-height: 1.2; margin-left: 1px; }
 .pcl-label__sub { font-size: 10.5px; line-height: 1.2; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
 .pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
