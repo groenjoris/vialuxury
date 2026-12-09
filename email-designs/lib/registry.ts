@@ -653,7 +653,7 @@ export const emails: EmailEntry[] = [
   {
     slug: "v01_tf024_fl011_nl-NL_4_abandoned_cart_discount_10euro",
     title: "Winkelmandje 4 (4 dagen na verlaten)",
-    description: "Laatste mail van de flow: brief van Yvette, het winkelmandje met de knop, en daaronder de unieke code van €10 als coupon met de adviesregel eronder.",
+    description: "Laatste mail van de flow: titel en brief, de unieke code van €10 als coupon met de adviesregel, en daaronder de samenvatting van het winkelmandje met de knop en de volledige hotelkaart met de prijs.",
     section: "automation",
     subject: "€10 cadeau voor je verblijf in Hotel Des Indes",
     preheader: "Jouw unieke code, geldig tot en met 7 december 2026.",

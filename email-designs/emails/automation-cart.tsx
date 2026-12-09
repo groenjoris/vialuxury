@@ -278,10 +278,12 @@ export const cart4Props = {
   opening: "brief" as const,
   intro: `We zien je graag binnenkort genieten als gast in ${HOTEL}. Daarom krijg je €10 cadeau met jouw unieke code.`,
   cart,
-  // Feedback Joris 7-12-2026: zelfde opzet als mail 1 — de knop bovenaan en daaronder de compacte
-  // weergave van het arrangement.
+  // Feedback Joris 7-12-2026: zelfde opzet als mail 1, de knop bovenaan en daaronder het
+  // arrangement. Feedback 9-12-2026: de kaart toont het arrangement volledig, met prijs en korting,
+  // want het is vier dagen geleden.
   cartStyle: "compact" as const,
-  cartTitle: "Nog steeds interesse in:",
+  cartTitle: "Nog steeds interesse in?",
+  cartPrice: true,
   code: {
     code: "MANDJE10-4XQ7",
     value: "€10",

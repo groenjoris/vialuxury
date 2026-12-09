@@ -629,8 +629,8 @@ boven het hotelblok viel de mail niet te volgen; twijfelcopy is eruit.
 bovenaan, daaronder de brief ("We zien je graag binnenkort genieten als gast in [hotelnaam]. Daarom
 krijg je €10 cadeau met jouw unieke code."), dan de codesectie (`codeFirst`) met de adviesregel "Je
 code staat klaar voor [hotelnaam]. Toch liever een ander arrangement? Ook dan kun je je code gewoon
-gebruiken." en pas daarna het winkelmandje, sinds 7-12-2026 in de compacte weergave van mail 1
-(`cartStyle: "compact"`).
+gebruiken." en pas daarna het winkelmandje, sinds 7-12-2026 in de weergave van mail 1
+(`cartStyle: "compact"`) en sinds 9-12-2026 met de volledige kaart eronder (`cartPrice`).
 
 `tf025` heeft sinds 7-12-2026 de opzet van winkelmandje 1, want de mail hinkte op twee gedachten (de
 link naar wat je bekeek én een lijst met nieuwe dingen): de kop "[Voornaam], we hebben het voor je
