@@ -6,7 +6,7 @@
 // eigen variant maar een add-on: een schakelaar, net als de andere (euroteken, charmprijs,
 // ledenkorting, …). Hij staat op de foto, op de plek van de kortingsbadge. Een klik op een kaart
 // opent het prototype met die variant en de gekozen nudge, van homepage tot kassabon.
-import { usePrijscommunicatieVariant, PRICE_CURRENT } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
+import { usePrijscommunicatieVariant, PRICE_CURRENT, displayCode } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { usePrijscommunicatiePricing, quoteFor, PC_SERVICE_FEE, PC_TOURIST_TAX_PPPN } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 import { mappedHotels } from '~/data/deals-mapper'
 import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
@@ -80,7 +80,7 @@ const toggles = computed(() => [
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
-    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon (A, C, E, F en G) staat daarom onder de prijs "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
+    help: ['Uit: een arrangement is altijd voor 2 personen. Bij een prijs per persoon staat daarom onder de prijs "Minimaal 2 personen" of "op basis van 2 personen".', 'Aan: we bieden ook 1 en 3 personen aan, dus die regel vervalt.'],
   },
 ])
 // Elke schakelaar als een rij knoppen: aan/uit, of (Percentage) drie standen.
@@ -222,7 +222,7 @@ function openVariant(e: MouseEvent, variant: string) {
         <section v-for="c in mainCards" :key="c.key" class="pco__item">
           <header class="pco__desc">
             <h2 class="pco__desc-title">
-              <span v-if="c.code" class="pco__code">{{ c.code }}</span>{{ c.title }}
+              <span v-if="c.code" class="pco__code">{{ displayCode(c.code) }}</span>{{ c.title }}
               <span v-if="AB_TEST[c.key]" class="pco__ab">A/B-test: variant {{ AB_TEST[c.key] }}</span>
             </h2>
             <p v-if="c.text" class="pco__desc-text">{{ c.text }}</p>
@@ -232,7 +232,7 @@ function openVariant(e: MouseEvent, variant: string) {
             <!-- Meermarge door de charmprijs. -->
             <span v-if="c.margin > 0" class="pco__row-margin">+ {{ fmtEuro(c.margin) }} marge door afronden</span>
           </header>
-          <div class="pco__card" :title="`Open het prototype met ${c.code ? `variant ${c.variant}` : 'de huidige prijsweergave'}`" @click.capture="openVariant($event, c.variant)">
+          <div class="pco__card" :title="`Open het prototype met ${c.code ? `variant ${displayCode(c.code)}` : 'de huidige prijsweergave'}`" @click.capture="openVariant($event, c.variant)">
             <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
           </div>
         </section>
@@ -240,7 +240,7 @@ function openVariant(e: MouseEvent, variant: string) {
 
       <section class="pco__rules">
         <h2>Voorgestelde A/B-test</h2>
-        <p class="pco__note pco__note--first">Huidig (A) tegen C (B) en D (C), beide met de nudge "x% voordeliger dan los boeken". Huidig toont al een kortingspercentage op de foto; dat houden we in alle drie, zodat alleen de prijsvorm verschilt. Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</p>
+        <p class="pco__note pco__note--first">Huidig (A) tegen variant 5 (B) en variant 2 (C), beide met de nudge "x% voordeliger dan los boeken". Huidig toont al een kortingspercentage op de foto; dat houden we in alle drie, zodat alleen de prijsvorm verschilt. Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</p>
         <p class="pco__note">De schakelaars (charmprijs, ledenkorting, punten) blijven gelijk en zijn kandidaten voor een latere test.</p>
       </section>
 
@@ -280,7 +280,7 @@ function openVariant(e: MouseEvent, variant: string) {
         <section v-for="c in rejectedCards" :key="c.key" class="pco__item">
           <header class="pco__desc">
             <h2 class="pco__desc-title">
-              <span v-if="c.code" class="pco__code">{{ c.code }}</span>{{ c.title }}
+              <span v-if="c.code" class="pco__code">{{ displayCode(c.code) }}</span>{{ c.title }}
               <span v-if="AB_TEST[c.key]" class="pco__ab">A/B-test: variant {{ AB_TEST[c.key] }}</span>
             </h2>
             <p v-if="c.text" class="pco__desc-text">{{ c.text }}</p>
@@ -290,7 +290,7 @@ function openVariant(e: MouseEvent, variant: string) {
             <!-- Meermarge door de charmprijs. -->
             <span v-if="c.margin > 0" class="pco__row-margin">+ {{ fmtEuro(c.margin) }} marge door afronden</span>
           </header>
-          <div class="pco__card" :title="`Open het prototype met ${c.code ? `variant ${c.variant}` : 'de huidige prijsweergave'}`" @click.capture="openVariant($event, c.variant)">
+          <div class="pco__card" :title="`Open het prototype met ${c.code ? `variant ${displayCode(c.code)}` : 'de huidige prijsweergave'}`" @click.capture="openVariant($event, c.variant)">
             <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
           </div>
         </section>

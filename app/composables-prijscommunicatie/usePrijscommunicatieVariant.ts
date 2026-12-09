@@ -52,6 +52,12 @@ export const PRICE_COLS: PriceCol[] = [
   // daaronder "Totaal € … alles inbegrepen". De basis (2 personen) en de kosten staan in de i-tjes.
   { code: 'I', costsIn: false, unit: 'pp-total', group: 'Arrangement per persoon', title: 'Totaal alles inbegrepen eronder' },
 ]
+/** De naam die de beoordelaars zien: de vijf varianten die meedoen heten 1 t/m 5, in de volgorde van het
+ *  overzicht, zodat ze niet verward worden met variant A, B en C van de A/B-test. De code zelf (en `?prijs=`)
+ *  blijft de letter; de afgevallen concepten houden hun letter. */
+export const PRICE_NUMBERS: Record<string, string> = { H: '1', D: '2', E: '3', I: '4', C: '5' }
+export const displayCode = (code: string) => PRICE_NUMBERS[code] ?? code
+
 export const PRICE_ROWS: PriceRow[] = [
   { nr: 1, hotel: false, saving: false, title: 'Alleen de prijs' },
   { nr: 2, hotel: true, saving: false, title: '+ voordeliger dan los boeken' },
@@ -91,8 +97,8 @@ export function usePrijscommunicatieVariant() {
   const config = computed(() => priceConfigOf(state.value))
   /** true voor "Huidig": de pagina's tonen dan de ongewijzigde R1-prijsweergave. */
   const isCurrent = computed(() => !config.value)
-  /** Korte naam voor de knop en het label: "Huidig" of de celcode. */
-  const label = computed(() => config.value?.code ?? 'Huidig')
+  /** Korte naam voor de knop en het label: "Huidig" of het nummer van de variant (1 t/m 5; afgevallen concepten de letter). */
+  const label = computed(() => (config.value ? (PRICE_NUMBERS[config.value.col.code] ?? config.value.code) : 'Huidig'))
 
   // Euroteken aan of uit (schakelaar op het overzicht), geldt voor alle varianten.
   // Let op bij alle schakelaars: Nuxt leest een cookie "0" of "1" terug als getal, dus vergelijk
