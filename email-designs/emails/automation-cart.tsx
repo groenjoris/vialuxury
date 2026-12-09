@@ -232,7 +232,7 @@ export const cart2Props = {
   cartTitle: "Nog steeds interesse in?",
   cartPrice: true,
   alternatives,
-  alternativesTitle: "Geselecteerd voor jou",
+  alternativesTitle: "Anderen boekten ook",
 } satisfies Props;
 
 
@@ -242,7 +242,7 @@ export const cart3Props = {
   firstName: "Sanne",
   preheader: "Lees wat gasten van je hotel vinden.",
   // Feedback Joris 7-12-2026: geen twijfelcopy, de reviews direct onder de intro met de knop
-  // eronder, het bekeken arrangement compact (zoals mail 1) en "Geselecteerd voor jou" boven de
+  // eronder, het bekeken arrangement compact (zoals mail 1) en "Anderen boekten ook" boven de
   // lijst, want dat beloven we bovenin.
   heading: `Dit vonden gasten van ${HOTEL}`,
   headingAt: "top" as const,
@@ -262,7 +262,7 @@ export const cart3Props = {
     ],
   },
   alternatives,
-  alternativesTitle: "Geselecteerd voor jou",
+  alternativesTitle: "Anderen boekten ook",
 } satisfies Props;
 
 /** v01_tf024_fl011_nl-NL_4_abandoned_cart_discount_10euro — 4 dagen na het verlaten van het

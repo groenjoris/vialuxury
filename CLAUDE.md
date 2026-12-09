@@ -799,8 +799,9 @@ verblijf en geniet straks volop. Heb je een vraag? We helpen je graag."), onderw
 was) is vervallen: techniek kan de beschikbaarheid niet vaststellen, dus mag de mail niet melden dat
 de kamer er nog is. Daarvoor waren "Kijk of je data nog vrij zijn" en "We helpen je graag" al
 vervallen: de eerste vroeg aan de gast wat wij horen te weten, de tweede was met "Twijfel je" negatief
-en met "laat het ons weten" onduidelijk. Boven de alternatieven staat sinds 7-12-2026 overal in deze
-flow "Geselecteerd voor jou" in plaats van "Anderen boekten ook": dat beloven we bovenin.
+en met "laat het ons weten" onduidelijk. Boven de alternatieven stond van 7-12-2026 tot 9-12-2026
+overal in deze flow "Geselecteerd voor jou"; sinds 9-12-2026 is de kop weer "Anderen boekten ook",
+net als in de CRM-mails.
 
 `tf023` wijkt af van de sheet: sinds 7-12-2026 is de kop "Dit vonden gasten van [hotelnaam]" met de
 brief eronder, daarná direct de drie reviews (`ratingFirst`, `GuestRating.reviews` zoals de eerste
@@ -819,13 +820,13 @@ gebruiken." en pas daarna het winkelmandje, sinds 7-12-2026 in de weergave van m
 link naar wat je bekeek én een lijst met nieuwe dingen): de kop "[Voornaam], we hebben het voor je
 klaargezet" (variant `-naam-onbekend` zonder naam), de regel "Je bekeek [hotelnaam]. Een mooie
 keuze. Hierbij nog de link, voor als je verder wilt gaan.", de knop "Ga verder" en daaronder de
-kaart zonder prijsrij (`viewedStyle: "compact"`). Daarna pas "Geselecteerd voor jou".
+kaart zonder prijsrij (`viewedStyle: "compact"`). Daarna pas "Anderen boekten ook".
 
 `tf026` wijkt af van de sheet: sinds 7-12-2026 heeft de mail géén titel, dus leest hij als een
 persoonlijk bericht: aanhef en de brief ("Wist je dat er van alles bij zit in [hotelnaam]? Bekijk
 hieronder wat er allemaal inbegrepen is."), onderwerp "Dit maakt [hotelnaam] nog bijzonderder", en
 in de kaart staan álle inclusies (`allIncludes`) in plaats van de eerste vier. Boven het bekeken
-arrangement staat de subtitel "Door jou bekeken:", boven de alternatieven "Geselecteerd voor jou", het
+arrangement staat de subtitel "Door jou bekeken:", boven de alternatieven "Anderen boekten ook", het
 merkblok (S6) staat op een beige band met de kop "Zorgvuldig samengestelde hotelervaringen" (de
 toekomstige pay-off), de groet "Groetjes, team ViaLuxury" en onderin de tekstlink "Ontdek onze
 hotelervaringen" (die link staat dus in het blok, niet eronder). Copy van Anoeska, 24-11-2026. Sinds
@@ -839,7 +840,7 @@ en 15.000.
 `tf027` wijkt af van de sheet: sinds 7-12-2026 geen titel maar een aanhef met de tekst eronder
 ("Gasten die interesse hadden in [hotelnaam], boekten vaak ook de volgende deals. Misschien
 interessant voor jou!"), onderwerp "Wat dacht je van deze?" (de oude vraag was negatief). De
-alternatieven staan bovenaan (de eerste als grote kaart) onder "Geselecteerd voor jou" en het
+alternatieven staan bovenaan (de eerste als grote kaart) onder "Anderen boekten ook" en het
 bekeken arrangement staat onderaan als dealrij onder "Door jou bekeken" (`viewedAtBottom`), de
 opzet van `crm-winkelmandje-2-dagen`, met de knop "Ga verder": je hebt het immers al bekeken.
 
@@ -867,7 +868,7 @@ zelf 10 px marge mee, dus in de code staat daar 18 px padding en bij een knop 28
 
 Titelgroottes in de automationmails en de commerciële mails (feedback 9-12-2026): ze volgen de
 koppenschaal van de site, h1 32, h2 24, h3 20. Alleen de eerste titel van een mail is 32 px serif; een
-kop boven een lijst arrangementen of een themablok ("Geselecteerd voor jou") is 24 px (`h2Style` in
+kop boven een lijst arrangementen of een themablok ("Anderen boekten ook") is 24 px (`h2Style` in
 `components/automation.tsx`, op een telefoon 22 px via `m-h2`) en de regel boven één losse kaart
 ("Door jou bekeken") 20 px serif. Heeft een mail geen eigen titel (`tf026`, `tf027`, `tf029`), dan is
 de eerste kop die er wel staat de `h1` van 32 px. In de commerciële mails staat de maat inline, want
