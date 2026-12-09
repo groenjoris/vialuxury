@@ -112,7 +112,69 @@
 
     <!-- Content (single column in grid, two columns in list) -->
     <!-- Content: column flex with top hotel-row + full-width divider + body-row -->
-    <div class="deal-card-v2__content">
+    <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
+         indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
+         als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="`pcl--${pcLabelLayout}`">
+      <div class="pcl__cols">
+        <div class="pcl__left">
+          <template v-if="pcLabelLayout === 3">
+            <p class="pcl__kicker">{{ packageLabel }}<template v-if="pcLabelMeta"> · {{ pcLabelMeta }}</template></p>
+            <h2 class="deal-card-v2__pitch">{{ panelTitle }}</h2>
+            <p v-if="showHotelInfo && hotel" class="pcl__hotel-line">
+              <strong>{{ hotel.name }}</strong>
+              <span class="deal-card-v2__stars" aria-hidden="true">
+                <span v-for="n in hotel.starRating" :key="n"><svg class="icon-star" viewBox="0 0 18 18" width="1em" height="1em" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M16.963,6.786c-.088-.271-.323-.469-.605-.51l-4.62-.671L9.672,1.418c-.252-.512-1.093-.512-1.345,0l-2.066,4.186-4.62,.671c-.282,.041-.517,.239-.605,.51-.088,.271-.015,.57,.19,.769l3.343,3.258-.79,4.601c-.048,.282,.067,.566,.298,.734,.231,.167,.538,.189,.79,.057l4.132-2.173,4.132,2.173c.11,.058,.229,.086,.349,.086,.155,0,.31-.048,.441-.143,.231-.168,.347-.452,.298-.734l-.79-4.601,3.343-3.258c.205-.199,.278-.498,.19-.769Z"/></svg></span>
+              </span>
+              <span class="pcl__city">{{ hotel.city }}</span>
+            </p>
+            <p class="pcl__inline-includes">
+              <span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>
+              <template v-for="(item, i) in includesBullets" :key="item"><template v-if="i"> · </template><span class="pcl__inline-item">{{ item }}</span></template>
+            </p>
+          </template>
+          <template v-else>
+            <div v-if="showHotelInfo && hotel" class="deal-card-v2__hotel-info pcl__hotel">
+              <NuxtLink :to="`/prijscommunicatie/hotel/${hotel.slug}`" :target="linkTarget" class="deal-card-v2__name-link" @click.stop>
+                <h3 class="deal-card-v2__name-row">
+                  <span class="deal-card-v2__name">{{ hotel.name }}</span>
+                  <span class="deal-card-v2__stars" aria-hidden="true">
+                    <span v-for="n in hotel.starRating" :key="n"><svg class="icon-star" viewBox="0 0 18 18" width="1em" height="1em" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M16.963,6.786c-.088-.271-.323-.469-.605-.51l-4.62-.671L9.672,1.418c-.252-.512-1.093-.512-1.345,0l-2.066,4.186-4.62,.671c-.282,.041-.517,.239-.605,.51-.088,.271-.015,.57,.19,.769l3.343,3.258-.79,4.601c-.048,.282,.067,.566,.298,.734,.231,.167,.538,.189,.79,.057l4.132-2.173,4.132,2.173c.11,.058,.229,.086,.349,.086,.155,0,.31-.048,.441-.143,.231-.168,.347-.452,.298-.734l-.79-4.601,3.343-3.258c.205-.199,.278-.498,.19-.769Z"/></svg></span>
+                  </span>
+                </h3>
+              </NuxtLink>
+              <div class="deal-card-v2__meta">
+                <svg class="deal-card-v2__loc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4.5 9.75768C4.5 15.5 12 22 12 22C12 22 19.5 15.5 19.5 9.75768C19.5 4.81181 15.6559 2 12 2C8.34409 2 4.5 4.81181 4.5 9.75768Z" /><path d="M12 12C13.3807 12 14.5 10.8807 14.5 9.5C14.5 8.11929 13.3807 7 12 7C10.6193 7 9.5 8.11929 9.5 9.5C9.5 10.8807 10.6193 12 12 12Z" />
+                </svg>
+                <span class="deal-card-v2__location">
+                  <span>{{ hotel.city }}</span>
+                  <span v-if="!hideRegion" class="deal-card-v2__location-region">, {{ hotel.region }}</span>
+                </span>
+              </div>
+            </div>
+            <hr v-if="showHotelInfo && hotel" class="deal-card-v2__divider pcl__divider" />
+            <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
+            <div class="deal-card-v2__includes pcl__includes">
+              <span class="deal-card-v2__package-label">{{ packageLabel }}<template v-if="pcPerNight">, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}</template></span>
+              <div class="deal-card-v2__includes-list">
+                <span v-for="item in includesBullets" :key="item" class="deal-card-v2__include">
+                  <span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>
+                  <span class="deal-card-v2__include-text">{{ item }}</span>
+                </span>
+              </div>
+            </div>
+            <p v-if="pcLabelMeta && !pcPerNight" class="deal-card-v2__meta-line pcl__meta">{{ pcLabelMeta }}</p>
+          </template>
+        </div>
+        <div class="pcl__right">
+          <PrijscommunicatiePriceLabel :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
+          <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
+        </div>
+      </div>
+      <p class="pcl__foot">* {{ pcLabelFoot.before }}<span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
+    </div>
+    <div v-else class="deal-card-v2__content">
       <!-- TOP ROW — full content width: hotel name + stars on line 1,
            location on line 2 -->
       <div v-if="showHotelInfo && hotel" class="deal-card-v2__hotel-info">
@@ -269,6 +331,7 @@ import dayjs from 'dayjs'
 import { pickSmartInclusions } from '~/utils-prijscommunicatie/smartInclusions'
 import { priceForArrival, PRICED_PERSONS } from '~/utils-prijscommunicatie/priceFormula'
 import { usePrijscommunicatieVariant, priceConfigOf } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
+import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 import { nightsLabel } from '~/utils-prijscommunicatie/plural'
 import { arrangementSuffixFromHighlights } from '~/utils-prijscommunicatie/arrangementType'
 import { dealHash, roomsLeftForDeal } from '~/utils-prijscommunicatie/scarcity'
@@ -531,9 +594,32 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, priceFor: pcPriceFor } = usePrijscommunicatieVariant()
+const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
+// Schakelaar "Prijslabel": alleen de rasterkaart van een variant, niet in het zijpaneel en niet als de kaart
+// een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
+const pcLabelLayout = computed(() =>
+  (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
+    && !(props.mismatchMessages && props.mismatchMessages.length) ? pcPriceLabel.value : 0))
+const pcLabelQuote = computed(() => quoteFor(props.pcVariant ?? pcGlobalVariant.value, { base: price.value, original: originalPrice.value, nights: props.deal.nights }, pcOpts.value))
+/** "2 nachten" of "2 nachten, 2 personen", met de schakelaar "Prijs voor" ervoor; leeg bij een prijs per nacht. */
+const pcLabelMeta = computed(() => {
+  const q = pcLabelQuote.value
+  const nights = `${props.deal.nights} ${props.deal.nights === 1 ? 'nacht' : 'nachten'}`
+  if (pcPerNight.value && pcLabelLayout.value !== 3) return ''
+  return `${pcPriceFor.value ? 'Prijs voor ' : ''}${nights}${q.isPp ? '' : `, ${q.persons} personen`}`
+})
+/** De voetnoot onder de twee kolommen: wat er in de vanaf-prijs zit, met het goede nieuws in het groen. */
+const pcLabelFoot = computed(() => {
+  const q = pcLabelQuote.value
+  const col = q.config?.col
+  const basis = q.isPp ? ` op basis van ${q.persons} personen` : ` voor ${q.persons} personen`
+  if (col?.costsIn) return { before: 'Deze vanaf-prijs is ', good: 'incl. toeristenbelasting en servicefee', after: `,${basis}.` }
+  if (col?.unit === 'pp-total') return { before: 'Het totaal is ', good: 'incl. toeristenbelasting en servicefee', after: `; de vanaf-prijs is het arrangement${basis}.` }
+  return { before: `Deze vanaf-prijs is excl. ${pcFmt(q.costs)} servicefee en toeristenbelasting,${basis}.`, good: '', after: '' }
+})
 const price = computed(() =>
   priceForArrival(props.deal.basePrice, props.deal.id, effectiveArrival.value, PRICED_PERSONS),
 )
@@ -1473,4 +1559,31 @@ const includesBullets = computed<string[]>(() => {
      handles alignment identically on mobile and desktop. */
   .deal-card-v2__cta { padding: 11px 24px; }
 }
+
+/* Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto, links de inhoud (75%) en rechts
+   het zwarte prijslabel met de knop (25%); onderaan over de hele breedte de voetnoot. */
+.pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); column-gap: 14px; flex: 1; }
+.pcl__left { display: flex; flex-direction: column; min-width: 0; }
+.pcl__right { display: flex; flex-direction: column; row-gap: 10px; min-width: 0; }
+/* Het label steekt een stukje over de foto, zoals een prijskaartje dat aan de foto hangt. */
+.pcl__right { position: relative; z-index: 2; margin-top: -34px; }
+.deal-card-v2__cta.pcl__cta { width: 100%; box-sizing: border-box; padding-left: 8px; padding-right: 8px; }
+.pcl__meta { margin-top: 10px; }
+.pcl__divider { width: 100%; }
+/* 1: de dealtitel bovenaan, dan het hotel; geen lijn ertussen. */
+.pcl--1 .pcl__pitch { order: -1; margin-top: 0; margin-bottom: 8px; }
+.pcl--1 .pcl__divider { display: none; }
+.pcl--1 .pcl__hotel { margin-bottom: 10px; }
+/* 3: compact. Bovenaan een oranje regel met wat het is en voor hoe lang, de titel, en hotel en inclusies elk op één regel. */
+.pcl__kicker { margin: 0 0 4px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-primary, #FB862C); }
+.pcl__hotel-line { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--color-text-primary, #141414); }
+.pcl__hotel-line .deal-card-v2__stars { margin: 0 6px 0 4px; font-size: 11px; }
+.pcl__city { color: #555; }
+.pcl__inline-includes { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #555; }
+.pcl__inline-includes .deal-card-v2__check { margin-right: 4px; }
+.pcl__inline-item { white-space: nowrap; }
+/* "Nog x beschikbaar" staat rechtsonder op de foto, waar het label overheen steekt: een stukje omhoog. */
+.deal-card-v2:has(.pcl) .deal-card-v2__rooms-sticker--photo { bottom: 44px; }
+.pcl__foot { margin: 12px 0 0; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
+.pcl__foot-good { color: var(--color-discount, #27C88D); font-weight: 600; }
 </style>

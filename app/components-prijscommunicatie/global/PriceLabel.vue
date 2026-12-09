@@ -1,0 +1,58 @@
+<script setup lang="ts">
+// Prijscommunicatie: het prijslabel van de dealkaart (schakelaar "Prijslabel" op het overzicht). De
+// prijs staat niet als regels onder de inhoud maar als zwart label in een eigen kolom rechts, in de
+// vorm van de kortingsbadge van "Huidig", met witte tekst: "v.a. p.p." met het i-tje, de prijs groot
+// en eronder wat erbij hoort (het totaal, "alles inbegrepen" of de kosten). Rekenregels:
+// usePrijscommunicatiePricing.
+import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
+
+const props = defineProps<{
+  base: number
+  original?: number
+  nights: number
+  /** Vaste variant (celcode) in plaats van de gekozen variant: voor het overzicht. */
+  variant?: string
+}>()
+
+const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
+const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
+const col = computed(() => q.value.config?.col)
+const hasTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.unit === 'ppn-total')
+const perNight = computed(() => col.value?.unit.startsWith('ppn') ?? false)
+/** Doorgestreept bedrag boven de prijs: bij H los boeken, anders met ledenkorting de niet-ledenprijs. */
+const struck = computed(() => (col.value?.ref ? q.value.hotelShown : q.value.shownWas))
+/** I: het totaal naar boven afgerond op hele euro's, zoals in het prijsblok. */
+const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid))
+</script>
+
+<template>
+  <div v-if="q.config" class="pcl-label">
+    <p class="pcl-label__top">
+      <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="col?.costsIn || hasTotal" />
+      <span>v.a.<template v-if="q.isPp"> p.p.</template></span>
+    </p>
+    <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
+    <p class="pcl-label__price">{{ fmt(q.shownPrice) }}</p>
+    <p v-if="perNight" class="pcl-label__sub">per nacht</p>
+    <p v-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}</p>
+    <p v-else-if="col?.costsIn" class="pcl-label__sub">alles inbegrepen</p>
+    <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
+  </div>
+</template>
+
+<style scoped>
+/* De vorm van de kortingsbadge van het redesign (schuine banner), uitgerekt tot de maat van het label. */
+.pcl-label {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-sizing: border-box; width: 100%; min-height: 92px; padding: 16px 16px 12px 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23141414'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  color: #fff; text-align: center; font-family: var(--font-body, inherit);
+}
+.pcl-label p { margin: 0; }
+.pcl-label__top { display: inline-flex; align-items: center; column-gap: 4px; font-size: 11px; line-height: 1.2; font-weight: 600; white-space: nowrap; }
+.pcl-label__was { font-size: 11px; line-height: 1.2; color: rgba(255, 255, 255, 0.7); }
+.pcl-label__price { font-family: var(--font-heading, inherit); font-size: 26px; line-height: 1.05; font-weight: 700; white-space: nowrap; }
+.pcl-label__sub { font-size: 10.5px; line-height: 1.2; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
+.pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
+.pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
+</style>

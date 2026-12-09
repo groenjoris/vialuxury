@@ -154,6 +154,17 @@ export function usePrijscommunicatieVariant() {
     priceForCookie.value = on ? '1' : '0'
   }
 
+  // Prijslabel (schakelaar op het overzicht): de dealkaart krijgt onder de foto twee kolommen, links de inhoud
+  // en rechts de prijs als zwart label met de knop eronder (PrijscommunicatiePriceLabel). 0 = uit (de gewone
+  // kaart); 1, 2 en 3 zijn drie indelingen van de linkerkolom: 1 dealtitel bovenaan, 2 de volgorde van de
+  // gewone kaart, 3 compact. Standaard uit.
+  const labelCookie = useCookie<string>('vl_pc_label', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const priceLabel = useState<number>('pc-price-label', () => ([1, 2, 3].includes(Number(labelCookie.value)) ? Number(labelCookie.value) : 0))
+  function setPriceLabel(nr: number) {
+    priceLabel.value = nr
+    labelCookie.value = String(nr)
+  }
+
   // Vorm van het percentage in "x% voordeliger dan los boeken" (schakelaar op het overzicht):
   // 'badge' = het percentage als zwarte kortingsbadge met groene tekst erachter (standaard);
   // 'groen' / 'zwart' = de hele regel als strook over de volle breedte, groen of zwart, met wit font.
@@ -198,5 +209,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }

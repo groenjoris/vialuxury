@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -113,7 +113,22 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     ],
   }
   // De nudge eerst; Flexibel reisgezelschap blijft achteraan.
-  return [nudgeSwitch, ...list]
+  const labelSwitch = {
+    label: 'Prijslabel',
+    help: [
+      'Uit: de gewone dealkaart, met de prijs als regels onder de inclusies.',
+      'Aan: onder de foto twee kolommen. Links de inhoud, rechts de prijs als zwart label in de vorm van de kortingsbadge, met de knop eronder.',
+      'Drie indelingen van de linkerkolom. Titel boven: de dealtitel eerst, dan het hotel. Zoals nu: de volgorde van de gewone kaart. Compact: één regel voor het hotel en één voor de inclusies.',
+      'Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
+    ],
+    options: [
+      { label: 'Uit', on: priceLabel.value === 0, pick: () => setPriceLabel(0) },
+      { label: 'Titel boven', on: priceLabel.value === 1, pick: () => setPriceLabel(1) },
+      { label: 'Zoals nu', on: priceLabel.value === 2, pick: () => setPriceLabel(2) },
+      { label: 'Compact', on: priceLabel.value === 3, pick: () => setPriceLabel(3) },
+    ],
+  }
+  return [nudgeSwitch, labelSwitch, ...list]
 })
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
 const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE.value, { charm: true, member: member.value }).charmMargin : 0)
