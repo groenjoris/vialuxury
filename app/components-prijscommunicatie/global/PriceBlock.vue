@@ -37,7 +37,7 @@ const props = withDefaults(defineProps<{
   claim?: boolean
 }>(), { size: 'card', align: 'left', from: false, claim: true })
 
-const { variant: active, fmt, fmtEuro, flexGroup, points, pctStyle, plain, opts } = usePrijscommunicatiePricing()
+const { variant: active, fmt, fmtEuro, flexGroup, points, priceFor, pctStyle, plain, opts } = usePrijscommunicatiePricing()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
@@ -62,7 +62,8 @@ const meta = computed(() => {
   const parts = [nightsText.value]
   if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
   if (q.value.was != null) parts.push('ledenprijs')
-  return parts.join(', ')
+  // Schakelaar "Prijs voor": de regel zegt waar de prijs voor is ("Prijs voor 2 nachten, 2 personen").
+  return `${priceFor.value ? 'Prijs voor ' : ''}${parts.join(', ')}`
 })
 const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 </script>

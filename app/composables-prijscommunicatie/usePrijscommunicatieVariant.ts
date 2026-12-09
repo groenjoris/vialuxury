@@ -145,6 +145,15 @@ export function usePrijscommunicatieVariant() {
     pointsCookie.value = on ? '1' : '0'
   }
 
+  // Prijs voor (schakelaar op het overzicht, copy): aan = de regel boven de prijs begint met "Prijs voor"
+  // ("Prijs voor 2 nachten, 2 personen" in plaats van "2 nachten, 2 personen"). Standaard uit.
+  const priceForCookie = useCookie<string>('vl_pc_for', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const priceFor = useState<boolean>('pc-price-for', () => String(priceForCookie.value) === '1')
+  function setPriceFor(on: boolean) {
+    priceFor.value = on
+    priceForCookie.value = on ? '1' : '0'
+  }
+
   // Vorm van het percentage in "x% voordeliger dan los boeken" (schakelaar op het overzicht):
   // 'badge' = het percentage als zwarte kortingsbadge met groene tekst erachter (standaard);
   // 'groen' / 'zwart' = de hele regel als strook over de volle breedte, groen of zwart, met wit font.
@@ -189,5 +198,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }

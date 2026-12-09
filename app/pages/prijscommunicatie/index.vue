@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -77,6 +77,10 @@ const toggles = computed(() => [
   {
     label: 'ViaLuxury punten', on: points.value, set: setPoints,
     help: ['Aan: onder elke prijs staat "+ ontvang 30 ViaLuxury punten". Je betaalt dit, en je krijgt dat erbij.', 'Een proef om te zien hoe het voelt; het aantal punten is een voorbeeld.'],
+  },
+  {
+    label: 'Prijs voor', on: priceFor.value, set: setPriceFor,
+    help: ['Uit: boven de prijs staat "2 nachten" of "2 nachten, 2 personen".', 'Aan: die regel begint met "Prijs voor": "Prijs voor 2 nachten" of "Prijs voor 2 nachten, 2 personen". Zo is duidelijker waar het bedrag voor is.', 'Geldt niet voor "Huidig" en niet voor de varianten per persoon per nacht: daar staat die regel niet boven de prijs.'],
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
