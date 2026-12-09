@@ -148,7 +148,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     group: 'Vormgeving',
     help: [
       'Uit: het hotel staat bovenaan, de dealtitel eronder.',
-      'Aan: de kaart begint met de dealtitel. Het hotel staat eronder, met de lijn onder het hotel.',
+      'Aan: bovenaan in hoofdletters waar de prijs voor is ("Arrangement voor 2 nachten, 2 personen"), dan de dealtitel, de inclusies, een lijn en daaronder het hotel met de plaats.',
       'Werkt met en zonder prijslabel en Compact. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
