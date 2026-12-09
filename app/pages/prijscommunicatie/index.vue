@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -135,7 +135,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     label: 'Compact',
     group: 'Vormgeving',
     help: [
-      'Aan: een lagere kaart. Bovenaan een oranje regeltje ("Arrangement · 2 nachten"), dan de dealtitel, het hotel met sterren en plaats op één regel en de inclusies als één doorlopende regel.',
+      'Aan: een lagere kaart. Het hotel met sterren en plaats op één regel, dan de dealtitel, en de inclusies naast elkaar in plaats van onder elkaar, elk met een eigen vinkje.',
       'Werkt met en zonder prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
@@ -143,7 +143,20 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Uit', on: !compact.value, pick: () => setCompact(false) },
     ],
   }
-  return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
+  const dealFirstSwitch = {
+    label: 'Dealtitel eerst',
+    group: 'Vormgeving',
+    help: [
+      'Uit: het hotel staat bovenaan, de dealtitel eronder.',
+      'Aan: de kaart begint met de dealtitel. Het hotel (naam, sterren en plaats op één regel) staat onder de inclusies.',
+      'Werkt met en zonder prijslabel en Compact. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
+    ],
+    options: [
+      { label: 'Aan', on: dealFirst.value, pick: () => setDealFirst(true) },
+      { label: 'Uit', on: !dealFirst.value, pick: () => setDealFirst(false) },
+    ],
+  }
+  return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
 // zachter maakt) en "Vormgeving" (hoe de kaart eruitziet; daar komen er nog meer bij).

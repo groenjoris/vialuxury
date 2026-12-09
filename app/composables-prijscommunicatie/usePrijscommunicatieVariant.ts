@@ -175,6 +175,15 @@ export function usePrijscommunicatieVariant() {
     compactCookie.value = on ? '1' : '0'
   }
 
+  // Dealtitel eerst (schakelaar op het overzicht, groep Vormgeving): de dealtitel staat bovenaan en het hotel
+  // (naam, sterren, plaats op één regel) onder de inclusies. Werkt met en zonder prijslabel en Compact.
+  const dealFirstCookie = useCookie<string>('vl_pc_dealfirst', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const dealFirst = useState<boolean>('pc-deal-first', () => String(dealFirstCookie.value) === '1')
+  function setDealFirst(on: boolean) {
+    dealFirst.value = on
+    dealFirstCookie.value = on ? '1' : '0'
+  }
+
   // Vorm van het percentage in "x% voordeliger dan los boeken" (schakelaar op het overzicht):
   // 'badge' = het percentage als zwarte kortingsbadge met groene tekst erachter (standaard);
   // 'groen' / 'zwart' = de hele regel als strook over de volle breedte, groen of zwart, met wit font.
@@ -219,5 +228,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }
