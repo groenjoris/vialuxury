@@ -1598,8 +1598,9 @@ const includesBullets = computed<string[]>(() => {
 .pcl--pos-1:not(.pcl--deal-first) .pcl-label { grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; }
 /* Midden: het label naast de inclusies, de hoek op de hoogte van "Arrangement". */
 .pcl--pos-2:not(.pcl--deal-first) .pcl-label { grid-row: 4; align-self: start; margin-top: -17px; }
-/* Onder: de rechteronderhoek van het label gelijk met de onderste inclusie. */
-.pcl--pos-3:not(.pcl--deal-first) .pcl-label { grid-row: 4; align-self: end; }
+/* Onder: het label hangt aan de knop, op een vaste afstand erboven (12 px), dus in een rij met kaarten staan
+   alle labels op gelijke hoogte. */
+.pcl--pos-3:not(.pcl--deal-first) .pcl-label { grid-row: 4 / 6; align-self: end; }
 
 /* Compact bij Boven: het label staat op de foto, dus de inclusies lopen over de hele breedte naast elkaar. */
 .pcl--pos-1.pcl--compact .pcl__includes { grid-column: 1 / -1; }
@@ -1620,9 +1621,9 @@ const includesBullets = computed<string[]>(() => {
 .pcl--deal-first.pcl--pos-1 .pcl__eyebrow { grid-column: 1; }
 /* Midden: het label bovenaan naast de inclusies. */
 .pcl--deal-first.pcl--pos-2 .pcl-label { grid-row: 3; align-self: start; }
-/* Onder: lijn en hotel alleen in de linkerkolom; de rechteronderhoek van het label gelijk met de plaatsnaam. De
+/* Onder: lijn en hotel alleen in de linkerkolom; het label hangt op een vaste afstand boven de knop. De
    sterren staan onder de hotelnaam en de naam mag afbreken, want naast het label is weinig ruimte. */
-.pcl--deal-first.pcl--pos-3 .pcl-label { grid-row: 3 / 6; align-self: end; }
+.pcl--deal-first.pcl--pos-3 .pcl-label { grid-row: 3 / 7; align-self: end; }
 .pcl--deal-first.pcl--pos-3 .pcl__divider, .pcl--deal-first.pcl--pos-3 .pcl__hotel { grid-column: 1; }
 .pcl--deal-first.pcl--pos-3 .deal-card-v2__name-row { display: block; }
 .pcl--deal-first.pcl--pos-3 .deal-card-v2__name { display: block; white-space: normal; }
