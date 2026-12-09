@@ -50,8 +50,12 @@ type Props = {
   /** Zet de codesectie direct onder de introtekst, boven het hotelblok (mail 4). */
   codeFirst?: boolean;
   /** Weergave van het winkelmandje: "compact" toont de regels met de knop eronder en daaronder de
-   *  kaart zonder prijsrij (de opzet van mail 1), "vol" het standaard hotelblok met de prijsrij. */
+   *  kaart (de opzet van mail 1), "vol" het standaard hotelblok met de prijsrij. */
   cartStyle?: "compact" | "vol";
+  /** Prijsrij in de kaart onder de samenvatting. Feedback 9-12-2026: mail 1 toont het arrangement
+   *  beperkt, want je hebt het net bekeken; mail 2, 3 en 4 tonen het volledig, met prijs en korting,
+   *  want dan is het dagen geleden. De knop blijft bovenin staan, boven de vouw. */
+  cartPrice?: boolean;
   /** Het gastenoordeel boven het winkelmandje in plaats van eronder (mail 3). */
   ratingFirst?: boolean;
   /** S4: twee vergelijkbare arrangementen (mail 2 en 3), met een eigen titel erboven. */
@@ -62,7 +66,7 @@ type Props = {
   code?: { code: string; value: string; deadline: string; advice: string };
 };
 
-export default function AutomationCart({ recipientEmail, preheader, firstName, heading, intro, headingAt = "cart", opening = "direct", cart, cartTitle, cartStyle = "vol", guestRating, ratingFirst, alternatives, alternativesTitle, code, codeFirst, darkMode }: Props) {
+export default function AutomationCart({ recipientEmail, preheader, firstName, heading, intro, headingAt = "cart", opening = "direct", cart, cartTitle, cartStyle = "vol", cartPrice, guestRating, ratingFirst, alternatives, alternativesTitle, code, codeFirst, darkMode }: Props) {
   const c = newsletter.light;
 
   // De codesectie staat normaal onderaan, in mail 4 direct onder de introtekst.
@@ -134,7 +138,9 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
                 </Section>
               </Section>
               <Section className="m-pad" style={{ padding: "12px 20px 0" }}>
-                <AutomationFeaturedDeal deal={{ ...cart, hotelName: undefined, stars: undefined, place: undefined }} priceRow={false} />
+                {/* De hotelnaam, de plaats en de datumregel staan al in de samenvatting erboven. De knop in de
+                    prijsrij houdt het standaardwoord "Bekijk": "Rond je boeking af" staat al boven de kaart. */}
+                <AutomationFeaturedDeal deal={{ ...cart, hotelName: undefined, stars: undefined, place: undefined, lines: undefined }} priceRow={cartPrice === true} />
               </Section>
             </>
           ) : (
@@ -212,15 +218,20 @@ export const cart1ZonderNaamProps = {
 export const cart2Props = {
   recipientEmail: "sanne.devries@example.com",
   firstName: "Sanne",
-  preheader: "We hebben het even voor je gecheckt.",
-  // Feedback Joris 7-12-2026: niet vragen of de datums nog vrij zijn (dan lijkt het of wij dat niet
-  // weten), maar melden dat ze het zijn. Geen "twijfel je" en één duidelijke actie: de boeking
-  // afronden.
-  heading: "Je datums zijn nog beschikbaar",
+  // Onderwerp en preheader van 7-12-2026 ("Je datums zijn nog beschikbaar", "We hebben het even
+  // voor je gecheckt") zijn op 9-12-2026 vervallen: techniek kan de beschikbaarheid niet
+  // vaststellen, dus mag de mail niet zeggen dat de kamer er nog is.
+  preheader: "Boek je verblijf en kijk er straks naar uit.",
+  heading: `Je verblijf in ${HOTEL} wacht op je`,
   headingAt: "top" as const,
   opening: "brief" as const,
-  intro: `Bij het schrijven van deze mail is 20 november in ${HOTEL} nog vrij. Rond je boeking af, dan staan je kamer en je datums vast.`,
+  intro: `20 november in ${HOTEL} klinkt als een mooi moment om naar uit te kijken! Boek je verblijf en geniet straks volop. Heb je een vraag? We helpen je graag.`,
   cart,
+  // Feedback 9-12-2026: de samenvatting met de knop boven de volledige kaart, zodat de knop boven
+  // de vouw blijft en het arrangement er toch helemaal staat.
+  cartStyle: "compact" as const,
+  cartTitle: "Nog steeds interesse in?",
+  cartPrice: true,
   alternatives,
   alternativesTitle: "Geselecteerd voor jou",
 } satisfies Props;

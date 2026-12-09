@@ -633,10 +633,10 @@ export const emails: EmailEntry[] = [
   {
     slug: "v01_tf022_fl011_nl-NL_2_abandoned_cart",
     title: "Winkelmandje 2 (2 dagen na verlaten)",
-    description: "Kop We helpen je graag, daaronder de brief met de aanhef. Het winkelmandje als standaard hotelblok met de knop, daarna Anderen boekten ook met twee vergelijkbare arrangementen.",
+    description: "Kop en brief met de aanhef, daaronder de samenvatting van het winkelmandje met de knop en de volledige hotelkaart met de prijs, en daarna Geselecteerd voor jou met twee vergelijkbare arrangementen.",
     section: "automation",
-    subject: "Je datums zijn nog beschikbaar",
-    preheader: "We hebben het even voor je gecheckt.",
+    subject: "Je verblijf in Hotel Des Indes wacht op je",
+    preheader: "Boek je verblijf en kijk er straks naar uit.",
     Component: AutomationCart,
     props: cart2Props,
   },
