@@ -54,8 +54,8 @@ export const PRICE_COLS: PriceCol[] = [
 ]
 /** De naam die de beoordelaars zien: de vijf varianten die meedoen heten 1 t/m 5, in de volgorde van het
  *  overzicht, zodat ze niet verward worden met variant A, B en C van de A/B-test. De code zelf (en `?prijs=`)
- *  blijft de letter; de afgevallen concepten houden hun letter. */
-export const PRICE_NUMBERS: Record<string, string> = { H: '1', D: '2', E: '3', I: '4', C: '5' }
+ *  blijft de letter. De afgevallen concepten heten 6 t/m 9. */
+export const PRICE_NUMBERS: Record<string, string> = { H: '1', D: '2', E: '3', I: '4', C: '5', A: '6', B: '7', F: '8', G: '9' }
 export const displayCode = (code: string) => PRICE_NUMBERS[code] ?? code
 
 export const PRICE_ROWS: PriceRow[] = [
@@ -97,7 +97,7 @@ export function usePrijscommunicatieVariant() {
   const config = computed(() => priceConfigOf(state.value))
   /** true voor "Huidig": de pagina's tonen dan de ongewijzigde R1-prijsweergave. */
   const isCurrent = computed(() => !config.value)
-  /** Korte naam voor de knop en het label: "Huidig" of het nummer van de variant (1 t/m 5; afgevallen concepten de letter). */
+  /** Korte naam voor de knop en het label: "Huidig" of het nummer van de variant (1 t/m 9). */
   const label = computed(() => (config.value ? (PRICE_NUMBERS[config.value.col.code] ?? config.value.code) : 'Huidig'))
 
   // Euroteken aan of uit (schakelaar op het overzicht), geldt voor alle varianten.
