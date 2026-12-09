@@ -1,7 +1,7 @@
 import { Body, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { PrimaryButton, s } from "../components/crm";
-import { AutomationHeader, AutomationCodeBlock, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, cardGap, type GuestRating, GuestRatingSection, AutomationFooter } from "../components/automation";
+import { AutomationHeader, h2Style, AutomationCodeBlock, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, cardGap, type GuestRating, GuestRatingSection, AutomationFooter } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
 import { desIndes, dePlesman, voco } from "../lib/automationDeals";
 import { font, newsletter } from "../components/theme";
@@ -150,7 +150,7 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
           {/* S4 Hoteldeals: vergelijkbare arrangementen als alternatief */}
           {alternatives && alternatives.length > 0 && (
             <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
-              {alternativesTitle && <Heading as="h2" className="m-h1 d-head" style={s.h1}>{alternativesTitle}</Heading>}
+              {alternativesTitle && <Heading as="h2" className="m-h2 d-head" style={h2Style}>{alternativesTitle}</Heading>}
               {alternatives.map((d, i) => (
                 <AutomationDealRow key={d.url} deal={d} top={i ? cardGap : undefined} />
               ))}

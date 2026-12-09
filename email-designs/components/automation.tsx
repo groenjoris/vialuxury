@@ -61,6 +61,7 @@ body { margin: 0 !important; padding: 0 !important; }
   .m-auto-h { height: auto !important; }
   .m-pad { padding-left: 16px !important; padding-right: 16px !important; }
   .m-h1 { font-size: 28px !important; }
+  .m-h2 { font-size: 22px !important; }
   /* Op een heel smal scherm (oude iPhone SE, 320 px) is de kopbalk de beperking: logo 201 plus
      Trustpilot 106 plus de marges is 347. Daar worden beide kleiner. */
   .m-logo { width: 160px !important; height: auto !important; }
@@ -188,6 +189,11 @@ const checkIcon = `${baseUrl}/images/mail/crm/check-groen.png`;
 /** De kaartstijl van de website: wit, een lichte rand en een zachte schaduw. Outlook kent
  *  box-shadow niet en toont alleen de rand. */
 export const cardStyle = { backgroundColor: "#FFFFFF", border: "1px solid #F0F0F0", borderRadius: "6px", boxShadow: "0 2px 8px 0 rgba(0, 0, 0, 0.08)" };
+
+/** Kop boven een lijst arrangementen of een themablok: `h2`, 24 px serif (op een telefoon 22 px via
+ *  `m-h2`). Alleen de titel van de mail is 32 px, zoals de koppenschaal van de site: h1 32, h2 24,
+ *  h3 20. */
+export const h2Style = { ...s.h1, fontSize: "24px" };
 
 const priceRowBox = { fontSize: "16px", fontWeight: 700, lineHeight: "20px", borderRadius: "6px", color: "#FFFFFF" };
 
@@ -498,7 +504,7 @@ export function SeasonSection({ image, title, intro }: { image: string; title: s
   return (
     <>
       <Img src={image} alt="" width="586" height="330" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "6px" }} />
-      <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, margin: "18px 0 0" }}>{title}</Heading>
+      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: "18px 0 0" }}>{title}</Heading>
       <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{intro}</Text>
     </>
   );
@@ -605,7 +611,7 @@ export function ThemeSection({ title, note, noteAbove, items, cta = "Bekijk" }: 
       {/* Met tegels is de themasectie het hoofdblok van de mail en is de kop 32 px; de compacte
           versie met knoppen is een afsluitend keuzeblok, daar past 20 px bij. */}
       {withImages.length === items.length ? (
-        <Heading as="h2" className="m-h1 d-head" style={{ ...s.h1, marginBottom: noteAbove ? "6px" : "16px" }}>{title}</Heading>
+        <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, marginBottom: noteAbove ? "6px" : "16px" }}>{title}</Heading>
       ) : (
         <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: noteAbove ? "4px" : "12px" }}>{title}</Heading>
       )}

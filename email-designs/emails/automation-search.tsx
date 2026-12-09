@@ -1,7 +1,7 @@
 import { Body, Container, Head, Heading, Html, Preview, Section } from "@react-email/components";
 import * as React from "react";
 import { type Pill, PrimaryButton, s, site, TextLink } from "../components/crm";
-import { AutomationHeader, AutomationBand, AutomationDealList, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, SearchSection, ThemeSection, type ThemeTile, AutomationFooter } from "../components/automation";
+import { AutomationHeader, h2Style, AutomationBand, AutomationDealList, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, SearchSection, ThemeSection, type ThemeTile, AutomationFooter } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
 import { carltonBeach, dePlesman, desIndes, kurhaus, lauswolt, steenenburg, vanOys, villaRuimzicht, voco } from "../lib/automationDeals";
 import { font, newsletter } from "../components/theme";
@@ -82,7 +82,7 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
           {/* S4 Hoteldeals: de zoekresultaten, met de kop erboven */}
           {results && results.length > 0 && (
             <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
-              {heading && <Heading as={topHeading ? "h2" : "h1"} className="m-h1 d-head" style={s.h1}>{heading}</Heading>}
+              {heading && <Heading as={topHeading ? "h2" : "h1"} className={topHeading ? "m-h2 d-head" : "m-h1 d-head"} style={topHeading ? h2Style : s.h1}>{heading}</Heading>}
               {/* Zonder kop erboven staat de eerste kaart direct onder de ruimte van 44 px */}
               <AutomationDealList deals={results} top={heading ? undefined : "0"} />
             </Section>

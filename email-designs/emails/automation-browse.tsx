@@ -1,7 +1,7 @@
 import { Body, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { PrimaryButton, s } from "../components/crm";
-import { AutomationHeader, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, BrandSection, cardGap, AutomationFooter } from "../components/automation";
+import { AutomationHeader, h2Style, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, BrandSection, cardGap, AutomationFooter } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
 import { lauswolt, steenenburg, vanOys } from "../lib/automationDeals";
 import { font, newsletter } from "../components/theme";
@@ -124,7 +124,8 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
               arrangement onderaan, dan is de eerste alternatief de grote kaart. */}
           <Section className="m-pad" style={{ padding: viewedAtBottom ? (opening === "brief" ? "40px 20px 0" : "24px 20px 0") : "44px 20px 0" }}>
             {opening === "brief" && headingAt === "alternatives" && <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>}
-            {alternativesTitle && <Heading as="h2" className="m-h1 d-head" style={s.h1}>{alternativesTitle}</Heading>}
+            {/* Heeft de mail geen eigen titel (tf026, tf027), dan is deze kop de titel: h1 van 32 px. */}
+            {alternativesTitle && <Heading as={heading ? "h2" : "h1"} className={heading ? "m-h2 d-head" : "m-h1 d-head"} style={heading ? h2Style : s.h1}>{alternativesTitle}</Heading>}
             {viewedAtBottom ? (
               <>
                 <AutomationFeaturedDeal deal={alternatives[0]!} cta="Bekijk arrangement" />
