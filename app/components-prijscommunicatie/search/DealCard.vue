@@ -120,7 +120,7 @@
         <div class="pcl__left">
           <template v-if="pcLabelLayout === 3">
             <p class="pcl__kicker">{{ packageLabel }} {{ pcLabelMeta }}</p>
-            <h2 class="deal-card-v2__pitch">{{ panelTitle }}</h2>
+            <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
             <p v-if="showHotelInfo && hotel" class="pcl__hotel-line">
               <strong>{{ hotel.name }}</strong>
               <span class="deal-card-v2__stars" aria-hidden="true">
@@ -1565,16 +1565,34 @@ const includesBullets = computed<string[]>(() => {
 /* Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto, links de inhoud (75%) en rechts
    het zwarte prijslabel met de knop (25%); onderaan over de hele breedte de voetnoot. */
 .pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); column-gap: 14px; }
-.pcl__left { display: flex; flex-direction: column; min-width: 0; }
-.pcl__right { display: flex; flex-direction: column; row-gap: 10px; min-width: 0; }
-/* Label en knop staan onderaan de kolom: de onderkant van de knop lijnt uit met de onderste inclusie. */
-.pcl__right { justify-content: flex-end; }
-.deal-card-v2__cta.pcl__cta { width: 100%; box-sizing: border-box; padding-left: 8px; padding-right: 8px; }
+/* De linkerkolom is geen eigen vak: elk onderdeel is een rij van het raster. Zo kan de dealtitel (en wat
+   erboven staat) over de hele breedte lopen en begint het prijslabel rechts direct onder de titel. */
+.pcl__left { display: contents; }
+.pcl__left > * { grid-column: 1; min-width: 0; }
+/* Rechts: het label bovenaan, tegen de onderrand van de titel; de knop onderaan, gelijk met de onderste
+   inclusie. Is de inhoud links korter dan label en knop samen, dan wordt de kaart zoveel langer. */
+.pcl__right { grid-column: 2; display: flex; flex-direction: column; justify-content: space-between; row-gap: 10px; min-width: 0; }
+.pcl .pcl__pitch { grid-column: 1 / -1; margin-bottom: 6px; }
+.pcl .pcl__includes, .pcl .pcl__inline-includes { align-self: end; }
 .pcl__divider { width: 100%; }
-/* 1: de dealtitel bovenaan, dan het hotel; geen lijn ertussen. */
-.pcl--1 .pcl__pitch { order: -1; margin-top: 0; margin-bottom: 8px; }
+/* 1: de dealtitel bovenaan over de hele breedte; eronder links het hotel en de inclusies. Geen lijn. */
+.pcl--1 .pcl__pitch { grid-row: 1; margin-top: 0; }
 .pcl--1 .pcl__divider { display: none; }
-.pcl--1 .pcl__hotel { margin-bottom: 10px; }
+.pcl--1 .pcl__hotel { grid-row: 2; align-self: start; margin-bottom: 10px; }
+.pcl--1 .pcl__includes { grid-row: 3; }
+.pcl--1 .pcl__right { grid-row: 2 / 4; }
+/* 2: hotel, lijn en dealtitel over de hele breedte, zoals op de gewone kaart; eronder links de inclusies. */
+.pcl--2 .pcl__hotel { grid-row: 1; grid-column: 1 / -1; }
+.pcl--2 .pcl__divider { grid-row: 2; grid-column: 1 / -1; }
+.pcl--2 .pcl__pitch { grid-row: 3; }
+.pcl--2 .pcl__includes { grid-row: 4; }
+.pcl--2 .pcl__right { grid-row: 4; }
+/* 3: het oranje regeltje en de dealtitel over de hele breedte; eronder links het hotel en de inclusies. */
+.pcl--3 .pcl__kicker { grid-row: 1; grid-column: 1 / -1; }
+.pcl--3 .pcl__pitch { grid-row: 2; margin-top: 0; }
+.pcl--3 .pcl__hotel-line { grid-row: 3; align-self: start; margin-top: 2px; }
+.pcl--3 .pcl__inline-includes { grid-row: 4; }
+.pcl--3 .pcl__right { grid-row: 3 / 5; }
 /* 3: compact. Bovenaan een oranje regel met wat het is en voor hoe lang, de titel, en hotel en inclusies elk op één regel. */
 .pcl__kicker { margin: 0 0 4px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-primary, #FB862C); }
 .pcl__hotel-line { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--color-text-primary, #141414); }
