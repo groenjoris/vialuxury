@@ -32,6 +32,8 @@ body-klasse `vl-release-pc`). Volgt R1 niet; wijzigingen alleen in de `*-prijsco
 blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten) en kaart, dealpagina,
 room table en checkout.
 
+Stand 2026-12-10 (gaat vóór alles hieronder): de percentage-nudge luidt overal "38% gemiddeld voordeliger dan los boeken" (foto, prijsblok, kassabon), omdat de los-boekenprijs een gemiddelde is; om de breedte te houden is het font kleiner (op de foto 12 px met het getal 18 px, in het prijsblok 11,5 px). In de i-tjes met de besparing (ook het i-tje achter "Los boeken" bij H) heet de eerste regel "Gemiddelde prijs bij los boeken" in plaats van "Alles los geboekt" (`savingLinesFor`).
+
 Stand 2026-12-09 (gaat vóór alles hieronder): er is een negende variant I (`costsIn: false`, unit `pp-total`): A met het
 totaal eronder. "2 nachten", "Vanaf €169 p.p." met een i-tje, daaronder "Totaal €373,40 alles inbegrepen" met een i-tje.
 "op basis van 2 personen" en "+ servicefee en belasting" staan niet als regel in het blok maar in de i-tjes (het i-tje

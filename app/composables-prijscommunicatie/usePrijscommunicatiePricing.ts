@@ -194,7 +194,7 @@ export function savingLinesFor(viaHotel: number, paidNonMember: number, memberDi
     : []
   const arrangementSaving = Math.round(viaHotel - paidNonMember)
   const out: PriceLine[] = [
-    { label: 'Alles los geboekt', amount: viaHotel },
+    { label: 'Gemiddelde prijs bij los boeken', amount: viaHotel },
     { label: 'Hetzelfde als arrangement bij ViaLuxury', amount: paidNonMember },
   ]
   if (!memberDiscount) {
