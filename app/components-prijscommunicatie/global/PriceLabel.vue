@@ -22,7 +22,9 @@ const col = computed(() => q.value.config?.col)
 const hasTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.unit === 'ppn-total')
 const perNight = computed(() => col.value?.unit.startsWith('ppn') ?? false)
 /** Doorgestreept bedrag boven de prijs: bij H los boeken, anders met ledenkorting de niet-ledenprijs. */
-const struck = computed(() => (col.value?.ref ? q.value.hotelShown : q.value.shownWas))
+// Alleen de niet-ledenprijs staat doorgestreept. De los-boekenprijs van variant H staat niet in het label
+// (doorstrepen van een andere referentieprijs mag niet): die staat als gewone regel linksonder op de kaart.
+const struck = computed(() => (col.value?.ref ? null : q.value.shownWas))
 /** I: het totaal naar boven afgerond op hele euro's, zoals in het prijsblok. */
 const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid))
 </script>

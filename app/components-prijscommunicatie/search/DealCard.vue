@@ -173,7 +173,7 @@
           <PrijscommunicatiePriceLabel :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
-        <p v-if="pcLabelFoot" class="pcl__foot">* {{ pcLabelFoot.before }}<span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
+        <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
       </div>
     </div>
     <div v-else class="deal-card-v2__content" :class="{ 'pcc': pcCompactOn }">
@@ -628,10 +628,12 @@ const pcLabelMeta = computed(() => {
 /** De voetnoot onder de twee kolommen: wat er in de vanaf-prijs zit, met het goede nieuws in het groen. `star`
  *  zegt bij welk bedrag in het label het sterretje staat: de prijs of het totaal. Geen voetnoot bij een
  *  totaalprijs waar alles in zit (H en D): het label zegt daar al "alles inbegrepen" en er valt niets toe te lichten. */
-const pcLabelFoot = computed<{ before: string; good: string; after: string; star: 'price' | 'total' } | null>(() => {
+const pcLabelFoot = computed<{ before: string; good: string; after: string; star?: 'price' | 'total' } | null>(() => {
   const q = pcLabelQuote.value
   const col = q.config?.col
   const basis = q.isPp ? ` op basis van ${q.persons} personen` : ` voor ${q.persons} personen`
+  // H: de los-boekenprijs als gewone regel (niet doorgestreept, zonder sterretje).
+  if (col?.ref && q.hotelShown != null) return { before: `Los boeken: gemiddeld ${pcFmt(q.hotelShown)}`, good: '', after: '' }
   if (col?.costsIn && !q.isPp) return null
   if (col?.costsIn) return { before: 'De vanafprijs per persoon is ', good: 'inclusief toeristenbelasting en servicefee', after: `, minimaal ${q.persons} personen.`, star: 'price' }
   if (col?.unit === 'pp-total') return { before: `De totaalprijs is voor het complete arrangement voor ${q.persons} personen, `, good: 'inclusief toeristenbelasting en servicefee', after: '.', star: 'total' }
@@ -1647,6 +1649,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl__inline-item { white-space: nowrap; }
 /* Altijd twee regels hoog, zodat een voetnoot van één regel de knoppen in de rij niet verschuift. */
 .pcl__foot { margin: 12px 0 0; min-height: 2.8em; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
+.pcl__foot--ref { font-size: 13px; color: #555; }
 .pcl__foot-good { color: var(--color-discount, #27C88D); font-weight: 600; }
 /* Schakelaar "Compact" op de gewone kaart (zonder prijslabel). */
 .pcc .deal-card-v2__pitch { margin-top: 0; }
