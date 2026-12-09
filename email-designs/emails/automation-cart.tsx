@@ -138,9 +138,8 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
                 </Section>
               </Section>
               <Section className="m-pad" style={{ padding: "12px 20px 0" }}>
-                {/* De hotelnaam, de plaats en de datumregel staan al in de samenvatting erboven. De knop in de
-                    prijsrij houdt het standaardwoord "Bekijk": "Rond je boeking af" staat al boven de kaart. */}
-                <AutomationFeaturedDeal deal={{ ...cart, hotelName: undefined, stars: undefined, place: undefined, lines: undefined }} priceRow={cartPrice === true} />
+                {/* De hotelnaam, de plaats en de datumregel staan al in de samenvatting erboven. */}
+                <AutomationFeaturedDeal deal={{ ...cart, hotelName: undefined, stars: undefined, place: undefined, lines: undefined }} priceRow={cartPrice === true} cta="Rond je boeking af" />
               </Section>
             </>
           ) : (
