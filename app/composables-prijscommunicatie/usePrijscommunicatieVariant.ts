@@ -3,7 +3,7 @@
  * prototype (homepage, zoekresultaten, dealpagina, room table, checkout).
  *
  * De varianten vormen een raster (overzicht: /prijscommunicatie):
- *  - letter A t/m H = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of
+ *  - letter A t/m I = hoe de prijs zelf staat (kosten los of alles inbegrepen, per persoon of
  *                     totaal); op het overzicht zijn dit de rijen. In de code `col` / PRICE_COLS
  *  - cijfer 1 t/m 3 = wat er onderaan bij staat (niets, "x% voordeliger dan los boeken", of
  *                     "Je bespaart €x"); op het overzicht de kolommen. In de code `row` / PRICE_ROWS
@@ -15,7 +15,7 @@
  * PrijscommunicatiePriceBlock.
  */
 export type PriceUnit = 'pp' | 'total' | 'pp-total' | 'ppn-total' | 'ppn'
-export type PriceColCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H'
+export type PriceColCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I'
 
 export interface PriceCol {
   code: PriceColCode
@@ -48,6 +48,9 @@ export const PRICE_COLS: PriceCol[] = [
   // G: per persoon per nacht met de kosten los eronder (zoals A), zonder totaalprijs.
   { code: 'G', costsIn: false, unit: 'ppn', group: 'Kosten los', title: 'Per persoon per nacht' },
   { code: 'H', costsIn: true, unit: 'total', group: 'Alles inbegrepen', title: 'Totaal + los boeken doorgestreept', ref: true },
+  // I: A met het totaal eronder. Het grote bedrag is het arrangement per persoon (zonder kosten),
+  // daaronder "Totaal € … alles inbegrepen". De basis (2 personen) en de kosten staan in de i-tjes.
+  { code: 'I', costsIn: false, unit: 'pp-total', group: 'Arrangement per persoon', title: 'Totaal alles inbegrepen eronder' },
 ]
 export const PRICE_ROWS: PriceRow[] = [
   { nr: 1, hotel: false, saving: false, title: 'Alleen de prijs' },
@@ -64,7 +67,7 @@ export interface PriceConfig { code: string; col: PriceCol; row: PriceRow }
 /** "C4" -> kolom C, rij 4. `null` voor "huidig" of een onbekende code. */
 export function priceConfigOf(id: unknown): PriceConfig | null {
   if (typeof id !== 'string') return null
-  const m = /^([A-H])([1-3])$/.exec(id.toUpperCase())
+  const m = /^([A-I])([1-3])$/.exec(id.toUpperCase())
   if (!m) return null
   const col = PRICE_COLS.find(c => c.code === m[1])!
   const row = PRICE_ROWS.find(r => r.nr === Number(m[2]))!

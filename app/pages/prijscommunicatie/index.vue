@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Prijscommunicatie — overzicht van de varianten van de prijsweergave, voor de beoordelaars.
-// Er zijn acht kernvarianten (A t/m H: hoe de prijs zelf staat, kosten los of alles inbegrepen, per
+// Er zijn negen kernvarianten (A t/m I: hoe de prijs zelf staat, kosten los of alles inbegrepen, per
 // persoon of totaal) plus "Huidig". Elke variant staat op een volledige dealkaart, drie naast
 // elkaar, met een beschrijving erboven. De nudge (percentage voordeliger of besparing) is geen
 // eigen variant maar een add-on: een schakelaar, net als de andere (euroteken, charmprijs,
@@ -127,13 +127,14 @@ const colRisk: Record<string, { level: Risk; why: string }> = {
   G: { level: 'high', why: 'De gast moet twee keer rekenen: de prijs is per persoon per nacht, de kosten zijn per boeking, en er staat geen totaal bij. Dit is de zwakste van allemaal.' },
   H: { level: 'high', why: 'Alle kosten zitten in de prijs, maar los boeken staat doorgestreept naast de prijs. De ACM zegt: een andere referentieprijs dan je eigen eerdere prijs niet doorstrepen, want dat oogt als een korting. Laat dit toetsen voor je het test.' },
   F: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Wel staat het grote bedrag twee stappen van wat hij betaalt (maal personen, maal nachten), en diner en extra\'s zijn er niet per nacht. Houd het totaal goed zichtbaar en laat dit toetsen.' },
+  I: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Maar het grote bedrag is de prijs per persoon zonder servicefee en belasting: de helft van het totaal is hoger. Dat het om 2 personen gaat staat alleen in het i-tje. Laat dit toetsen.' },
   E: { level: 'ok', why: 'Het totaal met alle kosten staat direct onder de prijs per persoon, dus de gast hoeft niet te rekenen. Houd het totaal goed zichtbaar.' },
 }
 // Eerste A/B-testvoorstel van Joris: Huidig is variant A, C variant B en D variant C (C en D met
 // het percentage als nudge, omdat Huidig ook een kortingspercentage toont). Staat als handgeschreven notitie boven de kaart (annotatie voor het team).
 const AB_TEST: Record<string, string> = { [PRICE_CURRENT]: 'A', C: 'B', D: 'C' }
 const hrefOf = (code: string) => `/prijscommunicatie/home?prijs=${code}`
-// De kaarten: "Huidig" en de acht kernvarianten, elk met de gekozen nudge.
+// De kaarten: "Huidig" en de negen kernvarianten, elk met de gekozen nudge.
 const cards = computed(() => [
   {
     key: PRICE_CURRENT, code: '', variant: PRICE_CURRENT, title: 'Huidig',
@@ -146,6 +147,11 @@ const cards = computed(() => [
     text: '', risk: colRisk[c.code], margin: marginOf(`${c.code}1`),
   })),
 ])
+// A, B, F en G worden het niet (besluit Joris, 2026-12-09): ze staan helemaal onderaan in de sectie
+// "Concepten die het niet worden", zodat het overzicht bovenaan alleen de kandidaten toont.
+const REJECTED = ['A', 'B', 'F', 'G']
+const mainCards = computed(() => cards.value.filter(c => !REJECTED.includes(c.code)))
+const rejectedCards = computed(() => cards.value.filter(c => REJECTED.includes(c.code)))
 // Een klik op een kaart opent het prototype met die variant, niet de dealpagina van het voorbeeld.
 // De i-tjes, het hartje en de fotopijltjes blijven gewoon werken.
 function openVariant(e: MouseEvent, variant: string) {
@@ -166,7 +172,7 @@ function openVariant(e: MouseEvent, variant: string) {
     <main class="pco__main">
       <h1 class="pco__title">Prijscommunicatie</h1>
       <p class="pco__lead">
-        Acht varianten van de prijsweergave naast de huidige, elk op dezelfde dealkaart. De nudge is een add-on: kies hem
+        Vijf varianten van de prijsweergave naast de huidige, elk op dezelfde dealkaart; de vier die afvielen staan onderaan. De nudge is een add-on: kies hem
         met de schakelaar. Klik op een kaart om het prototype met die variant te openen.
       </p>
 
@@ -208,7 +214,7 @@ function openVariant(e: MouseEvent, variant: string) {
       </div>
 
       <div class="pco__grid">
-        <section v-for="c in cards" :key="c.key" class="pco__item">
+        <section v-for="c in mainCards" :key="c.key" class="pco__item">
           <header class="pco__desc">
             <h2 class="pco__desc-title">
               <span v-if="c.code" class="pco__code">{{ c.code }}</span>{{ c.title }}
@@ -259,6 +265,31 @@ function openVariant(e: MouseEvent, variant: string) {
           <li><strong>Punten bij de prijs.</strong> ViaLuxury punten direct bij de prijs zetten: je betaalt dit, en je krijgt dat. Te proberen met de schakelaar "ViaLuxury punten".</li>
           <li><strong>De inclusies erbij.</strong> Wat je krijgt staat altijd bij de prijs. Op de dealkaart is dat standaard; in de checkout kan het nog beter.</li>
         </ol>
+      </section>
+
+      <!-- Helemaal onderaan: de varianten die we niet verder uitwerken, voor wie wil terugkijken. -->
+      <section class="pco__rejected">
+        <h2>Concepten die het niet worden</h2>
+        <p>Deze varianten vallen af. Ze staan hier nog om te kunnen vergelijken; de schakelaars hierboven werken ook op deze kaarten.</p>
+      <div class="pco__grid">
+        <section v-for="c in rejectedCards" :key="c.key" class="pco__item">
+          <header class="pco__desc">
+            <h2 class="pco__desc-title">
+              <span v-if="c.code" class="pco__code">{{ c.code }}</span>{{ c.title }}
+              <span v-if="AB_TEST[c.key]" class="pco__ab">A/B-test: variant {{ AB_TEST[c.key] }}</span>
+            </h2>
+            <p v-if="c.text" class="pco__desc-text">{{ c.text }}</p>
+            <p v-if="c.risk" class="pco__risk" :class="`pco__risk--${c.risk.level}`">
+              <span class="pco__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[c.risk.level] }}.</strong> {{ c.risk.why }}
+            </p>
+            <!-- Meermarge door de charmprijs. -->
+            <span v-if="c.margin > 0" class="pco__row-margin">+ {{ fmtEuro(c.margin) }} marge door afronden</span>
+          </header>
+          <div class="pco__card" :title="`Open het prototype met ${c.code ? `variant ${c.variant}` : 'de huidige prijsweergave'}`" @click.capture="openVariant($event, c.variant)">
+            <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
+          </div>
+        </section>
+      </div>
       </section>
     </main>
   </div>
@@ -328,6 +359,9 @@ function openVariant(e: MouseEvent, variant: string) {
 @media (max-width: 720px) { .pco__grid { grid-template-columns: minmax(0, 1fr); } .pco__switches { position: static; } }
 
 .pco__rules { margin-top: 32px; max-width: 760px; }
+.pco__rejected { margin-top: 56px; padding-top: 28px; border-top: 1px solid #E5E5E5; }
+.pco__rejected > h2 { margin: 0 0 6px; font-family: var(--font-heading, inherit); font-size: 24px; font-weight: 600; }
+.pco__rejected > p { margin: 0 0 24px; max-width: 760px; font-size: 14px; line-height: 1.5; color: #555; }
 .pco__rules a { color: var(--color-primary, #FB862C); text-decoration: underline; text-underline-offset: 2px; }
 /* Juridische inschatting: een bolletje met een woord en één zin reden. Alleen het bolletje heeft kleur. */
 .pco__risk { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; line-height: 1.4; color: #555; }

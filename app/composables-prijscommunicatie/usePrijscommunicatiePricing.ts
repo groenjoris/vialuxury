@@ -49,6 +49,8 @@ export interface PriceLine {
   strong?: boolean
   /** Lijn erboven (begin van een nieuwe stap in de som). */
   rule?: boolean
+  /** Toelichting: alleen tekst, klein, zonder bedrag. */
+  note?: boolean
 }
 
 export interface PriceQuote {
@@ -158,9 +160,15 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
     { label: `Arrangement, ${persons} personen, ${nights} ${nights === 1 ? 'nacht' : 'nachten'}`, amount: arrangement },
   ]
   if (memberDiscount) lines.push({ label: '10% ledenkorting op het arrangement', amount: -memberDiscount })
-  lines.push({ label: 'Servicefee', amount: serviceFee }, { label: 'Toeristenbelasting', amount: touristTax })
-  lines.push({ label: 'Totaal', amount: paid, total: true })
-  if (calcPp) lines.push({ label: 'Per persoon', amount: round2(paid / persons) })
+  // De som is gesplitst naar waar de gast betaalt: het arrangement en de servicefee nu online bij
+  // ViaLuxury, de toeristenbelasting later bij het hotel. Samen het totaal.
+  lines.push(
+    { label: 'Servicefee', amount: serviceFee },
+    { label: 'Nu online bij ViaLuxury', amount: round2(paid - touristTax), strong: true, rule: true },
+    { label: 'Later bij het hotel (toeristenbelasting)', amount: touristTax, strong: true },
+    { label: 'Totaal', amount: paid, total: true },
+  )
+  if (calcPp) lines.push({ label: 'Per persoon, alles inbegrepen', amount: round2(paid / persons) })
   if (perNight) lines.push({ label: 'Per persoon per nacht', amount: round2(paid / persons / nights) })
 
   return {
@@ -172,21 +180,25 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
     paid, paidNonMember, viaHotel, hotelShown, savingShown, lines,
     charmMargin: config ? round2(paid - (base + costs)) : 0,
     savingPct: viaHotel ? Math.round((viaHotel - paid) / viaHotel * 100) : 0,
-    savingLines: savingLinesFor(viaHotel, paidNonMember, memberDiscount),
+    savingLines: savingLinesFor(viaHotel, paidNonMember, memberDiscount, touristTax),
   }
 }
 
 /** Besparing als rekensom, van boven naar beneden: wat het los geboekt kost, wat hetzelfde
  *  bij ViaLuxury kost, het verschil; met ledenkorting gaat die er daarna nog af, dan volgt de
  *  eindprijs en als slotregel de totale besparing. */
-export function savingLinesFor(viaHotel: number, paidNonMember: number, memberDiscount: number): PriceLine[] {
+export function savingLinesFor(viaHotel: number, paidNonMember: number, memberDiscount: number, touristTax = 0): PriceLine[] {
+  // In beide bedragen zit de toeristenbelasting; die betaalt de gast bij het hotel, niet online.
+  const taxNote: PriceLine[] = touristTax
+    ? [{ label: `In beide bedragen zit €${touristTax.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} toeristenbelasting. Die betaal je bij het hotel, de rest online bij ViaLuxury.`, amount: 0, note: true }]
+    : []
   const arrangementSaving = Math.round(viaHotel - paidNonMember)
   const out: PriceLine[] = [
     { label: 'Alles los geboekt', amount: viaHotel },
     { label: 'Hetzelfde als arrangement bij ViaLuxury', amount: paidNonMember },
   ]
   if (!memberDiscount) {
-    out.push({ label: 'Je bespaart', amount: arrangementSaving, total: true })
+    out.push({ label: 'Je bespaart', amount: arrangementSaving, total: true }, ...taxNote)
     return out
   }
   out.push(
@@ -194,6 +206,7 @@ export function savingLinesFor(viaHotel: number, paidNonMember: number, memberDi
     { label: 'Extra 10% ledenkorting', amount: -memberDiscount, rule: true },
     { label: 'Jouw prijs', amount: round2(paidNonMember - memberDiscount), strong: true },
     { label: 'Totale besparing', amount: arrangementSaving + memberDiscount, total: true },
+    ...taxNote,
   )
   return out
 }
@@ -236,7 +249,7 @@ export function totalsFor(variant: string, rows: TotalsRow[], nights: number, op
     config, rooms, persons, nights, amounts, serviceFee, touristTax, memberDiscount, nonMember, total,
     perPerson: persons ? round2(total / persons) : 0, viaHotel, saving: Math.round(viaHotel - total),
     savingPct: viaHotel ? Math.round((viaHotel - total) / viaHotel * 100) : 0,
-    savingLines: savingLinesFor(viaHotel, nonMember, memberDiscount),
+    savingLines: savingLinesFor(viaHotel, nonMember, memberDiscount, touristTax),
   }
 }
 

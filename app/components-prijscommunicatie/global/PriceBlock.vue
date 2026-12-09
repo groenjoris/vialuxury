@@ -44,6 +44,10 @@ const row = computed(() => q.value.config?.row)
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
 // E en F: het totaal staat op een eigen regel onder de prijs per persoon (per nacht).
 const isPpTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.unit === 'ppn-total')
+// I: A met het totaal eronder. De basis (2 personen) en de kosten staan niet als regel onder de
+// prijs maar in de i-tjes, want het totaal eronder is al "alles inbegrepen".
+const isPpPlusTotal = computed(() => isPpTotal.value && !col.value?.costsIn)
+const ppIntro = computed(() => `Prijs per persoon op basis van ${q.value.persons} personen. Servicefee en toeristenbelasting komen er nog bij; het totaal hieronder is alles inbegrepen.`)
 // F en G (prijs per nacht): het blok begint met de prijs. De nachten staan in de regel "op basis van"
 // eronder (en op de dealkaart achter "Arrangement"); alleen "Ledenprijs" blijft erboven staan.
 const isPerNight = computed(() => col.value?.unit === 'ppn-total' || col.value?.unit === 'ppn')
@@ -84,18 +88,18 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
            Het staat verticaal gecentreerd op "alles inbegrepen". -->
       <!-- Met kosten los staat er normaal geen i-tje (de kosten staan eronder), maar met ledenkorting
            wel: dan laat het zien hoe de ledenprijs is opgebouwd. -->
-      <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && q.was != null" class="pcp__info" :lines="q.lines" />
+      <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && (q.was != null || isPpPlusTotal)" class="pcp__info" :lines="q.lines" :intro="isPpPlusTotal ? ppIntro : undefined" />
       <span v-if="col?.costsIn && !isPpTotal" class="pcp__tail">
         <span class="pcp__unit">alles inbegrepen</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
       </span>
     </p>
-    <p v-if="q.isPp && basis" class="pcp__sub">op basis van {{ basis }}</p>
+    <p v-if="q.isPp && basis && !isPpPlusTotal" class="pcp__sub">op basis van {{ basis }}</p>
     <p v-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
       <span>Totaal {{ fmt(q.shownPaid) }} alles inbegrepen</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
-    <p v-if="col && !col.costsIn" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
+    <p v-if="col && !col.costsIn && !isPpPlusTotal" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     <p v-if="claim && row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
       <span>Je bespaart {{ fmtEuro(q.savingShown) }}{{ pp }}!</span>

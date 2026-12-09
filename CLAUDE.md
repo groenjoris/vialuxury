@@ -32,6 +32,17 @@ body-klasse `vl-release-pc`). Volgt R1 niet; wijzigingen alleen in de `*-prijsco
 blijft ongewijzigd. Alle stappen doen mee: homepage, zoekresultaten (dealkaarten) en kaart, dealpagina,
 room table en checkout.
 
+Stand 2026-12-09 (gaat vóór alles hieronder): er is een negende variant I (`costsIn: false`, unit `pp-total`): A met het
+totaal eronder. "2 nachten", "Vanaf €169 p.p." met een i-tje, daaronder "Totaal €373,40 alles inbegrepen" met een i-tje.
+"op basis van 2 personen" en "+ servicefee en belasting" staan niet als regel in het blok maar in de i-tjes (het i-tje
+achter de p.p.-prijs begint met de uitleg, prop `intro`; `isPpPlusTotal` in `PriceBlock`). I rekent als A; juridisch
+"Verdedigbaar". Alle i-tjes splitsen de som naar waar de gast betaalt: arrangement en servicefee "Nu online bij
+ViaLuxury" (tussentotaal), de toeristenbelasting "Later bij het hotel", daaronder het totaal; het besparings-i-tje
+eindigt met een kleine toelichting dat de toeristenbelasting bij het hotel wordt betaald (`PriceLine.note`). De kassabon
+in de checkout is hier nog niet op aangepast. Op het overzicht staan bovenaan alleen Huidig, C, D, E, H en I; A, B, F en
+G staan helemaal onderaan in de sectie "Concepten die het niet worden" (`REJECTED` in `index.vue`), ze werken nog wel in
+het prototype.
+
 Overzicht sinds 2026-12-07 (gaat vóór de oudere beschrijving hieronder waar die afwijkt): er zijn acht
 kernvarianten (A t/m H, de prijsvorm) plus "Huidig". F is de prijs per persoon per nacht (unit `ppn-total`; de eerdere F, totaal groot met p.p. eronder, is
 dezelfde dag vervallen: we tonen liever het laagste getal). F is E met een ander groot bedrag: "Vanaf €95 p.p. per
