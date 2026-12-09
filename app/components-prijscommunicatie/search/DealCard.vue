@@ -633,8 +633,8 @@ const pcLabelFoot = computed<{ before: string; good: string; after: string; star
   const col = q.config?.col
   const basis = q.isPp ? ` op basis van ${q.persons} personen` : ` voor ${q.persons} personen`
   if (col?.costsIn && !q.isPp) return null
-  if (col?.costsIn) return { before: 'Deze vanaf-prijs is ', good: 'incl. toeristenbelasting en servicefee', after: `,${basis}.`, star: 'price' }
-  if (col?.unit === 'pp-total') return { before: 'Het totaal is ', good: 'incl. toeristenbelasting en servicefee', after: `; de vanaf-prijs is het arrangement${basis}.`, star: 'total' }
+  if (col?.costsIn) return { before: 'De vanafprijs per persoon is ', good: 'inclusief toeristenbelasting en servicefee', after: `, minimaal ${q.persons} personen.`, star: 'price' }
+  if (col?.unit === 'pp-total') return { before: `De totaalprijs is voor het complete arrangement voor ${q.persons} personen, `, good: 'inclusief toeristenbelasting en servicefee', after: '.', star: 'total' }
   return { before: `Deze vanaf-prijs is excl. ${pcFmt(q.costs)} servicefee en toeristenbelasting,${basis}.`, good: '', after: '', star: 'price' }
 })
 const price = computed(() =>
