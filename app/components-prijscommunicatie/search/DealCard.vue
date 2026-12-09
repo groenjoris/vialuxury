@@ -1565,14 +1565,22 @@ const includesBullets = computed<string[]>(() => {
 
 /* Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto, links de inhoud (75%) en rechts
    het zwarte prijslabel met de knop (25%); onderaan over de hele breedte de voetnoot. */
-.pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); column-gap: 14px; }
+.pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); column-gap: 14px; flex: 1; }
+/* Een kaart in een rij is zo hoog als de hoogste (langere titel, meer inclusies). Die extra hoogte komt tussen
+   de dealtitel en het blok eronder: de rij van de titel (in 1 die van het hotel) rekt mee en de inhoud ervan
+   blijft bovenaan staan. Zo dokt het blok met "Arrangement", de inclusies, het prijslabel en de knop onderaan
+   en staan prijzen en knoppen van alle kaarten in een rij op gelijke hoogte. */
+.pcl--1 .pcl__cols { grid-template-rows: auto 1fr auto; }
+.pcl--2 .pcl__cols { grid-template-rows: auto auto 1fr auto; }
+.pcl--3 .pcl__cols { grid-template-rows: auto 1fr auto auto; }
+.pcl--1 .pcl__hotel, .pcl--2 .pcl__pitch, .pcl--3 .pcl__pitch { align-self: start; }
 /* De linkerkolom is geen eigen vak: elk onderdeel is een rij van het raster. Zo kan de dealtitel (en wat
    erboven staat) over de hele breedte lopen en begint het prijslabel rechts direct onder de titel. */
 .pcl__left { display: contents; }
 .pcl__left > * { grid-column: 1; min-width: 0; }
 /* Rechts: het label bovenaan en de knop onderaan, gelijk met de onderste inclusie. Is de inhoud links korter
    dan label en knop samen, dan wordt de kaart zoveel langer. */
-.pcl__right { grid-column: 2; display: flex; flex-direction: column; justify-content: space-between; row-gap: 10px; min-width: 0; }
+.pcl__right { grid-column: 2; display: flex; flex-direction: column; justify-content: flex-end; row-gap: 10px; min-width: 0; }
 .pcl .pcl__pitch { grid-column: 1 / -1; margin-bottom: 6px; }
 .pcl__divider { width: 100%; }
 .pcl__package { margin-bottom: 6px; }
@@ -1581,7 +1589,9 @@ const includesBullets = computed<string[]>(() => {
    het label schuift zoveel omhoog dat die hoek gelijk staat met de bovenkant van het woord "Arrangement".
    Daarom ook iets meer wit onder de titel (of het hotel), anders raakt de hoge rechterpunt de regel erboven. */
 .pcl--1 .pcl__right, .pcl--2 .pcl__right { margin-top: -17px; }
-.pcl--1 .pcl__includes, .pcl--2 .pcl__includes { align-self: start; }
+/* Label en knop staan als één blok onderaan, net als de inclusies: bij drie inclusies in plaats van vier begint
+   "Arrangement" dus iets lager dan de hoek van het label, maar prijs en knop blijven op hun plek. */
+.pcl--1 .pcl__includes, .pcl--2 .pcl__includes { align-self: end; }
 /* 1: de dealtitel bovenaan over de hele breedte, dan het hotel; eronder links de inclusies. Geen lijn. */
 .pcl--1 .pcl__pitch { grid-row: 1; margin-top: 0; margin-bottom: 10px; }
 .pcl--1 .pcl__divider { display: none; }
@@ -1608,6 +1618,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl__inline-includes { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #555; }
 .pcl__inline-includes .deal-card-v2__check { margin-right: 4px; }
 .pcl__inline-item { white-space: nowrap; }
-.pcl__foot { margin: 12px 0 0; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
+/* Altijd twee regels hoog, zodat een voetnoot van één regel de knoppen in de rij niet verschuift. */
+.pcl__foot { margin: 12px 0 0; min-height: 2.8em; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
 .pcl__foot-good { color: var(--color-discount, #27C88D); font-weight: 600; }
 </style>
