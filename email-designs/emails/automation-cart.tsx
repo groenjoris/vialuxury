@@ -196,7 +196,8 @@ export const cart1Props = {
   heading: "Sanne, je bent er bijna",
   cartStyle: "compact" as const,
   cart,
-  cartTitle: "Nog steeds interesse in:",
+  // Feedback 9-12-2026: een vraagteken, in alle vier de winkelmandjemails.
+  cartTitle: "Nog steeds interesse in?",
   // Als enige mail ook een donkere versie (verzoek 25-11-2026).
   darkMode: true,
 } satisfies Props;
