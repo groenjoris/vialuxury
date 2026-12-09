@@ -89,7 +89,7 @@ const toggles = computed(() => [
 ])
 // Elke schakelaar als een rij knoppen: aan/uit, of (Percentage) drie standen.
 type SwitchOption = { label: string; on: boolean; pick: () => void }
-const switches = computed<{ label: string; help: string[]; options: SwitchOption[] }[]>(() => {
+const switches = computed<{ label: string; help: string[]; options: SwitchOption[]; group?: string }[]>(() => {
   const list = toggles.value.map(t => ({
     label: t.label,
     help: t.help,
@@ -128,8 +128,14 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Compact', on: priceLabel.value === 3, pick: () => setPriceLabel(3) },
     ],
   }
-  return [nudgeSwitch, labelSwitch, ...list]
+  return [nudgeSwitch, ...list, { ...labelSwitch, group: 'Vormgeving' }]
 })
+// Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
+// zachter maakt) en "Vormgeving" (hoe de kaart eruitziet; daar komen er nog meer bij).
+const switchGroups = computed(() => ['Prijsverzachters', 'Vormgeving'].map(name => ({
+  name,
+  switches: switches.value.filter(sw => (sw.group ?? 'Prijsverzachters') === name),
+})))
 /** Wat de gast per boeking meer betaalt door het afronden naar een charmprijs. */
 const marginOf = (code: string) => (charm.value ? quoteFor(code, EXAMPLE.value, { charm: true, member: member.value }).charmMargin : 0)
 // Juridische inschatting per kolom en rij (2026-12-04), op basis van de richtsnoeren van de Europese
@@ -226,14 +232,19 @@ function openVariant(e: MouseEvent, variant: string) {
       <!-- De schakelaars: één rij over de hele breedte, die bovenaan blijft plakken zodat je ook
            bij de onderste kaarten kunt schakelen. -->
       <div class="pco__switches">
-        <div v-for="sw in switches" :key="sw.label" class="pco__switch" role="group" :aria-label="sw.label">
-          <span class="pco__switch-label">
-            {{ sw.label }}
-            <PrijscommunicatiePriceInfoTooltip variant="deal">
-              <span class="pco__tip"><span v-for="line in sw.help" :key="line">{{ line }}</span></span>
-            </PrijscommunicatiePriceInfoTooltip>
-          </span>
-          <button v-for="o in sw.options" :key="o.label" type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': o.on }" :aria-pressed="o.on" @click="o.pick()">{{ o.label }}</button>
+        <div v-for="g in switchGroups" :key="g.name" class="pco__switch-group">
+          <span class="pco__switch-group-name">{{ g.name }}</span>
+          <div class="pco__switch-row">
+            <div v-for="sw in g.switches" :key="sw.label" class="pco__switch" role="group" :aria-label="sw.label">
+              <span class="pco__switch-label">
+                {{ sw.label }}
+                <PrijscommunicatiePriceInfoTooltip variant="deal">
+                  <span class="pco__tip"><span v-for="line in sw.help" :key="line">{{ line }}</span></span>
+                </PrijscommunicatiePriceInfoTooltip>
+              </span>
+              <button v-for="o in sw.options" :key="o.label" type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': o.on }" :aria-pressed="o.on" @click="o.pick()">{{ o.label }}</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -342,9 +353,13 @@ function openVariant(e: MouseEvent, variant: string) {
 .pco__facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
 /* De rij schakelaars: over de hele breedte en plakkend bovenaan. */
 .pco__switches {
-  position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px 22px;
+  position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; row-gap: 10px;
   margin: 0 -24px 28px; padding: 12px 24px; background: #fff; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5;
 }
+.pco__switch-group { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.pco__switch-group + .pco__switch-group { padding-top: 10px; border-top: 1px solid #F0F0F0; }
+.pco__switch-group-name { padding-top: 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #8A8A8A; }
+.pco__switch-row { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .pco__switch { display: inline-flex; align-items: center; gap: 0; }
 .pco__switch-label { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; font-size: 13px; font-weight: 600; }
 .pco__switch-opt {
@@ -380,7 +395,7 @@ function openVariant(e: MouseEvent, variant: string) {
   background: #E3F7EE; color: #0B7A55; font-size: 11px; font-weight: 600; line-height: 1.3;
 }
 @media (max-width: 1100px) { .pco__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .pco__grid { grid-template-columns: minmax(0, 1fr); } .pco__switches { position: static; } }
+@media (max-width: 720px) { .pco__grid { grid-template-columns: minmax(0, 1fr); } .pco__switches { position: static; } .pco__switch-group { grid-template-columns: minmax(0, 1fr); row-gap: 6px; } .pco__switch-group-name { padding-top: 0; } }
 
 .pco__rules { margin-top: 32px; max-width: 760px; }
 .pco__rejected { margin-top: 56px; padding-top: 28px; border-top: 1px solid #E5E5E5; }
