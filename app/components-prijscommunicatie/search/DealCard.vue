@@ -120,7 +120,7 @@
         <div class="pcl__left">
           <template v-if="true">
             <!-- Dealtitel eerst: waar de prijs voor is staat als eyebrow boven de dealtitel. -->
-            <p v-if="pcDealFirstOn" class="pcl__eyebrow">{{ packageLabel }} voor {{ pcLabelMeta }}</p>
+            <p v-if="pcDealFirstOn" class="pcl__eyebrow">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 1 }">{{ pcLabelLayout !== 1 ? ` voor ${pcLabelMeta}` : pcLabelMeta }}</span></p>
             <div v-if="showHotelInfo && hotel" class="deal-card-v2__hotel-info pcl__hotel">
               <NuxtLink :to="`/prijscommunicatie/hotel/${hotel.slug}`" :target="linkTarget" class="deal-card-v2__name-link" @click.stop>
                 <h3 class="deal-card-v2__name-row">
@@ -1567,81 +1567,66 @@ const includesBullets = computed<string[]>(() => {
 /* Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto, links de inhoud (75%) en rechts
    het zwarte prijslabel met de knop (25%); onderaan over de hele breedte de voetnoot. */
 .pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); column-gap: 14px; flex: 1; }
-/* De linkerkolom is geen eigen vak: elk onderdeel is een rij van het raster, zodat de dealtitel (en wat erboven
-   staat) over de hele breedte kan lopen. Vijf rijen; de rij van de dealtitel rekt mee (1fr) en de titel blijft
-   bovenaan staan. Is een kaart in een rij hoger dan nodig, dan komt die extra hoogte dus tussen de titel en het
-   blok eronder, en staan inclusies, prijzen en knoppen van alle kaarten in een rij op gelijke hoogte. */
-.pcl__left { display: contents; }
+/* Eén raster. De linkerkolom en het vak rechts zijn geen eigen vakken (display: contents): elk onderdeel krijgt
+   zijn eigen rij en kolom. De knop en de voetnoot (sterretjestekst of los-boekenregel) staan altijd op de
+   onderste rij, onderaan de kaart: links de tekst, rechts de knop. Eén rij rekt mee (1fr), zodat kaarten in
+   dezelfde rij van de pagina even hoog kunnen zijn zonder dat de inhoud uit elkaar valt. */
+.pcl__left, .pcl__right { display: contents; }
 .pcl__left > * { grid-column: 1; min-width: 0; }
-/* Rijen: hotel (1), lijn (2), dealtitel (3, rekt mee), inclusies (5), voetnoot (7). Bij "Dealtitel eerst":
-   dealtitel (1), hotel (2), lijn (3, bovenaan in de rij die meerekt). */
-.pcl__cols { grid-template-rows: auto auto 1fr auto auto auto auto auto; }
-.pcl .pcl__hotel { grid-row: 1; }
-.pcl__divider { width: 100%; grid-row: 2; }
-.pcl .pcl__pitch { grid-row: 3; align-self: start; margin-bottom: 20px; }
-.pcl .pcl__includes { grid-row: 5; align-self: end; }
+.pcl__divider { width: 100%; }
 .pcl__package { margin-bottom: 6px; }
 .pcl__for { display: block; }
 /* Boven en Onder: op één regel achter "Arrangement"; de regel mag onder het begin van de rechterkolom doorlopen. */
 .pcl__for--inline { display: inline; }
 .pcl--pos-1 .pcl__package, .pcl--pos-3 .pcl__package { white-space: nowrap; }
-.pcl__foot { grid-row: 8; grid-column: 1 / -1; }
-/* Rechts: label en knop. */
-.pcl__right { grid-column: 2; display: flex; flex-direction: column; row-gap: 10px; min-width: 0; }
-
-/* BOVEN: het label staat rechts naast het hotel en valt voor het grootste deel over de foto; de onderkant staat
-   gelijk met de onderkant van die eerste rij, dus de lijn eronder is helemaal zichtbaar. Lijn en dealtitel
-   lopen over de hele breedte; de knop staat onderaan, gelijk met de onderste inclusie. Bij "Dealtitel eerst"
-   begint de kaart met de titel over de hele breedte: het label hangt dan 8 px erboven, op de foto. */
-.pcl--pos-1 .pcl__right { display: contents; }
-.pcl--pos-1 .pcl__right > .pcl-label { grid-column: 2; grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; }
-.pcl--pos-1.pcl--deal-first .pcl__right > .pcl-label { align-self: start; margin-top: -100px; margin-bottom: 8px; }
-.pcl--pos-1 .pcl__right > .pcl__cta { grid-column: 2; grid-row: 5; align-self: end; }
-.pcl--pos-1 .pcl__divider, .pcl--pos-1 .pcl__pitch { grid-column: 1 / -1; }
+.pcl .pcl-label { grid-column: 2; min-width: 0; }
+.pcl .pcl__cta { grid-column: 2; align-self: end; margin-top: 12px; }
+.pcl .pcl__foot { grid-column: 1; align-self: end; }
 .deal-card-v2:has(.pcl--pos-1) .deal-card-v2__rooms-sticker--photo { bottom: 64px; }
 
-/* MIDDEN: het label staat naast de inclusies, de knop er direct onder, gelijk met de onderste inclusie. De
-   hoek van het label staat op de hoogte van "Arrangement". */
-.pcl--pos-2 .pcl__right { grid-row: 5; justify-content: flex-end; margin-top: -17px; }
-/* Dealtitel eerst: label en knop naast inclusies, lijn en hotel samen; de knop gelijk met de onderkant van het hotel. */
-.pcl--pos-2.pcl--deal-first .pcl__right { grid-row: 5 / 8; margin-top: 0; }
+/* GEWONE VOLGORDE: hotel (1), lijn (2), dealtitel (3), inclusies (4), rij 5 rekt mee (de witruimte komt onder
+   de laatste inclusie), knop en voetnoot (6). */
+.pcl:not(.pcl--deal-first) .pcl__cols { grid-template-rows: auto auto auto auto 1fr auto; }
+.pcl:not(.pcl--deal-first) .pcl__hotel { grid-row: 1; grid-column: 1 / -1; }
+.pcl:not(.pcl--deal-first) .pcl__divider { grid-row: 2; grid-column: 1 / -1; }
+.pcl:not(.pcl--deal-first) .pcl__pitch { grid-row: 3; grid-column: 1 / -1; margin-bottom: 20px; }
+.pcl:not(.pcl--deal-first) .pcl__includes { grid-row: 4; align-self: start; }
+.pcl:not(.pcl--deal-first) .pcl__foot, .pcl:not(.pcl--deal-first) .pcl__cta { grid-row: 6; }
+/* Boven: het label rechts naast het hotel, grotendeels over de foto; de onderkant gelijk met de hotelrij. */
+.pcl--pos-1:not(.pcl--deal-first) .pcl__hotel { grid-column: 1; }
+.pcl--pos-1:not(.pcl--deal-first) .pcl-label { grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; }
+/* Midden: het label naast de inclusies, de hoek op de hoogte van "Arrangement". */
+.pcl--pos-2:not(.pcl--deal-first) .pcl-label { grid-row: 4; align-self: start; margin-top: -17px; }
+/* Onder: de rechteronderhoek van het label gelijk met de onderste inclusie. */
+.pcl--pos-3:not(.pcl--deal-first) .pcl-label { grid-row: 4; align-self: end; }
 
-/* ONDER: het label staat naast de inclusies, met de rechteronderhoek gelijk met de onderste inclusie. De knop
-   staat onderaan, met de tekst van het sterretje links ervan (alleen in de linkerkolom). */
-.pcl--pos-3 .pcl__right { display: contents; }
-.pcl--pos-3 .pcl__right > .pcl-label { grid-column: 2; grid-row: 5; align-self: end; }
-.pcl--pos-3 .pcl__right > .pcl__cta { grid-row: 8; grid-column: 2; align-self: start; margin-top: 12px; }
-.pcl--pos-3 .pcl__foot { grid-column: 1; }
-/* Midden en Onder: hotel, lijn en titel over de hele breedte. */
-.pcl--pos-2 .pcl__hotel, .pcl--pos-2 .pcl__divider, .pcl--pos-2 .pcl__pitch,
-.pcl--pos-3 .pcl__hotel, .pcl--pos-3 .pcl__divider, .pcl--pos-3 .pcl__pitch { grid-column: 1 / -1; }
-
-/* DEALTITEL EERST (alleen met prijslabel): eyebrow (1), dealtitel (2), direct de inclusies (3), rij 4 rekt mee (extra
-   hoogte komt tussen de inclusies en de lijn, zodat hotel en knop onderaan staan), lijn (5) en hotel (6). De knop staat altijd
-   onderaan (rij 7, rechts), met de tekst van het sterretje of de los-boekenregel links ervan. Label en knop zijn
-   elk een eigen vak van het raster. Het label: Boven op de foto, Midden bovenaan naast de inclusies, Onder met
-   de onderkant gelijk met de onderste inclusie. */
-.pcl.pcl--deal-first .pcl__cols { grid-template-rows: auto auto auto 1fr auto auto auto; }
-.pcl.pcl--deal-first .pcl__eyebrow { grid-row: 1; grid-column: 1 / -1; }
-.pcl.pcl--deal-first .pcl__pitch { grid-row: 2; grid-column: 1 / -1; margin-top: 0; margin-bottom: 10px; }
-.pcl.pcl--deal-first .pcl__includes { grid-row: 3; grid-column: 1; align-self: start; }
-.pcl.pcl--deal-first .pcl__divider { grid-row: 5; grid-column: 1 / -1; margin: 12px 0; }
-.pcl.pcl--deal-first .pcl__hotel { grid-row: 6; grid-column: 1 / -1; }
-.pcl.pcl--deal-first .pcl__foot { grid-row: 7; grid-column: 1; align-self: end; }
-.pcl.pcl--deal-first[class] .pcl__right { display: contents; }
-.pcl.pcl--deal-first[class] .pcl__right > .pcl-label { grid-column: 2; grid-row: 3; align-self: start; margin: 0; }
-/* Boven: de rechteronderhoek van het label gelijk met de onderkant van de eyebrow (die heeft 6 px marge eronder). */
-.pcl.pcl--deal-first.pcl--pos-1[class] .pcl__right > .pcl-label { grid-row: 1; align-self: end; margin-top: -90px; margin-bottom: 6px; position: relative; z-index: 2; }
-/* De eyebrow staat dan naast het label, dus alleen in de linkerkolom (een lange breekt af op twee regels). */
-.pcl.pcl--deal-first.pcl--pos-1 .pcl__eyebrow { grid-column: 1; }
-/* Onder: de lijn en het hotel alleen in de linkerkolom; de rechteronderhoek van het label gelijk met de plaatsnaam. */
-.pcl.pcl--deal-first.pcl--pos-3[class] .pcl__right > .pcl-label { grid-row: 3 / 7; align-self: end; }
-.pcl.pcl--deal-first.pcl--pos-3 .pcl__divider, .pcl.pcl--deal-first.pcl--pos-3 .pcl__hotel { grid-column: 1; }
-.pcl.pcl--deal-first[class] .pcl__right > .pcl__cta { grid-column: 2; grid-row: 7; align-self: end; margin-top: 12px; }
-/* Boven en Midden zonder tekst linksonder (variant 2): de knop gelijk met de plaatsnaam, dus een lagere kaart. */
-.pcl.pcl--deal-first.pcl--nofoot.pcl--pos-1[class] .pcl__right > .pcl__cta,
-.pcl.pcl--deal-first.pcl--nofoot.pcl--pos-2[class] .pcl__right > .pcl__cta { grid-row: 6; margin-top: 0; }
-.pcl.pcl--deal-first.pcl--nofoot.pcl--pos-1 .pcl__hotel, .pcl.pcl--deal-first.pcl--nofoot.pcl--pos-2 .pcl__hotel { grid-column: 1; }
+/* DEALTITEL EERST (alleen met prijslabel): eyebrow (1), dealtitel (2), inclusies (3), lijn (4), hotel (5), rij 6
+   rekt mee (de witruimte komt onder de plaatsnaam), knop en voetnoot (7). */
+.pcl--deal-first .pcl__cols { grid-template-rows: auto auto auto auto auto 1fr auto; }
+.pcl--deal-first .pcl__eyebrow { grid-row: 1; grid-column: 1 / -1; }
+.pcl--deal-first .pcl__pitch { grid-row: 2; grid-column: 1 / -1; margin-top: 0; margin-bottom: 10px; }
+.pcl--deal-first .pcl__includes { grid-row: 3; align-self: start; }
+.pcl--deal-first .pcl__divider { grid-row: 4; grid-column: 1 / -1; margin: 12px 0; }
+.pcl--deal-first .pcl__hotel { grid-row: 5; grid-column: 1 / -1; }
+.pcl--deal-first .pcl__foot, .pcl--deal-first .pcl__cta { grid-row: 7; }
+/* Boven: de rechteronderhoek van het label gelijk met de onderkant van de eyebrow (die heeft 6 px marge eronder).
+   De eyebrow staat dan naast het label, dus alleen in de linkerkolom en op twee regels: "Arrangement" en
+   eronder "2 nachten, 2 personen". */
+.pcl--deal-first.pcl--pos-1 .pcl-label { grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; margin-bottom: 6px; }
+.pcl--deal-first.pcl--pos-1 .pcl__eyebrow { grid-column: 1; }
+/* Midden: het label bovenaan naast de inclusies. */
+.pcl--deal-first.pcl--pos-2 .pcl-label { grid-row: 3; align-self: start; }
+/* Onder: lijn en hotel alleen in de linkerkolom; de rechteronderhoek van het label gelijk met de plaatsnaam. De
+   sterren staan onder de hotelnaam en de naam mag afbreken, want naast het label is weinig ruimte. */
+.pcl--deal-first.pcl--pos-3 .pcl-label { grid-row: 3 / 6; align-self: end; }
+.pcl--deal-first.pcl--pos-3 .pcl__divider, .pcl--deal-first.pcl--pos-3 .pcl__hotel { grid-column: 1; }
+.pcl--deal-first.pcl--pos-3 .deal-card-v2__name-row { display: block; }
+.pcl--deal-first.pcl--pos-3 .deal-card-v2__name { display: block; white-space: normal; }
+.pcl--deal-first.pcl--pos-3 .deal-card-v2__stars { display: block; margin-top: 2px; }
+/* Boven en Midden zonder tekst linksonder (variant 2): de knop mag naast het hotel staan (lagere kaart); is de
+   kaart hoger, dan zakt hij mee naar de onderkant. */
+.pcl--deal-first.pcl--nofoot.pcl--pos-1 .pcl__cta, .pcl--deal-first.pcl--nofoot.pcl--pos-2 .pcl__cta { grid-row: 5 / 8; margin-top: 0; }
+.pcl--deal-first.pcl--nofoot.pcl--pos-1 .pcl__hotel, .pcl--deal-first.pcl--nofoot.pcl--pos-2 .pcl__hotel { grid-column: 1; }
 
 /* Compact: het enige verschil is dat de inclusies naast elkaar staan, elk met een eigen vinkje. */
 .pcl__inline-includes { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-text-secondary); }
@@ -1651,12 +1636,8 @@ const includesBullets = computed<string[]>(() => {
 /* Altijd twee regels hoog, zodat een voetnoot van één regel de knoppen in de rij niet verschuift. */
 .pcl__foot { margin: 12px 0 0; min-height: 2.8em; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
 .pcl__foot--ref { font-size: 13px; color: #555; }
-/* Variant 1 (los boeken): de knop staat in elke stand op de onderste rij, onderaan gelijk met de los-boekenregel
-   links ervan. */
-.pcl--ref .pcl__foot { grid-column: 1; align-self: end; min-height: 0; }
-.pcl--ref.pcl--pos-1 .pcl__right > .pcl__cta { grid-row: 8; align-self: end; margin-top: 12px; }
-.pcl--ref.pcl--pos-2 .pcl__right, .pcl--ref.pcl--pos-2.pcl--deal-first .pcl__right { grid-row: 5 / 9; justify-content: space-between; }
-.pcl--ref.pcl--pos-3 .pcl__right > .pcl__cta { align-self: end; }
+/* Variant 1 (los boeken): de regel is één regel hoog, onderaan gelijk met de knop. */
+.pcl--ref .pcl__foot { min-height: 0; }
 .pcl__foot-was { color: var(--color-error); text-decoration: line-through; }
 /* De eyebrow boven de dealtitel: de vormgeving van het oranje titeltje "Arrangement" van de gewone kaart. */
 .pcl__eyebrow { margin: 0 0 6px; font-family: var(--font-heading); font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--color-primary, #FB862C); }
