@@ -608,7 +608,8 @@ const pcLabelQuote = computed(() => quoteFor(props.pcVariant ?? pcGlobalVariant.
 const pcLabelMeta = computed(() => {
   const q = pcLabelQuote.value
   const nights = `${props.deal.nights} ${props.deal.nights === 1 ? 'nacht' : 'nachten'}`
-  return `${nights}${q.isPp ? '' : `, ${q.persons} personen`}`
+  // Ook bij een prijs per persoon: het arrangement is voor 2 personen.
+  return `${nights}, ${q.persons} personen`
 })
 /** De voetnoot onder de twee kolommen: wat er in de vanaf-prijs zit, met het goede nieuws in het groen. `star`
  *  zegt bij welk bedrag in het label het sterretje staat: de prijs of het totaal. Geen voetnoot bij een
@@ -1599,6 +1600,9 @@ const includesBullets = computed<string[]>(() => {
 .pcl--pos-2:not(.pcl--deal-first) .pcl-label { grid-row: 4; align-self: start; margin-top: -17px; }
 /* Onder: de rechteronderhoek van het label gelijk met de onderste inclusie. */
 .pcl--pos-3:not(.pcl--deal-first) .pcl-label { grid-row: 4; align-self: end; }
+
+/* Compact bij Boven: het label staat op de foto, dus de inclusies lopen over de hele breedte naast elkaar. */
+.pcl--pos-1.pcl--compact .pcl__includes { grid-column: 1 / -1; }
 
 /* DEALTITEL EERST (alleen met prijslabel): eyebrow (1), dealtitel (2), inclusies (3), lijn (4), hotel (5), rij 6
    rekt mee (de witruimte komt onder de plaatsnaam), knop en voetnoot (7). */
