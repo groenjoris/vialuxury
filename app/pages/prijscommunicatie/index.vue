@@ -89,7 +89,7 @@ const toggles = computed(() => [
 ])
 // Elke schakelaar als een rij knoppen: aan/uit, of (Percentage) drie standen.
 type SwitchOption = { label: string; on: boolean; pick: () => void }
-const switches = computed<{ label: string; help: string[]; options: SwitchOption[]; group?: string }[]>(() => {
+const switches = computed<{ label: string; help: string[]; options: SwitchOption[]; group?: string; disabled?: boolean }[]>(() => {
   const list = toggles.value.map(t => ({
     label: t.label,
     help: t.help,
@@ -134,26 +134,28 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   const compactSwitch = {
     label: 'Compact',
     group: 'Vormgeving',
+    disabled: priceLabel.value !== 0,
     help: [
       'Aan: de inclusies staan naast elkaar in plaats van onder elkaar, elk met een eigen vinkje. Verder is de kaart gelijk.',
-      'Werkt met en zonder prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
+      'Alleen zonder prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
-      { label: 'Aan', on: compact.value, pick: () => setCompact(true) },
-      { label: 'Uit', on: !compact.value, pick: () => setCompact(false) },
+      { label: 'Aan', on: compact.value && priceLabel.value === 0, pick: () => setCompact(true) },
+      { label: 'Uit', on: !compact.value || priceLabel.value !== 0, pick: () => setCompact(false) },
     ],
   }
   const dealFirstSwitch = {
     label: 'Dealtitel eerst',
     group: 'Vormgeving',
+    disabled: priceLabel.value === 0,
     help: [
       'Uit: het hotel staat bovenaan, de dealtitel eronder.',
       'Aan: bovenaan in hoofdletters waar de prijs voor is ("Arrangement voor 2 nachten, 2 personen"), dan de dealtitel, de inclusies, een lijn en daaronder het hotel met de plaats.',
-      'Werkt met en zonder prijslabel en Compact. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
+      'Alleen met prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
-      { label: 'Aan', on: dealFirst.value, pick: () => setDealFirst(true) },
-      { label: 'Uit', on: !dealFirst.value, pick: () => setDealFirst(false) },
+      { label: 'Aan', on: dealFirst.value && priceLabel.value !== 0, pick: () => setDealFirst(true) },
+      { label: 'Uit', on: !dealFirst.value || priceLabel.value === 0, pick: () => setDealFirst(false) },
     ],
   }
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch]
@@ -263,14 +265,14 @@ function openVariant(e: MouseEvent, variant: string) {
         <div v-for="g in switchGroups" :key="g.name" class="pco__switch-group">
           <span class="pco__switch-group-name">{{ g.name }}</span>
           <div class="pco__switch-row">
-            <div v-for="sw in g.switches" :key="sw.label" class="pco__switch" role="group" :aria-label="sw.label">
+            <div v-for="sw in g.switches" :key="sw.label" class="pco__switch" :class="{ 'pco__switch--disabled': sw.disabled }" role="group" :aria-label="sw.label">
               <span class="pco__switch-label">
                 {{ sw.label }}
                 <PrijscommunicatiePriceInfoTooltip variant="deal">
                   <span class="pco__tip"><span v-for="line in sw.help" :key="line">{{ line }}</span></span>
                 </PrijscommunicatiePriceInfoTooltip>
               </span>
-              <button v-for="o in sw.options" :key="o.label" type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': o.on }" :aria-pressed="o.on" @click="o.pick()">{{ o.label }}</button>
+              <button v-for="o in sw.options" :key="o.label" type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': o.on }" :aria-pressed="o.on" :disabled="sw.disabled" @click="o.pick()">{{ o.label }}</button>
             </div>
           </div>
         </div>
@@ -397,6 +399,9 @@ function openVariant(e: MouseEvent, variant: string) {
 .pco__switch-opt:first-of-type { border-radius: 6px 0 0 6px; }
 .pco__switch-opt + .pco__switch-opt { border-left: 0; }
 .pco__switch-opt:last-of-type { border-radius: 0 6px 6px 0; }
+/* Een schakelaar die in deze combinatie niet bestaat (Compact met prijslabel, Dealtitel eerst zonder). */
+.pco__switch--disabled { opacity: 0.4; }
+.pco__switch--disabled .pco__switch-opt { cursor: not-allowed; }
 .pco__switch-opt--on { background: #141414; border-color: #141414; color: #fff; cursor: default; }
 
 /* Drie dealkaarten naast elkaar, elk met de beschrijving erboven. De beschrijvingen van één rij

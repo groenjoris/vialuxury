@@ -115,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn }]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star }]">
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="true">
@@ -594,9 +594,10 @@ const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
 /** Schakelaar "Compact": alleen de rasterkaart van een variant, niet in het zijpaneel. */
-const pcCompactOn = computed(() => pcCompact.value && !pcCurrent.value && !!props.gridMode && !props.panelMode)
+// Afhankelijkheden: Compact bestaat alleen zonder prijslabel, Dealtitel eerst alleen mét prijslabel.
+const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value === 0 && !pcCurrent.value && !!props.gridMode && !props.panelMode)
 /** Schakelaar "Dealtitel eerst": de dealtitel bovenaan, het hotel onder de inclusies. */
-const pcDealFirstOn = computed(() => pcDealFirst.value && !pcCurrent.value && !!props.gridMode && !props.panelMode)
+const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0)
 // Schakelaar "Prijslabel": alleen de rasterkaart van een variant, niet in het zijpaneel en niet als de kaart
 // een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
 const pcLabelLayout = computed(() =>
@@ -1629,8 +1630,12 @@ const includesBullets = computed<string[]>(() => {
 /* Altijd twee regels hoog, zodat een voetnoot van één regel de knoppen in de rij niet verschuift. */
 .pcl__foot { margin: 12px 0 0; min-height: 2.8em; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
 .pcl__foot--ref { font-size: 13px; color: #555; }
-/* Onder: de los-boekenregel staat naast de knop, onderaan gelijk ermee. */
-.pcl--pos-3 .pcl__foot--ref { align-self: end; min-height: 0; }
+/* Variant 1 (los boeken): de knop staat in elke stand op de onderste rij, onderaan gelijk met de los-boekenregel
+   links ervan. */
+.pcl--ref .pcl__foot { grid-column: 1; align-self: end; min-height: 0; }
+.pcl--ref.pcl--pos-1 .pcl__right > .pcl__cta { grid-row: 8; align-self: end; margin-top: 12px; }
+.pcl--ref.pcl--pos-2 .pcl__right, .pcl--ref.pcl--pos-2.pcl--deal-first .pcl__right { grid-row: 5 / 9; justify-content: space-between; }
+.pcl--ref.pcl--pos-3 .pcl__right > .pcl__cta { align-self: end; }
 .pcl__foot-was { color: var(--color-error); text-decoration: line-through; }
 .pcl__eyebrow { margin: 0 0 6px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-primary, #FB862C); }
 .pcl__foot-good { color: var(--color-discount, #27C88D); font-weight: 600; }
