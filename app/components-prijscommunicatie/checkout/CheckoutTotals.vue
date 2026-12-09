@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Prijscommunicatie: de kassabon van de varianten (niet voor "Huidig"). Splitst altijd alles
-// uit: per gekozen kamer het arrangement, eventueel de ledenkorting, dan servicefee en
-// toeristenbelasting, en het totaal. Wat er onder het totaal staat volgt de variant: de prijs per
+// uit, gesplitst naar waar de gast betaalt: per gekozen kamer het arrangement, eventueel de
+// ledenkorting en de servicefee (samen "Nu online bij ViaLuxury"), dan de toeristenbelasting
+// ("Later bij het hotel"), en het totaal. Wat er onder het totaal staat volgt de variant: de prijs per
 // persoon en hooguit één groene regel (de besparing of het percentage voordeliger dan los boeken). Rekenregels: usePrijscommunicatiePricing.
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
@@ -12,6 +13,8 @@ const props = defineProps<{
 
 const { totals, variant, config, fmt, fmtEuro, opts, pctStyle } = usePrijscommunicatiePricing()
 const t = computed(() => totals(props.rows.map(r => ({ quantity: r.quantity, base: r.price, original: r.priceWas })), props.nights))
+/** Wat de gast nu online afrekent: alles behalve de toeristenbelasting, die bij het hotel wordt betaald. */
+const online = computed(() => Math.round((t.value.total - t.value.touristTax) * 100) / 100)
 const isPp = computed(() => !!config.value && config.value.col.unit !== 'total')
 /** p.p.-prijs van één kamer vóór ledenkorting, voor de regel "2 personen x €179" (kosten los, per persoon). */
 const ppOf = (r: { price: number }) => {
@@ -43,9 +46,17 @@ const ppOf = (r: { price: number }) => {
         <span class="t-body">Servicefee</span>
         <span class="pct__amount t-body">{{ fmt(t.serviceFee) }}</span>
       </div>
+      <!-- De som gesplitst naar waar je betaalt: eerst wat je nu online afrekent, dan wat je bij het hotel betaalt. -->
+      <div class="pct__row pct__row--sub">
+        <span class="t-body t-bold">Nu online bij ViaLuxury</span>
+        <span class="pct__amount t-body t-bold">{{ fmt(online) }}</span>
+      </div>
       <div class="pct__row">
-        <span class="t-body">Toeristenbelasting</span>
-        <span class="pct__amount t-body">{{ fmt(t.touristTax) }}</span>
+        <div class="pct__main">
+          <p class="t-body t-bold">Later bij het hotel</p>
+          <p class="t-caption c-mgrey">Toeristenbelasting</p>
+        </div>
+        <span class="pct__amount t-body t-bold">{{ fmt(t.touristTax) }}</span>
       </div>
     </div>
 
@@ -76,8 +87,8 @@ const ppOf = (r: { price: number }) => {
     </p>
 
     <p class="pct__smallprint">
-      Servicefee en toeristenbelasting zijn inbegrepen. Ter plaatse betaal je nog wel eventuele
-      parkeerkosten en extra's die niet in het arrangement zitten.
+      In de totaalprijs zit alles. De toeristenbelasting reken je af bij het hotel, de rest nu online.
+      Ter plaatse betaal je verder alleen eventuele parkeerkosten en extra's die niet in het arrangement zitten.
     </p>
   </div>
 </template>
@@ -87,6 +98,8 @@ const ppOf = (r: { price: number }) => {
 .pct__details { display: flex; flex-direction: column; gap: 10px; }
 .pct__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .pct__row--room { justify-content: flex-start; }
+/* Tussentotaal: lijn erboven, zodat de som in twee stappen leest. */
+.pct__row--sub { margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--c-light-grey, #E5E5E5); }
 .pct__qty { flex: none; width: 24px; }
 .pct__main { flex: 1; min-width: 0; }
 .pct__amount { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }

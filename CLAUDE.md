@@ -39,7 +39,8 @@ achter de p.p.-prijs begint met de uitleg, prop `intro`; `isPpPlusTotal` in `Pri
 "Verdedigbaar". Alle i-tjes splitsen de som naar waar de gast betaalt: arrangement en servicefee "Nu online bij
 ViaLuxury" (tussentotaal), de toeristenbelasting "Later bij het hotel", daaronder het totaal; het besparings-i-tje
 eindigt met een kleine toelichting dat de toeristenbelasting bij het hotel wordt betaald (`PriceLine.note`). De kassabon
-in de checkout is hier nog niet op aangepast. Op het overzicht staan bovenaan alleen Huidig, C, D, E, H en I; A, B, F en
+van de varianten (`PrijscommunicatieCheckoutTotals`) heeft dezelfde splitsing: na de servicefee het tussentotaal "Nu online
+bij ViaLuxury", dan "Later bij het hotel" (toeristenbelasting), dan de totaalprijs; de kleine tekst eronder zegt het ook. Op het overzicht staan bovenaan alleen Huidig, C, D, E, H en I; A, B, F en
 G staan helemaal onderaan in de sectie "Concepten die het niet worden" (`REJECTED` in `index.vue`), ze werken nog wel in
 het prototype.
 
