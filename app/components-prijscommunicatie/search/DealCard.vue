@@ -156,9 +156,10 @@
             <hr v-if="showHotelInfo && hotel" class="deal-card-v2__divider pcl__divider" />
             <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
             <div class="deal-card-v2__includes pcl__includes">
-              <!-- Waar de prijs voor is staat in het oranje titeltje, op een eigen regel: "Arrangement" en eronder
-                   "2 nachten, 2 personen". Op één regel breekt het af op een kaart van de echte breedte. -->
-              <span class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span class="pcl__for">{{ pcLabelMeta }}</span></span>
+              <!-- Waar de prijs voor is staat in het oranje titeltje. Midden: op een eigen regel ("Arrangement" en
+                   eronder "2 nachten, 2 personen"), want het label staat ernaast. Boven en Onder: op één regel
+                   ("Arrangement voor 2 nachten, 2 personen"), daar is de ruimte ervoor. -->
+              <span class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 2 }">{{ pcLabelLayout !== 2 ? ` voor ${pcLabelMeta}` : pcLabelMeta }}</span></span>
               <div class="deal-card-v2__includes-list">
                 <span v-for="item in includesBullets" :key="item" class="deal-card-v2__include">
                   <span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>
@@ -1591,6 +1592,9 @@ const includesBullets = computed<string[]>(() => {
 .pcl__divider { width: 100%; }
 .pcl__package { margin-bottom: 6px; }
 .pcl__for { display: block; }
+/* Boven en Onder: op één regel achter "Arrangement"; de regel mag onder het begin van de rechterkolom doorlopen. */
+.pcl__for--inline { display: inline; }
+.pcl--pos-1 .pcl__package, .pcl--pos-3 .pcl__package { white-space: nowrap; }
 /* Gewone kaart: hotel (1), lijn (2), dealtitel (3), inclusies (4), voetnoot (5). */
 .pcl--full .pcl__hotel { grid-row: 1; }
 .pcl--full .pcl__divider { grid-row: 2; }
@@ -1605,11 +1609,15 @@ const includesBullets = computed<string[]>(() => {
 /* Rechts: label en knop. */
 .pcl__right { grid-column: 2; display: flex; flex-direction: column; row-gap: 10px; min-width: 0; }
 
-/* BOVEN: de kaart heeft over de hele hoogte twee kolommen. Het label staat bovenaan en valt over de foto: de
-   linkerbovenhoek van de schuine vorm (op 18% van de hoogte) ligt precies op de onderrand van de foto. De knop
-   staat onderaan, gelijk met de onderste inclusie. */
-.pcl--pos-1 .pcl__right { grid-row: 1 / 5; justify-content: space-between; position: relative; z-index: 2; margin-top: calc(-1 * var(--space-md) - 17px); }
-.deal-card-v2:has(.pcl--pos-1) .deal-card-v2__rooms-sticker--photo { bottom: 40px; }
+/* BOVEN: het label staat rechts naast het hotel (of het oranje regeltje) en valt voor het grootste deel over de
+   foto; de onderkant staat gelijk met de onderkant van die eerste rij, dus de lijn eronder is helemaal zichtbaar.
+   De negatieve marge houdt de rij zo hoog als het hotel. Lijn en dealtitel lopen over de hele breedte; de knop
+   staat onderaan, gelijk met de onderste inclusie. Label en knop zijn elk een eigen vak van het raster. */
+.pcl--pos-1 .pcl__right { display: contents; }
+.pcl--pos-1 .pcl__right > .pcl-label { grid-column: 2; grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; }
+.pcl--pos-1 .pcl__right > .pcl__cta { grid-column: 2; grid-row: 4; align-self: end; }
+.pcl--pos-1 .pcl__divider, .pcl--pos-1 .pcl__pitch { grid-column: 1 / -1; }
+.deal-card-v2:has(.pcl--pos-1) .deal-card-v2__rooms-sticker--photo { bottom: 64px; }
 
 /* MIDDEN: alles tot en met de dealtitel over de hele breedte. Het label staat naast de inclusies, de knop er
    direct onder, gelijk met de onderste inclusie. De hoek van het label staat op de hoogte van "Arrangement". */
