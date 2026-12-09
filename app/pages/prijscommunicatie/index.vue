@@ -150,9 +150,9 @@ const cards = computed(() => [
 // A, B, F en G worden het niet (besluit Joris, 2026-12-09): ze staan helemaal onderaan in de sectie
 // "Concepten die het niet worden", zodat het overzicht bovenaan alleen de kandidaten toont.
 const REJECTED = ['A', 'B', 'F', 'G']
-// Volgorde bovenaan: eerst de rij met de totaalbedragen (Huidig, H, D), dan de rij per persoon (E, C, I).
+// Volgorde bovenaan: eerst de rij met de totaalbedragen (Huidig, H, D), dan de rij per persoon (E, I, C).
 // De codes blijven zoals ze zijn; alleen de plek op het overzicht wisselt.
-const MAIN_ORDER = ['', 'H', 'D', 'E', 'C', 'I']
+const MAIN_ORDER = ['', 'H', 'D', 'E', 'I', 'C']
 const mainCards = computed(() => cards.value
   .filter(c => !REJECTED.includes(c.code))
   .sort((x, y) => MAIN_ORDER.indexOf(x.code) - MAIN_ORDER.indexOf(y.code)))
