@@ -40,7 +40,8 @@ achter de p.p.-prijs begint met de uitleg, prop `intro`; `isPpPlusTotal` in `Pri
 ViaLuxury" (tussentotaal), de toeristenbelasting "Later bij het hotel", daaronder het totaal; het besparings-i-tje
 eindigt met een kleine toelichting dat de toeristenbelasting bij het hotel wordt betaald (`PriceLine.note`). De kassabon
 van de varianten (`PrijscommunicatieCheckoutTotals`) heeft dezelfde splitsing: na de servicefee het tussentotaal "Nu online
-bij ViaLuxury", dan "Later bij het hotel" (toeristenbelasting), dan de totaalprijs; de kleine tekst eronder zegt het ook. Op het overzicht staan bovenaan alleen Huidig, C, D, E, H en I; A, B, F en
+bij ViaLuxury", dan "Later bij het hotel" (toeristenbelasting), dan de totaalprijs; de kleine tekst eronder zegt het ook. Sinds 2026-12-09 staat bij E geen "op basis van 2 personen" meer (het totaal staat er
+direct onder) en staat er bij C "minimaal 2 personen" in plaats van "op basis van 2 personen". Op het overzicht staan bovenaan alleen Huidig, C, D, E, H en I; A, B, F en
 G staan helemaal onderaan in de sectie "Concepten die het niet worden" (`REJECTED` in `index.vue`), ze werken nog wel in
 het prototype.
 
