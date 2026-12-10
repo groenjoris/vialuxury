@@ -19,6 +19,13 @@ const props = withDefaults(defineProps<{
 }>(), { claim: true })
 
 const { totals, fmt, fmtEuro } = usePrijscommunicatiePricing()
+// Het i-tje achter de groene regel: wat er in de totaalprijs zit.
+const inclLines = computed(() => [
+  { label: 'Arrangement', amount: Math.round((t.value.total - t.value.serviceFee - t.value.touristTax) * 100) / 100 },
+  { label: 'Servicefee', amount: t.value.serviceFee },
+  { label: 'Toeristenbelasting', amount: t.value.touristTax },
+  { label: 'Totaalprijs', amount: t.value.total },
+])
 const t = computed(() => totals(props.rows.map(r => ({ quantity: r.quantity, base: r.price, original: r.priceWas })), props.nights))
 const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
 </script>
@@ -46,7 +53,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
         <span class="pcalc__amount">- {{ fmt(t.memberDiscount) }}</span>
       </div>
       <div v-if="t.feeSaving" class="pcalc__row">
-        <span class="pcalc__main">Servicefee maar één keer per boeking</span>
+        <span class="pcalc__main">Korting servicefee</span>
         <span class="pcalc__amount">- {{ fmt(t.feeSaving) }}</span>
       </div>
       <div v-if="!t.allIn" class="pcalc__row">
@@ -88,7 +95,10 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
           </span>
         </div>
         <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}</p>
-        <p class="pcalc__incl">Incl. toeristenbelasting en servicefee</p>
+        <p class="pcalc__incl">
+          <span>Incl. toeristenbelasting en servicefee</span>
+          <PrijscommunicatiePriceBreakdownInfo :lines="inclLines" all-in />
+        </p>
       </div>
 
       <!-- Waar je wat betaalt. -->
@@ -127,7 +137,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc__main { flex: 1; min-width: 0; }
 .pcalc__label { font-weight: 700; }
 .pcalc__sub { font-size: 12.5px; line-height: 1.4; color: #5A5A5A; }
-.pcalc__incl { font-size: 12.5px; line-height: 1.4; color: var(--color-discount, #27C88D); }
+.pcalc__incl { display: flex; align-items: center; gap: 5px; font-size: 12.5px; line-height: 1.4; color: var(--color-discount, #27C88D); }
 .pcalc__sub--good { color: var(--c-via-green, #00675F); }
 .pcalc__amount { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pcalc__total { padding-top: 12px; border-top: 1px solid var(--color-border, #E5E5E5); }
@@ -138,7 +148,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc__totalamount { font-family: var(--font-heading, inherit); font-size: 24px; font-weight: 700; }
 /* Waar je wat betaalt: een rustig vlak, zodat het leest als toelichting op het totaal. */
 .pcalc__pay { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 6px; background: var(--color-background-secondary, #FBFAF8); font-size: 13px; }
-.pcalc__good { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
+.pcalc__good { margin: 8px 0 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
 .pcalc__good :deep(.pcalc__smiley) { color: currentColor; width: 18px; height: 18px; }
 .pcalc__all { font-size: 12.5px; color: #5A5A5A; }
 .pcalc__smallprint { font-size: 12px; line-height: 1.5; color: #8A8A8A; }

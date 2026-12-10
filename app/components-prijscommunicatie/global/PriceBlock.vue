@@ -103,6 +103,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
         <span class="pcp__amount">{{ fmt(q.shownPrice) }}</span>
         <span v-if="q.isPp" class="pcp__unit">{{ q.unitLabel }}</span>
       </p>
+      <p v-if="!q.isPp" class="pcp__sub">voor {{ q.persons }} personen</p>
       <p v-if="col?.costsIn" class="pcp__incl">Incl. toeristenbelasting en servicefee</p>
       <p v-else class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
     </template>
