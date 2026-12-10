@@ -172,7 +172,7 @@
         <div class="pcl__right">
           <!-- Prijsblok: wit kader met een zwarte kop (klokje van de zoekbalk + aantal nachten) en daaronder de prijs. -->
           <div v-if="pcBlock" class="pcl__block">
-            <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}<template v-if="pcNote && pcLabelMeta.split(', ')[1]"><svg class="pcl__block-head-who" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{{ pcLabelMeta.split(', ')[1] }}</template></p>
+            <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
             <PrijscommunicatiePriceLabel block :compact="pcCompactPrice" :tone="pcBlockColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
             <p v-if="pcNote" class="pcl__note" aria-label="Aanbeveling"><svg class="pcl__note-ring" viewBox="0 0 120 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M74 5 C36 -3 5 18 5 45 C5 73 34 88 64 86 C97 84 117 64 115 40 C113 16 88 3 50 10" /></svg><span v-for="(line, i) in pcNote.split('|')" :key="i">{{ line }}</span></p>
           </div>
@@ -1683,12 +1683,11 @@ const includesBullets = computed<string[]>(() => {
 .pcl--note .pcl__block-head { grid-column: 1 / -1; }
 .pcl.pcl--note .pcl__block .pcl-label { grid-column: 1; grid-row: 2; }
 .pcl.pcl--note .pcl__block .pcl__note { grid-column: 2; grid-row: 2; }
-.pcl__note { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 6px 16px 8px 0; font-family: 'Caveat', cursive; font-size: 22px; line-height: 1.02; font-weight: 600; text-align: center; color: #141414; transform: rotate(-4deg); white-space: nowrap; position: relative; }
+.pcl__note { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 6px 0 8px; font-family: 'Caveat', cursive; font-size: 21px; line-height: 1.02; font-weight: 600; text-align: center; color: #6B6B6B; transform: rotate(-4deg); white-space: nowrap; position: relative; }
 /* Handgetrokken cirkel om de tekst: een open lijn die net niet aansluit. */
-.pcl__note-ring { position: absolute; inset: -4px -7px -6px -9px; width: calc(100% + 16px); height: calc(100% + 10px); overflow: visible; pointer-events: none; opacity: 0.85; }
+.pcl__note-ring { position: absolute; inset: -8px -13px -10px -15px; width: calc(100% + 28px); height: calc(100% + 18px); overflow: visible; pointer-events: none; }
 .pcl--note .pcl__block { container-type: inline-size; }
-.pcl__block-head-who { margin-left: 9px; }
-@container (max-width: 250px) { .pcl__note { font-size: 20px; padding-right: 12px; } .pcl__note span:last-child { font-size: 16px; } }
+@container (max-width: 250px) { .pcl__note { font-size: 19px; } .pcl__note span:last-child { font-size: 16px; } }
 .pcl__note span:last-child { margin-top: 3px; font-size: 18px; font-weight: 500; }
 .pcl--tone-3 .pcl__note, .pcl--tone-4 .pcl__note, .pcl--tone-5 .pcl__note { color: #fff; }
 @media (max-width: 480px) { .pcl__note { font-size: 19px; padding-left: 0; } .pcl__note span:last-child { font-size: 16px; } }
