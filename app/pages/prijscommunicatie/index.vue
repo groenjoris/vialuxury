@@ -305,7 +305,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   const withOaSwitch = {
     label: '"Met o.a."',
     group: 'Vormgeving',
-    help: ['Uit: boven de inclusies staat "Arrangement".', 'Aan: er staat "Arrangement met onder andere". Op de kaart staan hooguit vijf inclusies, terwijl er vaak meer in het arrangement zit; zo is duidelijk dat de lijst niet compleet is.', 'Geldt niet voor "Huidig".'],
+    help: ['Uit: boven de inclusies staat "Arrangement".', 'Aan: er staat "Arrangement met o.a.". Op de kaart staan hooguit vijf inclusies, terwijl er vaak meer in het arrangement zit; zo is duidelijk dat de lijst niet compleet is.', 'Geldt niet voor "Huidig".'],
     options: [
       { label: 'Aan', on: withOa.value, pick: () => setWithOa(true) },
       { label: 'Uit', on: !withOa.value, pick: () => setWithOa(false) },
