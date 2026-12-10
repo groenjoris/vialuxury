@@ -148,7 +148,7 @@ export function usePrijscommunicatieVariant() {
   // Prijs voor (schakelaar op het overzicht, copy): aan = de regel boven de prijs begint met "Prijs voor"
   // ("Prijs voor 2 nachten, 2 personen" in plaats van "2 nachten, 2 personen"). Standaard aan
   // (sinds 2026-12-10; de cookie kreeg een nieuwe naam zodat de nieuwe standaard voor iedereen geldt).
-  const priceForCookie = useCookie<string>('vl_pc_for2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const priceForCookie = useCookie<string>('vl_pc_for3', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const priceFor = useState<boolean>('pc-price-for', () => String(priceForCookie.value) === '1')
   function setPriceFor(on: boolean) {
     priceFor.value = on
@@ -199,8 +199,8 @@ export function usePrijscommunicatieVariant() {
     blockCookie.value = String(nr)
   }
   // Prijsblok: de kleur van de kop met het aantal nachten. 0 = Zwart, 2 = Beige (standaard); 1 was Oranje en is vervallen.
-  const headCookie = useCookie<string>('vl_pc_blockhead2', { default: () => '2', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const headColor = useState<number>('pc-block-head', () => ([0, 3, 4, 5].includes(Number(headCookie.value)) ? Number(headCookie.value) : 2))
+  const headCookie = useCookie<string>('vl_pc_blockhead3', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const headColor = useState<number>('pc-block-head', () => ([2, 3, 4, 5].includes(Number(headCookie.value)) ? Number(headCookie.value) : 0))
   function setHeadColor(nr: number) {
     headColor.value = nr
     headCookie.value = String(nr)
@@ -213,7 +213,7 @@ export function usePrijscommunicatieVariant() {
     discountCardCookie.value = on ? '1' : '0'
   }
   // Prijsblok: alle inclusies van het arrangement tonen in plaats van de selectie van hooguit vijf.
-  const allInclCookie = useCookie<string>('vl_pc_allincl2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const allInclCookie = useCookie<string>('vl_pc_allincl3', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const allIncl = useState<boolean>('pc-block-all-incl', () => String(allInclCookie.value) === '1')
   function setAllIncl(on: boolean) {
     allIncl.value = on
@@ -238,11 +238,19 @@ export function usePrijscommunicatieVariant() {
   }
   // Arr. (schakelaar op het overzicht, bij elke stand van Prijs): de kleur van het titeltje "Arrangement" boven de
   // inclusies (en de eyebrow bij Dealtitel 1st). 0 = Oranje (standaard), 1 = Donkergroen, 2 = Zwart.
-  const arrColorCookie = useCookie<string>('vl_pc_arrcolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const arrColor = useState<number>('pc-arr-color', () => ([1, 2].includes(Number(arrColorCookie.value)) ? Number(arrColorCookie.value) : 0))
+  // Per stand van Prijs een eigen keuze (cookie "p-l-b"): standaard oranje bij Plain, zwart bij Label en Blok.
+  const arrColorCookie = useCookie<string>('vl_pc_arrcolors', { default: () => '0-2-2', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const arrColors = useState<number[]>('pc-arr-colors', () => {
+    const parts = String(arrColorCookie.value).split('-').map(Number)
+    return [0, 2, 2].map((d, i) => ([0, 1, 2].includes(parts[i] as number) ? (parts[i] as number) : d))
+  })
+  const arrMode = computed(() => (priceLabel.value === 0 ? 0 : priceLabel.value === 4 ? 2 : 1))
+  const arrColor = computed(() => arrColors.value[arrMode.value] ?? 0)
   function setArrColor(nr: number) {
-    arrColor.value = nr
-    arrColorCookie.value = String(nr)
+    const next = [...arrColors.value]
+    next[arrMode.value] = nr
+    arrColors.value = next
+    arrColorCookie.value = next.join('-')
   }
   const stickerColorCookie = useCookie<string>('vl_pc_stickercolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const stickerColor = useState<number>('pc-sticker-color', () => ([1, 2, 3, 4, 5].includes(Number(stickerColorCookie.value)) ? Number(stickerColorCookie.value) : 0))
