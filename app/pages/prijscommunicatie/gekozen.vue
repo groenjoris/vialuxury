@@ -7,6 +7,8 @@
 import { usePrijscommunicatieVariant, PRICE_CURRENT, PRICE_COLS, displayCode } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 import { mappedHotels } from '~/data/deals-mapper'
+// Expliciet geïmporteerd: de kaarten hangen van dit blok af, dus het mag nooit als onbekend element eindigen.
+import PcPreset from '~/components-prijscommunicatie/global/Preset.vue'
 import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — gekozen varianten' })
@@ -101,8 +103,7 @@ function open(e: MouseEvent, c: Card) {
 
     <main class="pcg__main">
       <h1 class="pcg__title">Gekozen varianten</h1>
-      <p class="pcg__lead">De drie varianten die we willen testen, en wat we daarna testen. Klik op een kaart om het prototype met die variant en vormgeving te openen.</p>
-      <p class="pcg__todo"><strong>Nog te doen:</strong> deze strategie checken bij Sven.</p>
+      <p class="pcg__lead">Dit is een voorstel om de huidige, non-compliant prijscommunicatie te vervangen door iets wat net zo goed of beter converteert. Op deze pagina zie je de varianten die we gekozen hebben voor de eerste twee testrondes. Voor een overzicht van alle varianten, <NuxtLink class="pcg__link" to="/prijscommunicatie">klik hier</NuxtLink>.</p>
 
       <section class="pcg__round">
         <h2 class="pcg__h2"><span class="pcg__nr">Ronde 1</span>Welke prijsvorm werkt het best?</h2>
@@ -118,44 +119,22 @@ function open(e: MouseEvent, c: Card) {
               <span v-if="c.code && marginOf(c.code) > 0" class="pcg__margin">+ {{ fmtEuro(marginOf(c.code)) }} marge door afronden</span>
             </header>
             <div class="pcg__card" :title="`Open het prototype met ${c.name}`" @click.capture="open($event, c)">
-              <PrijscommunicatiePreset :settings="c.settings">
+              <PcPreset :settings="c.settings">
                 <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
-              </PrijscommunicatiePreset>
+              </PcPreset>
             </div>
           </section>
         </div>
 
-        <div class="pcg__cols">
-          <div>
-            <h3 class="pcg__h3">Vormgeving in ronde 1</h3>
-            <ul class="pcg__list">
-              <li>Prijs: Plain</li>
-              <li>"Prijs voor": aan</li>
-              <li>"Met o.a.": aan</li>
-              <li>Compacte prijs: uit</li>
-              <li>"Arrangement" in het oranje</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="pcg__h3">Prijsverzachters, in alle rondes</h3>
-            <ul class="pcg__list">
-              <li>Nudge: percentage ("tot x% voordeliger dan los boeken")</li>
-              <li>Euroteken: aan</li>
-              <li>Charmprijs: aan</li>
-              <li>Ledenkorting, ViaLuxury punten en Flexibel reisgezelschap: uit</li>
-              <li>"Alles inbegrepen": nee, dus "incl. belastingen en kosten"</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="pcg__h3">Waarom zo</h3>
-            <p class="pcg__p">We veranderen in ronde 1 zo min mogelijk aan de vormgeving. Valt het resultaat tegen, dan ligt dat aan de prijsweergave en niet aan iets anders, zoals waar de aandacht naartoe gaat.</p>
-          </div>
+        <div class="pcg__why">
+          <h3 class="pcg__h3">Waarom zo</h3>
+          <p class="pcg__p">We veranderen in ronde 1 zo min mogelijk aan de vormgeving. Valt het resultaat tegen, dan ligt dat aan de prijsweergave en niet aan iets anders, zoals waar de aandacht naartoe gaat.</p>
         </div>
       </section>
 
       <section class="pcg__round">
         <h2 class="pcg__h2"><span class="pcg__nr">Ronde 2</span>Werkt de winnaar beter met het prijslabel?</h2>
-        <p class="pcg__p">Plain is druk geworden door de teksten die juridisch bij de prijs moeten staan. Met het prijslabel is de kaart rustiger. In ronde 2 verandert alleen de dealkaart; alle stappen daarna blijven gelijk.</p>
+        <p class="pcg__p">De winnaar van ronde 1 tegen dezelfde variant met het prijslabel. In ronde 2 verandert alleen de dealkaart; alle stappen daarna blijven gelijk.</p>
 
         <div v-for="s in round2" :key="s.when" class="pcg__case">
           <h3 class="pcg__h3 pcg__h3--case">{{ s.when }}</h3>
@@ -166,26 +145,17 @@ function open(e: MouseEvent, c: Card) {
                 <h4 class="pcg__desc-title pcg__desc-title--small"><span class="pcg__code">{{ c.ab }}</span>{{ c.name === 'Huidig' ? 'Huidig' : `${c.name.charAt(0).toUpperCase()}${c.name.slice(1)}, ${c.look}` }}</h4>
               </header>
               <div class="pcg__card" :title="`Open het prototype met ${c.name}`" @click.capture="open($event, c)">
-                <PrijscommunicatiePreset :settings="c.settings">
+                <PcPreset :settings="c.settings">
                   <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
-                </PrijscommunicatiePreset>
+                </PcPreset>
               </div>
             </section>
           </div>
         </div>
 
-        <div class="pcg__cols">
-          <div>
-            <h3 class="pcg__h3">Vormgeving van het prijslabel</h3>
-            <ul class="pcg__list">
-              <li>Prijs: Label, positie Midden</li>
-              <li>Labelkleur: zwart</li>
-              <li>Asterisk: aan</li>
-              <li>"Met o.a.": aan</li>
-              <li>"Arrangement" in het zwart</li>
-              <li>Dealtitel: 2nd (ongewijzigd)</li>
-            </ul>
-          </div>
+        <div class="pcg__why">
+          <h3 class="pcg__h3">Waarom vinden we het label beter?</h3>
+          <p class="pcg__p">Het oogt minder druk, het is meer on-brand en de onderdelen van het kaartje zijn visueel beter van elkaar te onderscheiden.</p>
         </div>
       </section>
 
@@ -209,8 +179,10 @@ function open(e: MouseEvent, c: Card) {
 .pcg__logo { height: 18px; width: auto; }
 .pcg__main { max-width: 1480px; margin: 0 auto; padding: 32px 24px 64px; }
 .pcg__title { margin: 0 0 6px; font-family: var(--font-heading, inherit); font-size: 32px; line-height: 1.15; font-weight: 600; }
-.pcg__lead { margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #555; }
-.pcg__todo { display: inline-block; margin: 0; padding: 8px 12px; border-radius: 6px; background: #F4F1EC; font-size: 14px; line-height: 1.4; }
+.pcg__lead { max-width: 900px; margin: 0; font-size: 16px; line-height: 1.5; color: #555; }
+.pcg__link { color: var(--color-primary, #FB862C); text-decoration: underline; text-underline-offset: 2px; }
+.pcg__why { margin-top: 32px; }
+.pcg__why .pcg__p { margin-bottom: 0; }
 .pcg__round { margin-top: 40px; padding-top: 28px; border-top: 1px solid #E5E5E5; }
 .pcg__h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 24px; line-height: 1.25; font-weight: 600; }
 .pcg__nr { display: inline-block; margin-right: 12px; padding: 4px 9px; border-radius: 4px; background: #141414; color: #fff; font-family: var(--font-body, inherit); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 4px; }
