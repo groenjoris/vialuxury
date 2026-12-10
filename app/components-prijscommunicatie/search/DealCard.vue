@@ -119,7 +119,7 @@
       <div ref="funCols" class="pcl__cols" :class="{ 'pcl__cols--fun': pcFunPick }">
         <!-- Schakelaar "Fun": tekeningetje linksonder met een pijltje vanaf de inclusie waar het bij hoort. -->
         <template v-if="pcFunPick && funGeo">
-          <svg class="pcl__fun-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path :d="funGeo.path" /><path :d="funGeo.head" /></svg>
+          <svg class="pcl__fun-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path :d="funGeo.path" /></svg>
           <span class="pcl__fun" :style="{ width: funGeo.w + 'px', height: funGeo.h + 'px' }"><PrijscommunicatieFunDoodle :kind="pcFunPick.kind" /></span>
         </template>
         <div class="pcl__left">
@@ -684,7 +684,7 @@ const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
 // Plek van het pijltje: gemeten, want de inclusies en de vrije ruimte verschillen per kaart. Te weinig ruimte
 // onder de inclusies = geen tekening.
 const funCols = ref<HTMLElement | null>(null)
-const funGeo = ref<{ path: string, head: string, w: number, h: number } | null>(null)
+const funGeo = ref<{ path: string, w: number, h: number } | null>(null)
 const FUN_W = 84
 const FUN_H = 64
 function measureFun() {
@@ -698,25 +698,24 @@ function measureFun() {
   if (idx < 0 || !last) { funGeo.value = null; return }
   const free = box.bottom - last.getBoundingClientRect().bottom
   // Weinig ruimte: de tekening wordt kleiner; onder de 40 px hoog laten we hem weg.
-  const h = Math.min(FUN_H, Math.floor(free - 10))
+  // Is er meer ruimte, dan mag de tekening groter (tot 104 px hoog en de breedte van de kolom).
+  const colW = (cols.querySelector<HTMLElement>('.pcl__includes')?.getBoundingClientRect().width ?? 200) - 16
+  const h = Math.round(Math.min(104, free - 12, colW * FUN_H / FUN_W))
   if (h < 40) { funGeo.value = null; return }
   const w = Math.round(h * FUN_W / FUN_H)
-  // Tekstbreedte per inclusie (de span is zo breed als de kolom, dus via een Range).
-  const right = (el: HTMLElement) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().right - box.left }
-  const t = texts[idx]!.getBoundingClientRect()
-  const sx = right(texts[idx]!) + 6
-  const sy = t.top - box.top + 9
-  // Uitwijken langs de regels eronder, binnen de linkerkolom.
-  const colW = (cols.querySelector<HTMLElement>('.pcl__includes')?.getBoundingClientRect().width ?? 200) - 14
-  const bend = Math.min(colW, Math.max(sx, ...texts.slice(idx + 1).map(right)) + 16)
-  const ex = w + 8
-  const ey = box.height - h * 0.55
-  const c2x = Math.max(bend, ex + 40)
-  const c2y = ey + 4
-  const path = `M${sx.toFixed(1)} ${sy.toFixed(1)} C${(bend + 12).toFixed(1)} ${sy.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`
-  const a = Math.atan2(ey - c2y, ex - c2x)
-  const hp = (d: number) => `${(ex - 8 * Math.cos(a + d)).toFixed(1)} ${(ey - 8 * Math.sin(a + d)).toFixed(1)}`
-  funGeo.value = { path, head: `M${hp(0.5)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${hp(-0.5)}`, w, h }
+  // Geen pijl: de inclusie is met een slordig potloodstreepje onderstreept (de laatste regel van de tekst).
+  const r = document.createRange()
+  r.selectNodeContents(texts[idx]!)
+  const lines = [...r.getClientRects()]
+  const line = lines[lines.length - 1]
+  if (!line) { funGeo.value = null; return }
+  const x0 = line.left - box.left - 1
+  const x1 = line.right - box.left + 3
+  const y = line.bottom - box.top + 0.5
+  const d = x1 - x0
+  const n = (v: number) => v.toFixed(1)
+  const path = `M${n(x0)} ${n(y + 0.8)} C${n(x0 + d * 0.3)} ${n(y - 1.4)} ${n(x0 + d * 0.62)} ${n(y + 2.2)} ${n(x1)} ${n(y - 0.6)}`
+  funGeo.value = { path, w, h }
 }
 onMounted(() => {
   watch(pcFunPick, () => nextTick(measureFun), { flush: 'post' })
@@ -1780,7 +1779,7 @@ const includesBullets = computed<string[]>(() => {
 /* Schakelaar "Fun": tekeningetje linksonder in de linkerkolom en het pijltje ernaartoe (potloodgrijs). */
 .pcl__cols--fun { position: relative; }
 .pcl__fun { position: absolute; left: 0; bottom: 0; width: 84px; height: 64px; color: #6B6B6B; transform: rotate(-3deg); pointer-events: none; }
-.pcl__fun-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #8A8A8A; pointer-events: none; }
+.pcl__fun-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #6B6B6B; pointer-events: none; }
 .pcl__note--arrow { align-self: start; margin-top: 14px; padding: 0; font-size: 16px; line-height: 1.05; }
 .pcl__note--arrow span:nth-last-child(-n+2) { margin-top: 0; font-size: 14px; font-weight: 500; }
 .pcl__note--arrow span:nth-last-child(2) { margin-top: 4px; }
