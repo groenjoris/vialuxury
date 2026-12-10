@@ -1983,6 +1983,10 @@ const includesBullets = computed<string[]>(() => {
    kaart hoger, dan zakt hij mee naar de onderkant. */
 .pcl--deal-first.pcl--nofoot.pcl--pos-1 .pcl__cta, .pcl--deal-first.pcl--nofoot.pcl--pos-2 .pcl__cta { grid-row: 5 / 8; margin-top: 0; }
 .pcl--deal-first.pcl--nofoot.pcl--pos-1 .pcl__hotel, .pcl--deal-first.pcl--nofoot.pcl--pos-2 .pcl__hotel { grid-column: 1; }
+/* Label met Dealtitel 1st: geen lijn tussen inclusies en hotel; het hotel staat onderaan (de rij erboven rekt mee). */
+.pcl.pcl--deal-first:not(.pcl--block) .pcl__cols { grid-template-rows: auto auto auto 1fr auto auto auto; }
+.pcl.pcl--deal-first:not(.pcl--block) .pcl__divider { display: none; }
+.pcl.pcl--deal-first:not(.pcl--block) .pcl__hotel { align-self: end; margin-top: 16px; }
 
 /* Gewone kaart van een variant (niet "Huidig"): een derde minder ruimte tussen de dealtitel en "Arrangement". */
 .pcc-var .deal-card-v2__pitch { margin-bottom: 3px; }

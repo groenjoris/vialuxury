@@ -89,6 +89,15 @@ type SwitchOption = { label: string; on: boolean; pick: () => void }
 const lastLabelPos = ref([1, 2, 3].includes(priceLabel.value) ? priceLabel.value : 3)
 // Korting op de kaart is een eigen kleurstelling: de sticker, het titeltje "Arrangement" en de kop van het prijsblok
 // gaan samen naar donkergroen. Terug naar Foto zet Arr. en de kop weer op zwart, als ze nog donkergroen zijn.
+// Dealtitel 1st bij Label: de eyebrow "Arrangement van 2 nachten voor 2 personen" staat daar standaard in het oranje.
+// Terug naar 2nd zet Arr. weer op zwart, alleen als hij nog oranje is. Daarna los te wijzigen.
+function pickDealFirst(on: boolean) {
+  setDealFirst(on)
+  const label = priceLabel.value >= 1 && priceLabel.value <= 3
+  if (!label) return
+  if (on && arrColor.value === 2) setArrColor(0)
+  if (!on && arrColor.value === 0) setArrColor(2)
+}
 function pickDiscountCard(on: boolean) {
   if (on === discountCard.value) return
   setDiscountCard(on)
@@ -208,8 +217,8 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       'Alleen met prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
-      { label: '1st', on: dealFirst.value && priceLabel.value !== 0, pick: () => setDealFirst(true) },
-      { label: '2nd', on: !dealFirst.value || priceLabel.value === 0, pick: () => setDealFirst(false) },
+      { label: '1st', on: dealFirst.value && priceLabel.value !== 0, pick: () => pickDealFirst(true) },
+      { label: '2nd', on: !dealFirst.value || priceLabel.value === 0, pick: () => pickDealFirst(false) },
     ],
   }
   const asteriskSwitch = {
