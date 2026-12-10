@@ -13,6 +13,51 @@ defineProps<{ kind: string }>()
       <path d="M20 29 L25 40 M64 29 L59 40" />
       <path d="M34 9 q-3 -3 0 -6 M42 8 q3 -3 0 -6 M50 9 q-3 -3 0 -6" />
     </g>
+    <!-- Chic ontbijt: een toastje met een berg kaviaar en een glas champagne. -->
+    <g v-else-if="kind === 'toast'">
+      <rect x="11" y="44" width="38" height="7" rx="2.5" />
+      <circle cx="20" cy="41" r="2.1" />
+      <circle cx="25" cy="41" r="2.1" />
+      <circle cx="30" cy="41" r="2.1" />
+      <circle cx="35" cy="41" r="2.1" />
+      <circle cx="40" cy="41" r="2.1" />
+      <circle cx="22.5" cy="37" r="2.1" />
+      <circle cx="27.5" cy="37" r="2.1" />
+      <circle cx="32.5" cy="37" r="2.1" />
+      <circle cx="37.5" cy="37" r="2.1" />
+      <circle cx="25" cy="33" r="2.1" />
+      <circle cx="30" cy="33" r="2.1" />
+      <circle cx="35" cy="33" r="2.1" />
+      <circle cx="30" cy="29" r="2.1" />
+      <path d="M4 56 H56" />
+      <path d="M60 12 C58 30 62 37 66 37 C70 37 74 30 72 12 Z" />
+      <path d="M66 37 V55 M59 55 H73 M60.3 21 H71.7" />
+      <circle cx="65" cy="28" r="1" /><circle cx="68" cy="24.500" r="1" /><circle cx="66" cy="7" r="1.2" /><circle cx="70" cy="3" r="1" />
+      <path d="M16 30 l-3 -4 M44 30 l3 -4" />
+    </g>
+    <!-- Stevig ontbijt: een wankele sandwich van twaalf boterhammen hoog, met een prikker erin. -->
+    <g v-else-if="kind === 'sandwich'">
+      <rect x="27" y="54.0" width="28" height="3" rx="1.5" />
+      <rect x="28" y="49.8" width="28" height="3" rx="1.5" />
+      <path d="M25 49.2 q2 -2 4 0 M55 49.2 q2 -2 4 0" />
+      <rect x="26" y="45.6" width="28" height="3" rx="1.5" />
+      <rect x="27" y="41.4" width="28" height="3" rx="1.5" />
+      <rect x="29" y="37.2" width="28" height="3" rx="1.5" />
+      <path d="M26 36.6 q2 -2 4 0 M56 36.6 q2 -2 4 0" />
+      <rect x="28" y="33.0" width="28" height="3" rx="1.5" />
+      <rect x="30" y="28.8" width="28" height="3" rx="1.5" />
+      <rect x="29" y="24.6" width="28" height="3" rx="1.5" />
+      <path d="M26 24.0 q2 -2 4 0 M56 24.0 q2 -2 4 0" />
+      <rect x="31" y="20.4" width="28" height="3" rx="1.5" />
+      <rect x="30" y="16.2" width="28" height="3" rx="1.5" />
+      <rect x="32" y="12.0" width="28" height="3" rx="1.5" />
+      <path d="M29 11.4 q2 -2 4 0 M59 11.4 q2 -2 4 0" />
+      <rect x="31" y="7.8" width="28" height="3" rx="1.5" />
+      <path d="M45 7.500 L47 1" />
+      <circle cx="46" cy="4.500" r="2" />
+      <path d="M16 59 H68" />
+      <path d="M66 18 q3 3 0 6 M70 14 q4 5 0 10 M20 34 q-3 3 0 6" />
+    </g>
     <!-- Diner of gerecht: een chique ober met een cloche op zijn hand. -->
     <g v-else-if="kind === 'ober'">
       <circle cx="22" cy="14" r="6.5" />

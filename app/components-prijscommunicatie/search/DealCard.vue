@@ -674,6 +674,7 @@ const FUN_COMMON: [RegExp, string][] = [
   [/check-out|check-in/i, 'wekker'],
   [/zee|strand/i, 'strand'],
 ]
+const FUN_BREAKFAST = ['croissant', 'toast', 'sandwich']
 const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
   if (!props.pcFun || pcCurrent.value || pcCompactOn.value) return null
   // Blok: linksonder (niet als daar de kortingssticker staat). Plain: rechts boven de knop (alleen de rasterkaart).
@@ -699,7 +700,11 @@ const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
   if (!common.length) return null
   let h = 0
   for (const ch of props.deal.slug || '') h = (h * 31 + ch.charCodeAt(0)) >>> 0
-  return common[h % common.length] ?? null
+  const pick = common[h % common.length]
+  if (!pick) return null
+  // Ontbijt is niet altijd een croissant: per deal ook een toastje met kaviaar of een torenhoge sandwich.
+  if (pick.kind === 'croissant') return { item: pick.item, kind: FUN_BREAKFAST[(h >>> 3) % FUN_BREAKFAST.length]! }
+  return pick
 })
 // Uitgelichte kaart bij Plain: de handgeschreven tekst met het pijltje naar de prijs (of de totaalprijs).
 const pcPlainNote = computed(() => !!props.pcNote && !!props.pcNoteArrow && !pcCurrent.value && pcLabelRaw.value === 0 && !!props.gridMode && !props.panelMode)
