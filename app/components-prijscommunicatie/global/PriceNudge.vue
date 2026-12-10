@@ -11,6 +11,11 @@ const props = defineProps<{
   nights: number
   /** Vaste variant (celcode) in plaats van de gekozen variant: voor het overzicht. */
   variant?: string
+  /** Op de kaart in plaats van op de foto (Prijsblok, schakelaar "Korting" op Kaart): het percentage in de schuine
+   *  kortingsbadge van "Huidig" met klein "tot" ervoor, en eronder zwart op wit de tekst met het i-tje. */
+  card?: boolean
+  /** Het percentage niet op de foto tonen (het staat dan op de kaart). */
+  hidePct?: boolean
 }>()
 
 const { variant: active, fmtEuro, opts } = usePrijscommunicatiePricing()
@@ -19,13 +24,19 @@ const row = computed(() => q.value.config?.row)
 </script>
 
 <template>
-  <p v-if="row?.saving" class="pcn">
+  <div v-if="card" class="pcn-card">
+    <template v-if="row?.hotel">
+      <span class="pcn-card__badge"><span class="pcn-card__tot">tot</span>{{ q.savingPct }}%</span>
+      <p class="pcn-card__text">voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" /></p>
+    </template>
+  </div>
+  <p v-else-if="row?.saving" class="pcn">
     <PrijscommunicatieCheckoutSmileyIcon class="pcn__smiley" />
     <span>Je bespaart gemiddeld {{ fmtEuro(q.savingShown) }}{{ q.unitLabel ? ` ${q.unitLabel}` : '' }}!</span>
     <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
   </p>
   <!-- Het percentage staat groter dan de tekst erachter; bij de besparing is alles even groot. -->
-  <p v-else-if="row?.hotel" class="pcn pcn--pct">
+  <p v-else-if="row?.hotel && !hidePct" class="pcn pcn--pct">
     <span class="pcn__tot">Tot</span>
     <span class="pcn__pct">{{ q.savingPct }}%</span>
     <span>voordeliger dan los boeken</span>
@@ -48,4 +59,15 @@ const row = computed(() => q.value.config?.row)
 .pcn__pct { font-family: var(--font-heading, inherit); font-size: 18px; letter-spacing: 0; font-weight: 700; line-height: 1; }
 .pcn :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcn :deep(.price-info:hover .price-info__icon), .pcn :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
+/* Op de kaart: de schuine kortingsbadge van "Huidig" (zelfde vorm, 145:104) met klein "tot" voor het percentage. */
+.pcn-card { display: flex; flex-direction: column; align-items: flex-start; row-gap: 5px; }
+.pcn-card__badge {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23141414'/%3E%3C/svg%3E");
+  background-size: contain; background-position: center; background-repeat: no-repeat;
+  width: 70px; height: 50px; box-sizing: border-box; padding: 4px 14px 0 6px;
+  display: inline-flex; align-items: baseline; justify-content: center; align-content: center; flex-wrap: wrap; column-gap: 3px;
+  color: #fff; font-family: var(--font-heading, inherit); font-size: 16px; font-weight: 700; letter-spacing: 0.3px; line-height: 1;
+}
+.pcn-card__tot { font-family: var(--font-body, inherit); font-size: 9px; font-weight: 400; letter-spacing: 0; }
+.pcn-card__text { margin: 0; font-size: 11.5px; line-height: 1.3; color: #141414; }
 </style>

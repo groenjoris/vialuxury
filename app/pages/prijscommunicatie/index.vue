@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelPriceSmall, setLabelPriceSmall, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -237,20 +237,20 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Uit', on: !allIncl.value, pick: () => setAllIncl(false) },
     ],
   }
-  const stickerSwitch = {
-    label: 'Sticker',
+  const discountSwitch = {
+    label: 'Korting',
     group: 'Vormgeving',
     help: [
-      'Alleen bij Prijsblok: waar de sticker van het hotel staat (bijvoorbeeld "NIEUW!").',
+      'Alleen bij Blok: waar "Tot x% voordeliger dan los boeken" staat (nudge op Percentage).',
       'Foto: op de foto, zoals nu.',
-      'Kaart: linksonder op de kaart, in de ruimte naast de knop.',
+      'Kaart: linksonder op de kaart, naast de knop: het percentage in de schuine kortingsbadge van "Huidig" met klein "tot" ervoor, en eronder in zwart "voordeliger dan los boeken" met het i-tje.',
     ],
     options: [
-      { label: 'Foto', on: !stickerCard.value, pick: () => setStickerCard(false) },
-      { label: 'Kaart', on: stickerCard.value, pick: () => setStickerCard(true) },
+      { label: 'Foto', on: !discountCard.value, pick: () => setDiscountCard(false) },
+      { label: 'Kaart', on: discountCard.value, pick: () => setDiscountCard(true) },
     ],
   }
-  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, beigeSwitch, headSwitch, stickerSwitch, allInclSwitch]
+  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, beigeSwitch, headSwitch, discountSwitch, allInclSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
   if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, priceSizeSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), dealFirstSwitch, asteriskSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch]

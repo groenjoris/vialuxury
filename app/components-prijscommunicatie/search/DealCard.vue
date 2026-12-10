@@ -60,7 +60,7 @@
            voordeliger dan los boeken), met ledenkorting de badge "Ledenkorting" erboven. -->
       <div v-else-if="!panelMode && !pcCurrent" class="deal-card-v2__pc-badges">
         <span v-if="pcMember" class="deal-card-v2__discount-badge deal-card-v2__discount-badge--leden">Ledenkorting</span>
-        <PrijscommunicatiePriceNudge :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
+        <PrijscommunicatiePriceNudge :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :hide-pct="pcDiscountOnCard" />
       </div>
       <!-- Sidepanel overlay: photo gets the nights label + up to 3
            amenity stickers (entreekaarten / diner / bubbelbad /
@@ -81,7 +81,7 @@
           class="deal-card-v2__panel-sticker"
         >{{ s }}</span>
       </div>
-      <div v-if="hotel?.labels && hotel.labels.length && !hideLabels && !pcStickerOnCard" class="deal-card-v2__labels">
+      <div v-if="hotel?.labels && hotel.labels.length && !hideLabels" class="deal-card-v2__labels">
         <PrijscommunicatieDealLabel
           v-for="label in hotel.labels"
           :key="label"
@@ -178,8 +178,8 @@
           <PrijscommunicatiePriceLabel v-else :small-price="pcLabelPriceSmall" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
-        <div v-if="pcStickerOnCard && hotel?.labels && hotel.labels.length && !hideLabels" class="pcl__stickers">
-          <PrijscommunicatieDealLabel v-for="label in hotel.labels" :key="label" :key-name="label" />
+        <div v-if="pcDiscountOnCard" class="pcl__discount">
+          <PrijscommunicatiePriceNudge card :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
         </div>
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
       </div>
@@ -607,7 +607,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, labelPriceSmall: pcLabelPriceSmall, stickerCard: pcStickerCard } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, labelPriceSmall: pcLabelPriceSmall, discountCard: pcDiscountCard } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -625,8 +625,8 @@ const pcAsterisk = computed(() => pcAsteriskRaw.value || pcBlock.value)
 // een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
 /** Stand 4 ("Prijsblok") heeft de indeling van Midden (2) met een beige prijsblok in plaats van het label. */
 const pcBlock = computed(() => pcLabelRaw.value === 4)
-/** Prijsblok met de schakelaar "Sticker" op Kaart: de stickers staan linksonder op de kaart in plaats van op de foto. */
-const pcStickerOnCard = computed(() => pcBlock.value && pcStickerCard.value)
+/** Prijsblok met de schakelaar "Korting" op Kaart: het percentage staat linksonder op de kaart in plaats van op de foto. */
+const pcDiscountOnCard = computed(() => pcBlock.value && pcDiscountCard.value)
 const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 ? 2 : pcLabelRaw.value))
 const pcLabelRaw = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
@@ -1661,7 +1661,7 @@ const includesBullets = computed<string[]>(() => {
    De knop staat los onder het kader, onderaan de kaart. */
 .pcl--block .pcl__cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 0; }
 /* Stickers van het hotel linksonder op de kaart (schakelaar "Sticker" op Kaart), even groot als op de foto. */
-.pcl__stickers { grid-column: 1; grid-row: 6; align-self: end; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pcl__discount { grid-column: 1; grid-row: 6; align-self: end; margin-top: 12px; padding-right: 12px; }
 .pcl--block .pcl__includes, .pcl--block .pcl__foot { padding-right: 12px; }
 /* De bovenkant van het blok ligt gelijk met de bovenste inclusie; de knop staat los daarvan onderaan de kaart
    (minstens 10 px onder het blok). */
@@ -1675,7 +1675,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl--block.pcl--deal-first .pcl__eyebrow { display: none; }
 .pcl--block.pcl--deal-first .pcl__divider { width: calc(100% - 12px); }
 .pcl--block.pcl--deal-first .pcl__hotel { padding-right: 12px; }
-.pcl--block.pcl--deal-first .pcl__stickers { grid-row: 7; }
+.pcl--block.pcl--deal-first .pcl__discount { grid-row: 7; }
 /* De hotelnaam mag afbreken (de kolom is smal); de sterren staan eronder. */
 .pcl--block.pcl--deal-first .deal-card-v2__name-row { display: block; }
 .pcl--block.pcl--deal-first .deal-card-v2__name { display: block; white-space: normal; }

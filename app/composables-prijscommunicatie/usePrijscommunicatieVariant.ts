@@ -193,12 +193,12 @@ export function usePrijscommunicatieVariant() {
     headColor.value = nr
     headCookie.value = String(nr)
   }
-  // Prijsblok: de stickers van het hotel ("NIEUW!") op de foto (standaard) of linksonder op de kaart.
-  const stickerCookie = useCookie<string>('vl_pc_stickercard', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const stickerCard = useState<boolean>('pc-block-sticker-card', () => String(stickerCookie.value) === '1')
-  function setStickerCard(on: boolean) {
-    stickerCard.value = on
-    stickerCookie.value = on ? '1' : '0'
+  // Prijsblok: de korting (nudge "Tot x% voordeliger dan los boeken") op de foto (standaard) of linksonder op de kaart.
+  const discountCardCookie = useCookie<string>('vl_pc_discountcard', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const discountCard = useState<boolean>('pc-block-discount-card', () => String(discountCardCookie.value) === '1')
+  function setDiscountCard(on: boolean) {
+    discountCard.value = on
+    discountCardCookie.value = on ? '1' : '0'
   }
   // Prijsblok: alle inclusies van het arrangement tonen in plaats van de selectie van hooguit vijf.
   const allInclCookie = useCookie<string>('vl_pc_allincl', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
@@ -275,5 +275,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelPriceSmall, setLabelPriceSmall, stickerCard, setStickerCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }
