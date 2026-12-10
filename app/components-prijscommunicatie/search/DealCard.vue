@@ -1596,8 +1596,9 @@ const includesBullets = computed<string[]>(() => {
 /* Boven: het label rechts naast het hotel, grotendeels over de foto; de onderkant gelijk met de hotelrij. */
 .pcl--pos-1:not(.pcl--deal-first) .pcl__hotel { grid-column: 1; }
 .pcl--pos-1:not(.pcl--deal-first) .pcl-label { grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; }
-/* Midden: het label naast de inclusies, de hoek op de hoogte van "Arrangement". */
-.pcl--pos-2:not(.pcl--deal-first) .pcl-label { grid-row: 4; align-self: start; margin-top: -17px; }
+/* Midden: het label op een vaste afstand onder de lijn, de plek waar het staat bij een dealtitel van drie
+   regels (8 px marge + 3 x 23,4 px + 3 px), zodat de labels in een rij kaarten op gelijke hoogte staan. */
+.pcl--pos-2:not(.pcl--deal-first) .pcl-label { grid-row: 3 / 6; align-self: start; margin-top: 81px; }
 /* Onder: het label hangt aan de knop, op een vaste afstand erboven (12 px), dus in een rij met kaarten staan
    alle labels op gelijke hoogte. */
 .pcl--pos-3:not(.pcl--deal-first) .pcl-label { grid-row: 4 / 6; align-self: end; }
@@ -1619,8 +1620,9 @@ const includesBullets = computed<string[]>(() => {
    eronder "2 nachten, 2 personen". */
 .pcl--deal-first.pcl--pos-1 .pcl-label { grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; margin-bottom: 6px; }
 .pcl--deal-first.pcl--pos-1 .pcl__eyebrow { grid-column: 1; }
-/* Midden: het label bovenaan naast de inclusies. */
-.pcl--deal-first.pcl--pos-2 .pcl-label { grid-row: 3; align-self: start; }
+/* Midden: het label op een vaste afstand onder de bovenkant van de dealtitel, de plek waar het staat bij een
+   titel van drie regels (3 x 23,4 px + 10 px). */
+.pcl--deal-first.pcl--pos-2 .pcl-label { grid-row: 2 / 7; align-self: start; margin-top: 80px; }
 /* Onder: lijn en hotel alleen in de linkerkolom; het label hangt op een vaste afstand boven de knop. De
    sterren staan onder de hotelnaam en de naam mag afbreken, want naast het label is weinig ruimte. */
 .pcl--deal-first.pcl--pos-3 .pcl-label { grid-row: 3 / 7; align-self: end; }
