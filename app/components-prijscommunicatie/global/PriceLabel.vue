@@ -48,8 +48,10 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <template v-if="block">
       <p v-if="col?.ref && q.hotelShown != null" class="pcl-label__ref">Los boeken <s>{{ fmt(q.hotelShown) }}</s></p>
       <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
-      <p class="pcl-label__from">Vanaf</p>
+      <!-- Bij de los-boekenvariant (H) staat "Vanaf" vóór de prijs op dezelfde regel, anders wordt het blok te hoog. -->
+      <p v-if="!col?.ref" class="pcl-label__from">Vanaf</p>
       <p class="pcl-label__row">
+        <span v-if="col?.ref" class="pcl-label__from pcl-label__from--inline">Vanaf</span>
         <span class="pcl-label__price">{{ fmt(q.shownPrice) }}</span>
         <span v-if="q.isPp" class="pcl-label__pp">p.p.</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="!ppIntro && (col?.costsIn || hasTotal)" :intro="ppIntro" />
@@ -104,6 +106,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label--block .pcl-label__top { font-weight: 400; color: #4A4A4A; }
 .pcl-label__row { display: flex; align-items: baseline; column-gap: 3px; white-space: nowrap; }
 .pcl-label__from { font-size: 11px; line-height: 1.2; color: #4A4A4A; }
+.pcl-label__from--inline { margin-right: 1px; }
 .pcl-label__ref { font-size: 11px; line-height: 1.3; color: #4A4A4A; white-space: nowrap; }
 .pcl-label__ref s { color: var(--color-sale, #E5484D); }
 .pcl-label--block .pcl-label__sub { white-space: nowrap; }
