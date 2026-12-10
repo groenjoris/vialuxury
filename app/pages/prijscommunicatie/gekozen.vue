@@ -64,10 +64,12 @@ const card = (ab: string, code: string, look: 'Plain' | 'Label'): Card => ({
   settings: look === 'Label' ? LABEL : PLAIN,
 })
 const round1 = [card('A', '', 'Plain'), card('B', 'I', 'Plain'), card('C', 'D', 'Plain')]
+// Ronde 2 is per scenario een nieuwe test met eigen letters: A is wat er al stond, B (en C) de nieuwe vormgeving.
+const r2 = (ab: string, label: string, code: string, look: 'Plain' | 'Label') => ({ ...card(ab, code, look), key: `${ab}-${label}`, label })
 const round2 = [
-  { when: 'Als B wint', text: 'B zoals in ronde 1 (dichtbij huidig) tegen B met het prijslabel.', cards: [card('B', 'I', 'Plain'), card('B', 'I', 'Label')] },
-  { when: 'Als C wint', text: 'Hetzelfde, maar dan met C: dichtbij huidig tegen het prijslabel.', cards: [card('C', 'D', 'Plain'), card('C', 'D', 'Label')] },
-  { when: 'Als A wint', text: 'Dan weten we nog niet of het aan de prijsvorm lag of aan de drukte van de kaart. We testen A daarom opnieuw tegen B en C, nu allebei met het prijslabel.', cards: [card('A', '', 'Plain'), card('B', 'I', 'Label'), card('C', 'D', 'Label')] },
+  { when: 'Als "prijs per persoon" wint', text: 'Een A/B-test: de prijs per persoon in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Prijs per persoon, huidige vormgeving', 'I', 'Plain'), r2('B', 'Prijs per persoon, nieuwe vormgeving', 'I', 'Label')] },
+  { when: 'Als "totaalprijs" wint', text: 'Een A/B-test: de totaalprijs in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Totaalprijs, huidige vormgeving', 'D', 'Plain'), r2('B', 'Totaalprijs, nieuwe vormgeving', 'D', 'Label')] },
+  { when: 'Als "huidig" wint', text: 'Dan weten we nog niet of het aan de prijsvorm lag of aan de drukte van de kaart. We doen daarom opnieuw een A/B/C-test: huidig tegen de twee nieuwe prijsvormen, nu allebei in de nieuwe vormgeving.', cards: [r2('A', 'Huidig', '', 'Plain'), r2('B', 'Prijs per persoon, nieuwe vormgeving', 'I', 'Label'), r2('C', 'Totaalprijs, nieuwe vormgeving', 'D', 'Label')] },
 ]
 
 // Een klik op een kaart: de schakelaars op de instellingen van die kaart, en dan het prototype in.
@@ -134,8 +136,8 @@ function open(e: MouseEvent, c: Card) {
       </section>
 
       <section class="pcg__round">
-        <h2 class="pcg__h2"><span class="pcg__nr">Ronde 2</span>Werkt de winnaar beter met het prijslabel?</h2>
-        <p class="pcg__p">De winnaar van ronde 1 tegen dezelfde variant met het prijslabel. In ronde 2 verandert alleen de dealkaart; alle stappen daarna blijven gelijk.</p>
+        <h2 class="pcg__h2"><span class="pcg__nr">Ronde 2</span>Werkt de winnaar beter in de nieuwe vormgeving?</h2>
+        <p class="pcg__p">De winnaar van ronde 1 in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel. In ronde 2 verandert alleen de dealkaart; alle stappen daarna blijven gelijk.</p>
 
         <div v-for="s in round2" :key="s.when" class="pcg__case">
           <h3 class="pcg__h3 pcg__h3--case">{{ s.when }}</h3>
@@ -143,7 +145,7 @@ function open(e: MouseEvent, c: Card) {
           <div class="pcg__grid">
             <section v-for="c in s.cards" :key="c.key" class="pcg__item">
               <header class="pcg__desc">
-                <h4 class="pcg__desc-title pcg__desc-title--small"><span class="pcg__code">{{ c.ab }}</span>{{ !c.code ? 'Huidig' : c.look === 'Label' ? 'Met prijslabel' : 'Dichtbij huidig' }}</h4>
+                <h4 class="pcg__desc-title pcg__desc-title--small"><span class="pcg__code">{{ c.ab }}</span>{{ c.label }}</h4>
               </header>
               <div class="pcg__card" :title="`Open het prototype met de ${c.ab}-variant`" @click.capture="open($event, c)">
                 <PcPreset :settings="c.settings">
@@ -155,7 +157,7 @@ function open(e: MouseEvent, c: Card) {
         </div>
 
         <div class="pcg__why">
-          <h3 class="pcg__h3">Waarom vinden we het label beter?</h3>
+          <h3 class="pcg__h3">Waarom vinden we de nieuwe vormgeving beter?</h3>
           <p class="pcg__p">Het oogt minder druk, het is meer on-brand en de onderdelen van het kaartje zijn visueel beter van elkaar te onderscheiden.</p>
         </div>
       </section>
