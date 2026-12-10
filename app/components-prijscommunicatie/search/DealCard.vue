@@ -619,14 +619,14 @@ const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value <= 1 &&
  *  dan onder de naam, de naam mag twee regels zijn en de plaats staat onder de inclusies. */
 const pcPlaceBelow = computed(() => pcLabelLayout.value === 1 && !pcDealFirstOn.value)
 // Prijsblok: alle toelichting staat in het blok, dus de schakelaar Asterisk doet daar niets.
-const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0)
+const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0 && !pcArt.value)
 const pcAsterisk = computed(() => pcAsteriskRaw.value || pcBlock.value)
 // Schakelaar "Prijslabel": alleen de rasterkaart van een variant, niet in het zijpaneel en niet als de kaart
 // een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
 /** Stand 4 ("Prijsblok") heeft de indeling van Midden (2) met een beige prijsblok in plaats van het label. */
 const pcBlock = computed(() => pcLabelRaw.value === 4 || pcLabelRaw.value === 5)
 /** Prijsblok met de schakelaar "Korting" op Kaart: het percentage staat linksonder op de kaart in plaats van op de foto. */
-const pcDiscountOnCard = computed(() => pcBlock.value && pcDiscountCard.value)
+const pcDiscountOnCard = computed(() => pcBlock.value && pcDiscountCard.value && !pcArt.value)
 /** Stand 5 ("Art"): een variant van het Prijsblok: beige blok met daarin een donkergroene schuine vorm met de prijstekst. */
 const pcArt = computed(() => pcLabelRaw.value === 5)
 const pcLabelLayout = computed(() => (pcLabelRaw.value >= 4 ? 2 : pcLabelRaw.value))
@@ -1683,14 +1683,10 @@ const includesBullets = computed<string[]>(() => {
 /* De hotelnaam mag afbreken (de kolom is smal); de sterren staan eronder. */
 .pcl--block.pcl--deal-first .deal-card-v2__name-row { display: block; }
 .pcl--block.pcl--deal-first .deal-card-v2__name { display: block; white-space: normal; }
-/* Art: een variant van het Prijsblok. Het blok is beige; de prijstekst staat op een donkergroene schuine vorm met
-   scherpe hoeken (PriceLabel, prop art) en het aantal nachten staat erboven, gekanteld zodat het parallel loopt aan
-   de schuine bovenrand van die vorm (die zakt over de breedte --pcl-art-drop; de hoek volgt de breedte van het blok). */
-.pcl.pcl--block.pcl--art .pcl__block { --pcl-art-drop: 18px; container-type: inline-size; background: #F4F1EC; border: 0; }
-.pcl.pcl--block.pcl--art .pcl__block-head {
-  background: none; border: 0; color: #141414; padding: 9px 10px 0; margin-bottom: -7px; position: relative; z-index: 1;
-  transform: rotate(calc(-1 * atan2(var(--pcl-art-drop), 100cqw))); transform-origin: center;
-}
+/* Art: een variant van het Prijsblok. Het blok is beige; daarin staat de schuine labelvorm in donkergroen
+   (PriceLabel, prop art) en erboven, recht, het klokje met het aantal nachten in een iets hogere beige strook. */
+.pcl.pcl--block.pcl--art .pcl__block { background: #F4F1EC; border: 0; }
+.pcl.pcl--block.pcl--art .pcl__block-head { background: none; border: 0; color: #141414; padding: 11px 10px 7px; }
 /* De knop is zo breed als het blok. */
 .pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
 .pcl--block .deal-card-v2__include { align-items: flex-start; line-height: 1.35; }

@@ -51,7 +51,20 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
   <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--art': art && block, 'pcl-label--sharp': sharp, 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
     <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
          dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
-    <template v-if="block">
+    <!-- Art: de vorm van het label met alleen "v.a." en de prijs (schuin, parallel aan de bovenrand), één regel
+         eronder en het i-tje in de punt rechtsboven. -->
+    <template v-if="art && block">
+      <span class="pcl-art__info"><PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="!ppIntro && (col?.costsIn || hasTotal)" :intro="ppIntro" /></span>
+      <p class="pcl-art__row">
+        <span class="pcl-art__from">v.a.</span>
+        <span class="pcl-label__price">{{ fmt(q.shownPrice) }}</span>
+        <span v-if="q.isPp" class="pcl-label__pp">p.p.</span>
+      </p>
+      <p v-if="col?.costsIn" class="pcl-art__sub">alle kosten inbegrepen</p>
+      <p v-else-if="hasTotal" class="pcl-art__sub">totaal {{ fmt(total) }} incl. kosten</p>
+      <p v-else class="pcl-art__sub">+ {{ fmt(q.costs) }} kosten</p>
+    </template>
+    <template v-else-if="block">
       <p v-if="col?.ref && q.hotelShown != null" class="pcl-label__ref">Los boeken <s>{{ fmt(q.hotelShown) }}</s></p>
       <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
       <!-- Bij de los-boekenvariant (H) staat "Vanaf" vóór de prijs op dezelfde regel, anders wordt het blok te hoog. -->
@@ -74,13 +87,14 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <p v-if="perNight" class="pcl-label__sub">per nacht</p>
     <!-- Prijsblok: onder de prijs voor hoeveel personen. Per persoon: het totaal voor 2 personen; een totaalprijs:
          "voor 2 personen" en wat erin zit. -->
-    <template v-if="block">
+    <template v-if="block && !art">
       <p v-if="hasTotal" class="pcl-label__sub"><b class="pcl-label__total">Totaal {{ fmt(total) }}</b><br>voor {{ q.persons }} personen</p>
       <p v-else-if="q.isPp" class="pcl-label__sub">min. {{ q.persons }} personen</p>
       <p v-else class="pcl-label__sub">voor {{ q.persons }} personen</p>
       <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub">incl. servicefee en<br>toeristenbelasting</p>
       <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
     </template>
+    <template v-else-if="art && block" />
     <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>
     <!-- C (per persoon, alles erin) zonder sterretjestekst: direct onder de prijs ook voor hoeveel personen de prijs geldt. -->
     <p v-else-if="col?.costsIn && q.isPp && inLabel" class="pcl-label__sub">min. {{ q.persons }} personen<br>alles inbegrepen</p>
@@ -116,17 +130,19 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label--green { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%2300675F'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 /* Art: dezelfde schuine vorm als vierhoek met scherpe hoeken. */
 .pcl-label--sharp { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M0 19.3L145 0L122.5 104L0 94.2Z' fill='%2300675F'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-/* Art: de tekst van het prijsblok op een donkergroene vierhoek met scherpe hoeken. De vorm is een eigen laag
-   (::before met clip-path), zodat de ballon van het i-tje niet wordt afgesneden. De bovenrand zakt naar links over
-   --pcl-art-drop (gezet op het blok in DealCard), de rechterrand loopt naar onder toe schuin naar binnen. */
-.pcl-label.pcl-label--art { position: relative; z-index: 0; color: #fff; padding: 30px 24px 16px 11px; }
-.pcl-label--art::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; background: #00675F;
-  clip-path: polygon(0 var(--pcl-art-drop, 18px), 100% 0, calc(100% - 18px) 100%, 0 calc(100% - 9px));
+/* Art: de schuine vorm van het prijslabel, onvervormd (vaste verhouding 145:104) en met scherpe hoeken, in het
+   donkergroen van de huisstijl. De vorm is een eigen laag (::before met clip-path), zodat de ballon van het i-tje
+   niet wordt afgesneden. De bovenrand loopt 7,6 graden op naar rechts; de prijsregel loopt daaraan parallel. */
+.pcl-label.pcl-label--art {
+  position: relative; z-index: 0; aspect-ratio: 145 / 104; min-height: 0; padding: 18px 26px 8px 12px; row-gap: 4px;
+  justify-content: center; align-items: flex-start; text-align: left; background: none; color: #fff;
 }
-.pcl-label.pcl-label--art .pcl-label__from, .pcl-label.pcl-label--art .pcl-label__ref, .pcl-label.pcl-label--art .pcl-label__sub { color: rgba(255, 255, 255, 0.88); }
-.pcl-label.pcl-label--art .pcl-label__total { color: #fff; }
-.pcl-label.pcl-label--art .pcl-label__ref s, .pcl-label.pcl-label--art .pcl-label__was { color: rgba(255, 255, 255, 0.7); }
+.pcl-label--art::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #00675F; clip-path: polygon(0 18.5%, 100% 0, 84.5% 100%, 0 90.6%); }
+.pcl-art__row { display: flex; align-items: baseline; column-gap: 4px; white-space: nowrap; transform: rotate(-7.6deg); transform-origin: left center; }
+.pcl-art__row .pcl-label__price { font-size: 26px; }
+.pcl-art__from { font-size: 11px; font-weight: 600; }
+.pcl-art__sub { font-size: 10.5px; line-height: 1.2; white-space: nowrap; color: rgba(255, 255, 255, 0.9); }
+.pcl-art__info { position: absolute; top: 5px; right: 9px; display: inline-flex; }
 .pcl-label.pcl-label--art :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label.pcl-label--art :deep(.price-info:hover .price-info__icon), .pcl-label.pcl-label--art :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 /* Prijsgrootte Klein: de prijs zo groot als op de gewone kaart. */
