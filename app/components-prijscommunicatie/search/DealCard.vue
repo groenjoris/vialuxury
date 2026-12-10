@@ -1911,10 +1911,11 @@ const includesBullets = computed<string[]>(() => {
    onderaan gelijk met de plaatsnaam. Is de kaart hoger dan nodig (buren in de rij zijn hoger), dan komt de extra
    ruimte onder de dealtitel: alleen zo staan de lijnen en de prijsblokken van een rij op één lijn. */
 .pcl.pcl--block.pcl--pos-2.pcl--deal-first .pcl__right { grid-row: 4 / 7; margin-top: 0; padding-top: 2px; justify-content: space-between; row-gap: 10px; }
-.pcl.pcl--block.pcl--deal-first .pcl__cols { grid-template-rows: auto 1fr auto auto auto auto; }
-.pcl.pcl--block.pcl--deal-first .pcl__pitch { align-self: start; margin-bottom: 0; }
+/* De inclusies hangen aan de dealtitel; extra hoogte komt tussen de inclusies en het hotel (rij 5). Geen lijn. */
+.pcl.pcl--block.pcl--deal-first .pcl__cols { grid-template-rows: auto auto auto auto 1fr auto; }
+.pcl.pcl--block.pcl--deal-first .pcl__pitch { align-self: start; margin-bottom: 12px; }
 .pcl.pcl--block.pcl--deal-first .pcl__eyebrow { display: none; }
-.pcl.pcl--block.pcl--deal-first .pcl__divider { grid-row: 3; grid-column: 1 / -1; width: 100%; margin: 12px 0 14px; }
+.pcl.pcl--block.pcl--deal-first .pcl__divider { display: none; }
 .pcl.pcl--block.pcl--deal-first .pcl__includes { grid-row: 4; }
 .pcl.pcl--block.pcl--deal-first .pcl__discount { grid-row: 5; margin-top: 10px; }
 .pcl.pcl--block.pcl--deal-first .pcl__hotel { grid-row: 6; grid-column: 1; align-self: end; padding-right: 12px; margin-top: 16px; }
