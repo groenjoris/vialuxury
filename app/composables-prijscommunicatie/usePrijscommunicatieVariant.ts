@@ -181,6 +181,13 @@ export function usePrijscommunicatieVariant() {
   // van variant 3, 4 en 5 (E, I, C) op drie regels in plaats van vier: alles onder de prijs staat op één kleine regel.
   const compactPriceCookie = useCookie<string>('vl_pc_compactprice', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const compactPrice = useState<boolean>('pc-compact-price', () => String(compactPriceCookie.value) === '1')
+  // Plain: "met onder andere" achter het titeltje "Arrangement" (er zit meer in dan de inclusies op de kaart).
+  const withOaCookie = useCookie<string>('vl_pc_oa', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const withOa = useState<boolean>('pc-with-oa', () => String(withOaCookie.value) === '1')
+  function setWithOa(on: boolean) {
+    withOa.value = on
+    withOaCookie.value = on ? '1' : '0'
+  }
   function setCompactPrice(on: boolean) {
     compactPrice.value = on
     compactPriceCookie.value = on ? '1' : '0'
@@ -318,5 +325,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }

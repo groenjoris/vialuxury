@@ -220,7 +220,7 @@
         <div class="deal-card-v2__main-col">
           <div class="deal-card-v2__includes" :class="{ 'deal-card-v2__includes--full': fullInclusions && fullInclusions.length }">
             <!-- Prijscommunicatie, variant F en G (prijs per nacht): het aantal nachten staat hier, niet bij de prijs. -->
-            <span v-if="!pcDealFirstOn" class="deal-card-v2__package-label">{{ packageLabel }}<template v-if="pcPerNight">, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}</template></span>
+            <span v-if="!pcDealFirstOn" class="deal-card-v2__package-label">{{ packageLabel }}<template v-if="pcWithOaOn"> met onder andere</template><template v-if="pcPerNight">, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}</template></span>
             <p v-if="pcCompactOn" class="pcl__inline-includes">
               <span v-for="item in includesBullets" :key="item" class="pcl__inline-item"><span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>{{ item }}</span>
             </p>
@@ -360,6 +360,9 @@ const linkTarget = computed(() => (isMobile.value ? '_self' : '_blank'))
 /** German-only extra microcopy row sits below the CTA. */
 const isGerman = computed(() => locale.value === 'de')
 /** "Arrangement" / "Package" label above the includes list. */
+// Plain, schakelaar "Met o.a.": "Arrangement met onder andere" (niet in "Huidig").
+const { withOa: pcWithOa } = usePrijscommunicatieVariant()
+const pcWithOaOn = computed(() => pcWithOa.value && !pcCurrent.value)
 const packageLabel = computed(() => (locale.value === 'en' ? 'Package' : 'Arrangement'))
 
 const { persons, rooms, arrivalDate } = usePrijscommunicatieSearchState()
