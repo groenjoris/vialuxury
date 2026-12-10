@@ -274,7 +274,7 @@ useHead({ title: 'Kies je kamer — ViaLuxury' })
                     </p>
                     <p class="t-caption c-mgrey">Prijs voor 2 nachten + compleet arrangement</p>
                   </template>
-                  <PrijscommunicatiePriceBlock v-else :base="rowPrice(row)" :original="rowWas(row)" :nights="2" />
+                  <PrijscommunicatiePriceBlock v-else total :base="rowPrice(row)" :original="rowWas(row)" :nights="2" />
                 </div>
 
                 <!-- Eerst een "Kies"-knop; na de keuze de aantal-selector (op 1)

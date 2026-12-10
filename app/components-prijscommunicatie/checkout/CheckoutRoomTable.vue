@@ -358,7 +358,7 @@ const arrangementIncludes = [
               <PrijscommunicatieCheckoutPriceTag :value="rowPrice(row)" :show-cents="false" size="md" bold color="var(--c-via-orange)" />
               <p class="rt__pricenote">inclusief arrangement</p>
             </template>
-            <PrijscommunicatiePriceBlock v-else size="table" :base="rowPrice(row)" :original="rowWas(row)" :nights="2" />
+            <PrijscommunicatiePriceBlock v-else total size="table" :base="rowPrice(row)" :original="rowWas(row)" :nights="2" />
           </td>
 
           <!-- Je opties (1e: zonder de vaste vinkjes, begint met de voorwaarde) -->

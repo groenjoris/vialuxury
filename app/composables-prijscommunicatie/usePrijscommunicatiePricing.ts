@@ -224,6 +224,13 @@ export interface PriceTotals {
   memberDiscount: number
   nonMember: number
   total: number
+  /** Wat de gast nu online afrekent: alles behalve de toeristenbelasting. */
+  online: number
+  /** De prijs van de variant is alles inbegrepen: de bedragen per kamer zijn dan mét kosten. */
+  allIn: boolean
+  /** De variant rekent per persoon: per kamer de prijs per persoon (vóór ledenkorting), voor "2 personen x €189". */
+  isPp: boolean
+  pp: number[]
   perPerson: number
   viaHotel: number
   saving: number
@@ -236,17 +243,24 @@ export function totalsFor(variant: string, rows: TotalsRow[], nights: number, op
   const config = priceConfigOf(variant)
   const rooms = rows.reduce((s, r) => s + r.quantity, 0)
   const persons = rooms * PC_PERSONS_PER_ROOM
-  const amounts = rows.map(r => round2(quoteFor(variant, { base: r.base, original: r.original, nights }, opts).arrangement * r.quantity))
-  const arrangement = amounts.reduce((s, n) => s + n, 0)
-  const serviceFee = rooms ? PC_SERVICE_FEE : 0
+  const quotes = rows.map(r => quoteFor(variant, { base: r.base, original: r.original, nights }, opts))
+  const allIn = !!config && config.col.costsIn
+  const isPp = !!config && config.col.unit !== 'total'
   const touristTax = round2(PC_TOURIST_TAX_PPPN * persons * nights)
-  const nonMember = round2(arrangement + serviceFee + touristTax)
-  // Zelfde korting als in het prijsblok: per kamer berekend en opgeteld.
-  const memberDiscount = rows.reduce((sum, r) => sum + r.quantity * quoteFor(variant, { base: r.base, original: r.original, nights }, opts).memberDiscount, 0)
+  const memberDiscount = rows.reduce((sum, r, i) => sum + r.quantity * quotes[i]!.memberDiscount, 0)
+  // Alles inbegrepen: de prijs van de kamer is wat de gast betaalt, dus het totaal is de som van de kamers
+  // ("4 personen x €189" klopt dan ook bij twee kamers). Kosten los: arrangement per kamer, dan één keer de
+  // servicefee per boeking en de toeristenbelasting.
+  const amounts = rows.map((r, i) => round2((allIn ? quotes[i]!.paidNonMember : quotes[i]!.arrangement) * r.quantity))
+  const pp = quotes.map(q => round2((allIn ? q.paidNonMember : q.arrangement) / q.persons))
+  const sum = amounts.reduce((s, n) => s + n, 0)
+  const serviceFee = rooms ? (allIn ? PC_SERVICE_FEE * rooms : PC_SERVICE_FEE) : 0
+  const nonMember = allIn ? round2(sum) : round2(sum + serviceFee + touristTax)
   const total = round2(nonMember - memberDiscount)
   const viaHotel = Math.round(rows.reduce((s, r) => s + r.quantity * Math.max(r.original ?? r.base, r.base), 0) + touristTax)
   return {
     config, rooms, persons, nights, amounts, serviceFee, touristTax, memberDiscount, nonMember, total,
+    online: round2(total - touristTax), allIn, isPp, pp,
     perPerson: persons ? round2(total / persons) : 0, viaHotel, saving: Math.round(viaHotel - total),
     savingPct: viaHotel ? Math.round((viaHotel - total) / viaHotel * 100) : 0,
     savingLines: savingLinesFor(viaHotel, nonMember, memberDiscount, touristTax),
@@ -272,5 +286,15 @@ export function usePrijscommunicatiePricing() {
   const fmtEuro = (amount: number) => `€${formatNumber(amount)}`
   /** Het bedrag dat een kalenderdag toont: in "Huidig" de R1-prijs, anders het grote bedrag van de variant. */
   const dayPrice = (base: number, nights: number) => (isCurrent.value ? base : quote({ base, nights }).shownPrice)
-  return { variant, config, isCurrent, euro, flexGroup, charm, member, points, priceFor, compactPrice, pctStyle, plain, opts, quote, totals, dayPrice, fmt, fmtEuro }
+  /** Eén zin bij een kalender: welke prijs er per dag staat (per persoon of totaal, met of zonder kosten). */
+  const priceKind = (nights: number) => {
+    const col = config.value?.col
+    if (!col) return ''
+    const n = `${nights} ${nights === 1 ? 'nacht' : 'nachten'}`
+    const costs = col.costsIn ? 'alles inbegrepen' : 'exclusief servicefee en toeristenbelasting'
+    if (col.unit === 'total') return `De prijzen zijn voor ${PC_PERSONS_PER_ROOM} personen, ${n}, ${costs}.`
+    if (col.unit.startsWith('ppn')) return `De prijzen zijn per persoon per nacht, ${costs}.`
+    return `De prijzen zijn per persoon voor ${n}, ${costs}.`
+  }
+  return { priceKind, variant, config, isCurrent, euro, flexGroup, charm, member, points, priceFor, compactPrice, pctStyle, plain, opts, quote, totals, dayPrice, fmt, fmtEuro }
 }

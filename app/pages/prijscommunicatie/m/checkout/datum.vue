@@ -6,7 +6,7 @@
 import { CHECKOUT_NIGHTS } from '~/data/pc-checkout/pricing'
 import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 // Prijscommunicatie: de dagprijs volgt het grote bedrag van de variant (p.p., arrangement of all-in).
-const { dayPrice: pcDayPrice, euro: pcEuro } = usePrijscommunicatiePricing()
+const { dayPrice: pcDayPrice, euro: pcEuro, isCurrent: pcCurrent, priceKind: pcPriceKind } = usePrijscommunicatiePricing()
 
 const MONTH_NAMES = [
   'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
@@ -142,7 +142,8 @@ useHead({ title: 'Selecteer aankomstdatum — ViaLuxury' })
           <h1 class="mtitle">Selecteer aankomstdatum</h1>
           <!-- Subtitel: toelichting op de prijzen in de kalender, links uitgelijnd met de titel -->
           <p class="msub">
-            Getoonde prijs is voor het complete arrangement voor 2 personen voor {{ NIGHTS }} nachten.
+            <template v-if="pcCurrent">Getoonde prijs is voor het complete arrangement voor 2 personen voor {{ NIGHTS }} nachten.</template>
+              <template v-else>{{ pcPriceKind(NIGHTS) }}</template>
           </p>
         </header>
 

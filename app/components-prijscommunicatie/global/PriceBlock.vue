@@ -35,6 +35,9 @@ const props = withDefaults(defineProps<{
   /** De claim onderaan (besparing of percentage). Uit op de dealkaart: daar staat hij op de foto,
    *  op de plek van de kortingsbadge (PrijscommunicatiePriceNudge). */
   claim?: boolean
+  /** Checkout (room table): het aantal personen is bekend, dus ook de varianten per persoon tonen het totaal
+   *  van de kamer, met eronder de som ("2 x €189 p.p., alles inbegrepen"). */
+  total?: boolean
 }>(), { size: 'card', align: 'left', from: false, claim: true })
 
 const { variant: active, fmt, fmtEuro, flexGroup, points, priceFor, compactPrice, pctStyle, plain, opts } = usePrijscommunicatiePricing()
@@ -58,9 +61,9 @@ const basis = computed(() => {
   return parts.join(', ')
 })
 const meta = computed(() => {
-  if (isPerNight.value) return q.value.was != null ? 'Ledenprijs' : ''
+  if (isPerNight.value && !asTotal.value) return q.value.was != null ? 'Ledenprijs' : ''
   const parts = [nightsText.value]
-  if (!q.value.isPp) parts.push(`${q.value.persons} personen`)
+  if (!q.value.isPp || asTotal.value) parts.push(`${q.value.persons} personen`)
   if (q.value.was != null) parts.push('ledenprijs')
   // Schakelaar "Prijs voor": de regel zegt waar de prijs voor is ("Prijs voor 2 nachten, 2 personen").
   return `${priceFor.value ? 'Prijs voor ' : ''}${parts.join(', ')}`
@@ -70,8 +73,15 @@ const meta = computed(() => {
 const minLine = computed(() => col.value?.code === 'C' && !!basis.value)
 // Schakelaar "Compacte prijs": bij E, I en C staat alles onder de prijs op één kleine regel (drie regels in plaats
 // van vier). Niet voor de varianten met een totaalprijs, die zijn al compact.
+// Checkout: een variant per persoon toont het totaal van de kamer met de som eronder.
+const asTotal = computed(() => !!props.total && q.value.isPp)
+const totalSum = computed(() => {
+  const costs = col.value?.costsIn ? 'alles inbegrepen' : `+ ${fmt(q.value.costs)} servicefee en belasting`
+  if (isPerNight.value) return costs
+  return `${q.value.persons} x ${fmt(q.value.shownPrice)} p.p.${col.value?.costsIn ? ',' : ''} ${costs}`
+})
 const compactLine = computed(() => {
-  if (!compactPrice.value) return null
+  if (!compactPrice.value || asTotal.value) return null
   const code = col.value?.code
   if (code === 'E' || code === 'I') return `Totaal ${fmt(code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid)} (${q.value.persons} pers.), alles inbegrepen`
   if (code === 'C') return basis.value ? `Min. ${basis.value}, alles inbegrepen` : 'Alles inbegrepen'
@@ -91,6 +101,17 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <s>{{ fmt(q.hotelShown) }}</s>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
+    <template v-if="asTotal">
+      <p class="pcp__main">
+        <span v-if="q.was != null" class="pcp__was">{{ fmt(q.paidNonMember) }}</span>
+        <span class="pcp__amount">{{ fmt(q.paid) }}</span>
+      </p>
+      <p class="pcp__sub pcp__tail">
+        <span>{{ totalSum }}</span>
+        <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
+      </p>
+    </template>
+    <template v-else>
     <p class="pcp__main">
       <span v-if="from" class="pcp__word">Vanaf</span>
       <!-- In H staat er al een doorgestreept bedrag (los boeken); een tweede, de niet-ledenprijs, botst daarmee. -->
@@ -134,6 +155,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
     <p v-if="col && !col.costsIn && !isPpPlusTotal" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
+    </template>
     <p v-if="claim && row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />
       <span>Je bespaart gemiddeld {{ fmtEuro(q.savingShown) }}{{ pp }}!</span>

@@ -112,6 +112,7 @@
             <!-- Calendar -->
             <div class="sidebar__calendar">
               <h4 class="sidebar__cal-title sidebar__cal-title--big">{{ t('calendar.chooseArrivalDateLong') }}</h4>
+              <p v-if="!pcCurrent && currentDeal" class="sidebar__cal-note">{{ pcPriceKind(currentDeal.nights) }}</p>
               <PrijscommunicatieCalendarMonth
                 :year="calMonth.year" :month="calMonth.month"
                 :availability="calAvailability"
@@ -169,7 +170,7 @@
                 </div>
                 <p v-else class="sidebar__disclaimer">{{ t('deal.disclaimer') }}</p>
               </template>
-              <PrijscommunicatiePriceBlock v-else class="sidebar__pc-price" size="sidebar" :base="store.pricing.totalPrice" :original="store.pricing.originalPrice" :nights="currentDeal.nights" />
+              <PrijscommunicatiePriceCalc v-else class="sidebar__pc-price" title="Jouw prijs" :rows="[{ key: 'deal', quantity: 1, price: store.pricing.totalPrice, priceWas: store.pricing.originalPrice }]" :nights="currentDeal.nights" />
               <button class="btn btn-primary sidebar__book" @click="goToCheckout">{{ t('deal.bookNow') }}</button>
               <PrijscommunicatieSidebarPaymentLogos />
             </div>
@@ -491,6 +492,7 @@
           <!-- Mobile calendar (last content section) -->
           <section v-if="isMobile" class="deal-page__mobile-calendar">
             <h2 class="section-title">{{ t('calendar.chooseArrivalDate') }}</h2>
+            <p v-if="!pcCurrent && currentDeal" class="sidebar__cal-note">{{ pcPriceKind(currentDeal.nights) }}</p>
             <PrijscommunicatieCalendarMonth
               :year="calMonth.year" :month="calMonth.month"
               :availability="calAvailability"
@@ -541,6 +543,7 @@
           <!-- Calendar -->
           <div class="sidebar__calendar" ref="calendarRef">
             <h4 class="sidebar__cal-title sidebar__cal-title--big">{{ t('calendar.chooseArrivalDateLong') }}</h4>
+              <p v-if="!pcCurrent && currentDeal" class="sidebar__cal-note">{{ pcPriceKind(currentDeal.nights) }}</p>
             <PrijscommunicatieCalendarMonth
               :year="calMonth.year" :month="calMonth.month"
               :availability="calAvailability"
@@ -602,7 +605,7 @@
               </div>
               <p v-else class="sidebar__disclaimer">{{ t('deal.disclaimer') }}</p>
             </template>
-            <PrijscommunicatiePriceBlock v-else class="sidebar__pc-price" size="sidebar" :base="store.pricing.totalPrice" :original="store.pricing.originalPrice" :nights="currentDeal.nights" />
+            <PrijscommunicatiePriceCalc v-else class="sidebar__pc-price" title="Jouw prijs" :rows="[{ key: 'deal', quantity: 1, price: store.pricing.totalPrice, priceWas: store.pricing.originalPrice }]" :nights="currentDeal.nights" />
 
             <button class="btn btn-primary sidebar__book" @click="goToCheckout">{{ t('deal.bookNow') }}</button>
             <PrijscommunicatieSidebarPaymentLogos />
@@ -1427,7 +1430,7 @@ watch(() => store.checkInDate, (val) => {
     }
   }
 })
-const { isCurrent: pcCurrent, dayPrice: pcDayPrice } = usePrijscommunicatiePricing()
+const { isCurrent: pcCurrent, dayPrice: pcDayPrice, priceKind: pcPriceKind } = usePrijscommunicatiePricing()
 const calAvailability = computed(() => {
   if (!store.currentDeal) return []
   // Prototype: calendar prices always show the 2-person / 1-room price,
@@ -1800,6 +1803,8 @@ onMounted(() => {
 
 /* Calendar */
 .sidebar__calendar { margin-bottom: var(--space-md); }
+/* Prijscommunicatie: welke prijs er per dag in de kalender staat. */
+.sidebar__cal-note { margin: -4px 0 10px; font-size: 13px; line-height: 1.4; color: #5A5A5A; }
 .sidebar__cal-title { font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-sm); }
 
 /* Book button */

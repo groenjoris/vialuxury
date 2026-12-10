@@ -1,0 +1,128 @@
+<script setup lang="ts">
+// Prijscommunicatie: de rekensom van een boeking, in gewone taal. Eén component voor de dealpagina (onder de
+// kalender, zodra er een datum gekozen is) en voor de kassabon in de checkout, zodat de som overal dezelfde is.
+// Opbouw: per kamer wat het kost (bij een prijs per persoon als "2 personen x €189"), bij kosten los de
+// servicefee en de toeristenbelasting erbij, dan de totaalprijs, en daaronder waar je wat betaalt: nu online
+// bij ViaLuxury en later bij het hotel (toeristenbelasting). Vanaf hier staat er geen prijs per persoon meer
+// als eindbedrag: het aantal personen is bekend, dus het totaal telt.
+import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
+
+const props = withDefaults(defineProps<{
+  rows: { key: string; quantity: number; price: number; priceWas?: number; roomName?: string; flexible?: boolean }[]
+  nights: number
+  title?: string
+  /** Aantal ("1x") voor elke regel en het kamertype eronder: voor de checkout. */
+  rooms?: boolean
+  /** De groene regel onderaan (besparing of percentage). */
+  claim?: boolean
+  smallprint?: boolean
+}>(), { claim: true })
+
+const { totals, fmt, fmtEuro } = usePrijscommunicatiePricing()
+const t = computed(() => totals(props.rows.map(r => ({ quantity: r.quantity, base: r.price, original: r.priceWas })), props.nights))
+const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht' : 'nachten'}`)
+</script>
+
+<template>
+  <div class="pcalc">
+    <p v-if="title" class="pcalc__title">{{ title }}</p>
+    <div class="pcalc__rows">
+      <div v-for="(row, i) in rows" :key="row.key" class="pcalc__row">
+        <span v-if="rooms" class="pcalc__qty">{{ row.quantity }}x</span>
+        <div class="pcalc__main">
+          <p class="pcalc__label">Arrangement<template v-if="!rooms">, {{ nightsText }}</template></p>
+          <p v-if="rooms && row.roomName" class="pcalc__sub">{{ row.quantity }}x {{ row.roomName }}</p>
+          <p v-if="t.isPp" class="pcalc__sub">{{ row.quantity * 2 }} personen x {{ fmt(t.pp[i] ?? 0) }}</p>
+          <p v-else class="pcalc__sub">{{ row.quantity * 2 }} personen</p>
+          <template v-if="rooms && row.flexible != null">
+            <p v-if="row.flexible" class="pcalc__sub pcalc__sub--good">Flexibel annuleren</p>
+            <p v-else class="pcalc__sub">Niet-terugbetaalbaar</p>
+          </template>
+        </div>
+        <span class="pcalc__amount">{{ fmt(t.amounts[i] ?? 0) }}</span>
+      </div>
+      <div v-if="t.memberDiscount" class="pcalc__row">
+        <span class="pcalc__main">10% ledenkorting</span>
+        <span class="pcalc__amount">- {{ fmt(t.memberDiscount) }}</span>
+      </div>
+      <template v-if="!t.allIn">
+        <div class="pcalc__row">
+          <span class="pcalc__main">Servicefee</span>
+          <span class="pcalc__amount">{{ fmt(t.serviceFee) }}</span>
+        </div>
+        <div class="pcalc__row">
+          <span class="pcalc__main">Toeristenbelasting</span>
+          <span class="pcalc__amount">{{ fmt(t.touristTax) }}</span>
+        </div>
+      </template>
+    </div>
+
+    <div class="pcalc__total">
+      <div class="pcalc__totalrow">
+        <span class="pcalc__totallabel">Totaalprijs</span>
+        <span class="pcalc__totalprices">
+          <span v-if="t.memberDiscount" class="pcalc__was">{{ fmt(t.nonMember) }}</span>
+          <span class="pcalc__totalamount">{{ fmt(t.total) }}</span>
+        </span>
+      </div>
+      <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}. Inclusief servicefee en toeristenbelasting.</p>
+    </div>
+
+    <!-- Waar je wat betaalt. -->
+    <div class="pcalc__pay">
+      <div class="pcalc__row">
+        <span class="pcalc__main">Je betaalt nu online</span>
+        <span class="pcalc__amount">{{ fmt(t.online) }}</span>
+      </div>
+      <div class="pcalc__row">
+        <span class="pcalc__main">Later bij het hotel (toeristenbelasting)</span>
+        <span class="pcalc__amount">{{ fmt(t.touristTax) }}</span>
+      </div>
+    </div>
+
+    <template v-if="claim">
+      <p v-if="t.config?.row.saving && t.saving > 0" class="pcalc__good">
+        <PrijscommunicatieCheckoutSmileyIcon class="pcalc__smiley" />
+        <span>Je bespaart gemiddeld {{ fmtEuro(t.saving) }}!</span>
+        <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
+      </p>
+      <p v-else-if="t.config?.row.hotel && t.saving > 0" class="pcalc__good">
+        <span class="pcalc__tot">Tot</span>
+        <span class="pcalc__chip">{{ t.savingPct }}%</span>
+        <span>voordeliger dan los boeken</span>
+        <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
+      </p>
+    </template>
+
+    <p v-if="smallprint" class="pcalc__smallprint">
+      In de totaalprijs zit alles. Ter plaatse betaal je verder alleen eventuele parkeerkosten en extra's die niet in het arrangement zitten.
+    </p>
+  </div>
+</template>
+
+<style scoped>
+.pcalc { display: flex; flex-direction: column; gap: 14px; font-family: var(--font-body, inherit); font-size: 14px; line-height: 1.4; color: var(--color-text-primary, #141414); text-align: left; }
+.pcalc p { margin: 0; }
+.pcalc__title { font-size: 15px; font-weight: 700; }
+.pcalc__rows { display: flex; flex-direction: column; gap: 8px; }
+.pcalc__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pcalc__qty { flex: none; width: 22px; }
+.pcalc__main { flex: 1; min-width: 0; }
+.pcalc__label { font-weight: 700; }
+.pcalc__sub { font-size: 12.5px; line-height: 1.4; color: #5A5A5A; }
+.pcalc__sub--good { color: var(--c-via-green, #00675F); }
+.pcalc__amount { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pcalc__total { padding-top: 12px; border-top: 1px solid var(--color-border, #E5E5E5); }
+.pcalc__totalrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pcalc__totallabel { font-family: var(--font-heading, inherit); font-size: 18px; font-weight: 700; }
+.pcalc__totalprices { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.pcalc__was { font-size: 14px; color: var(--color-error, #D93025); text-decoration: line-through; }
+.pcalc__totalamount { font-family: var(--font-heading, inherit); font-size: 24px; font-weight: 700; }
+/* Waar je wat betaalt: een rustig vlak, zodat het leest als toelichting op het totaal. */
+.pcalc__pay { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 6px; background: var(--color-background-secondary, #FBFAF8); font-size: 13px; }
+.pcalc__good { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
+.pcalc__tot { font-size: 0.9em; font-weight: 400; }
+.pcalc__chip { padding: 4px 6px; border-radius: 4px; background: #141414; color: #fff; font-family: var(--font-heading, inherit); font-size: 14px; line-height: 1; }
+.pcalc__good :deep(.pcalc__smiley) { color: currentColor; width: 18px; height: 18px; }
+.pcalc__smallprint { font-size: 12px; line-height: 1.5; color: #8A8A8A; }
+</style>
