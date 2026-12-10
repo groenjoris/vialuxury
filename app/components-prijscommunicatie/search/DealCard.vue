@@ -1688,7 +1688,6 @@ const includesBullets = computed<string[]>(() => {
 .pcl__block { border-radius: 8px; overflow: hidden; background: var(--color-background-secondary, #FBFAF8); }
 /* Schakelaar "Blokkleur" op Wit: wit blok met een lijntje. Schakelaar "Headerkleur": zwart (standaard), oranje of beige. */
 .pcl--tone-1 .pcl__block { background: #fff; border: 1px solid #D9D9D9; }
-.pcl--head-1 .pcl__block-head { background: var(--color-primary, #FB862C); color: #fff; }
 .pcl--head-2 .pcl__block-head { background: #F4F1EC; color: #141414; }
 .pcl--head-2.pcl--tone-0 .pcl__block-head { border-bottom: 1px solid #E7E2D9; }
 .pcl__block-head { background: var(--color-background-secondary, #FBFAF8); color: #141414; }

@@ -136,7 +136,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   }
   const pickPos = (nr: number) => { lastLabelPos.value = nr; setPriceLabel(nr) }
   const posSwitch = {
-    label: 'Plek label',
+    label: 'Positie',
     group: 'Vormgeving',
     help: [
       'Alleen bij Label: waar het prijslabel staat.',
@@ -173,17 +173,17 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     ],
   }
   const dealFirstSwitch = {
-    label: 'Dealtitel eerst',
+    label: 'Dealtitel',
     group: 'Vormgeving',
     disabled: priceLabel.value === 0,
     help: [
-      'Uit: het hotel staat bovenaan, de dealtitel eronder.',
-      'Aan: bovenaan in hoofdletters waar de prijs voor is ("Arrangement voor 2 nachten, 2 personen"), dan de dealtitel, de inclusies, een lijn en daaronder het hotel met de plaats.',
+      '2nd: het hotel staat bovenaan, de dealtitel eronder.',
+      '1st: de dealtitel eerst. Bovenaan waar de prijs voor is ("Arrangement voor 2 nachten, 2 personen"), dan de dealtitel, de inclusies, een lijn en daaronder het hotel met de plaats.',
       'Alleen met prijslabel. Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
-      { label: 'Aan', on: dealFirst.value && priceLabel.value !== 0, pick: () => setDealFirst(true) },
-      { label: 'Uit', on: !dealFirst.value || priceLabel.value === 0, pick: () => setDealFirst(false) },
+      { label: '1st', on: dealFirst.value && priceLabel.value !== 0, pick: () => setDealFirst(true) },
+      { label: '2nd', on: !dealFirst.value || priceLabel.value === 0, pick: () => setDealFirst(false) },
     ],
   }
   const asteriskSwitch = {
@@ -210,18 +210,17 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       'Wit: een wit blok met een lijntje eromheen.',
     ],
     options: [
-      { label: 'Beige', on: blockColor.value === 0, pick: () => setBlockColor(0) },
-      { label: 'Wit', on: blockColor.value === 1, pick: () => setBlockColor(1) },
+      { label: 'Beige', swatch: '#F4F1EC', on: blockColor.value === 0, pick: () => setBlockColor(0) },
+      { label: 'Wit', swatch: '#FFFFFF', on: blockColor.value === 1, pick: () => setBlockColor(1) },
     ],
   }
   const headSwitch = {
     label: 'Headerkleur',
     group: 'Vormgeving',
-    help: ['Alleen bij Prijsblok: de kleur van de kop met het aantal nachten: oranje, zwart of beige.'],
+    help: ['Alleen bij Prijsblok: de kleur van de kop met het aantal nachten: beige of zwart.'],
     options: [
-      { label: 'Oranje', on: headColor.value === 1, pick: () => setHeadColor(1) },
-      { label: 'Zwart', on: headColor.value === 0, pick: () => setHeadColor(0) },
-      { label: 'Beige', on: headColor.value === 2, pick: () => setHeadColor(2) },
+      { label: 'Beige', swatch: '#F4F1EC', on: headColor.value === 2, pick: () => setHeadColor(2) },
+      { label: 'Zwart', swatch: '#141414', on: headColor.value === 0, pick: () => setHeadColor(0) },
     ],
   }
   const allInclSwitch = {
@@ -252,7 +251,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   }
   if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, beigeSwitch, headSwitch, discountSwitch, allInclSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, priceSizeSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), dealFirstSwitch, asteriskSwitch]
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, posSwitch, priceSizeSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
@@ -367,7 +366,7 @@ function openVariant(e: MouseEvent, variant: string) {
                   <span class="pco__tip"><span v-for="line in sw.help" :key="line">{{ line }}</span></span>
                 </PrijscommunicatiePriceInfoTooltip>
               </span>
-              <button v-for="o in sw.options" :key="o.label" type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': o.on }" :aria-pressed="o.on" :disabled="sw.disabled" @click="o.pick()">{{ o.label }}</button>
+              <button v-for="o in sw.options" :key="o.label" type="button" class="pco__switch-opt" :class="{ 'pco__switch-opt--on': o.on, 'pco__switch-opt--swatch': o.swatch }" :aria-pressed="o.on" :disabled="sw.disabled" :title="o.swatch ? o.label : undefined" :aria-label="o.label" @click="o.pick()"><span v-if="o.swatch" class="pco__swatch" :style="{ background: o.swatch }" /><template v-else>{{ o.label }}</template></button>
             </div>
           </div>
         </div>
@@ -498,6 +497,10 @@ function openVariant(e: MouseEvent, variant: string) {
 .pco__switch--disabled { opacity: 0.4; }
 .pco__switch--disabled .pco__switch-opt { cursor: not-allowed; }
 .pco__switch-opt--on { background: #141414; border-color: #141414; color: #fff; cursor: default; }
+/* Kleurkeuze: een klein kleurstaal in plaats van tekst; de gekozen kleur krijgt een zwarte ring. */
+.pco__switch-opt.pco__switch-opt--swatch { padding: 6px 8px; display: inline-flex; align-items: center; background: #fff; border-color: #D9D9D9; }
+.pco__swatch { display: block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid #CFCFCF; box-sizing: border-box; }
+.pco__switch-opt--swatch.pco__switch-opt--on .pco__swatch { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #141414; }
 
 /* Drie dealkaarten naast elkaar, elk met de beschrijving erboven. De beschrijvingen van één rij
    zijn even hoog (subgrid), zodat de kaarten op één lijn beginnen. */

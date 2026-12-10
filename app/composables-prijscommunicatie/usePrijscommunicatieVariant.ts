@@ -146,8 +146,9 @@ export function usePrijscommunicatieVariant() {
   }
 
   // Prijs voor (schakelaar op het overzicht, copy): aan = de regel boven de prijs begint met "Prijs voor"
-  // ("Prijs voor 2 nachten, 2 personen" in plaats van "2 nachten, 2 personen"). Standaard uit.
-  const priceForCookie = useCookie<string>('vl_pc_for', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  // ("Prijs voor 2 nachten, 2 personen" in plaats van "2 nachten, 2 personen"). Standaard aan
+  // (sinds 2026-12-10; de cookie kreeg een nieuwe naam zodat de nieuwe standaard voor iedereen geldt).
+  const priceForCookie = useCookie<string>('vl_pc_for2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const priceFor = useState<boolean>('pc-price-for', () => String(priceForCookie.value) === '1')
   function setPriceFor(on: boolean) {
     priceFor.value = on
@@ -186,15 +187,15 @@ export function usePrijscommunicatieVariant() {
     blockColor.value = nr
     blockCookie.value = String(nr)
   }
-  // Prijsblok: de kleur van de kop met het aantal nachten. 0 = Zwart (standaard), 1 = Oranje, 2 = Beige.
-  const headCookie = useCookie<string>('vl_pc_blockhead', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const headColor = useState<number>('pc-block-head', () => ([1, 2].includes(Number(headCookie.value)) ? Number(headCookie.value) : 0))
+  // Prijsblok: de kleur van de kop met het aantal nachten. 0 = Zwart, 2 = Beige (standaard); 1 was Oranje en is vervallen.
+  const headCookie = useCookie<string>('vl_pc_blockhead2', { default: () => '2', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const headColor = useState<number>('pc-block-head', () => (Number(headCookie.value) === 0 ? 0 : 2))
   function setHeadColor(nr: number) {
     headColor.value = nr
     headCookie.value = String(nr)
   }
-  // Prijsblok: de korting (nudge "Tot x% voordeliger dan los boeken") op de foto (standaard) of linksonder op de kaart.
-  const discountCardCookie = useCookie<string>('vl_pc_discountcard', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  // Prijsblok: de korting (nudge "Tot x% voordeliger dan los boeken") op de foto of linksonder op de kaart (standaard).
+  const discountCardCookie = useCookie<string>('vl_pc_discountcard2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const discountCard = useState<boolean>('pc-block-discount-card', () => String(discountCardCookie.value) === '1')
   function setDiscountCard(on: boolean) {
     discountCard.value = on
