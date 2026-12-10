@@ -18,6 +18,8 @@ const props = defineProps<{
   inLabel?: boolean
   /** Stand "Blok": geen zwarte vorm maar zwarte tekst op het beige prijsblok van de kaart. */
   block?: boolean
+  /** Prijsblok: de kleur (schakelaar "Blokkleur"): 0 beige, 1 zwart met witte tekst, 2 wit met een lijntje. */
+  tone?: number
 }>()
 
 const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
@@ -38,7 +40,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 </script>
 
 <template>
-  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--block': block }">
+  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
     <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
          dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
     <template v-if="block">
@@ -63,10 +65,10 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <!-- Prijsblok: onder de prijs voor hoeveel personen. Per persoon: het totaal voor 2 personen; een totaalprijs:
          "voor 2 personen" en wat erin zit. -->
     <template v-if="block">
-      <p v-if="hasTotal" class="pcl-label__sub"><b>Totaal {{ fmt(total) }}</b> voor {{ q.persons }} personen</p>
+      <p v-if="hasTotal" class="pcl-label__sub"><b>Totaal {{ fmt(total) }}</b><br>voor {{ q.persons }} personen</p>
       <p v-else-if="q.isPp" class="pcl-label__sub">min. {{ q.persons }} personen</p>
       <p v-else class="pcl-label__sub">voor {{ q.persons }} personen</p>
-      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub pcl-label__good">alles inbegrepen</p>
+      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub pcl-label__good">incl. servicefee en<br>toeristenbelasting</p>
       <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
     </template>
     <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>
@@ -94,20 +96,25 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 /* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */
-.pcl-label--block { min-height: 0; padding: 8px 6px 9px 8px; justify-content: flex-start; background: none; color: #141414; align-items: flex-start; text-align: left; }
+.pcl-label--block { min-height: 0; padding: 12px 8px 13px 10px; justify-content: flex-start; row-gap: 3px; background: none; color: #141414; align-items: flex-start; text-align: left; }
 .pcl-label--block .pcl-label__top { font-weight: 400; color: #4A4A4A; }
 .pcl-label__row { display: flex; align-items: baseline; column-gap: 3px; white-space: nowrap; }
 .pcl-label__from { font-size: 11px; color: #4A4A4A; }
 .pcl-label__ref { font-size: 11px; line-height: 1.3; color: #4A4A4A; white-space: nowrap; }
 .pcl-label__ref s { color: var(--color-sale, #E5484D); }
-.pcl-label--block .pcl-label__sub { white-space: normal; }
-.pcl-label--block .pcl-label__good { color: var(--color-discount, #27C88D); }
+.pcl-label--block .pcl-label__sub { white-space: nowrap; }
+/* Blokkleur Zwart: witte tekst op het zwarte blok. */
+.pcl-label--dark { color: #fff; }
+.pcl-label--block.pcl-label--dark .pcl-label__from, .pcl-label--block.pcl-label--dark .pcl-label__ref, .pcl-label--block.pcl-label--dark .pcl-label__sub { color: rgba(255, 255, 255, 0.85); }
+.pcl-label--block.pcl-label--dark .pcl-label__was { color: rgba(255, 255, 255, 0.7); }
+.pcl-label--block.pcl-label--dark :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
+.pcl-label.pcl-label--block .pcl-label__sub.pcl-label__good { color: var(--color-discount, #27C88D); }
 .pcl-label__row .pcl-label__price { font-size: 20px; }
 .pcl-label__row .pcl-label__star { align-self: flex-start; margin-left: -2px; }
 .pcl-label__pp { font-size: 11px; font-weight: 600; }
 .pcl-label__row :deep(.price-info) { align-self: center; }
 .pcl-label--block .pcl-label__row { margin: 1px 0 3px; }
-.pcl-label--block .pcl-label__sub { font-size: 11px; line-height: 1.3; }
+.pcl-label--block .pcl-label__sub { font-size: 11.5px; line-height: 1.35; }
 .pcl-label--block .pcl-label__was { color: #8A8A8A; }
 .pcl-label--block .pcl-label__sub { color: #4A4A4A; }
 .pcl-label--block :deep(.price-info__icon) { color: #6B6B6B; }

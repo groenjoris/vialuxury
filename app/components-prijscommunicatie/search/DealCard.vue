@@ -6,7 +6,6 @@
       'deal-card-v2--has-bar': hasBar,
       'deal-card-v2--wide': wide,
       'deal-card-v2--unavailable-on-date': dateMismatch || nightsMismatch,
-      'deal-card-v2--pc-beige': pcBlock && pcBeigeCard,
     }"
     @click="onCardClick"
   >
@@ -116,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock }]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, [`pcl--tone-${pcBlockColor}`]: pcBlock }]">
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="true">
@@ -174,7 +173,7 @@
           <!-- Prijsblok: wit kader met een zwarte kop (klokje van de zoekbalk + aantal nachten) en daaronder de prijs. -->
           <div v-if="pcBlock" class="pcl__block">
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
-            <PrijscommunicatiePriceLabel block :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+            <PrijscommunicatiePriceLabel block :tone="pcBlockColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           </div>
           <PrijscommunicatiePriceLabel v-else :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
@@ -608,7 +607,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, beigeCard: pcBeigeCard, stickerCard: pcStickerCard } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, stickerCard: pcStickerCard } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -1664,12 +1663,16 @@ const includesBullets = computed<string[]>(() => {
 .pcl__stickers { grid-column: 1; grid-row: 6; align-self: end; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .pcl__stickers :deep(.deal-label) { padding: 5px 10px; font-size: 15px; }
 .pcl--block .pcl__includes, .pcl--block .pcl__foot { padding-right: 12px; }
-.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; }
+/* Blok en knop horen bij elkaar: samen onderaan, altijd 10 px ertussen. Is de rechterkolom de hoogste, dan ligt
+   de bovenkant van het blok gelijk met het woord "Arrangement". */
+.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; justify-content: flex-end; row-gap: 10px; }
 .pcl__block { border-radius: 8px; overflow: hidden; background: var(--color-background-secondary, #FBFAF8); }
-/* Schakelaar "Beige" op Kaart: de kaart is beige en het prijsblok wit. */
-.deal-card-v2--pc-beige { background: var(--color-background-secondary, #FBFAF8); }
-.deal-card-v2--pc-beige .pcl__block { background: #fff; }
-.pcl__block-head { display: flex; align-items: center; justify-content: flex-start; column-gap: 5px; margin: 0; padding: 5px 8px; background: #141414; color: #fff; font-size: 11.5px; line-height: 1.25; font-weight: 600; white-space: nowrap; }
+/* Schakelaar "Blokkleur". Zwart: omgekeerd, zwart blok met een beige kop. Stroke: alles wit met een lijntje. */
+.pcl--tone-1 .pcl__block { background: #141414; }
+.pcl--tone-1 .pcl__block-head { background: var(--color-background-secondary, #FBFAF8); color: #141414; }
+.pcl--tone-2 .pcl__block { background: #fff; border: 1px solid #D9D9D9; }
+.pcl--tone-2 .pcl__block-head { background: #fff; color: #141414; border-bottom: 1px solid #D9D9D9; }
+.pcl__block-head { display: flex; align-items: center; justify-content: flex-start; column-gap: 5px; margin: 0; padding: 7px 10px; background: #141414; color: #fff; font-size: 11.5px; line-height: 1.25; font-weight: 600; white-space: nowrap; }
 .pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
 /* Het aantal nachten staat in de kop van het blok en het aantal personen bij de prijs. */
 .pcl--block .pcl__for { display: none; }

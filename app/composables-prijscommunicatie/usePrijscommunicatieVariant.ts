@@ -179,13 +179,13 @@ export function usePrijscommunicatieVariant() {
   // Asterisk (schakelaar op het overzicht, groep Vormgeving; alleen met prijslabel, standaard aan). Aan: de
   // toelichting bij de prijs staat als sterretjestekst linksonder op de kaart. Uit: geen sterretje en geen tekst;
   // de toelichting staat in het label zelf ("min. 2 personen" en "alles inbegrepen").
-  // Prijsblok: welke van de twee beige is. Uit (standaard): witte kaart met een beige prijsblok. Aan: beige kaart
-  // met een wit prijsblok. De schakelaar staat alleen op het overzicht als Prijsblok gekozen is.
-  const blockCookie = useCookie<string>('vl_pc_blockcard', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const beigeCard = useState<boolean>('pc-block-beige-card', () => String(blockCookie.value) === '1')
-  function setBeigeCard(on: boolean) {
-    beigeCard.value = on
-    blockCookie.value = on ? '1' : '0'
+  // Prijsblok: de kleur van het blok. 0 = Beige (beige blok met een zwarte kop), 1 = Zwart (omgekeerd: zwart blok
+  // met witte prijs en een beige kop), 2 = Stroke (alles wit, met alleen een lijntje eromheen).
+  const blockCookie = useCookie<string>('vl_pc_blockcolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const blockColor = useState<number>('pc-block-color', () => ([1, 2].includes(Number(blockCookie.value)) ? Number(blockCookie.value) : 0))
+  function setBlockColor(nr: number) {
+    blockColor.value = nr
+    blockCookie.value = String(nr)
   }
   // Prijsblok: de stickers van het hotel ("NIEUW!") op de foto (standaard) of linksonder op de kaart.
   const stickerCookie = useCookie<string>('vl_pc_stickercard', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
@@ -254,5 +254,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, beigeCard, setBeigeCard, stickerCard, setStickerCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, stickerCard, setStickerCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }

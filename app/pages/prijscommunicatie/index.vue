@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, beigeCard, setBeigeCard, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -176,16 +176,18 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   }
   // Prijsblok is een eigen ontwerp: de andere vormgevingsschakelaars gelden er niet en verdwijnen.
   const beigeSwitch = {
-    label: 'Beige',
+    label: 'Blokkleur',
     group: 'Vormgeving',
     help: [
-      'Alleen bij Prijsblok: welke van de twee beige is.',
-      'Blok: een witte kaart met een beige prijsblok.',
-      'Kaart: een beige kaart met een wit prijsblok.',
+      'Alleen bij Prijsblok: de kleur van het prijsblok.',
+      'Beige: een beige blok met een zwarte kop.',
+      'Zwart: omgekeerd, een zwart blok met een witte prijs en een beige kop.',
+      'Stroke: alles wit, met alleen een lijntje om het blok.',
     ],
     options: [
-      { label: 'Blok', on: !beigeCard.value, pick: () => setBeigeCard(false) },
-      { label: 'Kaart', on: beigeCard.value, pick: () => setBeigeCard(true) },
+      { label: 'Beige', on: blockColor.value === 0, pick: () => setBlockColor(0) },
+      { label: 'Zwart', on: blockColor.value === 1, pick: () => setBlockColor(1) },
+      { label: 'Stroke', on: blockColor.value === 2, pick: () => setBlockColor(2) },
     ],
   }
   const stickerSwitch = {
