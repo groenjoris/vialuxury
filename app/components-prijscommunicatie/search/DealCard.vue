@@ -1685,7 +1685,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl__foot-was { color: var(--color-error); text-decoration: line-through; }
 /* De eyebrow boven de dealtitel: de vormgeving van het oranje titeltje "Arrangement" van de gewone kaart. */
 .pcl__eyebrow { margin: 0 0 6px; font-family: var(--font-heading); font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--color-primary, #FB862C); }
-.pcl__foot-good { color: var(--color-discount, #27C88D); font-weight: 600; }
+.pcl__foot-good { color: var(--color-discount, #27C88D); }
 /* Schakelaar "Dealtitel eerst" op de gewone kaart (zonder prijslabel): eyebrow, dealtitel, inclusies, lijn,
    hotel, prijs. De omhullende kolommen vervallen (display: contents), zodat de volgorde met `order` te zetten is. */
 .pcc--deal-first .deal-card-v2__body-row, .pcc--deal-first .deal-card-v2__main-col { display: contents; }

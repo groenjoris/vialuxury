@@ -160,7 +160,8 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 .pcp--bar .pcp__ref, .pcp--table .pcp__ref { font-size: 11px; }
 /* Disclaimers: klein, maar goed leesbaar. */
 .pcp__sub { font-size: 12px; line-height: 1.3; color: #444; }
-.pcp__incl { font-size: 12px; line-height: 1.3; font-weight: 600; color: var(--color-discount, #27C88D); }
+/* Zelfde gewicht en grootte als de regel eronder bij C ("Minimaal 2 personen, alles inbegrepen"), maar groen. */
+.pcp__incl { font-size: 12px; line-height: 1.3; color: var(--color-discount, #27C88D); }
 .pcp__sub--total { font-size: 14px; font-weight: 600; color: var(--color-text-primary, #141414); }
 /* De ene positieve regel onderaan: vriendelijk groen (de kleur van voordeel op de site), vet. */
 .pcp__good {
