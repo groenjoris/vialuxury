@@ -92,7 +92,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     <!-- H: boven de prijs wat hetzelfde verblijf los geboekt kost. Het bedrag is doorgestreept, in
          de grootte en kleur van de doorgestreepte prijs van "Huidig", met een eigen i-tje dat het
          verschil uitsplitst. -->
-    <p v-if="col?.ref && !minimal" class="pcp__ref pcp__tail">
+    <p v-if="col?.ref && !minimal && size === 'card'" class="pcp__ref pcp__tail">
       <span>Los boeken</span>
       <s>{{ fmt(q.hotelShown) }}</s>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
