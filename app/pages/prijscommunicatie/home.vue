@@ -88,7 +88,14 @@
     <section class="home-popular">
       <div class="container home-popular__inner">
         <div class="home-popular__col home-popular__col--press">
-          <h3 class="home-popular__heading">Uitgelicht</h3>
+          <h3 class="home-popular__heading home-popular__heading--sw">
+            <!-- Prototype-schakelaar (alleen bij Prijs = Blok, desktop): welke handgeschreven aanbeveling in het prijsblok staat. -->
+            <span v-if="pcNoteSwitch" class="pc-notesw" role="group" aria-label="Aanbeveling">
+              <button type="button" class="pc-notesw__opt" :class="{ 'pc-notesw__opt--on': pcNoteA }" :aria-pressed="pcNoteA" title="Pijltje naar de prijs" @click="pcSetNote('a')">A</button>
+              <button type="button" class="pc-notesw__opt" :class="{ 'pc-notesw__opt--on': !pcNoteA }" :aria-pressed="!pcNoteA" title="Echt een goede deal, in een cirkel" @click="pcSetNote('b')">B</button>
+            </span>
+            Uitgelicht
+          </h3>
           <div v-if="featuredDesIndes && featuredDesIndesDeal" class="home-popular__featured-wrap">
             <PrijscommunicatieDealCard
               class="home-popular__featured"
@@ -97,7 +104,8 @@
               :grid-mode="true"
               :hide-bar="true"
               :cta-label="isMobile ? 'Bekijk' : 'Bekijk arrangement'"
-              pc-note="Echt een|goede deal!|Gr. Yvette"
+              :pc-note="pcNoteA ? 'Dit is wat je betaalt.|Bij ons geen|verborgen kosten!|Gr. Yvette|van ViaLuxury' : 'Echt een|goede deal!|Gr. Yvette'"
+              :pc-note-arrow="pcNoteA ? pcNoteTarget : false"
             />
           </div>
         </div>
@@ -216,6 +224,18 @@ import { usePrijscommunicatieIsMobile } from '~/composables-prijscommunicatie/us
 // Uitgelicht CTA: "Bekijk arrangement" on desktop (more room),
 // "Bekijk" on mobile (compact).
 const isMobile = usePrijscommunicatieIsMobile()
+// Handgeschreven aanbeveling in het prijsblok van de uitgelichte kaart: A pijltje naar de prijs ("Dit is wat je
+// betaalt"), B "Echt een goede deal" in een cirkel. A klopt alleen bij een prijs waar alles in zit; anders altijd B.
+const { priceLabel: pcPriceLabelHome } = usePrijscommunicatieVariant()
+const { isCurrent: pcCurrentHome, config: pcConfigHome } = usePrijscommunicatiePricing()
+const pcNoteCookie = useCookie<string>('vl_pc_note', { default: () => 'a', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+const pcNoteState = useState<string>('pc-note', () => String(pcNoteCookie.value))
+// A alleen bij variant 1 en 2 (pijltje naar de prijs) en 3 (pijltje naar de totaalprijs).
+const pcNoteTarget = computed<'price' | 'total' | false>(() => { const c = pcConfigHome.value?.col.code; return c === 'D' || c === 'H' ? 'price' : c === 'E' ? 'total' : false })
+const pcNoteAllIn = computed(() => !!pcNoteTarget.value)
+const pcNoteSwitch = computed(() => !isMobile.value && !pcCurrentHome.value && Number(pcPriceLabelHome.value) === 4 && pcNoteAllIn.value)
+const pcNoteA = computed(() => pcNoteState.value !== 'b' && pcNoteAllIn.value)
+function pcSetNote(v: 'a' | 'b') { pcNoteState.value = v; pcNoteCookie.value = v }
 
 
 // Super deals: top 3 hotels by star rating (then highest discount within the same tier)
@@ -1132,4 +1152,11 @@ onMounted(() => { setPcNavVariant('1'); restoreHeroPhotoIndex(); restoreHomeLayo
     white-space: nowrap;
   }
 }
+/* Prijscommunicatie: prototype-schakelaar A | B links van "Uitgelicht". */
+.home-popular__heading--sw { position: relative; }
+.pc-notesw { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 12px; display: inline-flex; font-family: var(--font-body, inherit); }
+.pc-notesw__opt { min-width: 24px; height: 22px; padding: 0 5px; border: 1px solid #D9D9D9; background: #fff; font-size: 11px; font-weight: 700; line-height: 1; color: #141414; cursor: pointer; }
+.pc-notesw__opt:first-child { border-radius: 5px 0 0 5px; border-right: 0; }
+.pc-notesw__opt:last-child { border-radius: 0 5px 5px 0; }
+.pc-notesw__opt--on { background: #141414; border-color: #141414; color: #fff; }
 </style>

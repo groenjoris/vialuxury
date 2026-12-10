@@ -174,7 +174,7 @@
           <div v-if="pcBlock" class="pcl__block">
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
             <PrijscommunicatiePriceLabel block :compact="pcCompactPrice" :tone="pcBlockColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
-            <p v-if="pcNote" class="pcl__note" aria-label="Aanbeveling"><svg class="pcl__note-ring" viewBox="0 0 120 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M74 5 C36 -3 5 18 5 45 C5 73 34 88 64 86 C97 84 117 64 115 40 C113 16 88 3 50 10" /></svg><span v-for="(line, i) in pcNote.split('|')" :key="i">{{ line }}</span></p>
+            <p v-if="pcNote" class="pcl__note" :class="pcNoteArrow ? ['pcl__note--arrow', `pcl__note--to-${pcNoteArrow}`] : null" aria-label="Aanbeveling"><svg v-if="pcNoteArrow" class="pcl__note-arrow" viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 22 C30 24 16 19 4 8" /><path d="M14 6 L4 8 L7 18" /></svg><svg v-else class="pcl__note-ring" viewBox="0 0 120 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M74 5 C36 -3 5 18 5 45 C5 73 34 88 64 86 C97 84 117 64 115 40 C113 16 88 3 50 10" /></svg><span v-for="(line, i) in pcNote.split('|')" :key="i">{{ line }}</span></p>
           </div>
           <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" small-price :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
@@ -423,6 +423,8 @@ const props = defineProps<{
   /** Prijscommunicatie, alleen bij Blok: handgeschreven tekst rechts in het prijsblok, dat dan de helft van de kaart
    *  breed is (de brede uitgelichte kaart op de homepage). Regels gescheiden door "|". */
   pcNote?: string
+  /** Bij `pcNote`: geen cirkel maar een handgetekend pijltje dat naar de prijs wijst. */
+  pcNoteArrow?: 'price' | 'total' | false
   /** Red mismatch messages stacked above the meta line (hotel page). */
   mismatchMessages?: string[]
   /** Prijscommunicatie: vaste variant ("huidig" of een celcode) in plaats van de gekozen
@@ -1685,6 +1687,11 @@ const includesBullets = computed<string[]>(() => {
 .pcl.pcl--note .pcl__block .pcl__note { grid-column: 2; grid-row: 2; }
 .pcl__note { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 6px 0 8px; font-family: 'Caveat', cursive; font-size: 21px; line-height: 1.02; font-weight: 600; text-align: center; color: #6B6B6B; transform: rotate(-4deg); white-space: nowrap; position: relative; }
 /* Handgetrokken cirkel om de tekst: een open lijn die net niet aansluit. */
+.pcl__note--arrow { align-self: start; margin-top: 14px; padding: 0; font-size: 16px; line-height: 1.05; }
+.pcl__note--arrow span:nth-last-child(-n+2) { margin-top: 0; font-size: 14px; font-weight: 500; }
+.pcl__note--arrow span:nth-last-child(2) { margin-top: 4px; }
+.pcl__note-arrow { position: absolute; right: calc(100% - 14px); top: 15px; width: 44px; height: 26px; overflow: visible; pointer-events: none; }
+.pcl__note--to-total .pcl__note-arrow { top: 41px; right: calc(100% + 2px); }
 .pcl__note-ring { position: absolute; inset: -14px -20px -17px -29px; width: calc(100% + 49px); height: calc(100% + 31px); transform: rotate(-3deg); overflow: visible; pointer-events: none; }
 .pcl--note .pcl__block { container-type: inline-size; }
 @container (max-width: 250px) { .pcl__note { font-size: 19px; } .pcl__note span:last-child { font-size: 16px; } }
