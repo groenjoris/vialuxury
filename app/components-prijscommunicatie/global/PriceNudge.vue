@@ -26,7 +26,7 @@ const row = computed(() => q.value.config?.row)
   </p>
   <!-- Het percentage staat groter dan de tekst erachter; bij de besparing is alles even groot. -->
   <p v-else-if="row?.hotel" class="pcn pcn--pct">
-    <span>tot</span>
+    <span class="pcn__tot">Tot</span>
     <span class="pcn__pct">{{ q.savingPct }}%</span>
     <span>voordeliger dan los boeken</span>
     <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
@@ -43,6 +43,8 @@ const row = computed(() => q.value.config?.row)
 /* 12 px en iets smaller gezet: met "gemiddeld" erbij wordt de regel anders te breed voor de kaart. */
 .pcn--pct { font-size: 12px; letter-spacing: -0.1px; column-gap: 5px; padding: 5px 9px; }
 .pcn :deep(.pcn__smiley) { color: currentColor; width: 18px; height: 18px; }
+/* "Tot" voor het percentage: kleiner en niet vet. */
+.pcn__tot { font-size: 11px; font-weight: 400; }
 .pcn__pct { font-family: var(--font-heading, inherit); font-size: 18px; letter-spacing: 0; font-weight: 700; line-height: 1; }
 .pcn :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcn :deep(.price-info:hover .price-info__icon), .pcn :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }

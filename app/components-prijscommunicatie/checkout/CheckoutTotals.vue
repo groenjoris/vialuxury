@@ -81,7 +81,7 @@ const ppOf = (r: { price: number }) => {
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
     </p>
     <p v-else-if="config?.row.hotel && t.saving > 0" class="pct__saved" :class="pctStyle === 'badge' ? '' : `pct__saved--strip pct__saved--strip-${pctStyle}`">
-      <span>tot</span>
+      <span style="font-weight: 400; font-size: 0.9em">Tot</span>
       <span :class="pctStyle === 'badge' ? 'pct__chip' : ''">{{ t.savingPct }}%</span>
       <span>voordeliger dan los boeken</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
