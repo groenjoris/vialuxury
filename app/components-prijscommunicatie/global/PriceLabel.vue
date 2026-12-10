@@ -14,6 +14,8 @@ const props = defineProps<{
   variant?: string
   /** Bij welk bedrag het sterretje van de voetnoot op de kaart staat. */
   star?: 'price' | 'total'
+  /** Schakelaar "Asterisk" uit: de toelichting staat in het label zelf in plaats van als sterretjestekst. */
+  inLabel?: boolean
 }>()
 
 const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
@@ -42,9 +44,9 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
     <p class="pcl-label__price">{{ fmt(q.shownPrice) }}<sup v-if="star === 'price'" class="pcl-label__star">*</sup></p>
     <p v-if="perNight" class="pcl-label__sub">per nacht</p>
-    <p v-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template></p>
-    <!-- C (per persoon, alles erin): direct onder de prijs ook voor hoeveel personen de prijs geldt. -->
-    <p v-else-if="col?.costsIn && q.isPp" class="pcl-label__sub">min. {{ q.persons }} personen<br>alles inbegrepen</p>
+    <p v-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>
+    <!-- C (per persoon, alles erin) zonder sterretjestekst: direct onder de prijs ook voor hoeveel personen de prijs geldt. -->
+    <p v-else-if="col?.costsIn && q.isPp && inLabel" class="pcl-label__sub">min. {{ q.persons }} personen<br>alles inbegrepen</p>
     <p v-else-if="col?.costsIn" class="pcl-label__sub">alles inbegrepen</p>
     <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
   </div>

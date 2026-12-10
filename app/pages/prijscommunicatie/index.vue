@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -158,7 +158,21 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Uit', on: !dealFirst.value || priceLabel.value === 0, pick: () => setDealFirst(false) },
     ],
   }
-  return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch]
+  const asteriskSwitch = {
+    label: 'Asterisk',
+    group: 'Vormgeving',
+    disabled: priceLabel.value === 0,
+    help: [
+      'Aan: de toelichting bij de prijs staat als tekst met een sterretje linksonder op de kaart, en het sterretje staat in het prijslabel bij het bedrag waar het over gaat.',
+      'Uit: geen sterretje en geen tekst linksonder. De toelichting staat in het prijslabel zelf: bij variant 5 "min. 2 personen" en "alles inbegrepen" onder de prijs, bij variant 3 en 4 "alles inbegrepen" onder het totaal.',
+      'Alleen met prijslabel. Bij variant 1 en 2 verandert er niets: die hebben geen sterretje.',
+    ],
+    options: [
+      { label: 'Aan', on: asterisk.value && priceLabel.value !== 0, pick: () => setAsterisk(true) },
+      { label: 'Uit', on: !asterisk.value || priceLabel.value === 0, pick: () => setAsterisk(false) },
+    ],
+  }
+  return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
 // zachter maakt) en "Vormgeving" (hoe de kaart eruitziet; daar komen er nog meer bij).

@@ -175,6 +175,16 @@ export function usePrijscommunicatieVariant() {
     compactCookie.value = on ? '1' : '0'
   }
 
+  // Asterisk (schakelaar op het overzicht, groep Vormgeving; alleen met prijslabel, standaard aan). Aan: de
+  // toelichting bij de prijs staat als sterretjestekst linksonder op de kaart. Uit: geen sterretje en geen tekst;
+  // de toelichting staat in het label zelf ("min. 2 personen" en "alles inbegrepen").
+  const asteriskCookie = useCookie<string>('vl_pc_asterisk', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const asterisk = useState<boolean>('pc-price-asterisk', () => String(asteriskCookie.value) !== '0')
+  function setAsterisk(on: boolean) {
+    asterisk.value = on
+    asteriskCookie.value = on ? '1' : '0'
+  }
+
   // Dealtitel eerst (schakelaar op het overzicht, groep Vormgeving): de dealtitel staat bovenaan en het hotel
   // (naam, sterren, plaats op één regel) onder de inclusies. Werkt met en zonder prijslabel en Compact.
   const dealFirstCookie = useCookie<string>('vl_pc_dealfirst', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
@@ -228,5 +238,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }

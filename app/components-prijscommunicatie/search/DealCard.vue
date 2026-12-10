@@ -160,7 +160,7 @@
           </template>
         </div>
         <div class="pcl__right">
-          <PrijscommunicatiePriceLabel :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" />
+          <PrijscommunicatiePriceLabel :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
@@ -589,7 +589,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsterisk } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -621,14 +621,15 @@ const pcLabelFoot = computed<{ before: string; good: string; after: string; was?
   // H: de los-boekenprijs als gewone regel (niet doorgestreept, zonder sterretje).
   if (col?.ref && q.hotelShown != null) return { before: 'Los boeken: gemiddeld ', was: pcFmt(q.hotelShown), good: '', after: '' }
   if (col?.costsIn && !q.isPp) return null
+  // Schakelaar "Asterisk" uit: geen sterretjestekst; de toelichting staat dan in het label zelf.
+  if (!pcAsterisk.value) return null
   // Maximaal twee regels in de linkerkolom. Het sterretje staat bij het bedrag dat toelichting nodig heeft.
   // E en I (per persoon + totaal): bij het totaal, één boodschap: voor wie het is en dat alles erin zit. Bij I
   // zitten de kosten niet in de prijs per persoon; dat legt het i-tje in het label uit (twee boodschappen in
   // de voetnoot bleek te moeilijk), en het totaal direct onder de prijs is het bedrag waar alles in zit.
   if (col?.unit === 'pp-total') return { before: `Totaal voor ${q.persons} personen, `, good: 'incl. toeristenbelasting en servicefee', after: '.', star: 'total' }
-  // C (per persoon, alles erin): geen voetnoot en geen sterretje. "min. 2 personen, alles inbegrepen" staat in
-  // het label zelf, direct onder de prijs.
-  if (col?.costsIn) return null
+  // C (per persoon, alles erin): bij de prijs.
+  if (col?.costsIn) return { before: `Per persoon op basis van ${q.persons} personen, `, good: 'incl. toeristenbelasting en servicefee', after: '.', star: 'price' }
   return { before: `Deze vanaf-prijs is excl. ${pcFmt(q.costs)} servicefee en toeristenbelasting,${basis}.`, good: '', after: '', star: 'price' }
 })
 const price = computed(() =>
