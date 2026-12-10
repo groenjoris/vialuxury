@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -198,6 +198,19 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Beige', on: headColor.value === 2, pick: () => setHeadColor(2) },
     ],
   }
+  const allInclSwitch = {
+    label: 'Alle inclusions',
+    group: 'Vormgeving',
+    help: [
+      'Alleen bij Prijsblok.',
+      'Uit: de selectie van hooguit vijf inclusies, zoals op de gewone kaart.',
+      'Aan: alle inclusies van het arrangement onder elkaar, tot onderaan de kaart.',
+    ],
+    options: [
+      { label: 'Aan', on: allIncl.value, pick: () => setAllIncl(true) },
+      { label: 'Uit', on: !allIncl.value, pick: () => setAllIncl(false) },
+    ],
+  }
   const stickerSwitch = {
     label: 'Sticker',
     group: 'Vormgeving',
@@ -211,7 +224,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Kaart', on: stickerCard.value, pick: () => setStickerCard(true) },
     ],
   }
-  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, stickerSwitch]
+  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, stickerSwitch, allInclSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij

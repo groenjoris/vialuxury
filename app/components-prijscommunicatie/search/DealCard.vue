@@ -607,7 +607,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, stickerCard: pcStickerCard } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, stickerCard: pcStickerCard } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -726,7 +726,8 @@ const includesBullets = computed<string[]>(() => {
   }
   // Deal-page sidepanel only: bypass the smart-picker / 5-cap and
   // show every inclusion. Map sidepanel keeps the legacy 5-pick.
-  if (props.panelMode && !props.mapMode) {
+  // Ook bij het Prijsblok met de schakelaar "Alle inclusions" aan.
+  if ((props.panelMode && !props.mapMode) || (pcBlock.value && pcAllIncl.value)) {
     const source = (props.deal.detailedInclusions && props.deal.detailedInclusions.length > 0)
       ? props.deal.detailedInclusions
       : props.deal.inclusions

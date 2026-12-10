@@ -200,6 +200,13 @@ export function usePrijscommunicatieVariant() {
     stickerCard.value = on
     stickerCookie.value = on ? '1' : '0'
   }
+  // Prijsblok: alle inclusies van het arrangement tonen in plaats van de selectie van hooguit vijf.
+  const allInclCookie = useCookie<string>('vl_pc_allincl', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const allIncl = useState<boolean>('pc-block-all-incl', () => String(allInclCookie.value) === '1')
+  function setAllIncl(on: boolean) {
+    allIncl.value = on
+    allInclCookie.value = on ? '1' : '0'
+  }
   const asteriskCookie = useCookie<string>('vl_pc_asterisk', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const asterisk = useState<boolean>('pc-price-asterisk', () => String(asteriskCookie.value) !== '0')
   function setAsterisk(on: boolean) {
@@ -260,5 +267,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, stickerCard, setStickerCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, stickerCard, setStickerCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }
