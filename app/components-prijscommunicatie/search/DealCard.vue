@@ -170,8 +170,12 @@
           </template>
         </div>
         <div class="pcl__right">
-          <p v-if="pcBlock" class="pcl__block-head">{{ pcLabelMeta.replace(', ', ',\n') }}</p>
-          <PrijscommunicatiePriceLabel :block="pcBlock" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+          <!-- Prijsblok: wit kader met een zwarte kop (klokje van de zoekbalk + aantal nachten) en daaronder de prijs. -->
+          <div v-if="pcBlock" class="pcl__block">
+            <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
+            <PrijscommunicatiePriceLabel block :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+          </div>
+          <PrijscommunicatiePriceLabel v-else :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
@@ -1642,16 +1646,18 @@ const includesBullets = computed<string[]>(() => {
    inhoud met 12 px tot de voetnoot, rechts het blok. Het blok kan dus omhoog schuiven tot de bovenkant van het
    label de onderkant van de regel "Arrangement voor ..." raakt; verder niet. In een rij kaarten staan label en knop
    gelijk, want het blok hangt aan de onderkant. */
-/* BLOK: de indeling van Midden, maar label en knop zitten samen in één beige blok met ronde hoeken dat de
-   rechterkolom (een derde van de kaart) vult: bovenin een zwarte kop met het aantal nachten en personen, dan
-   de prijs in zwart, dan de knop. Het blok begint op de vaste plek van Midden en is zo hoog als zijn inhoud. */
-.pcl--block .pcl__cols { grid-template-columns: minmax(0, 2fr) minmax(112px, 1fr); column-gap: 12px; }
-.pcl--block.pcl--pos-2 .pcl__right { align-self: start; justify-content: flex-start; row-gap: 0; padding: 0 0 8px; overflow: hidden; background: #F4F1EC; border-radius: 8px; }
-.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { margin-top: 78.2px; }
-.pcl--block.pcl--pos-2.pcl--deal-first .pcl__right { margin-top: 70.2px; }
-.pcl__block-head { margin: 0; padding: 6px 6px; background: #141414; color: #fff; font-size: 11px; line-height: 1.25; font-weight: 600; text-align: center; white-space: pre-line; }
-.pcl--block .pcl__cta { align-self: stretch; margin: 0 8px; padding: 9px 8px; }
-/* Het aantal nachten en personen staat in de kop van het blok, dus niet meer achter "Arrangement". */
+/* PRIJSBLOK: de indeling van Midden, maar in plaats van het zwarte label een wit kader met ronde hoeken in de
+   rechterkolom. De linkerrand van het kader ligt precies op twee derde van de inhoud (geen tussenruimte in het
+   raster; de inclusies en de voetnoot houden zelf afstand). Bovenin een zwarte kop met het klokje en het aantal
+   nachten, daaronder de prijs met voor hoeveel personen. De bovenkant lijnt uit met het woord "Arrangement".
+   De knop staat los onder het kader, onderaan de kaart. */
+.pcl--block .pcl__cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 0; }
+.pcl--block .pcl__includes, .pcl--block .pcl__foot { padding-right: 12px; }
+.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; }
+.pcl__block { border: 1px solid #E0E0E0; border-radius: 8px; overflow: hidden; background: #fff; }
+.pcl__block-head { display: flex; align-items: center; justify-content: center; column-gap: 5px; margin: 0; padding: 5px 6px; background: #141414; color: #fff; font-size: 11.5px; line-height: 1.25; font-weight: 600; white-space: nowrap; }
+.pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
+/* Het aantal nachten staat in de kop van het blok en het aantal personen bij de prijs. */
 .pcl--block .pcl__for { display: none; }
 .pcl--pos-3 .pcl__right { display: flex; flex-direction: column; justify-content: flex-end; row-gap: 10px; grid-column: 2; min-width: 0; padding-top: 4px; }
 /* Gewone volgorde: het label mag de onderkant van de oranje regel raken, niet erboven uitkomen (regel 19 px). */

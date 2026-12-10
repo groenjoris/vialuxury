@@ -46,7 +46,13 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
     <p class="pcl-label__price">{{ fmt(q.shownPrice) }}<sup v-if="star === 'price'" class="pcl-label__star">*</sup></p>
     <p v-if="perNight" class="pcl-label__sub">per nacht</p>
-    <p v-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>
+    <!-- Prijsblok: onder de prijs voor hoeveel personen. Per persoon: het totaal voor 2 personen; een totaalprijs:
+         "voor 2 personen" en wat erin zit. -->
+    <template v-if="block">
+      <p v-if="q.isPp" class="pcl-label__sub"><b>Totaal {{ fmt(total) }}</b><template v-if="star === 'total'"> *</template><br>voor {{ q.persons }} personen</p>
+      <p v-else class="pcl-label__sub">voor {{ q.persons }} personen<br><template v-if="col?.costsIn">alles inbegrepen</template><template v-else>+ {{ fmt(q.costs) }} kosten</template></p>
+    </template>
+    <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>
     <!-- C (per persoon, alles erin) zonder sterretjestekst: direct onder de prijs ook voor hoeveel personen de prijs geldt. -->
     <p v-else-if="col?.costsIn && q.isPp && inLabel" class="pcl-label__sub">min. {{ q.persons }} personen<br>alles inbegrepen</p>
     <p v-else-if="col?.costsIn" class="pcl-label__sub">alles inbegrepen</p>
@@ -71,7 +77,9 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 /* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */
-.pcl-label--block { min-height: 0; padding: 10px 6px 10px; background: none; color: #141414; }
+.pcl-label--block { min-height: 0; padding: 8px 4px 9px; background: none; color: #141414; }
+.pcl-label--block .pcl-label__price { margin: 1px 0 3px; }
+.pcl-label--block .pcl-label__sub { font-size: 11px; line-height: 1.3; }
 .pcl-label--block .pcl-label__was { color: #8A8A8A; }
 .pcl-label--block .pcl-label__sub { color: #4A4A4A; }
 .pcl-label--block :deep(.price-info__icon) { color: #6B6B6B; }
