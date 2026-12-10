@@ -678,7 +678,8 @@ const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
   if (!props.pcFun || pcCurrent.value || pcCompactOn.value) return null
   // Blok: linksonder (niet als daar de kortingssticker staat). Plain: rechts boven de knop (alleen de rasterkaart).
   const plain = pcLabelRaw.value === 0 && props.gridMode && !props.panelMode
-  if (plain && pcPlainNote.value) return null
+  // De uitgelichte kaart heeft de handgeschreven tekst: daar geen tekening erbij.
+  if (props.pcNote) return null
   if (!(pcBlock.value && !pcDiscountOnCard.value) && !plain) return null
   const items = includesBullets.value
   // Kurhaus: de late check-out (iemand die ligt te maffen), anders staan er twee croissants naast elkaar.

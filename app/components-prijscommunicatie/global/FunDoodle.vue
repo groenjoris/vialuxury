@@ -28,18 +28,22 @@ defineProps<{ kind: string }>()
       <path d="M48 20 q3 -5 9 -6" />
       <path d="M52 5 q-2 -2 0 -4 M62 5 q2 -2 0 -4" />
     </g>
-    <!-- Valetparking: een autosleutel aan een ring, met een autootje als sleutelhanger. -->
+    <!-- Valetparking: een gewone autosleutel (rechthoekige greep met een lusje bovenaan, een staafje met inkepingen) met een autootje als sleutelhanger. -->
     <g v-else-if="kind === 'keys'">
-      <circle cx="26" cy="20" r="12" />
-      <circle cx="26" cy="20" r="4.5" />
-      <path d="M36 27 L72 46 L69 52 L33 33" />
-      <path d="M52 43 l-3 6 M58 46 l-3 7 M64 49 l-3 6" />
-      <path d="M18 29 L15 38" />
-      <path d="M3 54 C3 49 5 48 9 48 L12 41 H23 L27 48 C31 48 32 50 32 54 Z" />
-      <circle cx="10" cy="55" r="3" />
-      <circle cx="25" cy="55" r="3" />
-      <path d="M14 47 L15.5 43.5 H20.5 L22.5 47 Z" />
-      <path d="M52 14 l4 -5 M58 22 h7 M46 8 v-6" />
+      <g transform="translate(48 30) rotate(-55)">
+        <circle cx="0" cy="-27.5" r="3.2" />
+        <rect x="-9" y="-24" width="18" height="22" rx="4" />
+        <circle cx="0" cy="-15" r="3" />
+        <path d="M-4 -8 H4" />
+        <path d="M-3 -2 V24 L0 28 L3 24 V20 L5.5 18 L3 16 V12 L5.5 10 L3 8 V-2" />
+        <path d="M0 2 V22" />
+      </g>
+      <path d="M24 16 L16 40" />
+      <path d="M3 56 C3 51 5 50 9 50 L12 43 H23 L27 50 C31 50 32 52 32 56 Z" />
+      <circle cx="10" cy="57" r="3" />
+      <circle cx="25" cy="57" r="3" />
+      <path d="M14 49 L15.5 45.5 H20.5 L22.5 49 Z" />
+      <path d="M60 14 l4 -5 M66 22 h7 M52 8 v-6" />
     </g>
     <!-- Zwembad en wellness: iemand die in het water plonst. -->
     <g v-else-if="kind === 'plons'">
