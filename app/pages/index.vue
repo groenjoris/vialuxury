@@ -41,6 +41,11 @@
             class="start-btn start-btn--primary"
             @click="navigateTo('/prijscommunicatie')"
           >Overzicht varianten</button>
+          <button
+            type="button"
+            class="start-btn"
+            @click="navigateTo('/prijscommunicatie/gekozen')"
+          >Gekozen varianten</button>
         </div>
       </section>
 

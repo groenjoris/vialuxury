@@ -1,0 +1,244 @@
+<script setup lang="ts">
+// Prijscommunicatie — de gekozen varianten en de A/B-teststrategie (voorstel Joris, 2026-12-10; nog te
+// checken bij Sven). Ronde 1: Huidig (A) tegen variant 4 (B) en variant 1 (C), alle drie in de vormgeving
+// Plain. Ronde 2: de winnaar in de vormgeving Label. Elke kaart heeft zijn eigen, vaste instellingen
+// (PrijscommunicatiePreset), los van de schakelaars op het overzicht. Een klik op een kaart zet de
+// schakelaars op die instellingen en opent het prototype met die variant.
+import { usePrijscommunicatieVariant, PRICE_CURRENT, PRICE_COLS, displayCode } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
+import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
+import { mappedHotels } from '~/data/deals-mapper'
+import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
+
+useHead({ title: 'Prijscommunicatie — gekozen varianten' })
+
+const v = usePrijscommunicatieVariant()
+const { fmtEuro } = usePrijscommunicatiePricing()
+
+// Hetzelfde voorbeeld als op het overzicht: Hotel Des Indes, 2 nachten, arrangement €329, los boeken €597.
+const NIGHTS = 2
+const EXAMPLE = { base: 329, original: 597, nights: NIGHTS, persons: 2 }
+const exampleHotel = mappedHotels.find(h => /des.indes/i.test(h.name)) ?? mappedHotels[0]
+const exampleSource = [...exampleHotel.deals]
+  .filter(d => d.nights === NIGHTS)
+  .sort((x, y) => Math.abs(x.basePrice - 329) - Math.abs(y.basePrice - 329))[0] ?? pickPrimaryDeal(exampleHotel.deals)
+const exampleDeal = {
+  ...exampleSource,
+  nights: NIGHTS,
+  basePrice: EXAMPLE.base,
+  originalPrice: EXAMPLE.original,
+  discountPercentage: Math.round((1 - EXAMPLE.base / EXAMPLE.original) * 100),
+}
+
+// Prijsverzachters: in alle rondes gelijk.
+const SOFTENERS = { nudge: 2, euro: true, charm: true, member: false, points: false, flexGroup: false, allInWord: false }
+// Vormgeving ronde 1: Plain.
+const PLAIN = { ...SOFTENERS, priceLabel: 0, priceFor: true, withOa: true, compactPrice: false, compact: false, dealFirst: false, arrColor: 0 }
+// Vormgeving ronde 2: Label, positie Midden.
+const LABEL = { ...SOFTENERS, priceLabel: 2, labelColor: 0, asterisk: true, withOa: true, compact: false, dealFirst: false, arrColor: 2 }
+type Settings = typeof PLAIN | typeof LABEL
+
+type Risk = 'ok' | 'mid' | 'high'
+const RISK_LABEL: Record<Risk, string> = { ok: 'Veilig', mid: 'Verdedigbaar', high: 'Risico' }
+// Dezelfde toelichting als op het overzicht.
+const RISK: Record<string, { level: Risk; why: string }> = {
+  D: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
+  I: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Maar het grote bedrag is de prijs per persoon zonder servicekosten en belasting: de helft van het totaal is hoger. Dat het om 2 personen gaat staat alleen in het i-tje. Laat dit toetsen.' },
+}
+const titleOf = (code: string) => {
+  const col = PRICE_COLS.find(c => c.code === code)!
+  return `${col.group}, ${col.title.toLowerCase()}`
+}
+const marginOf = (code: string) => quoteFor(`${code}1`, EXAMPLE, { charm: true, member: false }).charmMargin
+
+interface Card { key: string; ab: string; name: string; variant: string; code: string; look: string; settings: Settings }
+const card = (ab: string, code: string, look: 'Plain' | 'Label'): Card => ({
+  key: `${ab}-${look}`,
+  ab,
+  code,
+  name: code ? `variant ${displayCode(code)}` : 'Huidig',
+  variant: code ? `${code}2` : PRICE_CURRENT,
+  look: code ? look : '',
+  settings: look === 'Label' ? LABEL : PLAIN,
+})
+const round1 = [card('A', '', 'Plain'), card('B', 'I', 'Plain'), card('C', 'D', 'Plain')]
+const round2 = [
+  { when: 'Als B wint', text: 'B zoals in ronde 1 (Plain) tegen B met het prijslabel.', cards: [card('B', 'I', 'Plain'), card('B', 'I', 'Label')] },
+  { when: 'Als C wint', text: 'Hetzelfde, maar dan met C: Plain tegen het prijslabel.', cards: [card('C', 'D', 'Plain'), card('C', 'D', 'Label')] },
+  { when: 'Als A wint', text: 'Dan weten we nog niet of het aan de prijsvorm lag of aan de drukte van Plain. We testen A daarom opnieuw tegen B en C, nu allebei met het prijslabel.', cards: [card('A', '', 'Plain'), card('B', 'I', 'Label'), card('C', 'D', 'Label')] },
+]
+
+// Een klik op een kaart: de schakelaars op de instellingen van die kaart, en dan het prototype in.
+function open(e: MouseEvent, c: Card) {
+  if ((e.target as HTMLElement).closest('.price-info, .deal-card-v2__favorite, .deal-card-v2__carousel-nav')) return
+  e.preventDefault()
+  e.stopPropagation()
+  const s = c.settings as Record<string, unknown>
+  v.setNudge(SOFTENERS.nudge)
+  v.setEuro(SOFTENERS.euro)
+  v.setCharm(SOFTENERS.charm)
+  v.setMember(SOFTENERS.member)
+  v.setPoints(SOFTENERS.points)
+  v.setFlexGroup(SOFTENERS.flexGroup)
+  v.setAllInWord(SOFTENERS.allInWord)
+  v.setPriceLabel(s.priceLabel as number)
+  v.setArrColor(s.arrColor as number)
+  v.setWithOa(true)
+  v.setCompact(false)
+  v.setDealFirst(false)
+  if ('priceFor' in s) { v.setPriceFor(true); v.setCompactPrice(false) }
+  if ('labelColor' in s) { v.setLabelColor(0); v.setAsterisk(true) }
+  navigateTo(`/prijscommunicatie/home?prijs=${c.variant}`)
+}
+</script>
+
+<template>
+  <div class="pcg">
+    <header class="pcg__bar">
+      <a class="pcg__back" href="/">‹ startscherm</a>
+      <img class="pcg__logo" src="/images/logo-vialuxury-horizontal.svg" alt="ViaLuxury" />
+      <NuxtLink class="pcg__back pcg__back--right" to="/prijscommunicatie">Overzicht varianten ›</NuxtLink>
+    </header>
+
+    <main class="pcg__main">
+      <h1 class="pcg__title">Gekozen varianten</h1>
+      <p class="pcg__lead">De drie varianten die we willen testen, en wat we daarna testen. Klik op een kaart om het prototype met die variant en vormgeving te openen.</p>
+      <p class="pcg__todo"><strong>Nog te doen:</strong> deze strategie checken bij Sven.</p>
+
+      <section class="pcg__round">
+        <h2 class="pcg__h2"><span class="pcg__nr">Ronde 1</span>Welke prijsvorm werkt het best?</h2>
+        <p class="pcg__p">Een A/B/C-test: de huidige prijsweergave tegen variant 4 en variant 1. De nieuwe varianten staan in de vormgeving Plain, die het dichtst bij de huidige kaart blijft.</p>
+        <div class="pcg__grid">
+          <section v-for="c in round1" :key="c.key" class="pcg__item">
+            <header class="pcg__desc">
+              <h3 class="pcg__desc-title"><span class="pcg__code">{{ c.ab }}</span>{{ c.ab }}-variant: {{ c.name }}</h3>
+              <p class="pcg__desc-text">{{ c.code ? titleOf(c.code) : 'De prijsweergave van het redesign: totaalprijs zonder kosten, de doorgestreepte prijs ernaast en de kortingsbadge op de foto.' }}</p>
+              <p v-if="RISK[c.code]" class="pcg__risk" :class="`pcg__risk--${RISK[c.code]!.level}`">
+                <span class="pcg__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[RISK[c.code]!.level] }}.</strong> {{ RISK[c.code]!.why }}
+              </p>
+              <span v-if="c.code && marginOf(c.code) > 0" class="pcg__margin">+ {{ fmtEuro(marginOf(c.code)) }} marge door afronden</span>
+            </header>
+            <div class="pcg__card" :title="`Open het prototype met ${c.name}`" @click.capture="open($event, c)">
+              <PrijscommunicatiePreset :settings="c.settings">
+                <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
+              </PrijscommunicatiePreset>
+            </div>
+          </section>
+        </div>
+
+        <div class="pcg__cols">
+          <div>
+            <h3 class="pcg__h3">Vormgeving in ronde 1</h3>
+            <ul class="pcg__list">
+              <li>Prijs: Plain</li>
+              <li>"Prijs voor": aan</li>
+              <li>"Met o.a.": aan</li>
+              <li>Compacte prijs: uit</li>
+              <li>"Arrangement" in het oranje</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="pcg__h3">Prijsverzachters, in alle rondes</h3>
+            <ul class="pcg__list">
+              <li>Nudge: percentage ("tot x% voordeliger dan los boeken")</li>
+              <li>Euroteken: aan</li>
+              <li>Charmprijs: aan</li>
+              <li>Ledenkorting, ViaLuxury punten en Flexibel reisgezelschap: uit</li>
+              <li>"Alles inbegrepen": nee, dus "incl. belastingen en kosten"</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="pcg__h3">Waarom zo</h3>
+            <p class="pcg__p">We veranderen in ronde 1 zo min mogelijk aan de vormgeving. Valt het resultaat tegen, dan ligt dat aan de prijsweergave en niet aan iets anders, zoals waar de aandacht naartoe gaat.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pcg__round">
+        <h2 class="pcg__h2"><span class="pcg__nr">Ronde 2</span>Werkt de winnaar beter met het prijslabel?</h2>
+        <p class="pcg__p">Plain is druk geworden door de teksten die juridisch bij de prijs moeten staan. Met het prijslabel is de kaart rustiger. In ronde 2 verandert alleen de dealkaart; alle stappen daarna blijven gelijk.</p>
+
+        <div v-for="s in round2" :key="s.when" class="pcg__case">
+          <h3 class="pcg__h3 pcg__h3--case">{{ s.when }}</h3>
+          <p class="pcg__p">{{ s.text }}</p>
+          <div class="pcg__grid">
+            <section v-for="c in s.cards" :key="c.key" class="pcg__item">
+              <header class="pcg__desc">
+                <h4 class="pcg__desc-title pcg__desc-title--small"><span class="pcg__code">{{ c.ab }}</span>{{ c.name === 'Huidig' ? 'Huidig' : `${c.name.charAt(0).toUpperCase()}${c.name.slice(1)}, ${c.look}` }}</h4>
+              </header>
+              <div class="pcg__card" :title="`Open het prototype met ${c.name}`" @click.capture="open($event, c)">
+                <PrijscommunicatiePreset :settings="c.settings">
+                  <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
+                </PrijscommunicatiePreset>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="pcg__cols">
+          <div>
+            <h3 class="pcg__h3">Vormgeving van het prijslabel</h3>
+            <ul class="pcg__list">
+              <li>Prijs: Label, positie Midden</li>
+              <li>Labelkleur: zwart</li>
+              <li>Asterisk: aan</li>
+              <li>"Met o.a.": aan</li>
+              <li>"Arrangement" in het zwart</li>
+              <li>Dealtitel: 2nd (ongewijzigd)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="pcg__round">
+        <h2 class="pcg__h2"><span class="pcg__nr">Daarna</span>Wat we later testen</h2>
+        <ul class="pcg__list">
+          <li>Charmprijs: met en zonder</li>
+          <li>Prijzen naar boven afronden</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</template>
+
+<style scoped>
+.pcg { min-height: 100vh; background: #fff; color: #141414; font-family: var(--font-body, inherit); }
+.pcg__bar { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: #141414; }
+.pcg__back { font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); text-decoration: none; }
+.pcg__back:hover { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.pcg__back--right { margin-left: auto; }
+.pcg__logo { height: 18px; width: auto; }
+.pcg__main { max-width: 1480px; margin: 0 auto; padding: 32px 24px 64px; }
+.pcg__title { margin: 0 0 6px; font-family: var(--font-heading, inherit); font-size: 32px; line-height: 1.15; font-weight: 600; }
+.pcg__lead { margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #555; }
+.pcg__todo { display: inline-block; margin: 0; padding: 8px 12px; border-radius: 6px; background: #F4F1EC; font-size: 14px; line-height: 1.4; }
+.pcg__round { margin-top: 40px; padding-top: 28px; border-top: 1px solid #E5E5E5; }
+.pcg__h2 { margin: 0 0 8px; font-family: var(--font-heading, inherit); font-size: 24px; line-height: 1.25; font-weight: 600; }
+.pcg__nr { display: inline-block; margin-right: 12px; padding: 4px 9px; border-radius: 4px; background: #141414; color: #fff; font-family: var(--font-body, inherit); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 4px; }
+.pcg__h3 { margin: 0 0 6px; font-family: var(--font-heading, inherit); font-size: 18px; line-height: 1.3; font-weight: 600; }
+.pcg__h3--case { font-size: 20px; }
+.pcg__p { margin: 0 0 20px; max-width: 760px; font-size: 14px; line-height: 1.5; color: #555; }
+.pcg__case { margin-top: 28px; }
+/* Kaarten zo breed als op de site (368 px), met de toelichting erboven; de toelichtingen van één rij zijn even hoog. */
+.pcg__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 368px)); gap: 40px 28px; }
+.pcg__item { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 12px; min-width: 0; }
+.pcg__desc { min-width: 0; }
+.pcg__desc-title { margin: 0; font-family: var(--font-heading, inherit); font-size: 18px; line-height: 1.3; font-weight: 600; }
+.pcg__desc-title--small { font-size: 16px; }
+.pcg__desc-text { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #555; }
+.pcg__code { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-right: 8px; padding: 0 4px; border-radius: 4px; background: #141414; color: #fff; font-family: var(--font-body, inherit); font-size: 12px; font-weight: 700; line-height: 1; vertical-align: 2px; }
+.pcg__risk { display: block; margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #555; }
+.pcg__risk strong { color: #141414; font-weight: 600; }
+.pcg__risk-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: 1px; }
+.pcg__risk--ok .pcg__risk-dot { background: #27C88D; }
+.pcg__risk--mid .pcg__risk-dot { background: #F2A900; }
+.pcg__risk--high .pcg__risk-dot { background: #D93025; }
+.pcg__margin { display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 4px; background: #E8F5E9; color: #1B7F5A; font-size: 11px; font-weight: 600; }
+.pcg__card { cursor: pointer; min-width: 0; }
+.pcg__card :deep(.deal-card-v2) { height: 100%; }
+.pcg__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 368px)); gap: 24px 28px; margin-top: 32px; }
+.pcg__cols .pcg__p { margin-bottom: 0; }
+.pcg__list { margin: 0; padding-left: 18px; }
+.pcg__list li { margin-bottom: 4px; font-size: 14px; line-height: 1.5; color: #555; }
+@media (max-width: 1100px) { .pcg__grid, .pcg__cols { grid-template-columns: repeat(2, minmax(0, 368px)); } }
+@media (max-width: 720px) { .pcg__grid, .pcg__cols { grid-template-columns: minmax(0, 368px); } }
+</style>

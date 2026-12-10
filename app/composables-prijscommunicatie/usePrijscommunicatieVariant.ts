@@ -82,6 +82,9 @@ export function priceConfigOf(id: unknown): PriceConfig | null {
 const normalize = (id: unknown): string | null =>
   id === PRICE_CURRENT ? PRICE_CURRENT : (priceConfigOf(id)?.code ?? null)
 
+/** Sleutel waarmee PrijscommunicatiePreset vaste instellingen doorgeeft aan alles eronder. */
+export const PC_PRESET_KEY = 'pc-preset'
+
 export function usePrijscommunicatieVariant() {
   const cookie = useCookie<string>('vl_pc_variant', { default: () => PRICE_CURRENT, maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   // Gedeelde state naast de cookie: elke useCookie-aanroep heeft zijn eigen ref, dus zonder deze
@@ -342,5 +345,15 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { allInWord, setAllInWord, allInText, calcOnline, setCalcOnline, withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  const api = { allInWord, setAllInWord, allInText, calcOnline, setCalcOnline, withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  // Vaste instellingen voor een deel van de pagina (PrijscommunicatiePreset, pagina "Gekozen varianten"):
+  // wat daar is vastgezet wint van de schakelaars, zodat kaarten met een andere vormgeving naast elkaar
+  // kunnen staan. De setters blijven de gewone schakelaars bedienen.
+  const preset = hasInjectionContext() ? inject<Record<string, unknown> | null>(PC_PRESET_KEY, null) : null
+  if (preset) {
+    const fixed = api as Record<string, unknown>
+    for (const key of Object.keys(preset)) fixed[key] = computed(() => preset[key])
+    if ('allInWord' in preset) fixed.allInText = computed(() => (preset.allInWord ? 'alles inbegrepen' : 'incl. belastingen en kosten'))
+  }
+  return api
 }

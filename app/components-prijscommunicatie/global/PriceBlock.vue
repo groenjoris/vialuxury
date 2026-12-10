@@ -71,6 +71,9 @@ const meta = computed(() => {
 })
 // C: de basis en "alles inbegrepen" staan samen op de regel onder de prijs (niet met Flexibel reisgezelschap aan,
 // dan is er geen basis en staat "alles inbegrepen" weer achter de prijs).
+// Kort, zodat het op één regel past: "Min. 2 pers., incl. belastingen + kosten".
+const allInOld = computed(() => allInText.value === 'alles inbegrepen')
+const minText = computed(() => (allInText.value === 'alles inbegrepen' ? `Minimaal ${basis.value}, alles inbegrepen` : `Min. ${q.value.persons} pers., incl. belastingen + kosten`))
 const minLine = computed(() => col.value?.code === 'C' && !!basis.value && !pdpC.value)
 // Schakelaar "Compacte prijs": bij E, I en C staat alles onder de prijs op één kleine regel (drie regels in plaats
 // van vier). Niet voor de varianten met een totaalprijs, die zijn al compact.
@@ -82,7 +85,7 @@ const compactLine = computed(() => {
   if (!compactPrice.value || props.minimal || pdpC.value) return null
   const code = col.value?.code
   if (code === 'E' || code === 'I') return `Totaal ${fmt(code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid)} (${q.value.persons} pers.), ${allInText.value}`
-  if (code === 'C') return basis.value ? `Min. ${basis.value}, ${allInText.value}` : allInText.value.charAt(0).toUpperCase() + allInText.value.slice(1)
+  if (code === 'C') return basis.value ? minText.value : allInText.value.charAt(0).toUpperCase() + allInText.value.slice(1)
   return null
 })
 const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
@@ -129,10 +132,13 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
            wel: dan laat het zien hoe de ledenprijs is opgebouwd. -->
       <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && (q.was != null || isPpPlusTotal)" class="pcp__info" :lines="q.lines" :intro="isPpPlusTotal ? ppIntro : undefined" />
       <span v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine && !pdpC" class="pcp__tail">
-        <span class="pcp__unit">{{ allInText }}</span>
+        <span v-if="allInOld" class="pcp__unit">{{ allInText }}</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
       </span>
     </p>
+    <!-- Variant 1 en 2 (en 5 met Flexibel reisgezelschap): zonder "alles inbegrepen" staat wat erin zit op een eigen
+         regel, in het groen, gelijk aan variant 3 en 4. -->
+    <p v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine && !pdpC && !allInOld" class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
     <!-- E en I: geen regel over de basis, want het totaal staat er direct onder. C: "minimaal 2 personen". -->
     <!-- C: "Minimaal 2 personen, alles inbegrepen" als één regel direct achter de prijs, met het i-tje erachter. -->
     <p v-if="compactLine" class="pcp__sub pcp__sub--compact pcp__tail">
@@ -140,7 +146,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
     </p>
     <p v-else-if="minLine" class="pcp__sub pcp__tail">
-      <span>Minimaal {{ basis }}, {{ allInText }}</span>
+      <span>{{ minText }}</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
     <p v-else-if="q.isPp && basis && col?.unit !== 'pp-total' && !pdpC" class="pcp__sub">op basis van {{ basis }}</p>
