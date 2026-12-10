@@ -167,6 +167,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Zwart', swatch: '#141414', on: labelColor.value === 0, pick: () => setLabelColor(0) },
       { label: 'Beige', swatch: '#F4F1EC', on: labelColor.value === 1, pick: () => setLabelColor(1) },
       { label: 'Groen', swatch: '#00675F', on: labelColor.value === 2, pick: () => setLabelColor(2) },
+      { label: 'Lichtgroen', swatch: '#E8F5E9', on: labelColor.value === 3, pick: () => setLabelColor(3) },
     ],
   }
   const stickerColorSwitch = {
@@ -176,6 +177,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     options: [
       { label: 'Zwart', swatch: '#141414', on: stickerColor.value === 0, pick: () => setStickerColor(0) },
       { label: 'Beige', swatch: '#F4F1EC', on: stickerColor.value === 1, pick: () => setStickerColor(1) },
+      { label: 'Lichtgroen', swatch: '#E8F5E9', on: stickerColor.value === 2, pick: () => setStickerColor(2) },
     ],
   }
   const compactSwitch = {
@@ -231,6 +233,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     options: [
       { label: 'Beige', swatch: '#F4F1EC', on: blockColor.value === 0, pick: () => setBlockColor(0) },
       { label: 'Wit', swatch: '#FFFFFF', on: blockColor.value === 1, pick: () => setBlockColor(1) },
+      { label: 'Lichtgroen', swatch: '#E8F5E9', on: blockColor.value === 2, pick: () => setBlockColor(2) },
     ],
   }
   const headSwitch = {
@@ -240,6 +243,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     options: [
       { label: 'Beige', swatch: '#F4F1EC', on: headColor.value === 2, pick: () => setHeadColor(2) },
       { label: 'Zwart', swatch: '#141414', on: headColor.value === 0, pick: () => setHeadColor(0) },
+      { label: 'Lichtgroen', swatch: '#E8F5E9', on: headColor.value === 3, pick: () => setHeadColor(3) },
     ],
   }
   const allInclSwitch = {
@@ -268,9 +272,9 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Kaart', on: discountCard.value, pick: () => setDiscountCard(true) },
     ],
   }
-  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch]
+  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, posSwitch, priceSizeSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch]
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, priceSizeSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, dealFirstSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij

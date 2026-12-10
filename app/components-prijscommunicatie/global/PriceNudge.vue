@@ -16,6 +16,8 @@ const props = defineProps<{
   card?: boolean
   /** De sticker op de kaart in beige met zwarte tekst (schakelaar "Labelkleur" bij Blok). */
   beige?: boolean
+  /** Idem in lichtgroen. */
+  mint?: boolean
   /** Het percentage niet op de foto tonen (het staat dan op de kaart). */
   hidePct?: boolean
 }>()
@@ -29,7 +31,7 @@ const row = computed(() => q.value.config?.row)
   <!-- Op de kaart: een grote sticker in de schuine vorm van de kortingsbadge van "Huidig", met alles erin:
        "tot 40%", eronder "voordeliger dan" en daaronder "los boeken" met het i-tje. -->
   <div v-if="card" class="pcn-card">
-    <p v-if="row?.hotel" class="pcn-card__sticker" :class="{ 'pcn-card__sticker--beige': beige }">
+    <p v-if="row?.hotel" class="pcn-card__sticker" :class="{ 'pcn-card__sticker--beige': beige || mint, 'pcn-card__sticker--mint': mint }">
       <span class="pcn-card__pct"><span class="pcn-card__tot">tot</span>{{ q.savingPct }}%</span>
       <span class="pcn-card__line">voordeliger dan</span>
       <span class="pcn-card__line">los boeken <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" /></span>
@@ -78,5 +80,6 @@ const row = computed(() => q.value.config?.row)
 .pcn-card__line { display: inline-flex; align-items: center; column-gap: 3px; font-size: 11px; line-height: 1.2; }
 .pcn-card :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcn-card__sticker--beige { color: #141414; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23F4F1EC'/%3E%3C/svg%3E"); }
+.pcn-card__sticker--mint { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23E8F5E9'/%3E%3C/svg%3E"); }
 .pcn-card__sticker--beige :deep(.price-info__icon) { color: #6B6B6B; }
 </style>

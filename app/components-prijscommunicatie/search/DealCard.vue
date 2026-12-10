@@ -179,7 +179,7 @@
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
         <div v-if="pcDiscountOnCard" class="pcl__discount">
-          <PrijscommunicatiePriceNudge card :beige="pcStickerColor === 1" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
+          <PrijscommunicatiePriceNudge card :beige="pcStickerColor === 1" :mint="pcStickerColor === 2" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
         </div>
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
       </div>
@@ -1690,11 +1690,12 @@ const includesBullets = computed<string[]>(() => {
 .pcl__block { border-radius: 8px; overflow: hidden; background: var(--color-background-secondary, #FBFAF8); }
 /* Schakelaar "Blokkleur" op Wit: wit blok met een lijntje. Schakelaar "Headerkleur": zwart (standaard), oranje of beige. */
 .pcl--tone-1 .pcl__block { background: #fff; border: 1px solid #D9D9D9; }
+.pcl--tone-2 .pcl__block { background: #E8F5E9; }
+.pcl--head-3 .pcl__block-head { background: #E8F5E9; color: #141414; }
+.pcl--head-3.pcl--tone-2 .pcl__block-head { border-bottom: 1px solid #CFE6D2; }
 .pcl--head-2 .pcl__block-head { background: #F4F1EC; color: #141414; }
 .pcl--head-2.pcl--tone-0 .pcl__block-head { border-bottom: 1px solid #E7E2D9; }
 .pcl__block-head { background: var(--color-background-secondary, #FBFAF8); color: #141414; }
-.pcl--tone-2 .pcl__block { background: #fff; border: 1px solid #D9D9D9; }
-.pcl--tone-2 .pcl__block-head { background: #fff; color: #141414; border-bottom: 1px solid #D9D9D9; }
 .pcl__block-head { display: flex; align-items: center; justify-content: center; column-gap: 5px; margin: 0; padding: 7px 10px; background: #141414; color: #fff; font-size: 11.5px; line-height: 1.25; font-weight: 600; white-space: nowrap; }
 /* Het aantal nachten staat in de kop van het blok en het aantal personen bij de prijs. */
 .pcl--block .pcl__for { display: none; }

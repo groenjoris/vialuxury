@@ -182,14 +182,14 @@ export function usePrijscommunicatieVariant() {
   // de toelichting staat in het label zelf ("min. 2 personen" en "alles inbegrepen").
   // Prijsblok: de kleur van het blok. 0 = Beige, 1 = Wit (wit blok met een lijntje eromheen).
   const blockCookie = useCookie<string>('vl_pc_blockcolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const blockColor = useState<number>('pc-block-color', () => (Number(blockCookie.value) === 1 ? 1 : 0))
+  const blockColor = useState<number>('pc-block-color', () => ([1, 2].includes(Number(blockCookie.value)) ? Number(blockCookie.value) : 0))
   function setBlockColor(nr: number) {
     blockColor.value = nr
     blockCookie.value = String(nr)
   }
   // Prijsblok: de kleur van de kop met het aantal nachten. 0 = Zwart, 2 = Beige (standaard); 1 was Oranje en is vervallen.
   const headCookie = useCookie<string>('vl_pc_blockhead2', { default: () => '2', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const headColor = useState<number>('pc-block-head', () => (Number(headCookie.value) === 0 ? 0 : 2))
+  const headColor = useState<number>('pc-block-head', () => ([0, 3].includes(Number(headCookie.value)) ? Number(headCookie.value) : 2))
   function setHeadColor(nr: number) {
     headColor.value = nr
     headCookie.value = String(nr)
@@ -216,16 +216,17 @@ export function usePrijscommunicatieVariant() {
     labelPriceSmall.value = on
     labelPriceCookie.value = on ? '1' : '0'
   }
+  // Lichtgroen (#E8F5E9, zwarte tekst) is overal de laatste kleur: blockColor 2, headColor 3, labelColor 3, stickerColor 2.
   // Labelkleur. Bij Label de kleur van het prijslabel: 0 = Zwart (standaard), 1 = Beige, 2 = Groen. Bij Blok de kleur
   // van de kortingssticker op de kaart: 0 = Zwart (standaard), 1 = Beige.
   const labelColorCookie = useCookie<string>('vl_pc_labelcolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const labelColor = useState<number>('pc-label-color', () => ([1, 2].includes(Number(labelColorCookie.value)) ? Number(labelColorCookie.value) : 0))
+  const labelColor = useState<number>('pc-label-color', () => ([1, 2, 3].includes(Number(labelColorCookie.value)) ? Number(labelColorCookie.value) : 0))
   function setLabelColor(nr: number) {
     labelColor.value = nr
     labelColorCookie.value = String(nr)
   }
   const stickerColorCookie = useCookie<string>('vl_pc_stickercolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const stickerColor = useState<number>('pc-sticker-color', () => (Number(stickerColorCookie.value) === 1 ? 1 : 0))
+  const stickerColor = useState<number>('pc-sticker-color', () => ([1, 2].includes(Number(stickerColorCookie.value)) ? Number(stickerColorCookie.value) : 0))
   function setStickerColor(nr: number) {
     stickerColor.value = nr
     stickerColorCookie.value = String(nr)
