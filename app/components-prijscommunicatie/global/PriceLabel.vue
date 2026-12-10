@@ -46,7 +46,7 @@ const struck = computed(() => (col.value?.ref ? null : q.value.shownWas))
 const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid))
 /** I: de prijs per persoon is zonder kosten. Het i-tje begint daarom met die uitleg, met de bedragen erbij. */
 const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
-  ? `De prijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting (samen ${fmt(q.value.costs)}). Het totaal van ${fmt(total.value)} voor ${q.value.persons} personen is ${allInWord.value ? 'alles inbegrepen' : 'inclusief belastingen en kosten'}.`
+  ? `De vanafprijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting. Het totaal vanaf ${fmt(total.value)} voor ${q.value.persons} personen is ${allInWord.value ? 'alles inbegrepen' : 'inclusief belastingen en kosten'}.`
   : undefined))
 </script>
 

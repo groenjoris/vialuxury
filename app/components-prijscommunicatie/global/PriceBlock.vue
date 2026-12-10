@@ -51,7 +51,7 @@ const isPpTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.un
 // I: A met het totaal eronder. De basis (2 personen) en de kosten staan niet als regel onder de
 // prijs maar in de i-tjes, want het totaal eronder is al "alles inbegrepen".
 const isPpPlusTotal = computed(() => isPpTotal.value && !col.value?.costsIn)
-const ppIntro = computed(() => `Prijs per persoon op basis van ${q.value.persons} personen. Servicekosten en toeristenbelasting komen er nog bij; het totaal hieronder is ${allInText.value === 'alles inbegrepen' ? 'alles inbegrepen' : 'inclusief belastingen en kosten'}.`)
+const ppIntro = computed(() => `De ${props.from ? 'vanafprijs' : 'prijs'} van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting. Het totaal ${props.from ? 'vanaf' : 'van'} ${fmt(Math.ceil(q.value.shownPaid))} voor ${q.value.persons} personen is ${allInText.value === 'alles inbegrepen' ? 'alles inbegrepen' : 'inclusief belastingen en kosten'}.`)
 // F en G (prijs per nacht): het blok begint met de prijs. De nachten staan in de regel "op basis van"
 // eronder (en op de dealkaart achter "Arrangement"); alleen "Ledenprijs" blijft erboven staan.
 const isPerNight = computed(() => col.value?.unit === 'ppn-total' || col.value?.unit === 'ppn')
