@@ -32,7 +32,7 @@ const exampleDeal = {
 }
 
 // Prijsverzachters: in alle rondes gelijk.
-const SOFTENERS = { nudge: 2, euro: true, charm: true, member: false, points: false, flexGroup: false, allInWord: false }
+const SOFTENERS = { nudge: 2, euro: true, charm: false, member: false, points: false, flexGroup: false, allInWord: false }
 // Vormgeving ronde 1: Plain.
 const PLAIN = { ...SOFTENERS, priceLabel: 0, priceFor: true, withOa: true, compactPrice: false, compact: false, dealFirst: false, arrColor: 0 }
 // Vormgeving ronde 2: Label, positie Midden.
@@ -50,7 +50,8 @@ const titleOf = (code: string) => {
   const col = PRICE_COLS.find(c => c.code === code)!
   return `${col.group}, ${col.title.toLowerCase()}`
 }
-const marginOf = (code: string) => quoteFor(`${code}1`, EXAMPLE, { charm: true, member: false }).charmMargin
+// Zonder charmprijs is er geen meermarge; de regel staat er alleen als de charmprijs aan zou staan.
+const marginOf = (code: string) => (SOFTENERS.charm ? quoteFor(`${code}1`, EXAMPLE, { charm: true, member: false }).charmMargin : 0)
 
 interface Card { key: string; ab: string; name: string; variant: string; code: string; look: string; settings: Settings }
 const card = (ab: string, code: string, look: 'Plain' | 'Label'): Card => ({
@@ -160,10 +161,15 @@ function open(e: MouseEvent, c: Card) {
       </section>
 
       <section class="pcg__round">
-        <h2 class="pcg__h2"><span class="pcg__nr">Daarna</span>Wat we later testen</h2>
+        <h2 class="pcg__h2"><span class="pcg__nr">Daarna</span>Prijsverzachters die we nu nog niet gebruiken</h2>
+        <p class="pcg__p">Als de eerste twee rondes goed zijn gegaan, zijn dit de interessante tests voor daarna. In ronde 1 en 2 staan ze allemaal uit.</p>
         <ul class="pcg__list">
-          <li>Charmprijs: met en zonder</li>
-          <li>Prijzen naar boven afronden</li>
+          <li><strong>Charmprijs:</strong> prijzen naar boven afronden op een bedrag dat op een 9 eindigt.</li>
+          <li><strong>Ledenkorting:</strong> de ledenprijs met de hogere niet-ledenprijs doorgestreept ervoor.</li>
+          <li><strong>ViaLuxury punten:</strong> "+ ontvang 30 ViaLuxury punten" bij de prijs.</li>
+          <li><strong>Besparing als bedrag:</strong> "Je bespaart gemiddeld €x!" in plaats van het percentage.</li>
+          <li><strong>Prijs zonder euroteken.</strong></li>
+          <li><strong>Flexibel reisgezelschap:</strong> ook 1 en 3 personen, dus zonder "minimaal 2 personen".</li>
         </ul>
       </section>
     </main>
@@ -211,6 +217,7 @@ function open(e: MouseEvent, c: Card) {
 .pcg__cols .pcg__p { margin-bottom: 0; }
 .pcg__list { margin: 0; padding-left: 18px; }
 .pcg__list li { margin-bottom: 4px; font-size: 14px; line-height: 1.5; color: #555; }
+.pcg__list strong { color: #141414; font-weight: 600; }
 @media (max-width: 1100px) { .pcg__grid, .pcg__cols { grid-template-columns: repeat(2, minmax(0, 368px)); } }
 @media (max-width: 720px) { .pcg__grid, .pcg__cols { grid-template-columns: minmax(0, 368px); } }
 </style>
