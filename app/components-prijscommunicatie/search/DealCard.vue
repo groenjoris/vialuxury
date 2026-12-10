@@ -1638,10 +1638,11 @@ const includesBullets = computed<string[]>(() => {
 /* ONDER (beide volgordes): label en knop zijn samen één blok rechts onderaan (label, 10 px, knop), dat van de
    inclusies tot en met de onderste rij loopt. De kaart is zo laag als de hoogste van de twee kolommen: links de
    inhoud met 12 px tot de voetnoot, rechts het blok. Het blok kan dus omhoog schuiven tot de bovenkant van het
-   label de regel "Arrangement voor ..." raakt (4 px lucht); verder niet. In een rij kaarten staan label en knop
+   label de onderkant van de regel "Arrangement voor ..." raakt; verder niet. In een rij kaarten staan label en knop
    gelijk, want het blok hangt aan de onderkant. */
 .pcl--pos-3 .pcl__right { display: flex; flex-direction: column; justify-content: flex-end; row-gap: 10px; grid-column: 2; min-width: 0; padding-top: 4px; }
-.pcl--pos-3:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; }
+/* Gewone volgorde: het label mag de onderkant van de oranje regel raken, niet erboven uitkomen (regel 19 px). */
+.pcl--pos-3:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 20px; }
 .pcl--pos-3 .pcl__cta { margin-top: 0; }
 
 /* Compact bij Boven: het label staat op de foto, dus de inclusies lopen over de hele breedte naast elkaar. */
