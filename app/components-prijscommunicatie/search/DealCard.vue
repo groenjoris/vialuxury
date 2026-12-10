@@ -115,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, 'pcl--art': pcArt, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="true">
@@ -173,7 +173,7 @@
           <!-- Prijsblok: wit kader met een zwarte kop (klokje van de zoekbalk + aantal nachten) en daaronder de prijs. -->
           <div v-if="pcBlock" class="pcl__block">
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
-            <PrijscommunicatiePriceLabel block :art="pcArt" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+            <PrijscommunicatiePriceLabel block :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           </div>
           <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" :small-price="pcLabelPriceSmall" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
@@ -619,17 +619,15 @@ const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value <= 1 &&
  *  dan onder de naam, de naam mag twee regels zijn en de plaats staat onder de inclusies. */
 const pcPlaceBelow = computed(() => pcLabelLayout.value === 1 && !pcDealFirstOn.value)
 // Prijsblok: alle toelichting staat in het blok, dus de schakelaar Asterisk doet daar niets.
-const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0 && !pcArt.value)
+const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0)
 const pcAsterisk = computed(() => pcAsteriskRaw.value || pcBlock.value)
 // Schakelaar "Prijslabel": alleen de rasterkaart van een variant, niet in het zijpaneel en niet als de kaart
 // een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
 /** Stand 4 ("Prijsblok") heeft de indeling van Midden (2) met een beige prijsblok in plaats van het label. */
-const pcBlock = computed(() => pcLabelRaw.value === 4 || pcLabelRaw.value === 5)
+const pcBlock = computed(() => pcLabelRaw.value === 4)
 /** Prijsblok met de schakelaar "Korting" op Kaart: het percentage staat linksonder op de kaart in plaats van op de foto. */
-const pcDiscountOnCard = computed(() => pcBlock.value && pcDiscountCard.value && !pcArt.value)
-/** Stand 5 ("Art"): een variant van het Prijsblok: beige blok met daarin een donkergroene schuine vorm met de prijstekst. */
-const pcArt = computed(() => pcLabelRaw.value === 5)
-const pcLabelLayout = computed(() => (pcLabelRaw.value >= 4 ? 2 : pcLabelRaw.value))
+const pcDiscountOnCard = computed(() => pcBlock.value && pcDiscountCard.value)
+const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 ? 2 : pcLabelRaw.value))
 const pcLabelRaw = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
     && !(props.mismatchMessages && props.mismatchMessages.length) ? pcPriceLabel.value : 0))
@@ -1683,10 +1681,6 @@ const includesBullets = computed<string[]>(() => {
 /* De hotelnaam mag afbreken (de kolom is smal); de sterren staan eronder. */
 .pcl--block.pcl--deal-first .deal-card-v2__name-row { display: block; }
 .pcl--block.pcl--deal-first .deal-card-v2__name { display: block; white-space: normal; }
-/* Art: een variant van het Prijsblok. Het blok is beige; daarin staat de schuine labelvorm in donkergroen
-   (PriceLabel, prop art) en erboven, recht, het klokje met het aantal nachten in een iets hogere beige strook. */
-.pcl.pcl--block.pcl--art .pcl__block { background: #F4F1EC; border: 0; }
-.pcl.pcl--block.pcl--art .pcl__block-head { background: none; border: 0; color: #141414; padding: 11px 10px 7px; }
 /* De knop is zo breed als het blok. */
 .pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
 .pcl--block .deal-card-v2__include { align-items: flex-start; line-height: 1.35; }
