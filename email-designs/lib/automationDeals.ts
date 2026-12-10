@@ -84,8 +84,10 @@ export const desIndes: AutomationDeal = {
   place: "Den Haag",
   packageTitle: "Verken en beleef Den Haag vanuit een luxe 5*-hotel, incl. 3-gangendiner",
   line: from("€499"),
-  image: img("ec2bfd91-fc7d-4fa4-91b9-9fc61298b804"),
-  secondImage: img("a7ffdbbf-64d2-4faa-8be0-bb50ac9d57c5"),
+  // Feedback 10-12-2026: ook de foto's van Des Indes mogen niet meer. Dit zijn foto's uit de reeks
+  // van het Carlton Ambassador in Den Haag, een hotel dat in geen enkele automationmail voorkomt.
+  image: img("ff2cbf08-d06a-40d9-bee2-504ecfdcef17"),
+  secondImage: img("87ee781f-f297-48e3-ae59-23d9620030ae"),
   url: dealUrl("hotel-des-indes-verken-en-beleef-den-haag-vanuit-luxe-5-hotel-incl-3-gangendiner"),
   includes: ["Kamerupgrade", "Dagelijks luxe ontbijt", "3-Gangendiner in de Lounge (dag van aankomst)", "Late check-out"],
   discount: "-47%",

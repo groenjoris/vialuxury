@@ -686,7 +686,8 @@ dealtitel is de titel van het aanbod.
 Hotel Des Indes mag sinds 10-12-2026 niet meer als voorbeeld in de automation- en
 repeat-bookingmails. De hotelnaam is overal de placeholder `[Hotelnaam]` (ook in de onderwerpen en
 preheaders in `registry.ts`); de foto's, de plaats Den Haag, de arrangementtitel en de link naar de
-dealpagina staan er nog. De CRM-mails (`crmDeals`) en de prototypes van de site houden de naam.
+dealpagina staan er nog. De foto's komen sinds 10-12-2026 uit de reeks van het Carlton Ambassador
+in Den Haag, een hotel dat verder in geen enkele automationmail voorkomt. De CRM-mails (`crmDeals`) en de prototypes van de site houden de naam.
 
 Feedback 10-12-2026 op de bekeken-arrangementmails: `tf025` verwijst niet meer naar "de link"
 (onpersoonlijk), maar zet het arrangement klaar. `tf026` heeft nieuwe copy (onderwerp "Dit maakt
