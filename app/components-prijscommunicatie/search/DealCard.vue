@@ -676,7 +676,7 @@ const FUN_COMMON: [RegExp, string][] = [
 ]
 const FUN_BREAKFAST = ['croissant', 'toast', 'sandwich']
 const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
-  if (!props.pcFun || pcCurrent.value || pcCompactOn.value) return null
+  if (!props.pcFun || pcCurrent.value || pcCompactOn.value || pcDealFirstOn.value) return null
   // Blok: linksonder (niet als daar de kortingssticker staat). Plain: rechts boven de knop (alleen de rasterkaart).
   const plain = pcLabelRaw.value === 0 && props.gridMode && !props.panelMode
   // De uitgelichte kaart heeft de handgeschreven tekst: daar geen tekening erbij.

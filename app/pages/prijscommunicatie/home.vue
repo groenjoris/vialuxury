@@ -237,7 +237,7 @@ import { usePrijscommunicatieIsMobile } from '~/composables-prijscommunicatie/us
 const isMobile = usePrijscommunicatieIsMobile()
 // Handgeschreven aanbeveling in het prijsblok van de uitgelichte kaart: A pijltje naar de prijs ("Dit is wat je
 // betaalt"), B "Echt een goede deal" in een cirkel. A klopt alleen bij een prijs waar alles in zit; anders altijd B.
-const { priceLabel: pcPriceLabelHome } = usePrijscommunicatieVariant()
+const { priceLabel: pcPriceLabelHome, dealFirst: pcDealFirstHome } = usePrijscommunicatieVariant()
 const { isCurrent: pcCurrentHome, config: pcConfigHome } = usePrijscommunicatiePricing()
 const pcNoteCookie = useCookie<string>('vl_pc_note', { default: () => 'a', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
 const pcNoteState = useState<string>('pc-note', () => String(pcNoteCookie.value))
@@ -249,7 +249,8 @@ const pcNoteA = computed(() => pcNoteState.value !== 'b' && pcNoteAllIn.value)
 // Schakelaar "Fun" (alleen bij Blok): handgeschetste tekeningetjes bij een inclusie op elke dealkaart van de homepage.
 const pcFunCookie = useCookie<string>('vl_pc_fun', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
 const pcFunState = useState<boolean>('pc-fun', () => String(pcFunCookie.value) === '1')
-const pcFunLayout = computed(() => [0, 4].includes(Number(pcPriceLabelHome.value)))
+// Niet bij Blok met Dealtitel 1st: daar past de tekening niet (Dealtitel geldt niet bij Plain).
+const pcFunLayout = computed(() => Number(pcPriceLabelHome.value) === 0 || (Number(pcPriceLabelHome.value) === 4 && !pcDealFirstHome.value))
 const pcFunSwitch = computed(() => !isMobile.value && !pcCurrentHome.value && pcFunLayout.value)
 const pcFun = computed(() => pcFunState.value && !pcCurrentHome.value && pcFunLayout.value)
 function pcSetFun(on: boolean) { pcFunState.value = on; pcFunCookie.value = on ? '1' : '0' }
