@@ -1,6 +1,6 @@
-import { Body, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
+import { Body, Container, Head, Heading, Html, Link, Preview, Section, Text } from "@react-email/components";
 import * as React from "react";
-import { PrimaryButton, s } from "../components/crm";
+import { PrimaryButton, s, site } from "../components/crm";
 import { AutomationHeader, h2Style, AutomationCodeBlock, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, cardGap, type GuestRating, GuestRatingSection, AutomationFooter } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
 import { desIndes, dePlesman, voco } from "../lib/automationDeals";
@@ -35,7 +35,8 @@ type Props = {
   /** Kop (rij 5) en intro (rij 6) van de sheet. */
   heading: string;
   /** Leeg → geen introtekst onder de kop (mail 1). */
-  intro?: string;
+  /** Mag opmaak bevatten, bijvoorbeeld een tekstlink naar de veelgestelde vragen. */
+  intro?: React.ReactNode;
   /** Waar de kop staat: bovenaan de mail, of boven het winkelmandje, het gastenoordeel of de
    *  codesectie. */
   headingAt?: "top" | "cart" | "rating" | "code";
@@ -56,8 +57,10 @@ type Props = {
    *  beperkt, want je hebt het net bekeken; mail 2, 3 en 4 tonen het volledig, met prijs en korting,
    *  want dan is het dagen geleden. De knop blijft bovenin staan, boven de vouw. */
   cartPrice?: boolean;
-  /** Het gastenoordeel boven het winkelmandje in plaats van eronder (mail 3). */
+  /** Het gastenoordeel boven het winkelmandje in plaats van eronder. */
   ratingFirst?: boolean;
+  /** Subtitel boven het gastenoordeel (mail 3). */
+  ratingTitle?: string;
   /** S4: twee vergelijkbare arrangementen (mail 2 en 3), met een eigen titel erboven. */
   alternatives?: AutomationDeal[];
   alternativesTitle?: string;
@@ -66,7 +69,7 @@ type Props = {
   code?: { code: string; value: string; deadline: string; advice: string };
 };
 
-export default function AutomationCart({ recipientEmail, preheader, firstName, heading, intro, headingAt = "cart", opening = "direct", cart, cartTitle, cartStyle = "vol", cartPrice, guestRating, ratingFirst, alternatives, alternativesTitle, code, codeFirst, darkMode }: Props) {
+export default function AutomationCart({ recipientEmail, preheader, firstName, heading, intro, headingAt = "cart", opening = "direct", cart, cartTitle, cartStyle = "vol", cartPrice, guestRating, ratingFirst, ratingTitle, alternatives, alternativesTitle, code, codeFirst, darkMode }: Props) {
   const c = newsletter.light;
 
   // De codesectie staat normaal onderaan, in mail 4 direct onder de introtekst.
@@ -82,6 +85,7 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
   const ratingBlok = guestRating ? (
     <Section className="m-pad" style={{ padding: ratingFirst ? "28px 20px 0" : "44px 20px 0" }}>
       {opening === "brief" && headingAt === "rating" && <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "18px" }}>{heading}</Heading>}
+      {ratingTitle && <Heading as="h3" className="d-head" style={{ ...s.kop, margin: "0 0 12px" }}>{ratingTitle}</Heading>}
       <GuestRatingSection rating={guestRating} />
     </Section>
   ) : null;
@@ -240,25 +244,36 @@ export const cart2Props = {
 export const cart3Props = {
   recipientEmail: "sanne.devries@example.com",
   firstName: "Sanne",
-  preheader: "Lees wat gasten van je hotel vinden.",
-  // Feedback Joris 7-12-2026: geen twijfelcopy, de reviews direct onder de intro met de knop
-  // eronder, het bekeken arrangement compact (zoals mail 1) en "Anderen boekten ook" boven de
-  // lijst, want dat beloven we bovenin.
-  heading: `Dit vonden gasten van ${HOTEL}`,
+  // Feedback 9-12-2026: de mail helpt, hij overtuigt niet. De reviews staan weer ónder het
+  // arrangement (de versie van 7-12-2026 opende ermee, en dan val je er zonder context in terwijl
+  // het al drie dagen geleden is), ze gaan over ViaLuxury en niet over dit hotel, en het
+  // arrangement staat er volledig bij.
+  preheader: `Je verblijf in ${HOTEL} staat nog klaar, en lees hoe onze gasten genoten.`,
+  heading: "Sanne, we helpen je graag",
   headingAt: "top" as const,
   opening: "brief" as const,
-  intro: `Dit is wat gasten vonden van ${HOTEL}.`,
+  intro: (
+    <>
+      Je verblijf in {HOTEL} staat nog voor je klaar. Heb je een vraag over het arrangement?{" "}
+      {/* TIJDELIJK: de pagina met de veelgestelde vragen bestaat nog niet, deze url is een plaatshouder. */}
+      <Link href={`${site}/veelgestelde-vragen`} style={{ color: newsletter.light.link, textDecoration: "underline", fontWeight: 700 }}>Bekijk hier onze veelgestelde vragen</Link>{" "}
+      en vind snel het antwoord. Benieuwd hoe anderen hun ViaLuxury-verblijf beleefden? In deze mail lees je hun ervaringen.
+    </>
+  ),
   cart,
   cartStyle: "compact" as const,
-  cartTitle: "Nog steeds interesse in:",
-  ratingFirst: true,
+  cartTitle: "Nog steeds interesse in?",
+  cartPrice: true,
+  ratingTitle: "Zo genieten onze gasten met ViaLuxury",
   guestRating: {
     average: 4.5,
-    label: "4,5 uit 312 reviews",
+    // TIJDELIJK: de score en de drie reviews gaan over ViaLuxury, niet over het hotel. De echte
+    // teksten en het echte aantal reviews volgen; het sterrenplaatje bestaat nu alleen voor 4,5 en 5.
+    label: "Score en aantal reviews volgen",
     reviews: [
-      { text: "Prachtige kamer en een feestelijk diner.", author: "Marieke" },
-      { text: "Stijlvol hotel en een heerlijk rustige kamer.", author: "Jeroen" },
-      { text: "Fijne locatie, alles op loopafstand.", author: "Annelies" },
+      { text: "Hier komt een ViaLuxury-review over het boeken.", author: "Naam volgt" },
+      { text: "Hier komt een ViaLuxury-review over het verblijf en de ontvangst in het hotel.", author: "Naam volgt" },
+      { text: "Hier komt een ViaLuxury-review over de service.", author: "Naam volgt" },
     ],
   },
   alternatives,

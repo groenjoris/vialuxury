@@ -818,11 +818,15 @@ en met "laat het ons weten" onduidelijk. Boven de alternatieven stond van 7-12-2
 overal in deze flow "Geselecteerd voor jou"; sinds 9-12-2026 is de kop weer "Anderen boekten ook",
 net als in de CRM-mails.
 
-`tf023` wijkt af van de sheet: sinds 7-12-2026 is de kop "Dit vonden gasten van [hotelnaam]" met de
-brief eronder, daarná direct de drie reviews (`ratingFirst`, `GuestRating.reviews` zoals de eerste
-winkelmandjemail van het CRM) en pas daaronder het winkelmandje in de compacte weergave
-(`cartStyle: "compact"`, zonder prijs, met de knop "Rond je boeking af" eronder). Zonder de reviews
-boven het hotelblok viel de mail niet te volgen; twijfelcopy is eruit.
+`tf023` wijkt af van de sheet: sinds 9-12-2026 is het een hulpmail. Onderwerp "[voornaam], we denken
+graag met je mee", preheader "Je verblijf in [hotelnaam] staat nog klaar, en lees hoe onze gasten
+genoten", kop "[voornaam], we helpen je graag" en daaronder de brief met een tekstlink naar de
+veelgestelde vragen. Dan de samenvatting van het winkelmandje met de knop en de volledige kaart,
+daarna het gastenoordeel onder de subtitel "Zo genieten onze gasten met ViaLuxury" (`ratingTitle`) en
+tot slot "Anderen boekten ook". De versie van 7-12-2026 opende met de reviews (`ratingFirst`): na drie
+dagen val je daar zonder context in, dus staan ze weer onder het arrangement. De reviews gaan over
+ViaLuxury, niet over het hotel: hotelspecifieke reviews hebben we niet. Nog tijdelijk in de mail: de
+url van de veelgestelde vragen, de score en de drie reviewteksten.
 
 `tf024` wijkt sinds 24-11-2026 af van de sheet: de titel "Een extraatje om je te helpen kiezen" staat
 bovenaan, daaronder de brief ("We zien je graag binnenkort genieten als gast in [hotelnaam]. Daarom
