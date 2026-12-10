@@ -309,7 +309,7 @@ const arrangementIncludes = [
             </span>
           </th>
           <th class="rt__th rt__th--options">Je opties</th>
-          <th class="rt__th rt__th--select">Kies aantal kamers</th>
+          <th class="rt__th rt__th--select">Kies aantal kamers en personen</th>
           <th v-if="showReserve" class="rt__th rt__th--reserve" />
         </tr>
       </thead>

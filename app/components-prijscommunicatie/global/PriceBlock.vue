@@ -108,9 +108,10 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <!-- Kosten los (variant 4): de servicekosten zijn per boeking, dus niet "+ kosten" onder de prijs per persoon
            maar het totaal voor de kamer met alles erin. -->
       <template v-else>
-        <p class="pcp__sub">min. {{ q.persons }} personen</p>
-        <p class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.paid) }} voor {{ q.persons }} personen</p>
-        <p class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
+        <p class="pcp__sub">minimaal {{ q.persons }} personen</p>
+        <p class="pcp__sub pcp__sub--one">
+          <b>Totaal {{ fmt(q.paid) }}</b> voor {{ q.persons }} personen, <span class="pcp__incl-inline">incl. toeristenbelasting en servicekosten</span>
+        </p>
       </template>
     </template>
     <template v-else>
@@ -247,6 +248,9 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 .pcp--table .pcp__main { white-space: normal; }
 .pcp--table .pcp__amount { font-size: 18px; color: var(--c-via-orange, #FB862C); }
 .pcp--table .pcp__meta, .pcp--table .pcp__sub, .pcp--table .pcp__word { font-size: 11px; }
+.pcp--table.pcp .pcp__sub, .pcp--table .pcp__incl { font-size: 12.5px; line-height: 1.35; }
+.pcp__sub--one b { font-weight: 600; color: var(--color-text-primary, #141414); }
+.pcp__incl-inline { color: var(--color-discount, #27C88D); }
 .pcp--table .pcp__good { font-size: 13px; white-space: normal; }
 .pcp--table .pcp__chip { font-size: 12px; padding: 3px 5px; }
 .pcp--table .pcp__good :deep(.pcp__smiley) { width: 14px; height: 14px; }
