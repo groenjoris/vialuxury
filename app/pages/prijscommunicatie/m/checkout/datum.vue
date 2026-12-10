@@ -6,7 +6,7 @@
 import { CHECKOUT_NIGHTS } from '~/data/pc-checkout/pricing'
 import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 // Prijscommunicatie: de dagprijs volgt het grote bedrag van de variant (p.p., arrangement of all-in).
-const { dayPrice: pcDayPrice, euro: pcEuro, isCurrent: pcCurrent, priceKind: pcPriceKind } = usePrijscommunicatiePricing()
+const { dayPrice: pcDayPrice, euro: pcEuro, isCurrent: pcCurrent, priceKind: pcPriceKind, dayPp: pcDayPp } = usePrijscommunicatiePricing()
 
 const MONTH_NAMES = [
   'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
@@ -186,13 +186,13 @@ useHead({ title: 'Selecteer aankomstdatum — ViaLuxury' })
                 >★</span>
                 <span class="mcal__day">{{ cell.day }}</span>
                 <span v-if="cell.unavailable" class="mcal__sold">-</span>
-                <span v-else-if="cellRole(cell.day) === 'in'" class="mcal__price mcal__price--selected">{{ pcEuro ? '€' : '' }}{{ pcDayPrice(cell.price ?? 0, 2) }}</span>
+                <span v-else-if="cellRole(cell.day) === 'in'" class="mcal__price mcal__price--selected">{{ pcEuro ? '€' : '' }}{{ pcDayPrice(cell.price ?? 0, 2) }}<small v-if="pcDayPp" class="pc-daypp">p.p.</small></span>
                 <span v-else-if="cellRole(cell.day) === 'uit'" class="mcal__sold mcal__sold--selected">-</span>
                 <span
                   v-else-if="cellRole(cell.day) === null"
                   class="mcal__price"
                   :class="{ 'mcal__price--cheapest': cell.price === lowestPrice }"
-                >{{ pcEuro ? '€' : '' }}{{ pcDayPrice(cell.price ?? 0, 2) }}</span>
+                >{{ pcEuro ? '€' : '' }}{{ pcDayPrice(cell.price ?? 0, 2) }}<small v-if="pcDayPp" class="pc-daypp">p.p.</small></span>
               </button>
             </template>
           </div>
@@ -477,4 +477,6 @@ useHead({ title: 'Selecteer aankomstdatum — ViaLuxury' })
 .mtrust img {
   height: 88px;
 }
+/* Prijscommunicatie: "p.p." heel klein onder de dagprijs. */
+.pc-daypp { display: block; margin-top: 1px; font-size: 8px; line-height: 1; font-weight: 400; }
 </style>

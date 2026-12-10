@@ -45,6 +45,10 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
         <span class="pcalc__main">10% ledenkorting</span>
         <span class="pcalc__amount">- {{ fmt(t.memberDiscount) }}</span>
       </div>
+      <div v-if="t.feeSaving" class="pcalc__row">
+        <span class="pcalc__main">Servicefee maar één keer per boeking</span>
+        <span class="pcalc__amount">- {{ fmt(t.feeSaving) }}</span>
+      </div>
       <template v-if="!t.allIn">
         <div class="pcalc__row">
           <span class="pcalc__main">Servicefee</span>
@@ -65,7 +69,8 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
           <span class="pcalc__totalamount">{{ fmt(t.total) }}</span>
         </span>
       </div>
-      <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}. Inclusief servicefee en toeristenbelasting.</p>
+      <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}</p>
+      <p class="pcalc__incl">Incl. toeristenbelasting en servicefee</p>
     </div>
 
     <!-- Waar je wat betaalt. -->
@@ -80,19 +85,12 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
       </div>
     </div>
 
-    <template v-if="claim">
-      <p v-if="t.config?.row.saving && t.saving > 0" class="pcalc__good">
-        <PrijscommunicatieCheckoutSmileyIcon class="pcalc__smiley" />
-        <span>Je bespaart gemiddeld {{ fmtEuro(t.saving) }}!</span>
-        <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
-      </p>
-      <p v-else-if="t.config?.row.hotel && t.saving > 0" class="pcalc__good">
-        <span class="pcalc__tot">Tot</span>
-        <span class="pcalc__chip">{{ t.savingPct }}%</span>
-        <span>voordeliger dan los boeken</span>
-        <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
-      </p>
-    </template>
+    <!-- Hier altijd de besparing als bedrag (niet het percentage; dat staat alleen op de dealkaart). -->
+    <p v-if="claim && (t.config?.row.saving || t.config?.row.hotel) && t.saving > 0" class="pcalc__good">
+      <PrijscommunicatieCheckoutSmileyIcon class="pcalc__smiley" />
+      <span>Je bespaart gemiddeld {{ fmtEuro(t.saving) }}!</span>
+      <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="t.savingLines" />
+    </p>
 
     <p v-if="smallprint" class="pcalc__smallprint">
       In de totaalprijs zit alles. Ter plaatse betaal je verder alleen eventuele parkeerkosten en extra's die niet in het arrangement zitten.
@@ -110,6 +108,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc__main { flex: 1; min-width: 0; }
 .pcalc__label { font-weight: 700; }
 .pcalc__sub { font-size: 12.5px; line-height: 1.4; color: #5A5A5A; }
+.pcalc__incl { font-size: 12.5px; line-height: 1.4; color: var(--color-discount, #27C88D); }
 .pcalc__sub--good { color: var(--c-via-green, #00675F); }
 .pcalc__amount { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pcalc__total { padding-top: 12px; border-top: 1px solid var(--color-border, #E5E5E5); }
@@ -121,8 +120,6 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 /* Waar je wat betaalt: een rustig vlak, zodat het leest als toelichting op het totaal. */
 .pcalc__pay { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 6px; background: var(--color-background-secondary, #FBFAF8); font-size: 13px; }
 .pcalc__good { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
-.pcalc__tot { font-size: 0.9em; font-weight: 400; }
-.pcalc__chip { padding: 4px 6px; border-radius: 4px; background: #141414; color: #fff; font-family: var(--font-heading, inherit); font-size: 14px; line-height: 1; }
 .pcalc__good :deep(.pcalc__smiley) { color: currentColor; width: 18px; height: 18px; }
 .pcalc__smallprint { font-size: 12px; line-height: 1.5; color: #8A8A8A; }
 </style>

@@ -35,7 +35,7 @@
       v-else-if="isCheckIn && availability?.available && !isPast && availability.totalPrice > 0"
       class="day-cell__price day-cell__price--selected"
     >
-      {{ formatPrice(availability.totalPrice) }}
+      {{ formatPrice(availability.totalPrice) }}<small v-if="pcDayPp" class="day-cell__pp">p.p.</small>
     </span>
 
     <!-- Normal available date (not selected, not check-out): show price -->
@@ -44,7 +44,7 @@
       class="day-cell__price"
       :class="{ 'day-cell__price--cheapest': isCheapest }"
     >
-      {{ formatPrice(availability.totalPrice) }}
+      {{ formatPrice(availability.totalPrice) }}<small v-if="pcDayPp" class="day-cell__pp">p.p.</small>
     </span>
   </button>
 </template>
@@ -53,6 +53,10 @@
 import type { DateAvailability } from '~/types/calendar'
 import { formatPrice } from '~/utils-prijscommunicatie/formatPrice'
 import dayjs from 'dayjs'
+import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
+
+// Prijscommunicatie: bij een variant per persoon staat klein "p.p." onder de dagprijs.
+const { dayPp: pcDayPp } = usePrijscommunicatiePricing()
 
 const { t } = usePrijscommunicatieI18n()
 
@@ -229,6 +233,9 @@ function handleClick() {
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
+
+/* Prijscommunicatie: "p.p." heel klein onder de dagprijs. */
+.day-cell__pp { display: block; margin-top: 1px; font-size: 8px; line-height: 1; font-weight: 400; letter-spacing: 0.2px; }
 
 /* Laagste prijs: oranje (met sterretje) */
 .day-cell__price--cheapest {
