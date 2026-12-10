@@ -73,7 +73,7 @@ const minLine = computed(() => col.value?.code === 'C' && !!basis.value && !pdpC
 // Schakelaar "Compacte prijs": bij E, I en C staat alles onder de prijs op één kleine regel (drie regels in plaats
 // van vier). Niet voor de varianten met een totaalprijs, die zijn al compact.
 // Dealpagina (plakkende balk en zijbalk), variant 3 (E): geen nachten boven de prijs; die staan in de totaalregel.
-const pdpE = computed(() => (col.value?.code === 'E' || col.value?.code === 'C') && (props.size === 'bar' || props.size === 'sidebar') && !props.minimal)
+const pdpE = computed(() => ['E', 'C', 'I'].includes(col.value?.code ?? '') && (props.size === 'bar' || props.size === 'sidebar') && !props.minimal)
 // Variant 5 (C) is op de dealpagina gelijk aan variant 3: het totaal op een eigen regel onder de prijs per persoon.
 const pdpC = computed(() => pdpE.value && col.value?.code === 'C')
 const compactLine = computed(() => {

@@ -81,7 +81,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
         </div>
       </div>
       <div class="pcalc__row pcalc__all">
-        <span class="pcalc__main">Totale kosten</span>
+        <span class="pcalc__main">Totaal</span>
         <span class="pcalc__amount">{{ fmt(t.total) }}</span>
       </div>
     </template>
@@ -148,8 +148,8 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc__totalamount { font-family: var(--font-heading, inherit); font-size: 24px; font-weight: 700; }
 /* Waar je wat betaalt: een rustig vlak, zodat het leest als toelichting op het totaal. */
 .pcalc__pay { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 6px; background: var(--color-background-secondary, #FBFAF8); font-size: 13px; }
-.pcalc__good { margin: 8px 0 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
+.pcalc__good { padding: 6px 0 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
 .pcalc__good :deep(.pcalc__smiley) { color: currentColor; width: 18px; height: 18px; }
-.pcalc__all { font-size: 12.5px; color: #5A5A5A; }
+.pcalc__all { font-size: 13px; font-weight: 700; }
 .pcalc__smallprint { font-size: 12px; line-height: 1.5; color: #8A8A8A; }
 </style>
