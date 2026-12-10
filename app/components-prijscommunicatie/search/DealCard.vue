@@ -130,7 +130,7 @@
                   </span>
                 </h3>
               </NuxtLink>
-              <div class="deal-card-v2__meta">
+              <div v-if="!pcPlaceBelow" class="deal-card-v2__meta">
                 <svg class="deal-card-v2__loc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4.5 9.75768C4.5 15.5 12 22 12 22C12 22 19.5 15.5 19.5 9.75768C19.5 4.81181 15.6559 2 12 2C8.34409 2 4.5 4.81181 4.5 9.75768Z" /><path d="M12 12C13.3807 12 14.5 10.8807 14.5 9.5C14.5 8.11929 13.3807 7 12 7C10.6193 7 9.5 8.11929 9.5 9.5C9.5 10.8807 10.6193 12 12 12Z" />
                 </svg>
@@ -154,6 +154,16 @@
                 <span v-for="item in includesBullets" :key="item" class="deal-card-v2__include">
                   <span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>
                   <span class="deal-card-v2__include-text">{{ item }}</span>
+                </span>
+              </div>
+              <!-- Prijslabel Boven: de plaats staat onder de inclusies, zodat de hotelnaam naast het label twee regels mag zijn. -->
+              <div v-if="pcPlaceBelow && showHotelInfo && hotel" class="deal-card-v2__meta pcl__place">
+                <svg class="deal-card-v2__loc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4.5 9.75768C4.5 15.5 12 22 12 22C12 22 19.5 15.5 19.5 9.75768C19.5 4.81181 15.6559 2 12 2C8.34409 2 4.5 4.81181 4.5 9.75768Z" /><path d="M12 12C13.3807 12 14.5 10.8807 14.5 9.5C14.5 8.11929 13.3807 7 12 7C10.6193 7 9.5 8.11929 9.5 9.5C9.5 10.8807 10.6193 12 12 12Z" />
+                </svg>
+                <span class="deal-card-v2__location">
+                  <span>{{ hotel.city }}</span>
+                  <span v-if="!hideRegion" class="deal-card-v2__location-region">, {{ hotel.region }}</span>
                 </span>
               </div>
             </div>
@@ -597,6 +607,9 @@ const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVaria
 // Afhankelijkheden: Compact bestaat alleen zonder prijslabel of met het label Boven, Dealtitel eerst alleen mét prijslabel.
 const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value <= 1 && !pcCurrent.value && !!props.gridMode && !props.panelMode)
 /** Schakelaar "Dealtitel eerst": de dealtitel bovenaan, het hotel onder de inclusies. */
+/** Prijslabel Boven (hotel eerst): het hotel staat naast het label in de smalle linkerkolom. De sterren staan
+ *  dan onder de naam, de naam mag twee regels zijn en de plaats staat onder de inclusies. */
+const pcPlaceBelow = computed(() => pcLabelLayout.value === 1 && !pcDealFirstOn.value)
 const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0)
 // Schakelaar "Prijslabel": alleen de rasterkaart van een variant, niet in het zijpaneel en niet als de kaart
 // een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
@@ -1603,6 +1616,10 @@ const includesBullets = computed<string[]>(() => {
 /* Boven: het label rechts naast het hotel, grotendeels over de foto; de onderkant gelijk met de hotelrij. */
 .pcl--pos-1:not(.pcl--deal-first) .pcl__hotel { grid-column: 1; }
 .pcl--pos-1:not(.pcl--deal-first) .pcl-label { grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; }
+.pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__name-row { display: block; margin-bottom: 0; }
+.pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+.pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__stars { display: block; margin-top: 2px; }
+.pcl__place { margin-top: 10px; }
 /* Midden: het label op een vaste afstand onder de lijn, de plek waar het staat bij een dealtitel van drie
    regels (8 px marge + 3 x 23,4 px + 3 px), zodat de labels in een rij kaarten op gelijke hoogte staan. */
 .pcl--pos-2:not(.pcl--deal-first) .pcl-label { grid-row: 3 / 6; align-self: start; margin-top: 81px; }
