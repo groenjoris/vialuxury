@@ -1662,9 +1662,9 @@ const includesBullets = computed<string[]>(() => {
 /* Stickers van het hotel linksonder op de kaart (schakelaar "Sticker" op Kaart), even groot als op de foto. */
 .pcl__stickers { grid-column: 1; grid-row: 6; align-self: end; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .pcl--block .pcl__includes, .pcl--block .pcl__foot { padding-right: 12px; }
-/* Blok en knop horen bij elkaar: de knop hangt altijd 10 px onder het blok. De bovenkant van het blok ligt gelijk
-   met de bovenste inclusie. */
-.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; justify-content: flex-start; row-gap: 10px; }
+/* De bovenkant van het blok ligt gelijk met de bovenste inclusie; de knop staat los daarvan onderaan de kaart
+   (minstens 10 px onder het blok). */
+.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; justify-content: space-between; row-gap: 10px; }
 /* Het titeltje "Arrangement" vervalt: de vinkjes beginnen direct onder de dealtitel. Een inclusie wordt niet
    afgekort maar loopt door op een volgende regel; het vinkje blijft bij de eerste regel staan. */
 /* De knop is zo breed als het blok. */
