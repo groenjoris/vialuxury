@@ -226,7 +226,7 @@
         <!-- Schakelaar "Fun" bij Plain: tekeningetje in het gat rechts, boven de knop. -->
         <template v-if="pcFunPick && funGeo">
           <svg class="pcl__fun-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path :d="funGeo.path" /></svg>
-          <span class="pcl__fun pcl__fun--right" :style="{ width: funGeo.w + 'px', height: funGeo.h + 'px', top: funGeo.top + 'px' }"><PrijscommunicatieFunDoodle :kind="pcFunPick.kind" /></span>
+          <span class="pcl__fun pcl__fun--right" :style="{ width: funGeo.w + 'px', height: funGeo.h + 'px', top: funGeo.top + 'px', left: funGeo.left + 'px' }"><PrijscommunicatieFunDoodle :kind="pcFunPick.kind" /></span>
         </template>
         <!-- Uitgelichte kaart bij Plain: handgeschreven tekst rechts boven de knop, met een dun pijltje naar de prijs. -->
         <template v-if="pcPlainNote">
@@ -742,7 +742,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', measureNote))
 // onder de inclusies = geen tekening.
 const funCols = ref<HTMLElement | null>(null)
 const funBody = ref<HTMLElement | null>(null)
-const funGeo = ref<{ path: string, w: number, h: number, top?: number } | null>(null)
+const funGeo = ref<{ path: string, w: number, h: number, top?: number, left?: number } | null>(null)
 const FUN_W = 84
 const FUN_H = 64
 function measureFun() {
@@ -762,6 +762,7 @@ function measureFun() {
   const colW = (cols.querySelector<HTMLElement>('.pcl__includes')?.getBoundingClientRect().width ?? 200) - 16
   let h = Math.round(Math.min(104, free - 12, colW * FUN_H / FUN_W))
   let top: number | undefined
+  let left: number | undefined
   if (plain) {
     // Plain: het gat rechts van de inclusies, tussen de dealtitel en de knop.
     const cta = cols.querySelector<HTMLElement>('.deal-card-v2__cta')?.getBoundingClientRect()
@@ -771,9 +772,11 @@ function measureFun() {
     const availW = box.right - textRight - 14
     const availH = cta.top - first.top - 16
     h = Math.round(Math.min(104, availH, availW * FUN_H / FUN_W))
-    // Naast de inclusies: verticaal gecentreerd op het lijstje, nooit hoger dan de eerste inclusie of tot op de knop.
-    const mid = (first.top + last.getBoundingClientRect().bottom) / 2 - box.top
-    top = Math.round(Math.max(first.top - box.top - 4, Math.min(mid - h / 2, cta.top - box.top - h - 10)))
+    // Zo dicht mogelijk bij de inclusies: direct rechts van de langste regel, de bovenkant gelijk met de eerste
+    // inclusie (of gecentreerd op het lijstje als de tekening lager is dan het lijstje).
+    const listH = last.getBoundingClientRect().bottom - first.top
+    top = Math.round(first.top - box.top + Math.max(0, (listH - h) / 2))
+    left = Math.round(textRight - box.left + 12)
   }
   if (h < 40) { funGeo.value = null; return }
   const w = Math.round(h * FUN_W / FUN_H)
@@ -789,7 +792,7 @@ function measureFun() {
   const d = x1 - x0
   const n = (v: number) => v.toFixed(1)
   const path = `M${n(x0)} ${n(y + 0.8)} C${n(x0 + d * 0.3)} ${n(y - 1.4)} ${n(x0 + d * 0.62)} ${n(y + 2.2)} ${n(x1)} ${n(y - 0.6)}`
-  funGeo.value = { path, w, h, top }
+  funGeo.value = { path, w, h, top, left }
 }
 onMounted(() => {
   watch(pcFunPick, () => nextTick(measureFun), { flush: 'post' })
@@ -1855,7 +1858,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl__fun { position: absolute; left: 0; bottom: 0; width: 84px; height: 64px; color: #6B6B6B; transform: rotate(-3deg); pointer-events: none; }
 .pcl__note--plain { position: absolute; right: 4px; margin: 0; color: #6B6B6B; z-index: 1; }
 .pcl__note-line { color: #6B6B6B; }
-.pcl__fun--right { left: auto; right: 0; bottom: auto; transform: rotate(3deg); }
+.pcl__fun--right { right: auto; bottom: auto; transform: none; }
 .pcl__fun-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #6B6B6B; pointer-events: none; }
 .pcl__note--arrow { align-self: start; margin-top: 14px; padding: 0; font-size: 16px; line-height: 1.05; }
 .pcl__note--arrow span:nth-last-child(-n+2) { margin-top: 0; font-size: 14px; font-weight: 500; }
