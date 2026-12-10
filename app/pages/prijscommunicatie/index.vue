@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { withOa, setWithOa, cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { allInWord, setAllInWord, withOa, setWithOa, cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -311,6 +311,14 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Uit', on: !priceFor.value, pick: () => setPriceFor(false) },
     ],
   }
+  const allInSwitch = {
+    label: '"Alles inbegrepen"',
+    help: ['Nee (standaard): bij een prijs waar de kosten in zitten staat "incl. belastingen en kosten".', 'Ja: daar staat "alles inbegrepen". Dat riekt naar all-inclusive, en dat zijn de arrangementen niet: vaak is er maar één avond diner en geen lunch.', 'Geldt overal waar die tekst bij de prijs staat (dealkaart, prijslabel en prijsblok, dealpagina, kalender). Niet voor "Huidig".'],
+    options: [
+      { label: 'Ja', on: allInWord.value, pick: () => setAllInWord(true) },
+      { label: 'Nee', on: !allInWord.value, pick: () => setAllInWord(false) },
+    ],
+  }
   const withOaSwitch = {
     label: '"Met o.a."',
     group: 'Vormgeving',
@@ -333,10 +341,10 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Uit', on: !compactPrice.value, pick: () => setCompactPrice(false) },
     ],
   }
-  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, compactPriceSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
+  if (mode === 'blok') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, beigeSwitch, headSwitch, compactPriceSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
-  return [nudgeSwitch, ...list, labelSwitch, priceForSwitch, withOaSwitch, compactPriceSwitch, arrSwitch]
+  if (mode === 'label') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
+  return [nudgeSwitch, ...list, allInSwitch, labelSwitch, priceForSwitch, withOaSwitch, compactPriceSwitch, arrSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
 // zachter maakt) en "Vormgeving" (hoe de kaart eruitziet; daar komen er nog meer bij).

@@ -181,6 +181,16 @@ export function usePrijscommunicatieVariant() {
   // van variant 3, 4 en 5 (E, I, C) op drie regels in plaats van vier: alles onder de prijs staat op één kleine regel.
   const compactPriceCookie = useCookie<string>('vl_pc_compactprice', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const compactPrice = useState<boolean>('pc-compact-price', () => String(compactPriceCookie.value) === '1')
+  // Copy: "alles inbegrepen" riekt naar all-inclusive (en dat zijn de arrangementen niet). Standaard dus
+  // "incl. belastingen en kosten"; de schakelaar zet de oude tekst terug.
+  const allInCookie = useCookie<string>('vl_pc_allin', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const allInWord = useState<boolean>('pc-all-in-word', () => String(allInCookie.value) === '1')
+  function setAllInWord(on: boolean) {
+    allInWord.value = on
+    allInCookie.value = on ? '1' : '0'
+  }
+  /** De tekst bij een prijs waar de kosten in zitten. */
+  const allInText = computed(() => (allInWord.value ? 'alles inbegrepen' : 'incl. belastingen en kosten'))
   // Plain: "met onder andere" achter het titeltje "Arrangement" (er zit meer in dan de inclusies op de kaart).
   const withOaCookie = useCookie<string>('vl_pc_oa2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const withOa = useState<boolean>('pc-with-oa', () => String(withOaCookie.value) === '1')
@@ -332,5 +342,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { calcOnline, setCalcOnline, withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { allInWord, setAllInWord, allInText, calcOnline, setCalcOnline, withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }

@@ -18,6 +18,7 @@
 //              i-tje, dat de besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% voordeliger dan los
 //              boeken" met het percentage als zwarte kortingsbadge
 // Los boeken staat nergens als rood of doorgestreept bedrag: er staan alleen positieve regels.
+import { usePrijscommunicatieVariant } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { usePrijscommunicatiePricing, quoteFor, PC_POINTS } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 const props = withDefaults(defineProps<{
@@ -40,6 +41,7 @@ const props = withDefaults(defineProps<{
 }>(), { size: 'card', align: 'left', from: false, claim: true })
 
 const { variant: active, fmt, fmtEuro, flexGroup, points, priceFor, compactPrice, pctStyle, plain, opts } = usePrijscommunicatiePricing()
+const { allInText } = usePrijscommunicatieVariant()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
@@ -49,7 +51,7 @@ const isPpTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.un
 // I: A met het totaal eronder. De basis (2 personen) en de kosten staan niet als regel onder de
 // prijs maar in de i-tjes, want het totaal eronder is al "alles inbegrepen".
 const isPpPlusTotal = computed(() => isPpTotal.value && !col.value?.costsIn)
-const ppIntro = computed(() => `Prijs per persoon op basis van ${q.value.persons} personen. Servicekosten en toeristenbelasting komen er nog bij; het totaal hieronder is alles inbegrepen.`)
+const ppIntro = computed(() => `Prijs per persoon op basis van ${q.value.persons} personen. Servicekosten en toeristenbelasting komen er nog bij; het totaal hieronder is ${allInText.value === 'alles inbegrepen' ? 'alles inbegrepen' : 'inclusief belastingen en kosten'}.`)
 // F en G (prijs per nacht): het blok begint met de prijs. De nachten staan in de regel "op basis van"
 // eronder (en op de dealkaart achter "Arrangement"); alleen "Ledenprijs" blijft erboven staan.
 const isPerNight = computed(() => col.value?.unit === 'ppn-total' || col.value?.unit === 'ppn')
@@ -79,8 +81,8 @@ const pdpC = computed(() => pdpE.value && col.value?.code === 'C')
 const compactLine = computed(() => {
   if (!compactPrice.value || props.minimal || pdpC.value) return null
   const code = col.value?.code
-  if (code === 'E' || code === 'I') return `Totaal ${fmt(code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid)} (${q.value.persons} pers.), alles inbegrepen`
-  if (code === 'C') return basis.value ? `Min. ${basis.value}, alles inbegrepen` : 'Alles inbegrepen'
+  if (code === 'E' || code === 'I') return `Totaal ${fmt(code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid)} (${q.value.persons} pers.), ${allInText.value}`
+  if (code === 'C') return basis.value ? `Min. ${basis.value}, ${allInText.value}` : allInText.value.charAt(0).toUpperCase() + allInText.value.slice(1)
   return null
 })
 const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
@@ -127,7 +129,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
            wel: dan laat het zien hoe de ledenprijs is opgebouwd. -->
       <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && (q.was != null || isPpPlusTotal)" class="pcp__info" :lines="q.lines" :intro="isPpPlusTotal ? ppIntro : undefined" />
       <span v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine && !pdpC" class="pcp__tail">
-        <span class="pcp__unit">alles inbegrepen</span>
+        <span class="pcp__unit">{{ allInText }}</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
       </span>
     </p>
@@ -138,7 +140,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
     </p>
     <p v-else-if="minLine" class="pcp__sub pcp__tail">
-      <span>Minimaal {{ basis }}, alles inbegrepen</span>
+      <span>Minimaal {{ basis }}, {{ allInText }}</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
     <p v-else-if="q.isPp && basis && col?.unit !== 'pp-total' && !pdpC" class="pcp__sub">op basis van {{ basis }}</p>
@@ -154,7 +156,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <p class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
     </template>
     <p v-else-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
-      <span>Totaal {{ fmt(q.shownPaid) }} alles inbegrepen</span>
+      <span>Totaal {{ fmt(q.shownPaid) }} {{ allInText }}</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
     <p v-if="col && !col.costsIn && !isPpPlusTotal" class="pcp__sub">+ {{ fmt(q.costs) }} servicekosten en belasting</p>

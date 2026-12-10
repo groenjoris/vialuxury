@@ -168,7 +168,7 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
     { label: 'Later bij het hotel (toeristenbelasting)', amount: touristTax, strong: true },
     { label: 'Totaal', amount: paid, total: true },
   )
-  if (calcPp) lines.push({ label: 'Per persoon, alles inbegrepen', amount: round2(paid / persons) })
+  if (calcPp) lines.push({ label: 'Per persoon, incl. belastingen en kosten', amount: round2(paid / persons) })
   if (perNight) lines.push({ label: 'Per persoon per nacht', amount: round2(paid / persons / nights) })
 
   return {
@@ -279,7 +279,7 @@ export function formatNumber(amount: number): string {
 }
 
 export function usePrijscommunicatiePricing() {
-  const { variant, config, isCurrent, euro, flexGroup, charm, member, points, priceFor, compactPrice, pctStyle, plain } = usePrijscommunicatieVariant()
+  const { allInText, variant, config, isCurrent, euro, flexGroup, charm, member, points, priceFor, compactPrice, pctStyle, plain } = usePrijscommunicatieVariant()
   /** De stand van de schakelaars die de som veranderen. */
   const opts = computed<QuoteOptions>(() => ({ charm: charm.value, member: member.value }))
   const quote = (input: QuoteInput) => quoteFor(variant.value, input, opts.value)
@@ -295,7 +295,7 @@ export function usePrijscommunicatiePricing() {
     const col = config.value?.col
     if (!col) return ''
     const n = `${nights} ${nights === 1 ? 'nacht' : 'nachten'}`
-    const costs = col.costsIn ? 'alles inbegrepen' : 'exclusief servicekosten en toeristenbelasting'
+    const costs = col.costsIn ? allInText.value : 'exclusief servicekosten en toeristenbelasting'
     if (col.unit === 'total') return `De prijzen zijn voor ${PC_PERSONS_PER_ROOM} personen, ${n}, ${costs}.`
     if (col.unit.startsWith('ppn')) return `De prijzen zijn per persoon per nacht, ${costs}.`
     return `De prijzen zijn per persoon voor ${n}, ${costs}.`

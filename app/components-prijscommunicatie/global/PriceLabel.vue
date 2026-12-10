@@ -4,6 +4,7 @@
 // vorm van de kortingsbadge van "Huidig", met witte tekst: "v.a. p.p." met het i-tje, de prijs groot
 // en eronder wat erbij hoort (het totaal, "alles inbegrepen" of de kosten). Rekenregels:
 // usePrijscommunicatiePricing.
+import { usePrijscommunicatieVariant } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 
 const props = defineProps<{
@@ -29,6 +30,10 @@ const props = defineProps<{
 }>()
 
 const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
+// "alles inbegrepen" of (standaard) "incl. belastingen en kosten"; in het smalle label breekt die tekst vanzelf af.
+const { allInWord } = usePrijscommunicatieVariant()
+// In het smalle label op twee regels.
+const allInShort = computed(() => (allInWord.value ? 'alles inbegrepen' : 'incl. belastingen\nen kosten'))
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const hasTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.unit === 'ppn-total')
@@ -41,7 +46,7 @@ const struck = computed(() => (col.value?.ref ? null : q.value.shownWas))
 const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid))
 /** I: de prijs per persoon is zonder kosten. Het i-tje begint daarom met die uitleg, met de bedragen erbij. */
 const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
-  ? `De prijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting (samen ${fmt(q.value.costs)}). Het totaal van ${fmt(total.value)} voor ${q.value.persons} personen is alles inbegrepen.`
+  ? `De prijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting (samen ${fmt(q.value.costs)}). Het totaal van ${fmt(total.value)} voor ${q.value.persons} personen is ${allInWord.value ? 'alles inbegrepen' : 'inclusief belastingen en kosten'}.`
   : undefined))
 </script>
 
@@ -75,7 +80,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <template v-if="block && compact">
       <p v-if="hasTotal" class="pcl-label__sub"><b class="pcl-label__total">Totaal {{ fmt(total) }}</b> ({{ q.persons }} pers.)</p>
       <p v-else class="pcl-label__sub">{{ q.isPp ? 'min.' : 'voor' }} {{ q.persons }} personen</p>
-      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub">alles inbegrepen</p>
+      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub"><span class="pcl-label__allin" :class="{ 'pcl-label__allin--long': !allInWord }">{{ allInShort }}</span></p>
       <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
     </template>
     <template v-else-if="block">
@@ -85,10 +90,10 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
       <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub">incl. servicekosten en<br>toeristenbelasting</p>
       <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
     </template>
-    <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>
+    <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br><span class="pcl-label__allin" :class="{ 'pcl-label__allin--long': !allInWord }">{{ allInShort }}</span></template></p>
     <!-- C (per persoon, alles erin) zonder sterretjestekst: direct onder de prijs ook voor hoeveel personen de prijs geldt. -->
-    <p v-else-if="col?.costsIn && q.isPp && inLabel" class="pcl-label__sub">min. {{ q.persons }} personen<br>alles inbegrepen</p>
-    <p v-else-if="col?.costsIn" class="pcl-label__sub">alles inbegrepen</p>
+    <p v-else-if="col?.costsIn && q.isPp && inLabel" class="pcl-label__sub">min. {{ q.persons }} personen<br><span class="pcl-label__allin" :class="{ 'pcl-label__allin--long': !allInWord }">{{ allInShort }}</span></p>
+    <p v-else-if="col?.costsIn" class="pcl-label__sub"><span class="pcl-label__allin" :class="{ 'pcl-label__allin--long': !allInWord }">{{ allInShort }}</span></p>
     <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
   </div>
 </template>
@@ -107,6 +112,9 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label__price { font-family: var(--font-heading, inherit); font-size: 26px; line-height: 1.05; font-weight: 700; white-space: nowrap; }
 .pcl-label__star { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 600; vertical-align: top; line-height: 1.2; margin-left: 1px; }
 .pcl-label__sub { font-size: 10.5px; line-height: 1.2; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
+/* "incl. belastingen en kosten" past niet op één regel in het label: twee regels, in het schuine label iets kleiner. */
+.pcl-label__allin { white-space: pre-line; }
+.pcl-label:not(.pcl-label--block) .pcl-label__allin--long { display: inline-block; font-size: 9.5px; line-height: 1.15; }
 .pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 /* Labelkleur Beige: dezelfde vorm in beige met zwarte tekst. Groen: het donkergroen van het merk met witte tekst. */
