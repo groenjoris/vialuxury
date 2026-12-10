@@ -148,7 +148,7 @@ export function usePrijscommunicatieVariant() {
   // Prijs voor (schakelaar op het overzicht, copy): aan = de regel boven de prijs begint met "Prijs voor"
   // ("Prijs voor 2 nachten, 2 personen" in plaats van "2 nachten, 2 personen"). Standaard aan
   // (sinds 2026-12-10; de cookie kreeg een nieuwe naam zodat de nieuwe standaard voor iedereen geldt).
-  const priceForCookie = useCookie<string>('vl_pc_for3', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const priceForCookie = useCookie<string>('vl_pc_for4', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const priceFor = useState<boolean>('pc-price-for', () => String(priceForCookie.value) === '1')
   function setPriceFor(on: boolean) {
     priceFor.value = on
@@ -182,7 +182,7 @@ export function usePrijscommunicatieVariant() {
   const compactPriceCookie = useCookie<string>('vl_pc_compactprice', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const compactPrice = useState<boolean>('pc-compact-price', () => String(compactPriceCookie.value) === '1')
   // Plain: "met onder andere" achter het titeltje "Arrangement" (er zit meer in dan de inclusies op de kaart).
-  const withOaCookie = useCookie<string>('vl_pc_oa', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const withOaCookie = useCookie<string>('vl_pc_oa2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const withOa = useState<boolean>('pc-with-oa', () => String(withOaCookie.value) === '1')
   function setWithOa(on: boolean) {
     withOa.value = on
