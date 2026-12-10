@@ -46,8 +46,8 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <template v-if="block">
       <p v-if="col?.ref && q.hotelShown != null" class="pcl-label__ref">Los boeken <s>{{ fmt(q.hotelShown) }}</s></p>
       <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
+      <p class="pcl-label__from">Vanaf</p>
       <p class="pcl-label__row">
-        <span class="pcl-label__from">Vanaf</span>
         <span class="pcl-label__price">{{ fmt(q.shownPrice) }}</span>
         <span v-if="q.isPp" class="pcl-label__pp">p.p.</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="!ppIntro && (col?.costsIn || hasTotal)" :intro="ppIntro" />
@@ -99,7 +99,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label--block { min-height: 0; padding: 12px 8px 13px 10px; justify-content: flex-start; row-gap: 3px; background: none; color: #141414; align-items: flex-start; text-align: left; }
 .pcl-label--block .pcl-label__top { font-weight: 400; color: #4A4A4A; }
 .pcl-label__row { display: flex; align-items: baseline; column-gap: 3px; white-space: nowrap; }
-.pcl-label__from { font-size: 11px; color: #4A4A4A; }
+.pcl-label__from { font-size: 11px; line-height: 1.2; color: #4A4A4A; }
 .pcl-label__ref { font-size: 11px; line-height: 1.3; color: #4A4A4A; white-space: nowrap; }
 .pcl-label__ref s { color: var(--color-sale, #E5484D); }
 .pcl-label--block .pcl-label__sub { white-space: nowrap; }
@@ -110,7 +110,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label--block.pcl-label--dark .pcl-label__was { color: rgba(255, 255, 255, 0.7); }
 .pcl-label--block.pcl-label--dark :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label.pcl-label--block .pcl-label__sub.pcl-label__good { color: var(--color-discount, #27C88D); }
-.pcl-label__row .pcl-label__price { font-size: 20px; }
+.pcl-label__row .pcl-label__price { font-size: 24px; }
 .pcl-label__row .pcl-label__star { align-self: flex-start; margin-left: -2px; }
 .pcl-label__pp { font-size: 11px; font-weight: 600; }
 .pcl-label__row :deep(.price-info) { align-self: center; }

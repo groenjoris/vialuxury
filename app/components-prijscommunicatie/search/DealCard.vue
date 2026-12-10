@@ -1667,6 +1667,8 @@ const includesBullets = computed<string[]>(() => {
 .pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; justify-content: flex-start; row-gap: 10px; }
 /* Het titeltje "Arrangement" vervalt: de vinkjes beginnen direct onder de dealtitel. Een inclusie wordt niet
    afgekort maar loopt door op een volgende regel; het vinkje blijft bij de eerste regel staan. */
+/* De knop is zo breed als het blok. */
+.pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
 .pcl--block .pcl__package { display: none; }
 .pcl--block .deal-card-v2__include { align-items: flex-start; line-height: 1.35; }
 .pcl--block .deal-card-v2__include-text { white-space: normal; overflow: visible; text-overflow: clip; }
