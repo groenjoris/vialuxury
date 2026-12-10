@@ -181,7 +181,7 @@ export function usePrijscommunicatieVariant() {
   // toelichting bij de prijs staat als sterretjestekst linksonder op de kaart. Uit: geen sterretje en geen tekst;
   // de toelichting staat in het label zelf ("min. 2 personen" en "alles inbegrepen").
   // Prijsblok: de kleur van het blok. 0 = Beige, 1 = Wit (wit blok met een lijntje eromheen).
-  const blockCookie = useCookie<string>('vl_pc_blockcolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const blockCookie = useCookie<string>('vl_pc_blockcolor2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const blockColor = useState<number>('pc-block-color', () => ([1, 2].includes(Number(blockCookie.value)) ? Number(blockCookie.value) : 0))
   function setBlockColor(nr: number) {
     blockColor.value = nr
@@ -195,14 +195,14 @@ export function usePrijscommunicatieVariant() {
     headCookie.value = String(nr)
   }
   // Prijsblok: de korting (nudge "Tot x% voordeliger dan los boeken") op de foto of linksonder op de kaart (standaard).
-  const discountCardCookie = useCookie<string>('vl_pc_discountcard2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const discountCardCookie = useCookie<string>('vl_pc_discountcard3', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const discountCard = useState<boolean>('pc-block-discount-card', () => String(discountCardCookie.value) === '1')
   function setDiscountCard(on: boolean) {
     discountCard.value = on
     discountCardCookie.value = on ? '1' : '0'
   }
   // Prijsblok: alle inclusies van het arrangement tonen in plaats van de selectie van hooguit vijf.
-  const allInclCookie = useCookie<string>('vl_pc_allincl', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const allInclCookie = useCookie<string>('vl_pc_allincl2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const allIncl = useState<boolean>('pc-block-all-incl', () => String(allInclCookie.value) === '1')
   function setAllIncl(on: boolean) {
     allIncl.value = on
