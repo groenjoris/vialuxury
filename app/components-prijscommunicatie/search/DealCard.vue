@@ -1635,9 +1635,14 @@ const includesBullets = computed<string[]>(() => {
 .pcl--pos-2.pcl--nofoot:not(.pcl--deal-first) .pcl__cta { grid-row: 4 / 6; margin-top: 10px; }
 /* Ruimte voor label (94 - 17 px) + 10 px + knop (42 px), ook bij weinig inclusies. */
 .pcl--pos-2.pcl--nofoot:not(.pcl--deal-first) .pcl__includes { min-height: 129px; }
-/* Onder: het label hangt aan de knop, op een vaste afstand erboven (12 px), dus in een rij met kaarten staan
-   alle labels op gelijke hoogte. */
-.pcl--pos-3:not(.pcl--deal-first) .pcl-label { grid-row: 4 / 6; align-self: end; }
+/* ONDER (beide volgordes): label en knop zijn samen één blok rechts onderaan (label, 10 px, knop), dat van de
+   inclusies tot en met de onderste rij loopt. De kaart is zo laag als de hoogste van de twee kolommen: links de
+   inhoud met 12 px tot de voetnoot, rechts het blok. Het blok kan dus omhoog schuiven tot de bovenkant van het
+   label de regel "Arrangement voor ..." raakt (4 px lucht); verder niet. In een rij kaarten staan label en knop
+   gelijk, want het blok hangt aan de onderkant. */
+.pcl--pos-3 .pcl__right { display: flex; flex-direction: column; justify-content: flex-end; row-gap: 10px; grid-column: 2; min-width: 0; padding-top: 4px; }
+.pcl--pos-3:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; }
+.pcl--pos-3 .pcl__cta { margin-top: 0; }
 
 /* Compact bij Boven: het label staat op de foto, dus de inclusies lopen over de hele breedte naast elkaar. */
 .pcl--pos-1.pcl--compact .pcl__includes { grid-column: 1 / -1; }
@@ -1662,7 +1667,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl--deal-first.pcl--pos-2 .pcl__divider, .pcl--deal-first.pcl--pos-2 .pcl__hotel { grid-column: 1; }
 /* Onder: lijn en hotel alleen in de linkerkolom; het label hangt op een vaste afstand boven de knop. De
    sterren staan onder de hotelnaam en de naam mag afbreken, want naast het label is weinig ruimte. */
-.pcl--deal-first.pcl--pos-3 .pcl-label { grid-row: 3 / 7; align-self: end; }
+.pcl--deal-first.pcl--pos-3 .pcl__right { grid-row: 3 / 8; }
 .pcl--deal-first.pcl--pos-3 .pcl__divider, .pcl--deal-first.pcl--pos-3 .pcl__hotel { grid-column: 1; }
 .pcl--deal-first.pcl--pos-3 .deal-card-v2__name-row { display: block; }
 .pcl--deal-first.pcl--pos-3 .deal-card-v2__name { display: block; white-space: normal; }
