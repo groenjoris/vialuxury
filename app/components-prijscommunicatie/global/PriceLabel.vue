@@ -22,6 +22,8 @@ const props = defineProps<{
   smallPrice?: boolean
   /** Art: de schuine vorm met scherpe in plaats van ronde hoeken, altijd donkergroen. */
   sharp?: boolean
+  /** Art: het blok op een donkergroene schuine vorm met scherpe hoeken, witte tekst. Alleen samen met block. */
+  art?: boolean
   /** Schakelaar "Labelkleur": 0 zwart, 1 beige, 2 groen. Niet bij het blok. */
   color?: number
   /** Prijsblok: de kleur (schakelaar "Blokkleur"): 0 beige, 1 zwart met witte tekst, 2 wit met een lijntje. */
@@ -46,7 +48,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 </script>
 
 <template>
-  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--sharp': sharp, 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
+  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--art': art && block, 'pcl-label--sharp': sharp, 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
     <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
          dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
     <template v-if="block">
@@ -114,6 +116,19 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label--green { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%2300675F'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 /* Art: dezelfde schuine vorm als vierhoek met scherpe hoeken. */
 .pcl-label--sharp { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M0 19.3L145 0L122.5 104L0 94.2Z' fill='%2300675F'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+/* Art: de tekst van het prijsblok op een donkergroene vierhoek met scherpe hoeken. De vorm is een eigen laag
+   (::before met clip-path), zodat de ballon van het i-tje niet wordt afgesneden. De bovenrand zakt naar links over
+   --pcl-art-drop (gezet op het blok in DealCard), de rechterrand loopt naar onder toe schuin naar binnen. */
+.pcl-label.pcl-label--art { position: relative; z-index: 0; color: #fff; padding: 30px 24px 16px 11px; }
+.pcl-label--art::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: #00675F;
+  clip-path: polygon(0 var(--pcl-art-drop, 18px), 100% 0, calc(100% - 18px) 100%, 0 calc(100% - 9px));
+}
+.pcl-label.pcl-label--art .pcl-label__from, .pcl-label.pcl-label--art .pcl-label__ref, .pcl-label.pcl-label--art .pcl-label__sub { color: rgba(255, 255, 255, 0.88); }
+.pcl-label.pcl-label--art .pcl-label__total { color: #fff; }
+.pcl-label.pcl-label--art .pcl-label__ref s, .pcl-label.pcl-label--art .pcl-label__was { color: rgba(255, 255, 255, 0.7); }
+.pcl-label.pcl-label--art :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
+.pcl-label.pcl-label--art :deep(.price-info:hover .price-info__icon), .pcl-label.pcl-label--art :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 /* Prijsgrootte Klein: de prijs zo groot als op de gewone kaart. */
 .pcl-label--small-price .pcl-label__price { font-size: 22px; }
 /* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */

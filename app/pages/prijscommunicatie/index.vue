@@ -126,7 +126,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       'Plain: de gewone dealkaart, met de prijs als regels onder de inclusies.',
       'Label: de prijs rechts als zwart label in de vorm van de kortingsbadge, met de knop "Bekijk" erbij.',
       'Blok: de prijs rechts in een blok met een kop met het aantal nachten; de knop staat eronder.',
-      'Art: het label van Midden, in donkergroen met scherpe hoeken op een beige rechthoek die precies om het label past, met erboven in zwart het klokje en het aantal nachten.',
+      'Art: een variant van Blok: een beige blok met daarin een donkergroene schuine vorm met de prijstekst van het blok in wit; het aantal nachten staat erboven, gekanteld langs de schuine bovenrand.',
       'Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
@@ -276,7 +276,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   }
   if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'art') return [nudgeSwitch, ...list, labelSwitch, priceSizeSwitch, asteriskSwitch, dealFirstSwitch]
+  if (mode === 'art') return [nudgeSwitch, ...list, labelSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, dealFirstSwitch]
   if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, priceSizeSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, dealFirstSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
 })
