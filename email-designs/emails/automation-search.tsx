@@ -136,18 +136,15 @@ const base = { recipientEmail: "sanne.devries@example.com", firstName: "Sanne", 
  *  November heeft volgens Seizoensthema's wellness, culinair wild en wijn, en experiences;
  *  "Hotels met experiences" heeft nog geen landingspagina en staat er daarom niet bij. */
 const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path}`;
-// De thema's van de verzendmaand als beeldende tegels. De foto's hieronder zijn arrangementfoto's
-// als plaatsvervanger; de echte themafoto's volgen nog.
+// De thema's van de verzendmaand. Feedback 10-12-2026: dezelfde opzet als in de repeat-bookingmails,
+// dus de keuzeknoppen met "Alle thema's" erbij en niet de beeldende tegels van eerder. Eén blok in
+// alle elf de mails, zodat het er in Klaviyo ook maar één is.
 const novemberThemes: ThemeTile[] = [
-  { label: "Wellness", href: theme("arrangementen-wellness-overnachting"), image: vanOys.image },
-  { label: "Bubbelbad op kamer", href: theme("hotelkamer-jacuzzi"), image: villaRuimzicht.image },
-  { label: "Hotels met zwembad", href: theme("hotelkamer-zwembad"), image: carltonBeach.image },
-  { label: "Culinaire experiences", href: theme("arrangementen-culinair-genieten"), image: lauswolt.image },
-  { label: "Overnachting met diner", href: theme("arrangementen-overnachting-met-diner"), image: steenenburg.image },
-  // Feedback 10-12-2026: een zesde tegel, zodat de rij onderaan uitkomt. De foto is het Plein in
-  // Den Haag, uit de reeks van het Carlton Ambassador. TIJDELIJK: het pad van de themapagina moet
-  // nog bevestigd worden, in de data heet het thema "Luxe stedentrips".
-  { label: "In de stad", href: theme("luxe-stedentrips"), image: "https://asset.vialuxury.com/assets/b3c05807-91c9-47e5-ac47-99f898395c69?key=card" },
+  { label: "Wellness", href: theme("arrangementen-wellness-overnachting") },
+  { label: "Bubbelbad op kamer", href: theme("hotelkamer-jacuzzi") },
+  { label: "Hotels met zwembad", href: theme("hotelkamer-zwembad") },
+  { label: "Culinaire experiences", href: theme("arrangementen-culinair-genieten") },
+  { label: "Overnachting met diner", href: theme("arrangementen-overnachting-met-diner") },
 ];
 
 /** v01_tf028_fl013_nl-NL_1_abandoned_search — 1 minuut na het zoeken. */
@@ -208,7 +205,6 @@ export const search4Props = {
   themeSection: {
     title: "Van welk soort uitje word je blij?",
     note: "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen, en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema.",
-    noteAbove: true,
     items: novemberThemes,
   },
 } satisfies Props;

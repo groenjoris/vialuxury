@@ -219,7 +219,8 @@ const themeTiles: ThemeTile[] = [
 // Feedback Joris 7-12-2026: "Niet jouw ding?" legt de lezer een negatief oordeel in de mond.
 const themeSection = {
   title: "Waar wil je meer van zien?",
-  note: "Eén klik is genoeg, dan sturen we je voortaan wat je zoekt.",
+  // Feedback 10-12-2026: dezelfde regel als in zoekopdracht 4, het is één blok.
+  note: "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen, en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema.",
   items: themeTiles,
 };
 

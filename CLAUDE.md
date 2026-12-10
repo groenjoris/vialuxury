@@ -707,17 +707,18 @@ Onderaan de tekstlink "Bekijk alle ViaLuxury arrangementen". `tf030`: nieuwe int
 kop "Onze verborgen parels voor jou", met onder de resultaten de knop "Vind jouw favoriet".
 `tf031`: kop "Waar heb jij zin in?" bovenaan met de regel "Wil je verder gaan met ontdekken? We
 hebben je zoekopdracht bewaard!", géén zoekresultaten, de themasectie met de titel "Van welk soort
-uitje word je blij?" (24 px; "thema" is vakjargon en "niet gevonden" te negatief) en de regel "Eén
-klik is genoeg…" direct onder die titel (`noteAbove`), daaronder de thema's als beeldende tegels op
-de beige band: per thema een foto (16:9), de naam en de link "Bekijk". De themafoto's zijn
-arrangementfoto's als plaatsvervanger; de echte themafoto's volgen nog.
+uitje word je blij?" en de themasectie op de beige band.
 
 Feedback 10-12-2026 op `tf031`: zolang de themamails er niet zijn, belooft de mail niet dat we over
 het thema gaan mailen. De preheader is "Kies je favoriete thema en ontdek wat bij je past." en de
-regel boven de tegels "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen,
-en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema." Er is een zesde tegel bij,
-"In de stad", zodat de rij onderaan uitkomt; de foto is het Plein in Den Haag uit de reeks van het
-Carlton Ambassador. Het pad van die themapagina (`luxe-stedentrips`) moet nog bevestigd worden.
+regel onder de thema's "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen,
+en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema."
+
+Eén themablok (10-12-2026): de beeldende tegels met foto's uit `tf031` zijn vervallen. Alle elf de
+mails met een themasectie (`tf011` t/m `tf020` en `tf031`) gebruiken dezelfde opzet, de keuzeknoppen
+met "Alle thema's" erbij, met dezelfde regel eronder. Reden: twee vormen betekent in Klaviyo twee
+blokken bouwen. Daarmee verviel ook de zesde tegel "In de stad" die op 10-12-2026 was toegevoegd om
+de tegelrij te laten uitkomen; met de knoppen komt de rij vanzelf uit op zes.
 
 Open punten in de sheet zelf: de preheader van `tf027` zegt "Drie alternatieven" terwijl de template
 twee dealplekken heeft (rij 20 is leeg), en voor de themategel "Hotels met experiences" bestaat nog
