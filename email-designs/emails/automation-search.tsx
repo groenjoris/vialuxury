@@ -81,7 +81,7 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
 
           {/* S4 Hoteldeals: de zoekresultaten, met de kop erboven */}
           {results && results.length > 0 && (
-            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               {heading && <Heading as={topHeading ? "h2" : "h1"} className={topHeading ? "m-h2 d-head" : "m-h1 d-head"} style={topHeading ? h2Style : s.h1}>{heading}</Heading>}
               {/* Zonder kop erboven staat de eerste kaart direct onder de ruimte van 44 px */}
               <AutomationDealList deals={results} top={heading ? undefined : "0"} />

@@ -74,7 +74,7 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
 
   // De codesectie staat normaal onderaan, in mail 4 direct onder de introtekst.
   const codeSection = code ? (
-    <Section className="m-pad" style={{ padding: codeFirst ? "28px 20px 0" : "44px 20px 0" }}>
+    <Section className="m-pad" style={{ padding: codeFirst ? "28px 20px 0" : "48px 20px 0" }}>
       {headingAt === "code" && <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "20px" }}>{heading}</Heading>}
       <AutomationCodeBlock title={`${code.value} cadeau`} code={code.code} label="Jouw unieke code" deadline={code.deadline} />
       <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{code.advice}</Text>
@@ -83,7 +83,7 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
 
   /* S21 Gastenoordeel: wat gasten van dit hotel vinden. */
   const ratingBlok = guestRating ? (
-    <Section className="m-pad" style={{ padding: ratingFirst ? "28px 20px 0" : "44px 20px 0" }}>
+    <Section className="m-pad" style={{ padding: ratingFirst ? "28px 20px 0" : "48px 20px 0" }}>
       {opening === "brief" && headingAt === "rating" && <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "18px" }}>{heading}</Heading>}
       {ratingTitle && <Heading as="h3" className="d-head" style={{ ...s.kop, margin: "0 0 12px" }}>{ratingTitle}</Heading>}
       <GuestRatingSection rating={guestRating} />
@@ -158,7 +158,7 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
 
           {/* S4 Hoteldeals: vergelijkbare arrangementen als alternatief */}
           {alternatives && alternatives.length > 0 && (
-            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               {alternativesTitle && <Heading as="h2" className="m-h2 d-head" style={h2Style}>{alternativesTitle}</Heading>}
               {alternatives.map((d, i) => (
                 <AutomationDealRow key={d.url} deal={d} top={i ? cardGap : undefined} />

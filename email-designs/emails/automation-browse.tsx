@@ -122,7 +122,7 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
 
           {/* S4 Hoteldeals: vergelijkbare arrangementen als alternatief. Staat het bekeken
               arrangement onderaan, dan is de eerste alternatief de grote kaart. */}
-          <Section className="m-pad" style={{ padding: viewedAtBottom ? (opening === "brief" ? "40px 20px 0" : "24px 20px 0") : "44px 20px 0" }}>
+          <Section className="m-pad" style={{ padding: viewedAtBottom ? (opening === "brief" ? "40px 20px 0" : "24px 20px 0") : "48px 20px 0" }}>
             {opening === "brief" && headingAt === "alternatives" && <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>}
             {/* Heeft de mail geen eigen titel (tf026, tf027), dan is deze kop de titel: h1 van 32 px. */}
             {alternativesTitle && <Heading as={heading ? "h2" : "h1"} className={heading ? "m-h2 d-head" : "m-h1 d-head"} style={heading ? h2Style : s.h1}>{alternativesTitle}</Heading>}
@@ -142,7 +142,7 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
 
           {/* Het bekeken arrangement onderaan, als kleiner hotelblok */}
           {viewedAtBottom && (
-            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               {viewedTitle && <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: "12px" }}>{viewedTitle}</Heading>}
               <AutomationDealRow deal={viewed} cta={viewedCta} />
             </Section>

@@ -683,6 +683,10 @@ boven een lijst arrangementen of een themablok is `h2`, een subtitel van 20 px b
 nodig?") en de dealtitel in een kaart `h4`. De hotelnaam erboven blijft gewone tekst, want de
 dealtitel is de titel van het aanbod.
 
+Tussen een kaart en de volgende sectietitel staat sinds 10-12-2026 48 px, de maat uit de
+witruimtelijst in de sheet (daarvoor 44). Dat geldt in alle automation- en repeat-bookingmails, ook
+boven het codeblok, het gastenoordeel en het seizoensthema.
+
 Afstand onder de laatste dealkaart (8-12-2026): een afsluitende knop én een afsluitende tekstlink
 staan er allebei 28 px onder, en daaronder volgt 44 px tot het klantenserviceblok. `TextLink` brengt
 zelf 10 px marge mee, dus in de code staat daar 18 px padding en bij een knop 28 px.
