@@ -115,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pc-arr-${pcArrColor}`, `pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="true">
@@ -184,7 +184,7 @@
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
       </div>
     </div>
-    <div v-else class="deal-card-v2__content" :class="{ 'pcc': pcCompactOn, 'pcc--deal-first': pcDealFirstOn, 'pcc-var': !pcCurrent }">
+    <div v-else class="deal-card-v2__content" :class="{ [`pc-arr-${pcArrColor}`]: !pcCurrent, 'pcc': pcCompactOn, 'pcc--deal-first': pcDealFirstOn, 'pcc-var': !pcCurrent }">
       <!-- TOP ROW — full content width: hotel name + stars on line 1,
            location on line 2 -->
       <div v-if="showHotelInfo && hotel" class="deal-card-v2__hotel-info">
@@ -607,7 +607,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, labelColor: pcLabelColor, stickerColor: pcStickerColor, labelPriceSmall: pcLabelPriceSmall, discountCard: pcDiscountCard } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, labelColor: pcLabelColor, stickerColor: pcStickerColor, arrColor: pcArrColor, labelPriceSmall: pcLabelPriceSmall, discountCard: pcDiscountCard } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -1696,6 +1696,11 @@ const includesBullets = computed<string[]>(() => {
 .pcl--head-3 .pcl__block-head { background: #E8F5E9; color: #141414; }
 .pcl--head-3.pcl--tone-2 .pcl__block-head { border-bottom: 1px solid #CFE6D2; }
 .pcl--head-2 .pcl__block-head { background: #F4F1EC; color: #141414; }
+.pcl--head-4 .pcl__block-head { background: #00B67A; color: #fff; }
+.pcl--head-5 .pcl__block-head { background: #00675F; color: #fff; }
+/* Schakelaar "Arr.": de kleur van het titeltje "Arrangement" (standaard oranje). */
+.pc-arr-1 .deal-card-v2__package-label, .pc-arr-1 .pcl__eyebrow { color: #00675F; }
+.pc-arr-2 .deal-card-v2__package-label, .pc-arr-2 .pcl__eyebrow { color: #141414; }
 .pcl--head-2.pcl--tone-0 .pcl__block-head { border-bottom: 1px solid #E7E2D9; }
 .pcl__block-head { background: var(--color-background-secondary, #FBFAF8); color: #141414; }
 .pcl__block-head { display: flex; align-items: center; justify-content: center; column-gap: 5px; margin: 0; padding: 7px 10px; background: #141414; color: #fff; font-size: 11.5px; line-height: 1.25; font-weight: 600; white-space: nowrap; }

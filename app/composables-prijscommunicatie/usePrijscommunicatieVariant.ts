@@ -200,7 +200,7 @@ export function usePrijscommunicatieVariant() {
   }
   // Prijsblok: de kleur van de kop met het aantal nachten. 0 = Zwart, 2 = Beige (standaard); 1 was Oranje en is vervallen.
   const headCookie = useCookie<string>('vl_pc_blockhead2', { default: () => '2', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const headColor = useState<number>('pc-block-head', () => ([0, 3].includes(Number(headCookie.value)) ? Number(headCookie.value) : 2))
+  const headColor = useState<number>('pc-block-head', () => ([0, 3, 4, 5].includes(Number(headCookie.value)) ? Number(headCookie.value) : 2))
   function setHeadColor(nr: number) {
     headColor.value = nr
     headCookie.value = String(nr)
@@ -235,6 +235,14 @@ export function usePrijscommunicatieVariant() {
   function setLabelColor(nr: number) {
     labelColor.value = nr
     labelColorCookie.value = String(nr)
+  }
+  // Arr. (schakelaar op het overzicht, bij elke stand van Prijs): de kleur van het titeltje "Arrangement" boven de
+  // inclusies (en de eyebrow bij Dealtitel 1st). 0 = Oranje (standaard), 1 = Donkergroen, 2 = Zwart.
+  const arrColorCookie = useCookie<string>('vl_pc_arrcolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const arrColor = useState<number>('pc-arr-color', () => ([1, 2].includes(Number(arrColorCookie.value)) ? Number(arrColorCookie.value) : 0))
+  function setArrColor(nr: number) {
+    arrColor.value = nr
+    arrColorCookie.value = String(nr)
   }
   const stickerColorCookie = useCookie<string>('vl_pc_stickercolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const stickerColor = useState<number>('pc-sticker-color', () => ([1, 2, 3, 4, 5].includes(Number(stickerColorCookie.value)) ? Number(stickerColorCookie.value) : 0))
@@ -302,5 +310,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }

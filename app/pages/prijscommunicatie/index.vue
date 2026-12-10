@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -232,11 +232,23 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   const headSwitch = {
     label: 'Headerkleur',
     group: 'Vormgeving',
-    help: ['Alleen bij Prijsblok: de kleur van de kop met het aantal nachten: beige of zwart.'],
+    help: ['Alleen bij Prijsblok: de kleur van de kop met het aantal nachten.'],
     options: [
       { label: 'Beige', swatch: '#F4F1EC', on: headColor.value === 2, pick: () => setHeadColor(2) },
       { label: 'Zwart', swatch: '#141414', on: headColor.value === 0, pick: () => setHeadColor(0) },
       { label: 'Lichtgroen', swatch: '#E8F5E9', on: headColor.value === 3, pick: () => setHeadColor(3) },
+      { label: 'Trustpilot-groen', swatch: '#00B67A', on: headColor.value === 4, pick: () => setHeadColor(4) },
+      { label: 'Donkergroen', swatch: '#00675F', on: headColor.value === 5, pick: () => setHeadColor(5) },
+    ],
+  }
+  const arrSwitch = {
+    label: 'Arr.',
+    group: 'Vormgeving',
+    help: ['De kleur van het titeltje "Arrangement" boven de inclusies: oranje, donkergroen of zwart. Geldt bij elke variant, niet bij "Huidig".'],
+    options: [
+      { label: 'Oranje', swatch: '#FB862C', on: arrColor.value === 0, pick: () => setArrColor(0) },
+      { label: 'Donkergroen', swatch: '#00675F', on: arrColor.value === 1, pick: () => setArrColor(1) },
+      { label: 'Zwart', swatch: '#141414', on: arrColor.value === 2, pick: () => setArrColor(2) },
     ],
   }
   const allInclSwitch = {
@@ -265,9 +277,9 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Kaart', on: discountCard.value, pick: () => setDiscountCard(true) },
     ],
   }
-  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, dealFirstSwitch]
+  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, arrSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, dealFirstSwitch]
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, arrSwitch, dealFirstSwitch]
   // Plain: "Prijs voor" en "Compacte prijs" gaan over het gewone prijsblok en staan daarom alleen hier.
   const priceForSwitch = {
     label: 'Prijs voor',
@@ -290,7 +302,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Uit', on: !compactPrice.value, pick: () => setCompactPrice(false) },
     ],
   }
-  return [nudgeSwitch, ...list, labelSwitch, priceForSwitch, compactPriceSwitch]
+  return [nudgeSwitch, ...list, labelSwitch, priceForSwitch, compactPriceSwitch, arrSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
 // zachter maakt) en "Vormgeving" (hoe de kaart eruitziet; daar komen er nog meer bij).
