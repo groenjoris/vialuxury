@@ -1,6 +1,6 @@
 import { Body, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
 import * as React from "react";
-import { PrimaryButton, s } from "../components/crm";
+import { PrimaryButton, s, TextLink } from "../components/crm";
 import { AutomationHeader, h2Style, AutomationDealRow, AutomationFeaturedDeal, AutomationLetter, automationCss, automationDarkCss, automationDarkMedia, automationOutlookDarkCss, BrandSection, cardGap, AutomationFooter } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
 import { lauswolt, steenenburg, vanOys } from "../lib/automationDeals";
@@ -55,13 +55,15 @@ type Props = {
   viewedCta?: string;
   /** Algemene groet onderin het merkblok. */
   brandGreeting?: string;
+  /** Tekstlink direct onder de intro, naar de pagina van het arrangement (tf026). */
+  introLink?: { href: string; label: string };
   /** Tekstlink onder het merkblok. */
   footerLink?: { href: string; label: string };
   /** S6: waarom ViaLuxury (mail 2). */
   brand?: string;
 };
 
-export default function AutomationBrowse({ recipientEmail, preheader, firstName, heading, intro, headingAt = "viewed", opening = "direct", viewed, viewedTitle, viewedAtBottom, viewedStyle = "vol", allIncludes, viewedCta = "Ga verder", alternatives, alternativesTitle, brand, brandGreeting, footerLink, darkMode }: Props) {
+export default function AutomationBrowse({ recipientEmail, preheader, firstName, heading, intro, headingAt = "viewed", opening = "direct", viewed, viewedTitle, viewedAtBottom, viewedStyle = "vol", allIncludes, viewedCta = "Ga verder", alternatives, alternativesTitle, brand, brandGreeting, introLink, footerLink, darkMode }: Props) {
   const c = newsletter.light;
 
   return (
@@ -91,6 +93,7 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
             ) : (
               <Text className="d-text" style={{ ...s.body, margin: headingAt === "top" ? 0 : "12px 0 0" }}>{intro}</Text>
             )}
+            {introLink && <TextLink href={introLink.href}>{introLink.label}</TextLink>}
           </Section>
 
           {/* S17 Achtergelaten arrangement: het bekeken arrangement. Compact (de opzet van
@@ -122,7 +125,7 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
 
           {/* S4 Hoteldeals: vergelijkbare arrangementen als alternatief. Staat het bekeken
               arrangement onderaan, dan is de eerste alternatief de grote kaart. */}
-          <Section className="m-pad" style={{ padding: viewedAtBottom ? (opening === "brief" ? "40px 20px 0" : "24px 20px 0") : "44px 20px 0" }}>
+          <Section className="m-pad" style={{ padding: viewedAtBottom ? (opening === "brief" ? "40px 20px 0" : "24px 20px 0") : "48px 20px 0" }}>
             {opening === "brief" && headingAt === "alternatives" && <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>}
             {/* Heeft de mail geen eigen titel (tf026, tf027), dan is deze kop de titel: h1 van 32 px. */}
             {alternativesTitle && <Heading as={heading ? "h2" : "h1"} className={heading ? "m-h2 d-head" : "m-h1 d-head"} style={heading ? h2Style : s.h1}>{alternativesTitle}</Heading>}
@@ -142,7 +145,7 @@ export default function AutomationBrowse({ recipientEmail, preheader, firstName,
 
           {/* Het bekeken arrangement onderaan, als kleiner hotelblok */}
           {viewedAtBottom && (
-            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               {viewedTitle && <Heading as="h3" className="d-head" style={{ ...s.kop, marginBottom: "12px" }}>{viewedTitle}</Heading>}
               <AutomationDealRow deal={viewed} cta={viewedCta} />
             </Section>
@@ -186,7 +189,8 @@ export const browse1Props = {
   // Feedback Joris 7-12-2026: de mail hinkte op twee gedachten (de link naar wat je bekeek én een
   // lijst met nieuwe dingen). Nu de opzet van winkelmandje 1: wat je bekeek, de knop eronder en
   // daarna pas de alternatieven.
-  intro: `Je bekeek ${HOTEL}. Een mooie keuze. Hierbij nog de link, voor als je verder wilt gaan.`,
+  // Feedback 10-12-2026: verwijzen naar "de link" is onpersoonlijk.
+  intro: `Je bekeek ${HOTEL}. Een mooie keuze! Hieronder hebben we het arrangement nog even voor je klaargezet.`,
   viewedStyle: "compact" as const,
   viewedTitle: "Door jou bekeken:",
   alternativesTitle: "Anderen boekten ook",
@@ -202,12 +206,14 @@ export const browse1ZonderNaamProps = {
 /** v01_tf026_fl012_nl-NL_2_abandoned_browse — 1 dag na het bekijken. */
 export const browse2Props = {
   ...base,
-  preheader: "Kijk wat er allemaal bij zit.",
+  // Feedback 10-12-2026: nieuwe copy, met een tekstlink naar het arrangement onder de intro.
+  preheader: "Zoveel is er al inbegrepen bij je verblijf.",
   // Feedback Joris 7-12-2026: geen titel, dus de mail leest als een persoonlijk bericht. De tekst
   // geeft antwoord op het onderwerp en in de kaart staan alle inclusies.
   headingAt: "top" as const,
   opening: "brief" as const,
-  intro: `Wist je dat er van alles bij zit in ${HOTEL}? Bekijk hieronder wat er allemaal inbegrepen is.`,
+  intro: `Bij een verblijf in ${HOTEL} is al veel voor je geregeld, zodat jij alleen nog hoeft te genieten. Kijk maar eens wat je allemaal te wachten staat.`,
+  introLink: { href: viewed.url, label: "Bekijk volledige arrangement" },
   viewedTitle: "Door jou bekeken:",
   allIncludes: true,
   viewedCta: "Bekijk arrangement",
@@ -222,8 +228,9 @@ export const browse2Props = {
     "Valetparking",
   ] },
   alternativesTitle: "Anderen boekten ook",
+  // Feedback 10-12-2026: de groet eruit. Het merkblok is een universeel blok dat op meer plekken
+  // komt te staan, en met een ondertekening lijkt het de afzender van de mail.
   brand: "Een bijzondere ervaring begint vóór aankomst. Daarom stellen we elk arrangement persoonlijk samen, tot het laatste detail.",
-  brandGreeting: "Groetjes,\nteam ViaLuxury",
   footerLink: { href: "https://www.vialuxury.com/nl-NL/", label: "Ontdek onze hotelervaringen" },
 } satisfies Props;
 

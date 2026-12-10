@@ -81,7 +81,7 @@ export default function AutomationSearch({ recipientEmail, preheader, firstName,
 
           {/* S4 Hoteldeals: de zoekresultaten, met de kop erboven */}
           {results && results.length > 0 && (
-            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               {heading && <Heading as={topHeading ? "h2" : "h1"} className={topHeading ? "m-h2 d-head" : "m-h1 d-head"} style={topHeading ? h2Style : s.h1}>{heading}</Heading>}
               {/* Zonder kop erboven staat de eerste kaart direct onder de ruimte van 44 px */}
               <AutomationDealList deals={results} top={heading ? undefined : "0"} />
@@ -136,14 +136,15 @@ const base = { recipientEmail: "sanne.devries@example.com", firstName: "Sanne", 
  *  November heeft volgens Seizoensthema's wellness, culinair wild en wijn, en experiences;
  *  "Hotels met experiences" heeft nog geen landingspagina en staat er daarom niet bij. */
 const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path}`;
-// De thema's van de verzendmaand als beeldende tegels. De foto's hieronder zijn arrangementfoto's
-// als plaatsvervanger; de echte themafoto's volgen nog.
+// De thema's van de verzendmaand. Feedback 10-12-2026: dezelfde opzet als in de repeat-bookingmails,
+// dus de keuzeknoppen met "Alle thema's" erbij en niet de beeldende tegels van eerder. Eén blok in
+// alle elf de mails, zodat het er in Klaviyo ook maar één is.
 const novemberThemes: ThemeTile[] = [
-  { label: "Wellness", href: theme("arrangementen-wellness-overnachting"), image: vanOys.image },
-  { label: "Bubbelbad op kamer", href: theme("hotelkamer-jacuzzi"), image: villaRuimzicht.image },
-  { label: "Hotels met zwembad", href: theme("hotelkamer-zwembad"), image: carltonBeach.image },
-  { label: "Culinaire experiences", href: theme("arrangementen-culinair-genieten"), image: lauswolt.image },
-  { label: "Overnachting met diner", href: theme("arrangementen-overnachting-met-diner"), image: steenenburg.image },
+  { label: "Wellness", href: theme("arrangementen-wellness-overnachting") },
+  { label: "Bubbelbad op kamer", href: theme("hotelkamer-jacuzzi") },
+  { label: "Hotels met zwembad", href: theme("hotelkamer-zwembad") },
+  { label: "Culinaire experiences", href: theme("arrangementen-culinair-genieten") },
+  { label: "Overnachting met diner", href: theme("arrangementen-overnachting-met-diner") },
 ];
 
 /** v01_tf028_fl013_nl-NL_1_abandoned_search — 1 minuut na het zoeken. */
@@ -191,7 +192,9 @@ export const search3Props = {
 /** v01_tf031_fl013_nl-NL_4_abandoned_search — 7 dagen na het zoeken, met de themakiezer. */
 export const search4Props = {
   ...base,
-  preheader: "Kies je thema, dan sturen we je wat bij je past.",
+  // Feedback 10-12-2026: zolang de themamails er niet zijn, beloven we niet dat we over het thema
+  // gaan mailen. Preheader en de regel boven de tegels zijn daarop aangepast.
+  preheader: "Kies je favoriete thema en ontdek wat bij je past.",
   // Feedback 24-11-2026: kop bovenaan en onderaan een tekstlink. De zoekresultaten staan onder
   // de zoekopdracht, zonder eigen kop (die staat bovenaan).
   topHeading: "Waar heb jij zin in?",
@@ -201,8 +204,7 @@ export const search4Props = {
   resultsUrl: resultsUrl("retargeting_abandonedsearch_4"),
   themeSection: {
     title: "Van welk soort uitje word je blij?",
-    note: "Eén klik is genoeg, dan sturen we je voortaan wat je zoekt.",
-    noteAbove: true,
+    note: "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen, en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema.",
     items: novemberThemes,
   },
 } satisfies Props;

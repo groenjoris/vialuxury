@@ -151,7 +151,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
           )}
           {/* S10 Codesectie met de adviesregel */}
           {code && (
-            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               <AutomationCodeBlock title={`${code.value} cadeau`} code={code.code} label="Jouw unieke code" deadline={code.deadline} />
               <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{code.advice}</Text>
             </Section>
@@ -159,14 +159,14 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
 
           {/* S3 Seizoensthemasectie */}
           {season && (
-            <Section className="m-pad" style={{ padding: "44px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               <SeasonSection {...season} />
             </Section>
           )}
 
           {/* S4 Hoteldeals: de bovenste als grote kaart, de rest als dealrij */}
           {deals && deals.length > 0 && (
-            <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : "44px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : "48px 20px 0" }}>
               {dealsTitle && <Heading as="h2" className="m-h2 d-head" style={h2Style}>{dealsTitle}</Heading>}
               {/* De bovenste kaart van een mail is de grote kaart. Staat het vorige verblijf er al
                   boven, dan is dát de grote kaart en zijn deze alle drie dealrijen. */}
@@ -219,7 +219,8 @@ const themeTiles: ThemeTile[] = [
 // Feedback Joris 7-12-2026: "Niet jouw ding?" legt de lezer een negatief oordeel in de mond.
 const themeSection = {
   title: "Waar wil je meer van zien?",
-  note: "Eén klik is genoeg, dan sturen we je voortaan wat je zoekt.",
+  // Feedback 10-12-2026: dezelfde regel als in zoekopdracht 4, het is één blok.
+  note: "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen, en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema.",
   items: themeTiles,
 };
 
