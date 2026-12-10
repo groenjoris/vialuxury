@@ -20,8 +20,6 @@ const props = defineProps<{
   block?: boolean
   /** Schakelaar "Prijsgrootte" op Klein: de prijs zo groot als op de gewone kaart (22 px). */
   smallPrice?: boolean
-  /** Schakelaar "Labelgrootte" op Klein: het hele label op 75%. */
-  small?: boolean
   /** Prijsblok: de kleur (schakelaar "Blokkleur"): 0 beige, 1 zwart met witte tekst, 2 wit met een lijntje. */
   tone?: number
 }>()
@@ -44,7 +42,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 </script>
 
 <template>
-  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--small-price': smallPrice && !block, 'pcl-label--small': small && !block, 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
+  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
     <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
          dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
     <template v-if="block">
@@ -101,8 +99,6 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 /* Prijsgrootte Klein: de prijs zo groot als op de gewone kaart. */
 .pcl-label--small-price .pcl-label__price { font-size: 22px; }
-/* Labelgrootte Klein: het hele label op 75% (vorm en alle tekst), rechts in de kolom. */
-.pcl-label--small { zoom: 0.75; width: 75%; margin-left: auto; justify-self: end; align-self: flex-end; }
 /* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */
 .pcl-label--block { min-height: 0; padding: 12px 8px 13px 10px; justify-content: flex-start; row-gap: 3px; background: none; color: #141414; align-items: flex-start; text-align: left; }
 .pcl-label--block .pcl-label__top { font-weight: 400; color: #4A4A4A; }
