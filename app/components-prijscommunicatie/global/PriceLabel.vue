@@ -20,7 +20,7 @@ const props = defineProps<{
   block?: boolean
   /** Schakelaar "Prijsgrootte" op Klein: de prijs zo groot als op de gewone kaart (22 px). */
   smallPrice?: boolean
-  /** Art: de schuine vorm met scherpe in plaats van ronde hoeken, altijd zwart. */
+  /** Art: de schuine vorm met scherpe in plaats van ronde hoeken, altijd donkergroen. */
   sharp?: boolean
   /** Schakelaar "Labelkleur": 0 zwart, 1 beige, 2 groen. Niet bij het blok. */
   color?: number
@@ -113,7 +113,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label--mint { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23E8F5E9'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .pcl-label--green { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%2300675F'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 /* Art: dezelfde schuine vorm als vierhoek met scherpe hoeken. */
-.pcl-label--sharp { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M0 19.3L145 0L122.5 104L0 94.2Z' fill='%23141414'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.pcl-label--sharp { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M0 19.3L145 0L122.5 104L0 94.2Z' fill='%2300675F'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 /* Prijsgrootte Klein: de prijs zo groot als op de gewone kaart. */
 .pcl-label--small-price .pcl-label__price { font-size: 22px; }
 /* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */

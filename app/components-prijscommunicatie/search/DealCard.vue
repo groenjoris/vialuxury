@@ -1688,10 +1688,10 @@ const includesBullets = computed<string[]>(() => {
 /* De hotelnaam mag afbreken (de kolom is smal); de sterren staan eronder. */
 .pcl--block.pcl--deal-first .deal-card-v2__name-row { display: block; }
 .pcl--block.pcl--deal-first .deal-card-v2__name { display: block; white-space: normal; }
-/* Art: oranje rechthoek met ronde hoeken precies om het label; het zwarte label heeft daarin scherpe hoeken, zodat
-   er strakke oranje driehoeken ontstaan. Erboven in wit het klokje en het aantal nachten. */
-.pcl__art { background: var(--color-primary, #FB862C); border-radius: 8px; overflow: hidden; }
-.pcl__art-head { display: flex; align-items: center; justify-content: center; column-gap: 5px; margin: 0; padding: 7px 8px 3px; color: #fff; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+/* Art: beige rechthoek met ronde hoeken precies om het label; het donkergroene label heeft daarin scherpe hoeken,
+   zodat er strakke beige driehoeken ontstaan. Erboven in zwart het klokje en het aantal nachten. */
+.pcl__art { background: #F4F1EC; border-radius: 8px; overflow: hidden; }
+.pcl__art-head { display: flex; align-items: center; justify-content: center; column-gap: 5px; margin: 0; padding: 7px 8px 3px; color: #141414; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
 /* De knop is zo breed als het blok. */
 .pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
 .pcl--block .deal-card-v2__include { align-items: flex-start; line-height: 1.35; }

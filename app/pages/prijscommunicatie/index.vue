@@ -126,7 +126,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       'Plain: de gewone dealkaart, met de prijs als regels onder de inclusies.',
       'Label: de prijs rechts als zwart label in de vorm van de kortingsbadge, met de knop "Bekijk" erbij.',
       'Blok: de prijs rechts in een blok met een kop met het aantal nachten; de knop staat eronder.',
-      'Art: het label van Midden, met scherpe hoeken op een oranje rechthoek die precies om het label past, met erboven in wit het klokje en het aantal nachten.',
+      'Art: het label van Midden, in donkergroen met scherpe hoeken op een beige rechthoek die precies om het label past, met erboven in zwart het klokje en het aantal nachten.',
       'Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
