@@ -1662,9 +1662,15 @@ const includesBullets = computed<string[]>(() => {
 /* Stickers van het hotel linksonder op de kaart (schakelaar "Sticker" op Kaart), even groot als op de foto. */
 .pcl__stickers { grid-column: 1; grid-row: 6; align-self: end; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .pcl--block .pcl__includes, .pcl--block .pcl__foot { padding-right: 12px; }
-/* Blok en knop horen bij elkaar: samen onderaan, altijd 10 px ertussen. Is de rechterkolom de hoogste, dan ligt
-   de bovenkant van het blok gelijk met het woord "Arrangement". */
-.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; justify-content: flex-end; row-gap: 10px; }
+/* Blok en knop horen bij elkaar: de knop hangt altijd 10 px onder het blok. De bovenkant van het blok ligt gelijk
+   met de bovenste inclusie. */
+.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; justify-content: flex-start; row-gap: 10px; }
+/* Het titeltje "Arrangement" vervalt: de vinkjes beginnen direct onder de dealtitel. Een inclusie wordt niet
+   afgekort maar loopt door op een volgende regel; het vinkje blijft bij de eerste regel staan. */
+.pcl--block .pcl__package { display: none; }
+.pcl--block .deal-card-v2__include { align-items: flex-start; line-height: 1.35; }
+.pcl--block .deal-card-v2__include-text { white-space: normal; overflow: visible; text-overflow: clip; }
+.pcl--block .deal-card-v2__check { flex: none; }
 .pcl__block { border-radius: 8px; overflow: hidden; background: var(--color-background-secondary, #FBFAF8); }
 /* Schakelaar "Blokkleur" op Wit: wit blok met een lijntje. Schakelaar "Headerkleur": zwart (standaard), oranje of beige. */
 .pcl--tone-1 .pcl__block { background: #fff; border: 1px solid #D9D9D9; }
