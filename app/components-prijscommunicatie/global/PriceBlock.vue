@@ -37,7 +37,7 @@ const props = withDefaults(defineProps<{
   claim?: boolean
 }>(), { size: 'card', align: 'left', from: false, claim: true })
 
-const { variant: active, fmt, fmtEuro, flexGroup, points, priceFor, pctStyle, plain, opts } = usePrijscommunicatiePricing()
+const { variant: active, fmt, fmtEuro, flexGroup, points, priceFor, compactPrice, pctStyle, plain, opts } = usePrijscommunicatiePricing()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const row = computed(() => q.value.config?.row)
@@ -68,6 +68,15 @@ const meta = computed(() => {
 // C: de basis en "alles inbegrepen" staan samen op de regel onder de prijs (niet met Flexibel reisgezelschap aan,
 // dan is er geen basis en staat "alles inbegrepen" weer achter de prijs).
 const minLine = computed(() => col.value?.code === 'C' && !!basis.value)
+// Schakelaar "Compacte prijs": bij E, I en C staat alles onder de prijs op één kleine regel (drie regels in plaats
+// van vier). Niet voor de varianten met een totaalprijs, die zijn al compact.
+const compactLine = computed(() => {
+  if (!compactPrice.value) return null
+  const code = col.value?.code
+  if (code === 'E' || code === 'I') return `Totaal ${fmt(code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid)} (${q.value.persons} pers.), alles inbegrepen`
+  if (code === 'C') return basis.value ? `Min. ${basis.value}, alles inbegrepen` : 'Alles inbegrepen'
+  return null
+})
 const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 </script>
 
@@ -93,21 +102,26 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <!-- Met kosten los staat er normaal geen i-tje (de kosten staan eronder), maar met ledenkorting
            wel: dan laat het zien hoe de ledenprijs is opgebouwd. -->
       <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && (q.was != null || isPpPlusTotal)" class="pcp__info" :lines="q.lines" :intro="isPpPlusTotal ? ppIntro : undefined" />
-      <span v-if="col?.costsIn && !isPpTotal && !minLine" class="pcp__tail">
+      <span v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine" class="pcp__tail">
         <span class="pcp__unit">alles inbegrepen</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
       </span>
     </p>
     <!-- E en I: geen regel over de basis, want het totaal staat er direct onder. C: "minimaal 2 personen". -->
     <!-- C: "Minimaal 2 personen, alles inbegrepen" als één regel direct achter de prijs, met het i-tje erachter. -->
-    <p v-if="minLine" class="pcp__sub pcp__tail">
+    <p v-if="compactLine" class="pcp__sub pcp__sub--compact pcp__tail">
+      <span>{{ compactLine }}</span>
+      <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
+    </p>
+    <p v-else-if="minLine" class="pcp__sub pcp__tail">
       <span>Minimaal {{ basis }}, alles inbegrepen</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
     <p v-else-if="q.isPp && basis && col?.unit !== 'pp-total'" class="pcp__sub">op basis van {{ basis }}</p>
     <!-- E en I: het totaal voor 2 personen, met eronder in het groen wat erin zit. Bij E staat het i-tje achter het
          totaal; I heeft daar geen i-tje, dat staat al achter de prijs per persoon. -->
-    <template v-if="col?.unit === 'pp-total'">
+    <template v-if="compactLine" />
+    <template v-else-if="col?.unit === 'pp-total'">
       <p class="pcp__sub pcp__sub--total pcp__tail">
         <!-- I: het totaal hier naar boven afgerond op hele euro's (alleen de weergave; i-tje en checkout tonen de centen). -->
         <span>Totaal {{ fmt(isPpPlusTotal ? Math.ceil(q.shownPaid) : q.shownPaid) }} voor {{ q.persons }} personen</span>
@@ -162,6 +176,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 .pcp__sub { font-size: 12px; line-height: 1.3; color: #444; }
 /* Zelfde gewicht en grootte als de regel eronder bij C ("Minimaal 2 personen, alles inbegrepen"), maar groen. */
 .pcp__incl { font-size: 12px; line-height: 1.3; color: var(--color-discount, #27C88D); }
+.pcp__sub--compact { white-space: nowrap; }
 .pcp__sub--total { font-size: 14px; font-weight: 600; color: var(--color-text-primary, #141414); }
 /* De ene positieve regel onderaan: vriendelijk groen (de kleur van voordeel op de site), vet. */
 .pcp__good {

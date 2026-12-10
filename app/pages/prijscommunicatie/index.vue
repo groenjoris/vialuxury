@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -77,10 +77,6 @@ const toggles = computed(() => [
   {
     label: 'ViaLuxury punten', on: points.value, set: setPoints,
     help: ['Aan: onder elke prijs staat "+ ontvang 30 ViaLuxury punten". Je betaalt dit, en je krijgt dat erbij.', 'Een proef om te zien hoe het voelt; het aantal punten is een voorbeeld.'],
-  },
-  {
-    label: 'Prijs voor', on: priceFor.value, set: setPriceFor,
-    help: ['Uit: boven de prijs staat "2 nachten" of "2 nachten, 2 personen".', 'Aan: die regel begint met "Prijs voor": "Prijs voor 2 nachten" of "Prijs voor 2 nachten, 2 personen". Zo is duidelijker waar het bedrag voor is.', 'Geldt niet voor "Huidig" en niet voor de varianten per persoon per nacht: daar staat die regel niet boven de prijs.'],
   },
   {
     label: 'Flexibel reisgezelschap', on: flexGroup.value, set: setFlexGroup,
@@ -173,11 +169,14 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   const stickerColorSwitch = {
     label: 'Labelkleur',
     group: 'Vormgeving',
-    help: ['Alleen bij Blok met Korting op Kaart: de kleur van de kortingssticker op de kaart: zwart of beige.'],
+    help: ['Alleen bij Blok met Korting op Kaart: de kleur van de kortingssticker op de kaart.'],
     options: [
       { label: 'Zwart', swatch: '#141414', on: stickerColor.value === 0, pick: () => setStickerColor(0) },
       { label: 'Beige', swatch: '#F4F1EC', on: stickerColor.value === 1, pick: () => setStickerColor(1) },
       { label: 'Lichtgroen', swatch: '#E8F5E9', on: stickerColor.value === 2, pick: () => setStickerColor(2) },
+      { label: 'Trustpilot-groen', swatch: '#00B67A', on: stickerColor.value === 3, pick: () => setStickerColor(3) },
+      { label: 'Donkergroen', swatch: '#00675F', on: stickerColor.value === 4, pick: () => setStickerColor(4) },
+      { label: 'Wit met lijn', swatch: '#FFFFFF', on: stickerColor.value === 5, pick: () => setStickerColor(5) },
     ],
   }
   const compactSwitch = {
@@ -234,6 +233,9 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Beige', swatch: '#F4F1EC', on: blockColor.value === 0, pick: () => setBlockColor(0) },
       { label: 'Wit', swatch: '#FFFFFF', on: blockColor.value === 1, pick: () => setBlockColor(1) },
       { label: 'Lichtgroen', swatch: '#E8F5E9', on: blockColor.value === 2, pick: () => setBlockColor(2) },
+      { label: 'Trustpilot-groen', swatch: '#00B67A', on: blockColor.value === 3, pick: () => setBlockColor(3) },
+      { label: 'Donkergroen', swatch: '#00675F', on: blockColor.value === 4, pick: () => setBlockColor(4) },
+      { label: 'Zwart', swatch: '#141414', on: blockColor.value === 5, pick: () => setBlockColor(5) },
     ],
   }
   const headSwitch = {
@@ -275,7 +277,29 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
   if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, priceSizeSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, dealFirstSwitch]
-  return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
+  // Plain: "Prijs voor" en "Compacte prijs" gaan over het gewone prijsblok en staan daarom alleen hier.
+  const priceForSwitch = {
+    label: 'Prijs voor',
+    group: 'Vormgeving',
+    help: ['Uit: boven de prijs staat "2 nachten" of "2 nachten, 2 personen".', 'Aan: die regel begint met "Prijs voor": "Prijs voor 2 nachten" of "Prijs voor 2 nachten, 2 personen". Zo is duidelijker waar het bedrag voor is.', 'Geldt niet voor "Huidig" en niet voor de varianten per persoon per nacht: daar staat die regel niet boven de prijs.'],
+    options: [
+      { label: 'Aan', on: priceFor.value, pick: () => setPriceFor(true) },
+      { label: 'Uit', on: !priceFor.value, pick: () => setPriceFor(false) },
+    ],
+  }
+  const compactPriceSwitch = {
+    label: 'Compacte prijs',
+    group: 'Vormgeving',
+    help: [
+      'Aan: het prijsblok van variant 3, 4 en 5 staat op drie regels in plaats van vier. Alles onder de prijs staat op één kleine regel: "Totaal €378 (2 pers.), alles inbegrepen" of "Min. 2 personen, alles inbegrepen".',
+      'Variant 1 en 2 zijn van zichzelf al compact; daar verandert niets.',
+    ],
+    options: [
+      { label: 'Aan', on: compactPrice.value, pick: () => setCompactPrice(true) },
+      { label: 'Uit', on: !compactPrice.value, pick: () => setCompactPrice(false) },
+    ],
+  }
+  return [nudgeSwitch, ...list, labelSwitch, priceForSwitch, compactPriceSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
 // zachter maakt) en "Vormgeving" (hoe de kaart eruitziet; daar komen er nog meer bij).

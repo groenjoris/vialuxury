@@ -173,13 +173,13 @@
           <!-- Prijsblok: wit kader met een zwarte kop (klokje van de zoekbalk + aantal nachten) en daaronder de prijs. -->
           <div v-if="pcBlock" class="pcl__block">
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
-            <PrijscommunicatiePriceLabel block :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+            <PrijscommunicatiePriceLabel block :tone="pcBlockColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           </div>
           <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" :small-price="pcLabelPriceSmall" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
         <div v-if="pcDiscountOnCard" class="pcl__discount">
-          <PrijscommunicatiePriceNudge card :beige="pcStickerColor === 1" :mint="pcStickerColor === 2" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
+          <PrijscommunicatiePriceNudge card :color="pcStickerColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
         </div>
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
       </div>
@@ -613,7 +613,7 @@ const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVaria
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
 /** Schakelaar "Compact": alleen de rasterkaart van een variant, niet in het zijpaneel. */
 // Afhankelijkheden: Compact bestaat alleen zonder prijslabel of met het label Boven, Dealtitel eerst alleen mét prijslabel.
-const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value <= 1 && !pcCurrent.value && !!props.gridMode && !props.panelMode)
+const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value === 1 && !pcCurrent.value && !!props.gridMode && !props.panelMode)
 /** Schakelaar "Dealtitel eerst": de dealtitel bovenaan, het hotel onder de inclusies. */
 /** Prijslabel Boven (hotel eerst): het hotel staat naast het label in de smalle linkerkolom. De sterren staan
  *  dan onder de naam, de naam mag twee regels zijn en de plaats staat onder de inclusies. */
@@ -1690,6 +1690,9 @@ const includesBullets = computed<string[]>(() => {
 /* Schakelaar "Blokkleur" op Wit: wit blok met een lijntje. Schakelaar "Headerkleur": zwart (standaard), oranje of beige. */
 .pcl--tone-1 .pcl__block { background: #fff; border: 1px solid #D9D9D9; }
 .pcl--tone-2 .pcl__block { background: #E8F5E9; }
+.pcl--tone-3 .pcl__block { background: #00B67A; }
+.pcl--tone-4 .pcl__block { background: #00675F; }
+.pcl--tone-5 .pcl__block { background: #141414; }
 .pcl--head-3 .pcl__block-head { background: #E8F5E9; color: #141414; }
 .pcl--head-3.pcl--tone-2 .pcl__block-head { border-bottom: 1px solid #CFE6D2; }
 .pcl--head-2 .pcl__block-head { background: #F4F1EC; color: #141414; }

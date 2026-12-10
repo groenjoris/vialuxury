@@ -22,7 +22,7 @@ const props = defineProps<{
   smallPrice?: boolean
   /** Schakelaar "Labelkleur": 0 zwart, 1 beige, 2 groen. Niet bij het blok. */
   color?: number
-  /** Prijsblok: de kleur (schakelaar "Blokkleur"): 0 beige, 1 zwart met witte tekst, 2 wit met een lijntje. */
+  /** Prijsblok: de kleur (schakelaar "Blokkleur"). 3, 4 en 5 zijn donker (Trustpilot-groen, donkergroen, zwart): witte tekst. */
   tone?: number
 }>()
 
@@ -44,7 +44,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 </script>
 
 <template>
-  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
+  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && (tone ?? 0) >= 3 }">
     <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
          dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
     <template v-if="block">
@@ -124,6 +124,9 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label__total { font-size: 13px; font-weight: 700; color: #141414; }
 /* Blokkleur Zwart: witte tekst op het zwarte blok. */
 .pcl-label--dark { color: #fff; }
+.pcl-label--block.pcl-label--dark .pcl-label__total { color: #fff; }
+.pcl-label--block.pcl-label--dark .pcl-label__ref s { color: #fff; }
+.pcl-label--block.pcl-label--dark :deep(.price-info:hover .price-info__icon), .pcl-label--block.pcl-label--dark :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 .pcl-label--block.pcl-label--dark .pcl-label__from, .pcl-label--block.pcl-label--dark .pcl-label__ref, .pcl-label--block.pcl-label--dark .pcl-label__sub { color: rgba(255, 255, 255, 0.85); }
 .pcl-label--block.pcl-label--dark .pcl-label__was { color: rgba(255, 255, 255, 0.7); }
 .pcl-label--block.pcl-label--dark :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }

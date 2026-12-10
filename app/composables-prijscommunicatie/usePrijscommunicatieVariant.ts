@@ -177,12 +177,23 @@ export function usePrijscommunicatieVariant() {
     compactCookie.value = on ? '1' : '0'
   }
 
+  // Compacte prijs (schakelaar op het overzicht, groep Vormgeving, alleen bij Plain; standaard uit): het prijsblok
+  // van variant 3, 4 en 5 (E, I, C) op drie regels in plaats van vier: alles onder de prijs staat op één kleine regel.
+  const compactPriceCookie = useCookie<string>('vl_pc_compactprice', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const compactPrice = useState<boolean>('pc-compact-price', () => String(compactPriceCookie.value) === '1')
+  function setCompactPrice(on: boolean) {
+    compactPrice.value = on
+    compactPriceCookie.value = on ? '1' : '0'
+  }
+
   // Asterisk (schakelaar op het overzicht, groep Vormgeving; alleen met prijslabel, standaard aan). Aan: de
   // toelichting bij de prijs staat als sterretjestekst linksonder op de kaart. Uit: geen sterretje en geen tekst;
   // de toelichting staat in het label zelf ("min. 2 personen" en "alles inbegrepen").
-  // Prijsblok: de kleur van het blok. 0 = Beige, 1 = Wit (wit blok met een lijntje eromheen).
+  // Prijsblok: de kleur van het blok. 0 = Beige, 1 = Wit (wit blok met een lijntje eromheen), 2 = Lichtgroen,
+  // 3 = Trustpilot-groen, 4 = Donkergroen, 5 = Zwart (3 t/m 5 met witte tekst). De kortingssticker (stickerColor):
+  // 0 = Zwart, 1 = Beige, 2 = Lichtgroen, 3 = Trustpilot-groen, 4 = Donkergroen, 5 = Wit met een lijntje.
   const blockCookie = useCookie<string>('vl_pc_blockcolor2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const blockColor = useState<number>('pc-block-color', () => ([1, 2].includes(Number(blockCookie.value)) ? Number(blockCookie.value) : 0))
+  const blockColor = useState<number>('pc-block-color', () => ([1, 2, 3, 4, 5].includes(Number(blockCookie.value)) ? Number(blockCookie.value) : 0))
   function setBlockColor(nr: number) {
     blockColor.value = nr
     blockCookie.value = String(nr)
@@ -226,7 +237,7 @@ export function usePrijscommunicatieVariant() {
     labelColorCookie.value = String(nr)
   }
   const stickerColorCookie = useCookie<string>('vl_pc_stickercolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const stickerColor = useState<number>('pc-sticker-color', () => ([1, 2].includes(Number(stickerColorCookie.value)) ? Number(stickerColorCookie.value) : 0))
+  const stickerColor = useState<number>('pc-sticker-color', () => ([1, 2, 3, 4, 5].includes(Number(stickerColorCookie.value)) ? Number(stickerColorCookie.value) : 0))
   function setStickerColor(nr: number) {
     stickerColor.value = nr
     stickerColorCookie.value = String(nr)
@@ -291,5 +302,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }
