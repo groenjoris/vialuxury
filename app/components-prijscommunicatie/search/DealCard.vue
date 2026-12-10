@@ -115,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--pitch-1': pcPitchOneLine }]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot}]">
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="true">
@@ -141,7 +141,7 @@
               </div>
             </div>
             <hr v-if="showHotelInfo && hotel" class="deal-card-v2__divider pcl__divider" />
-            <h2 ref="pcPitchEl" class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
+            <h2 class="deal-card-v2__pitch pcl__pitch">{{ panelTitle }}</h2>
             <div class="deal-card-v2__includes pcl__includes">
               <!-- Waar de prijs voor is staat in het oranje titeltje. Midden: op een eigen regel ("Arrangement" en
                    eronder "2 nachten, 2 personen"), want het label staat ernaast. Boven en Onder: op één regel
@@ -504,22 +504,8 @@ function checkRegionFit() {
   })
 }
 
-// Prijslabel Midden: het label staat op de plek die het heeft bij een dealtitel van twee regels. Bij een titel van
-// één regel hangen de inclusies een regel hoger; het label krijgt dan die regel als extra marge (`pcl--pitch-1`),
-// zodat het op dezelfde plek blijft. CSS kan het aantal regels niet tellen, dus we meten de titel.
-const pcPitchEl = ref<HTMLElement | null>(null)
-const pcPitchOneLine = ref(false)
-function measurePitch() {
-  const el = pcPitchEl.value
-  pcPitchOneLine.value = !!el && el.getBoundingClientRect().height < 30
-}
-
 let ro: ResizeObserver | null = null
 onMounted(() => {
-  measurePitch()
-  watch(() => [pcLabelLayout.value, pcDealFirstOn.value, props.deal.id], () => nextTick(measurePitch))
-  window.addEventListener('resize', measurePitch)
-  document.fonts?.ready.then(measurePitch)
   checkRegionFit()
   if (typeof ResizeObserver !== 'undefined' && metaEl.value) {
     ro = new ResizeObserver(() => checkRegionFit())
@@ -527,7 +513,6 @@ onMounted(() => {
   }
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', measurePitch)
   ro?.disconnect()
   ro = null
 })
@@ -1637,24 +1622,15 @@ const includesBullets = computed<string[]>(() => {
 .pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
 .pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__stars { display: block; margin-top: 2px; min-height: 17px; }
 .pcl__place { margin-top: 10px; }
-/* Midden: het label naast de inclusies, met de linkerbovenhoek van de schuine vorm op de hoogte van de bovenkant
-   van het woord "Arrangement" (-17 px) bij een titel van twee regels; bij één regel blijft het daar staan (pcl--pitch-1), dus bij één of
-   twee regels staat het label op dezelfde plek; alleen bij drie regels zakt het een regel. Zonder tekst
-   linksonder (variant 2, of Asterisk uit) staat de knop direct onder het label, onderaan gelijk met de onderste
-   inclusie, en is de kaart dus lager. Met tekst linksonder staat de knop op de onderste rij, gelijk met die
-   tekst, zonder extra marge erboven (12 px tussen de onderste inclusie en de tekst). */
-/* -13 px: de bovenkant van het label gelijk met de onderkant van de dealtitel (13 px marge), zodat een lange
-   laatste titelregel er niet onder doorloopt; de linkerbovenhoek staat dan 4 px onder de bovenkant van "Arrangement". */
-.pcl--pos-2:not(.pcl--deal-first) .pcl-label { grid-row: 4; align-self: start; margin-top: -13px; }
+/* MIDDEN (beide volgordes): het label staat op een vaste afstand onder de lijn boven de dealtitel (bij Dealtitel
+   eerst: onder de bovenkant van de dealtitel): de plek waar de bovenkant van het label de onderkant van de derde
+   titelregel raakt (3 x 23,4 px). Bij een titel van één of twee regels staat het dus op dezelfde plek, zodat de
+   labels in een rij kaarten gelijk staan. Label en knop zijn één blok rechts (label boven, knop onderaan, minstens
+   10 px ertussen) dat van de dealtitel tot en met de onderste rij loopt; is de linkerkolom korter, dan rekt de rij
+   onder de inclusies (of onder de plaatsnaam) mee. */
+.pcl--pos-2 .pcl__right { display: flex; flex-direction: column; justify-content: space-between; row-gap: 10px; grid-column: 2; min-width: 0; }
+.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 3 / 7; padding-top: 78.2px; }
 .pcl--pos-2 .pcl__cta { margin-top: 0; }
-/* De knop loopt mee tot en met de rij die rekt, zodat knoppen in een rij kaarten gelijk blijven staan. */
-.pcl--pos-2.pcl--nofoot:not(.pcl--deal-first) .pcl__cta { grid-row: 4 / 6; margin-top: 10px; }
-/* Ruimte voor label (94 - 17 px) + 10 px + knop (42 px), ook bij weinig inclusies. */
-.pcl--pos-2.pcl--nofoot:not(.pcl--deal-first) .pcl__includes { min-height: 133px; }
-/* Dealtitel van één regel: de inclusies hangen een regel hoger aan de titel, het label blijft op zijn plek. */
-.pcl--pos-2.pcl--pitch-1:not(.pcl--deal-first) .pcl-label { margin-top: 10.4px; }
-.pcl--pos-2.pcl--pitch-1.pcl--nofoot:not(.pcl--deal-first) .pcl__includes { min-height: 157px; }
-.pcl--deal-first.pcl--pos-2.pcl--pitch-1 .pcl-label { margin-top: 23.4px; }
 /* ONDER (beide volgordes): label en knop zijn samen één blok rechts onderaan (label, 10 px, knop), dat van de
    inclusies tot en met de onderste rij loopt. De kaart is zo laag als de hoogste van de twee kolommen: links de
    inhoud met 12 px tot de voetnoot, rechts het blok. Het blok kan dus omhoog schuiven tot de bovenkant van het
@@ -1682,8 +1658,7 @@ const includesBullets = computed<string[]>(() => {
    eronder "2 nachten, 2 personen". */
 .pcl--deal-first.pcl--pos-1 .pcl-label { grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; margin-bottom: 6px; }
 .pcl--deal-first.pcl--pos-1 .pcl__eyebrow { grid-column: 1; }
-/* Midden: het label bovenaan naast de inclusies (de dealtitel is minstens twee regels hoog, zie hierboven). */
-.pcl--deal-first.pcl--pos-2 .pcl-label { grid-row: 3 / 6; align-self: start; }
+.pcl--deal-first.pcl--pos-2 .pcl__right { grid-row: 2 / 8; padding-top: 70.2px; }
 /* Het label kan tot voorbij de inclusies reiken, dus de lijn en het hotel staan alleen in de linkerkolom. */
 .pcl--deal-first.pcl--pos-2 .pcl__divider, .pcl--deal-first.pcl--pos-2 .pcl__hotel { grid-column: 1; }
 /* Onder: lijn en hotel alleen in de linkerkolom; het label hangt op een vaste afstand boven de knop. De
