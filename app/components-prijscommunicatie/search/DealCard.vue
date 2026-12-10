@@ -1688,7 +1688,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl--block .deal-card-v2__check { flex: none; }
 .pcl__block { border-radius: 8px; overflow: hidden; background: var(--color-background-secondary, #FBFAF8); }
 /* Schakelaar "Blokkleur" op Wit: wit blok met een lijntje. Schakelaar "Headerkleur": zwart (standaard), oranje of beige. */
-.pcl--tone-1 .pcl__block { background: #fff; border: 1px solid #D9D9D9; }
+.pcl--tone-1 .pcl__block { background: #fff; border: 1px solid var(--color-border, #E5E5E5); }
 .pcl--tone-2 .pcl__block { background: #E8F5E9; }
 .pcl--tone-3 .pcl__block { background: #00B67A; }
 .pcl--tone-4 .pcl__block { background: #00675F; }
