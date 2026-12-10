@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { SearchHotel } from '~/types/searchHotel'
 import { formatPrice } from '~/utils-prijscommunicatie/formatPrice'
+import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 import { priceForArrival, PRICED_PERSONS } from '~/utils-prijscommunicatie/priceFormula'
 import { dealHasScarcity, roomsLeftForDeal } from '~/utils-prijscommunicatie/scarcity'
 
@@ -89,6 +90,9 @@ const cheapest = computed(() => {
 })
 
 // Prototype: always the PRICED_PERSONS / 1-room price (party size doesn't scale it).
+// Prijscommunicatie: in een variant alleen de vanafprijs van die variant (geen doorgestreepte prijs, geen percentage).
+const { isCurrent: pcCurrent, quote: pcQuote, fmt: pcFmt, config: pcConfig } = usePrijscommunicatiePricing()
+const pcQ = computed(() => pcQuote({ base: cheapestPrice.value, nights: cheapest.value?.nights ?? 1, original: cheapestOriginal.value }))
 const cheapestPrice = computed(() =>
   priceForArrival(cheapest.value.basePrice, cheapest.value.id, activeArrival.value, PRICED_PERSONS),
 )
@@ -257,8 +261,22 @@ const cardStyle = computed(() => {
             <span class="hover-card__deals-bottom">{{ dealsLabel.bottom }}</span>
           </p>
             <div v-if="cheapest" class="hover-card__footer">
-              <span class="hover-card__discount">-{{ cheapest.discountPercentage }}%</span>
-              <div class="hover-card__price-block">
+              <div v-if="!pcCurrent" class="hover-card__pc">
+                <div class="hover-card__price-block">
+                  <svg v-if="!pcQ.isPp" class="hover-card__persons" width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="7" cy="6" r="3" />
+                    <circle cx="17" cy="6" r="3" />
+                    <path d="M2 17c0-3 2.2-5 5-5s5 2 5 5" />
+                    <path d="M12 17c0-3 2.2-5 5-5s5 2 5 5" />
+                  </svg>
+                  <span class="hover-card__price-from">Vanaf</span>
+                  <span class="hover-card__price-final">{{ pcFmt(pcQ.shownPrice) }}</span>
+                  <span v-if="pcQ.isPp" class="hover-card__pc-unit">{{ pcQ.unitLabel }}</span>
+                </div>
+                <span v-if="pcConfig && !pcConfig.col.costsIn" class="hover-card__pc-costs">+ {{ pcFmt(pcQ.costs) }} servicefee en belasting</span>
+              </div>
+              <span v-if="pcCurrent" class="hover-card__discount">-{{ cheapest.discountPercentage }}%</span>
+              <div v-if="pcCurrent" class="hover-card__price-block">
                 <svg class="hover-card__persons" width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="7" cy="6" r="3" />
                   <circle cx="17" cy="6" r="3" />
@@ -427,6 +445,10 @@ const cardStyle = computed(() => {
   justify-content: space-between;
   gap: 8px;
 }
+
+.hover-card__pc { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.hover-card__pc-unit { font-size: 12px; font-weight: 700; }
+.hover-card__pc-costs { font-size: 11px; line-height: 1.3; color: var(--color-text-secondary); white-space: nowrap; }
 
 .hover-card__discount {
   background: var(--color-dark);
