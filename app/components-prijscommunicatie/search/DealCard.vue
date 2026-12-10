@@ -1677,6 +1677,10 @@ const includesBullets = computed<string[]>(() => {
    inclusie en de knop staat onderaan. Geen eyebrow (het woord "Arrangement" vervalt ook hier); lijn en hotel
    staan in de linkerkolom en houden afstand tot het blok. */
 .pcl--block.pcl--pos-2.pcl--deal-first .pcl__right { grid-row: 3 / 8; margin-top: 0; padding-top: 2px; justify-content: space-between; row-gap: 10px; }
+/* Uitzondering: is de kaart hoger dan nodig (buren in de rij zijn hoger), dan komt de extra ruimte hier onder de
+   dealtitel en niet onder het hotel: alleen zo staan de prijsblokken van een rij op één lijn. */
+.pcl--block.pcl--deal-first .pcl__cols { grid-template-rows: auto 1fr auto auto auto auto auto; }
+.pcl--block.pcl--deal-first .pcl__pitch { align-self: start; }
 .pcl--block.pcl--deal-first .pcl__eyebrow { display: none; }
 .pcl--block.pcl--deal-first .pcl__divider { width: calc(100% - 12px); }
 .pcl--block.pcl--deal-first .pcl__hotel { padding-right: 12px; }
