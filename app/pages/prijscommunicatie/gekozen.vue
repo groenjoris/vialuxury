@@ -37,6 +37,8 @@ const SOFTENERS = { nudge: 2, euro: true, charm: false, member: false, points: f
 const PLAIN = { ...SOFTENERS, priceLabel: 0, priceFor: true, withOa: true, compactPrice: false, compact: false, dealFirst: false, arrColor: 0 }
 // Vormgeving ronde 2: Label, positie Midden.
 const LABEL = { ...SOFTENERS, priceLabel: 2, labelColor: 0, asterisk: true, withOa: true, compact: false, dealFirst: false, arrColor: 2 }
+// Alternatief voor de nieuwe vormgeving: hetzelfde, met een beige prijslabel.
+const LABEL_BEIGE = { ...LABEL, labelColor: 1 }
 type Settings = typeof PLAIN | typeof LABEL
 
 type Risk = 'ok' | 'mid' | 'high'
@@ -65,10 +67,12 @@ const card = (ab: string, code: string, look: 'Plain' | 'Label'): Card => ({
 })
 const round1 = [card('A', '', 'Plain'), card('B', 'I', 'Plain'), card('C', 'D', 'Plain')]
 // Ronde 2 is per scenario een nieuwe test met eigen letters: A is wat er al stond, B (en C) de nieuwe vormgeving.
-const r2 = (ab: string, label: string, code: string, look: 'Plain' | 'Label') => ({ ...card(ab, code, look), key: `${ab}-${label}`, label })
+const r2 = (ab: string, label: string, code: string, look: 'Plain' | 'Label') => ({ ...card(ab, code, look), key: `${ab}-${label}`, label, alt: false })
+// Het alternatief staat rechts naast B, iets los van de test zelf.
+const alt = (label: string, code: string) => ({ ...r2('B', label, code, 'Label'), key: `alt-${code}`, ab: 'B alt', settings: LABEL_BEIGE, alt: true })
 const round2 = [
-  { when: 'Als "prijs per persoon" wint', text: 'Een A/B-test: de prijs per persoon in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Prijs per persoon, huidige vormgeving', 'I', 'Plain'), r2('B', 'Prijs per persoon, nieuwe vormgeving', 'I', 'Label')] },
-  { when: 'Als "totaalprijs" wint', text: 'Een A/B-test: de totaalprijs in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Totaalprijs, huidige vormgeving', 'D', 'Plain'), r2('B', 'Totaalprijs, nieuwe vormgeving', 'D', 'Label')] },
+  { when: 'Als "prijs per persoon" wint', text: 'Een A/B-test: de prijs per persoon in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Prijs per persoon, huidige vormgeving', 'I', 'Plain'), r2('B', 'Prijs per persoon, nieuwe vormgeving', 'I', 'Label'), alt('Alternatief: beige prijslabel', 'I')] },
+  { when: 'Als "totaalprijs" wint', text: 'Een A/B-test: de totaalprijs in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Totaalprijs, huidige vormgeving', 'D', 'Plain'), r2('B', 'Totaalprijs, nieuwe vormgeving', 'D', 'Label'), alt('Alternatief: beige prijslabel', 'D')] },
   { when: 'Als "huidig" wint', text: 'Dan weten we nog niet of het aan de prijsvorm lag of aan de drukte van de kaart. We doen daarom opnieuw een A/B/C-test: huidig tegen de twee nieuwe prijsvormen, nu allebei in de nieuwe vormgeving.', cards: [r2('A', 'Huidig', '', 'Plain'), r2('B', 'Prijs per persoon, nieuwe vormgeving', 'I', 'Label'), r2('C', 'Totaalprijs, nieuwe vormgeving', 'D', 'Label')] },
 ]
 
@@ -91,7 +95,7 @@ function open(e: MouseEvent, c: Card) {
   v.setCompact(false)
   v.setDealFirst(false)
   if ('priceFor' in s) { v.setPriceFor(true); v.setCompactPrice(false) }
-  if ('labelColor' in s) { v.setLabelColor(0); v.setAsterisk(true) }
+  if ('labelColor' in s) { v.setLabelColor(s.labelColor as number); v.setAsterisk(true) }
   navigateTo(`/prijscommunicatie/home?prijs=${c.variant}`)
 }
 </script>
@@ -143,7 +147,7 @@ function open(e: MouseEvent, c: Card) {
           <h3 class="pcg__h3 pcg__h3--case">{{ s.when }}</h3>
           <p class="pcg__p">{{ s.text }}</p>
           <div class="pcg__grid">
-            <section v-for="c in s.cards" :key="c.key" class="pcg__item">
+            <section v-for="c in s.cards" :key="c.key" class="pcg__item" :class="{ 'pcg__item--alt': c.alt }">
               <header class="pcg__desc">
                 <h4 class="pcg__desc-title pcg__desc-title--small"><span class="pcg__code">{{ c.ab }}</span>{{ c.label }}</h4>
               </header>
@@ -201,6 +205,9 @@ function open(e: MouseEvent, c: Card) {
 /* Kaarten zo breed als op de site (368 px), met de toelichting erboven; de toelichtingen van één rij zijn even hoog. */
 .pcg__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 368px)); gap: 40px 28px; }
 .pcg__item { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 12px; min-width: 0; }
+/* Het alternatief hoort niet bij de test zelf: iets naar rechts, met een lijntje ervoor. */
+.pcg__item--alt { position: relative; left: 48px; }
+.pcg__item--alt::before { content: ''; position: absolute; left: -38px; top: 0; bottom: 0; border-left: 1px dashed #D9D9D9; }
 .pcg__desc { min-width: 0; }
 .pcg__desc-title { margin: 0; font-family: var(--font-heading, inherit); font-size: 18px; line-height: 1.3; font-weight: 600; }
 .pcg__desc-title--small { font-size: 16px; }
@@ -220,6 +227,7 @@ function open(e: MouseEvent, c: Card) {
 .pcg__list { margin: 0; padding-left: 18px; }
 .pcg__list li { margin-bottom: 4px; font-size: 14px; line-height: 1.5; color: #555; }
 .pcg__list strong { color: #141414; font-weight: 600; }
+@media (max-width: 1100px) { .pcg__item--alt { left: 0; } .pcg__item--alt::before { display: none; } }
 @media (max-width: 1100px) { .pcg__grid, .pcg__cols { grid-template-columns: repeat(2, minmax(0, 368px)); } }
 @media (max-width: 720px) { .pcg__grid, .pcg__cols { grid-template-columns: minmax(0, 368px); } }
 </style>
