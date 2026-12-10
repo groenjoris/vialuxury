@@ -26,8 +26,9 @@ const row = computed(() => q.value.config?.row)
   </p>
   <!-- Het percentage staat groter dan de tekst erachter; bij de besparing is alles even groot. -->
   <p v-else-if="row?.hotel" class="pcn pcn--pct">
+    <span>tot</span>
     <span class="pcn__pct">{{ q.savingPct }}%</span>
-    <span>gemiddeld voordeliger dan los boeken</span>
+    <span>voordeliger dan los boeken</span>
     <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
   </p>
 </template>

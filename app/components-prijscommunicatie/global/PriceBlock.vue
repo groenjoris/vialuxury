@@ -128,7 +128,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     <!-- Vorm volgt de schakelaar "Percentage": badge (zwarte kortingsbadge, groene tekst) of een
          strook over de volle breedte, groen of zwart, met wit font. -->
     <p v-else-if="claim && row?.hotel" class="pcp__good pcp__good--pct" :class="pctStyle === 'badge' ? '' : `pcp__good--strip pcp__good--strip-${pctStyle}`">
-      <span :class="pctStyle === 'badge' ? 'pcp__chip' : 'pcp__pct'">{{ q.savingPct }}%</span> gemiddeld voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
+      tot <span :class="pctStyle === 'badge' ? 'pcp__chip' : 'pcp__pct'">{{ q.savingPct }}%</span> voordeliger dan los&nbsp;boeken&nbsp;<PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
     </p>
     <!-- Proef (schakelaar "ViaLuxury punten"): wat je erbij krijgt, direct onder de prijs. -->
     <p v-if="points" class="pcp__points">+ ontvang {{ PC_POINTS }} ViaLuxury punten</p>
