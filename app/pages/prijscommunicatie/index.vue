@@ -117,7 +117,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   // De nudge eerst; Flexibel reisgezelschap blijft achteraan.
   // Hoofdkeuze van de vormgeving: hoe de prijs op de kaart staat. De andere vormgevingsschakelaars hangen
   // ervan af en staan er alleen als ze bij de gekozen stand horen.
-  const mode = priceLabel.value === 0 ? 'plain' : priceLabel.value === 4 ? 'blok' : 'label'
+  const mode = priceLabel.value === 0 ? 'plain' : priceLabel.value === 4 ? 'blok' : priceLabel.value === 5 ? 'art' : 'label'
   const labelSwitch = {
     label: 'Prijs',
     group: 'Vormgeving',
@@ -126,12 +126,14 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       'Plain: de gewone dealkaart, met de prijs als regels onder de inclusies.',
       'Label: de prijs rechts als zwart label in de vorm van de kortingsbadge, met de knop "Bekijk" erbij.',
       'Blok: de prijs rechts in een blok met een kop met het aantal nachten; de knop staat eronder.',
+      'Art: het label van Midden, geplakt op een lichtgroene rechthoek die precies om het label past, met erboven het klokje en het aantal nachten.',
       'Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
       { label: 'Plain', on: mode === 'plain', pick: () => setPriceLabel(0) },
       { label: 'Label', on: mode === 'label', pick: () => setPriceLabel(lastLabelPos.value) },
       { label: 'Blok', on: mode === 'blok', pick: () => setPriceLabel(4) },
+      { label: 'Art', on: mode === 'art', pick: () => setPriceLabel(5) },
     ],
   }
   const pickPos = (nr: number) => { lastLabelPos.value = nr; setPriceLabel(nr) }
@@ -274,6 +276,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   }
   if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
+  if (mode === 'art') return [nudgeSwitch, ...list, labelSwitch, priceSizeSwitch, labelColorSwitch, asteriskSwitch, dealFirstSwitch]
   if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, priceSizeSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, dealFirstSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
 })

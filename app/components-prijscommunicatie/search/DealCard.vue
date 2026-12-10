@@ -175,6 +175,11 @@
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
             <PrijscommunicatiePriceLabel block :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           </div>
+          <!-- Art: het label van Midden op een lichtgroene rechthoek die precies om het label past, met erboven de nachten. -->
+          <div v-else-if="pcArt" class="pcl__art">
+            <p class="pcl__art-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
+            <PrijscommunicatiePriceLabel :color="pcLabelColor" :small-price="pcLabelPriceSmall" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+          </div>
           <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" :small-price="pcLabelPriceSmall" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
@@ -627,7 +632,9 @@ const pcAsterisk = computed(() => pcAsteriskRaw.value || pcBlock.value)
 const pcBlock = computed(() => pcLabelRaw.value === 4)
 /** Prijsblok met de schakelaar "Korting" op Kaart: het percentage staat linksonder op de kaart in plaats van op de foto. */
 const pcDiscountOnCard = computed(() => pcBlock.value && pcDiscountCard.value)
-const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 ? 2 : pcLabelRaw.value))
+/** Stand 5 ("Art"): het label van Midden op een lichtgroene rechthoek met de nachten erboven. */
+const pcArt = computed(() => pcLabelRaw.value === 5)
+const pcLabelLayout = computed(() => (pcLabelRaw.value >= 4 ? 2 : pcLabelRaw.value))
 const pcLabelRaw = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
     && !(props.mismatchMessages && props.mismatchMessages.length) ? pcPriceLabel.value : 0))
@@ -1681,9 +1688,12 @@ const includesBullets = computed<string[]>(() => {
 /* De hotelnaam mag afbreken (de kolom is smal); de sterren staan eronder. */
 .pcl--block.pcl--deal-first .deal-card-v2__name-row { display: block; }
 .pcl--block.pcl--deal-first .deal-card-v2__name { display: block; white-space: normal; }
+/* Art: lichtgroene rechthoek precies om het label (de hoeken van de schuine vorm raken de randen), met erboven in
+   het groen het klokje en het aantal nachten. */
+.pcl__art { background: #E8F5E9; border-radius: 8px; overflow: hidden; }
+.pcl__art-head { display: flex; align-items: center; justify-content: center; column-gap: 5px; margin: 0; padding: 7px 8px 3px; color: #141414; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
 /* De knop is zo breed als het blok. */
 .pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
-.pcl--block .pcl__package { display: none; }
 .pcl--block .deal-card-v2__include { align-items: flex-start; line-height: 1.35; }
 .pcl--block .deal-card-v2__include-text { white-space: normal; overflow: visible; text-overflow: clip; }
 .pcl--block .deal-card-v2__check { flex: none; }
