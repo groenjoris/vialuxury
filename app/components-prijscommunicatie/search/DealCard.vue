@@ -118,7 +118,7 @@
     <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pc-arr-${pcArrColor}`, `pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--widecta': !!ctaLabel, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, 'pcl--note': pcBlock && !!pcNote, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
       <div ref="funCols" class="pcl__cols" :class="{ 'pcl__cols--fun': pcFunPick || pcSpotShow }">
         <span v-if="pcSpotShow && spotGeo" class="pcl__spot" :class="`pcl__spot--${pcSpotShow.kind}`" :style="spotGeo.style">
-          <span v-if="pcSpotShow.kind === 'sticker'" class="pcl__spot-round" :class="`pcl__spot-round--${pcSpotShow.tone}`" :style="{ width: spotGeo.size + 'px', height: spotGeo.size + 'px', fontSize: (spotGeo.size * 0.128).toFixed(1) + 'px' }"><span v-for="w in pcSpotShow.text.split(' ')" :key="w">{{ w }}</span></span>
+          <span v-if="pcSpotShow.kind === 'sticker'" class="pcl__spot-round" :class="`pcl__spot-round--${pcSpotShow.tone}`" :style="{ width: spotGeo.size + 'px', height: spotGeo.size + 'px', fontSize: (spotGeo.size * 0.128).toFixed(1) + 'px' }"><svg v-if="pcSpotShow.path" class="pcl__spot-icon" viewBox="0 0 24 24" :width="Math.round(spotGeo.size * 0.24)" :height="Math.round(spotGeo.size * 0.24)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="pcSpotShow.path" /></svg><span v-for="w in pcSpotShow.text.split(' ')" :key="w">{{ w }}</span></span>
           <span v-else class="pcl__spot-badge">
             <svg v-if="pcSpotShow.icon === 'clock'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
             <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
@@ -233,7 +233,7 @@
       <!-- BODY ROW — column in grid; main-col + right-col in list -->
       <div ref="funBody" class="deal-card-v2__body-row" :class="{ 'pcl__cols--fun': pcFunPick || pcPlainNote || pcSpotShow }">
         <span v-if="pcSpotShow && spotGeo" class="pcl__spot" :class="`pcl__spot--${pcSpotShow.kind}`" :style="spotGeo.style">
-          <span v-if="pcSpotShow.kind === 'sticker'" class="pcl__spot-round" :class="`pcl__spot-round--${pcSpotShow.tone}`" :style="{ width: spotGeo.size + 'px', height: spotGeo.size + 'px', fontSize: (spotGeo.size * 0.128).toFixed(1) + 'px' }"><span v-for="w in pcSpotShow.text.split(' ')" :key="w">{{ w }}</span></span>
+          <span v-if="pcSpotShow.kind === 'sticker'" class="pcl__spot-round" :class="`pcl__spot-round--${pcSpotShow.tone}`" :style="{ width: spotGeo.size + 'px', height: spotGeo.size + 'px', fontSize: (spotGeo.size * 0.128).toFixed(1) + 'px' }"><svg v-if="pcSpotShow.path" class="pcl__spot-icon" viewBox="0 0 24 24" :width="Math.round(spotGeo.size * 0.24)" :height="Math.round(spotGeo.size * 0.24)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="pcSpotShow.path" /></svg><span v-for="w in pcSpotShow.text.split(' ')" :key="w">{{ w }}</span></span>
           <span v-else class="pcl__spot-badge">
             <svg v-if="pcSpotShow.icon === 'clock'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
             <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
@@ -784,7 +784,16 @@ const funCols = ref<HTMLElement | null>(null)
 // Sticker of schaarste in dezelfde vrije ruimte als de tekening (Blok: linksonder, Plain: rechts van de inclusies).
 const SPOT_LABELS: Record<string, string> = { 'nieuw': 'NIEUW!', 'super-deal': 'SUPER DEAL', 'exclusief': 'EXCLUSIEF', 'last-minute': 'LAST MINUTE', 'wellness': 'WELLNESS', 'spa-kamer': 'SPA KAMER' }
 // Kleur van de ronde sticker per label: zwart met wit, donkergroen met wit, of beige met zwart.
-const SPOT_TONES: Record<string, 'black' | 'green' | 'beige'> = { 'nieuw': 'green', 'super-deal': 'beige', 'exclusief': 'black', 'last-minute': 'beige', 'wellness': 'green', 'spa-kamer': 'green' }
+const SPOT_TONES: Record<string, 'black' | 'beige'> = { 'nieuw': 'beige', 'super-deal': 'black', 'exclusief': 'black', 'last-minute': 'beige', 'wellness': 'beige', 'spa-kamer': 'black' }
+// Icoontje boven de tekst: fonkeling, ster, diamant, bliksem, druppel.
+const SPOT_ICONS: Record<string, string> = {
+  'nieuw': 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M19 16v4 M17 18h4',
+  'super-deal': 'M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z',
+  'exclusief': 'M6 4h12l4 6-10 11L2 10z M2 10h20 M9 4l3 6 3-6',
+  'last-minute': 'M13 2L4 14h7l-1 8 9-12h-7z',
+  'wellness': 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',
+  'spa-kamer': 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',
+}
 const SPOT_MONTH = new Date().toLocaleDateString('nl-NL', { month: 'long' })
 // Verzonnen voorbeeldclaims, bewust specifiek (een maand, een aantal, een periode).
 const SPOT_CLAIMS: { icon: 'clock' | 'person', text: string }[] = [
@@ -794,14 +803,14 @@ const SPOT_CLAIMS: { icon: 'clock' | 'person', text: string }[] = [
   { icon: 'clock', text: `Nog 3 beschikbare aankomstdata in ${SPOT_MONTH}` },
   { icon: 'person', text: 'Vaak geboekt voor de meivakantie' },
 ]
-const pcSpotShow = computed<{ kind: 'sticker' | 'scarcity', text: string, icon?: 'clock' | 'person', tone?: string } | null>(() => {
+const pcSpotShow = computed<{ kind: 'sticker' | 'scarcity', text: string, icon?: 'clock' | 'person', tone?: string, path?: string } | null>(() => {
   if (!props.pcSpot || pcCurrent.value || pcCompactOn.value || pcDealFirstOn.value || props.pcNote) return null
   const plain = pcLabelRaw.value === 0 && props.gridMode && !props.panelMode
   if (!(pcBlock.value && !pcDiscountOnCard.value) && !plain) return null
   if (props.pcSpot === 'sticker') {
     const key = props.hotel?.labels?.[0]
     if (!key || props.hideLabels) return null
-    return { kind: 'sticker', text: SPOT_LABELS[key] || key.replace(/-/g, ' ').toUpperCase(), tone: SPOT_TONES[key] || 'black' }
+    return { kind: 'sticker', text: SPOT_LABELS[key] || key.replace(/-/g, ' ').toUpperCase(), tone: SPOT_TONES[key] || 'black', path: SPOT_ICONS[key] || SPOT_ICONS['super-deal'] }
   }
   if (/fietsvakantie/i.test(`${props.hotel?.name || ''} ${props.deal.slug || ''}`)) return { kind: 'scarcity', text: `Meest geboekt ${new Date().getFullYear()}`, icon: 'person' }
   let h = 0
@@ -1976,9 +1985,9 @@ const includesBullets = computed<string[]>(() => {
 .pcl__note--plain { position: absolute; margin: 0; color: #6B6B6B; z-index: 1; }
 .pcl__fun-arrow.pcl__note-line { color: #6B6B6B; }
 .pcl__spot { position: absolute; z-index: 1; pointer-events: none; }
-/* Ronde sticker: 10 graden naar links gekanteld, woorden nooit afgebroken; zwart, donkergroen of beige. */
+/* Ronde sticker: 10 graden naar links gekanteld, woorden nooit afgebroken; zwart of beige, met een icoontje boven de tekst. */
 .pcl__spot-round { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: #141414; color: #fff; font-family: var(--font-heading); font-weight: 700; line-height: 1.08; letter-spacing: 0.4px; text-align: center; white-space: nowrap; transform: rotate(-10deg); }
-.pcl__spot-round--green { background: #00675F; }
+.pcl__spot-icon { margin-bottom: 4px; }
 .pcl__spot-round--beige { background: #F4F1EC; color: #141414; }
 /* Schaarste of social proof: een badge met zwarte tekst en een icoontje, een fractie scheef geplakt. */
 .pcl__spot-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px 9px 10px; border-radius: 8px; background: #F4F1EC; color: #141414; font-size: 14px; font-weight: 600; line-height: 1.22; transform: rotate(-2deg); }
