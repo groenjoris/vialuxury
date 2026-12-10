@@ -65,10 +65,10 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <!-- Prijsblok: onder de prijs voor hoeveel personen. Per persoon: het totaal voor 2 personen; een totaalprijs:
          "voor 2 personen" en wat erin zit. -->
     <template v-if="block">
-      <p v-if="hasTotal" class="pcl-label__sub"><b>Totaal {{ fmt(total) }}</b><br>voor {{ q.persons }} personen</p>
+      <p v-if="hasTotal" class="pcl-label__sub"><b class="pcl-label__total">Totaal {{ fmt(total) }}</b><br>voor {{ q.persons }} personen</p>
       <p v-else-if="q.isPp" class="pcl-label__sub">min. {{ q.persons }} personen</p>
       <p v-else class="pcl-label__sub">voor {{ q.persons }} personen</p>
-      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub pcl-label__good">incl. servicefee en<br>toeristenbelasting</p>
+      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub">incl. servicefee en<br>toeristenbelasting</p>
       <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
     </template>
     <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>
@@ -103,6 +103,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label__ref { font-size: 11px; line-height: 1.3; color: #4A4A4A; white-space: nowrap; }
 .pcl-label__ref s { color: var(--color-sale, #E5484D); }
 .pcl-label--block .pcl-label__sub { white-space: nowrap; }
+.pcl-label__total { font-size: 13px; font-weight: 700; color: #141414; }
 /* Blokkleur Zwart: witte tekst op het zwarte blok. */
 .pcl-label--dark { color: #fff; }
 .pcl-label--block.pcl-label--dark .pcl-label__from, .pcl-label--block.pcl-label--dark .pcl-label__ref, .pcl-label--block.pcl-label--dark .pcl-label__sub { color: rgba(255, 255, 255, 0.85); }

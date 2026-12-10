@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -180,14 +180,22 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     group: 'Vormgeving',
     help: [
       'Alleen bij Prijsblok: de kleur van het prijsblok.',
-      'Beige: een beige blok met een zwarte kop.',
-      'Zwart: omgekeerd, een zwart blok met een witte prijs en een beige kop.',
-      'Stroke: alles wit, met alleen een lijntje om het blok.',
+      'Beige: een beige blok.',
+      'Wit: een wit blok met een lijntje eromheen.',
     ],
     options: [
       { label: 'Beige', on: blockColor.value === 0, pick: () => setBlockColor(0) },
-      { label: 'Zwart', on: blockColor.value === 1, pick: () => setBlockColor(1) },
-      { label: 'Stroke', on: blockColor.value === 2, pick: () => setBlockColor(2) },
+      { label: 'Wit', on: blockColor.value === 1, pick: () => setBlockColor(1) },
+    ],
+  }
+  const headSwitch = {
+    label: 'Headerkleur',
+    group: 'Vormgeving',
+    help: ['Alleen bij Prijsblok: de kleur van de kop met het aantal nachten: oranje, zwart of beige.'],
+    options: [
+      { label: 'Oranje', on: headColor.value === 1, pick: () => setHeadColor(1) },
+      { label: 'Zwart', on: headColor.value === 0, pick: () => setHeadColor(0) },
+      { label: 'Beige', on: headColor.value === 2, pick: () => setHeadColor(2) },
     ],
   }
   const stickerSwitch = {
@@ -203,7 +211,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Kaart', on: stickerCard.value, pick: () => setStickerCard(true) },
     ],
   }
-  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, stickerSwitch]
+  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, stickerSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
