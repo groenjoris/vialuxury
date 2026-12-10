@@ -5,7 +5,7 @@ defineProps<{ kind: string }>()
 </script>
 
 <template>
-  <svg class="pcfun" viewBox="0 0 84 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <svg class="pcfun" viewBox="0 0 84 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <!-- Ontbijt: een vette croissant met een wolkje warmte. -->
     <g v-if="kind === 'croissant'">
       <path d="M12 48 C7 31 22 15 42 15 C62 15 77 31 72 48 C66 46 62 41 60 44 C54 32 30 32 24 44 C22 41 18 46 12 48 Z" />

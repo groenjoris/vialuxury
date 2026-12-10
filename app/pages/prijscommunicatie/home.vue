@@ -104,7 +104,7 @@
               :grid-mode="true"
               :hide-bar="true"
               :cta-label="isMobile ? 'Bekijk' : 'Bekijk arrangement'"
-              :pc-note="pcNotePlain ? (pcNoteTarget ? 'Dit is wat je betaalt.|Bij ons geen|extra kosten!|Gr. Yvette|van ViaLuxury' : undefined) : pcNoteA ? 'Dit is wat je betaalt.|Bij ons geen|verborgen kosten!|Gr. Yvette|van ViaLuxury' : 'Echt een|goede deal!|Gr. Yvette'"
+              :pc-note="pcNotePlain ? (pcNoteTarget ? 'Dit is wat je betaalt.|Bij ons geen|extra kosten!|Gr. Yvette|van ViaLuxury' : 'Echt een|goede deal!|Gr. Yvette') : pcNoteA ? 'Dit is wat je betaalt.|Bij ons geen|verborgen kosten!|Gr. Yvette|van ViaLuxury' : 'Echt een|goede deal!|Gr. Yvette'"
               :pc-note-arrow="pcNoteA || pcNotePlain ? pcNoteTarget : false"
               :pc-fun="pcFun"
             />

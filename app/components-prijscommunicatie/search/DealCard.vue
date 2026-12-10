@@ -230,8 +230,8 @@
         </template>
         <!-- Uitgelichte kaart bij Plain: handgeschreven tekst rechts boven de knop, met een dun pijltje naar de prijs. -->
         <template v-if="pcPlainNote">
-          <svg v-if="noteGeo" class="pcl__fun-arrow pcl__note-line" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path :d="noteGeo.path" stroke-dasharray="30 3 46 2.5 400" /><path :d="noteGeo.head" /></svg>
-          <p ref="noteEl" class="pcl__note pcl__note--arrow pcl__note--plain" :style="{ bottom: (noteGeo?.bottom ?? 60) + 'px', visibility: noteGeo ? 'visible' : 'hidden' }" aria-label="Aanbeveling"><span v-for="(line, i) in (pcNote || '').split('|')" :key="i">{{ line }}</span></p>
+          <svg v-if="noteGeo && noteGeo.path" class="pcl__fun-arrow pcl__note-line" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path :d="noteGeo.path" stroke-dasharray="30 3 46 2.5 400" /><path :d="noteGeo.head" /></svg>
+          <p ref="noteEl" :class="['pcl__note', 'pcl__note--plain', pcNoteArrow ? 'pcl__note--arrow' : null]" :style="{ bottom: (noteGeo?.bottom ?? 60) + 'px', visibility: noteGeo ? 'visible' : 'hidden' }" aria-label="Aanbeveling"><span v-for="(line, i) in (pcNote || '').split('|')" :key="i">{{ line }}</span></p>
         </template>
         <div class="deal-card-v2__main-col">
           <div class="deal-card-v2__includes" :class="{ 'deal-card-v2__includes--full': fullInclusions && fullInclusions.length }">
@@ -707,7 +707,7 @@ const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
   return pick
 })
 // Uitgelichte kaart bij Plain: de handgeschreven tekst met het pijltje naar de prijs (of de totaalprijs).
-const pcPlainNote = computed(() => !!props.pcNote && !!props.pcNoteArrow && !pcCurrent.value && pcLabelRaw.value === 0 && !!props.gridMode && !props.panelMode)
+const pcPlainNote = computed(() => !!props.pcNote && !pcCurrent.value && pcLabelRaw.value === 0 && !!props.gridMode && !props.panelMode)
 const noteEl = ref<HTMLElement | null>(null)
 const noteGeo = ref<{ path: string, head: string, bottom: number } | null>(null)
 async function measureNote() {
@@ -717,9 +717,11 @@ async function measureNote() {
   const price = body.querySelector<HTMLElement>('.deal-card-v2__pc-price')
   const target = props.pcNoteArrow === 'total' ? price?.querySelector<HTMLElement>('.pcp__sub--total') : price?.querySelector<HTMLElement>('.pcp__main')
   const amount = props.pcNoteArrow === 'total' ? target : price?.querySelector<HTMLElement>('.pcp__amount')
-  if (!cta || !target || !amount) { noteGeo.value = null; return }
+  if (!cta) { noteGeo.value = null; return }
   let box = body.getBoundingClientRect()
   const bottom = Math.round(box.bottom - cta.top + 12)
+  // Zonder pijltje (variant 4 en 5): alleen de tekst boven de knop.
+  if (!props.pcNoteArrow || !target || !amount) { noteGeo.value = { path: '', head: '', bottom: bottom + 6 }; return }
   noteGeo.value = { path: '', head: '', bottom }
   await nextTick()
   const note = noteEl.value?.getBoundingClientRect()
@@ -1866,11 +1868,11 @@ const includesBullets = computed<string[]>(() => {
 /* Handgetrokken cirkel om de tekst: een open lijn die net niet aansluit. */
 /* Schakelaar "Fun": tekeningetje linksonder in de linkerkolom en het pijltje ernaartoe (potloodgrijs). */
 .pcl__cols--fun { position: relative; }
-.pcl__fun { position: absolute; left: 0; bottom: 0; width: 84px; height: 64px; color: #6B6B6B; transform: rotate(-3deg); pointer-events: none; }
+.pcl__fun { position: absolute; left: 0; bottom: 0; width: 84px; height: 64px; color: #A3A3A3; transform: rotate(-3deg); pointer-events: none; }
 .pcl__note--plain { position: absolute; right: 4px; margin: 0; color: #6B6B6B; z-index: 1; }
-.pcl__note-line { color: #6B6B6B; }
+.pcl__fun-arrow.pcl__note-line { color: #6B6B6B; }
 .pcl__fun--right { right: auto; bottom: auto; transform: none; }
-.pcl__fun-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #6B6B6B; pointer-events: none; }
+.pcl__fun-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #A3A3A3; pointer-events: none; }
 .pcl__note--arrow { align-self: start; margin-top: 14px; padding: 0; font-size: 16px; line-height: 1.05; }
 .pcl__note--arrow span:nth-last-child(-n+2) { margin-top: 0; font-size: 14px; font-weight: 500; }
 .pcl__note--arrow span:nth-last-child(2) { margin-top: 4px; }
