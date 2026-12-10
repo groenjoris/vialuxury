@@ -87,6 +87,21 @@ const toggles = computed(() => [
 type SwitchOption = { label: string; on: boolean; pick: () => void }
 // De laatst gekozen plek van het prijslabel, zodat "Label" daarheen teruggaat (standaard Onder).
 const lastLabelPos = ref([1, 2, 3].includes(priceLabel.value) ? priceLabel.value : 3)
+// Korting op de kaart is een eigen kleurstelling: de sticker, het titeltje "Arrangement" en de kop van het prijsblok
+// gaan samen naar donkergroen. Terug naar Foto zet Arr. en de kop weer op zwart, als ze nog donkergroen zijn.
+function pickDiscountCard(on: boolean) {
+  if (on === discountCard.value) return
+  setDiscountCard(on)
+  if (on) {
+    setStickerColor(4)
+    setArrColor(1)
+    setHeadColor(5)
+  }
+  else {
+    if (arrColor.value === 1) setArrColor(2)
+    if (headColor.value === 5) setHeadColor(0)
+  }
+}
 const switches = computed<{ label: string; help: string[]; options: SwitchOption[]; group?: string; disabled?: boolean }[]>(() => {
   const list = toggles.value.map(t => ({
     label: t.label,
@@ -273,8 +288,8 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       'Kaart: linksonder op de kaart, naast de knop: het percentage in de schuine kortingsbadge van "Huidig" met klein "tot" ervoor, en eronder in zwart "voordeliger dan los boeken" met het i-tje.',
     ],
     options: [
-      { label: 'Foto', on: !discountCard.value, pick: () => setDiscountCard(false) },
-      { label: 'Kaart', on: discountCard.value, pick: () => setDiscountCard(true) },
+      { label: 'Foto', on: !discountCard.value, pick: () => pickDiscountCard(false) },
+      { label: 'Kaart', on: discountCard.value, pick: () => pickDiscountCard(true) },
     ],
   }
   // Plain: "Prijs voor" en "Compacte prijs" gaan over het gewone prijsblok en staan daarom alleen hier.
