@@ -175,11 +175,11 @@
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
             <PrijscommunicatiePriceLabel block :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           </div>
-          <PrijscommunicatiePriceLabel v-else :small-price="pcLabelPriceSmall" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+          <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" :small-price="pcLabelPriceSmall" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
         <div v-if="pcDiscountOnCard" class="pcl__discount">
-          <PrijscommunicatiePriceNudge card :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
+          <PrijscommunicatiePriceNudge card :beige="pcStickerColor === 1" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
         </div>
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
       </div>
@@ -607,7 +607,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, labelPriceSmall: pcLabelPriceSmall, discountCard: pcDiscountCard } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, labelColor: pcLabelColor, stickerColor: pcStickerColor, labelPriceSmall: pcLabelPriceSmall, discountCard: pcDiscountCard } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -1620,6 +1620,8 @@ const includesBullets = computed<string[]>(() => {
 .pcl--pos-1 .pcl__package, .pcl--pos-3 .pcl__package { white-space: nowrap; }
 .pcl .pcl-label { grid-column: 2; min-width: 0; }
 .pcl .pcl__cta { grid-column: 2; align-self: end; margin-top: 12px; }
+/* Prijslabel: de knop is zo breed als het label (de hele rechterkolom). */
+.pcl:not(.pcl--block) .pcl__cta { width: 100%; box-sizing: border-box; padding-left: 8px; padding-right: 8px; text-align: center; justify-content: center; }
 .pcl .pcl__foot { grid-column: 1; align-self: end; }
 .deal-card-v2:has(.pcl--pos-1) .deal-card-v2__rooms-sticker--photo { bottom: 64px; }
 

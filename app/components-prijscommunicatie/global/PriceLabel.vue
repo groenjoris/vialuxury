@@ -20,6 +20,8 @@ const props = defineProps<{
   block?: boolean
   /** Schakelaar "Prijsgrootte" op Klein: de prijs zo groot als op de gewone kaart (22 px). */
   smallPrice?: boolean
+  /** Schakelaar "Labelkleur": 0 zwart, 1 beige, 2 groen. Niet bij het blok. */
+  color?: number
   /** Prijsblok: de kleur (schakelaar "Blokkleur"): 0 beige, 1 zwart met witte tekst, 2 wit met een lijntje. */
   tone?: number
 }>()
@@ -42,7 +44,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 </script>
 
 <template>
-  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
+  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--beige': color === 1 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && tone === 1 }">
     <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
          dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
     <template v-if="block">
@@ -99,6 +101,13 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label__sub { font-size: 10.5px; line-height: 1.2; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
 .pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
+/* Labelkleur Beige: dezelfde vorm in beige met zwarte tekst. Groen: het donkergroen van het merk met witte tekst. */
+.pcl-label--beige { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23F4F1EC'/%3E%3C/svg%3E") center / 100% 100% no-repeat; color: #141414; }
+.pcl-label--beige .pcl-label__sub { color: #3A3A3A; }
+.pcl-label--beige .pcl-label__was { color: #6B6B6B; }
+.pcl-label--beige :deep(.price-info__icon) { color: #6B6B6B; }
+.pcl-label--beige :deep(.price-info:hover .price-info__icon), .pcl-label--beige :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #141414; }
+.pcl-label--green { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%2300675F'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 /* Prijsgrootte Klein: de prijs zo groot als op de gewone kaart. */
 .pcl-label--small-price .pcl-label__price { font-size: 22px; }
 /* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */

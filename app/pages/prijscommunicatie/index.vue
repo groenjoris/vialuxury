@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -159,6 +159,25 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Klein', on: labelPriceSmall.value, pick: () => setLabelPriceSmall(true) },
     ],
   }
+  const labelColorSwitch = {
+    label: 'Labelkleur',
+    group: 'Vormgeving',
+    help: ['Alleen bij Label: de kleur van het prijslabel: zwart, beige of groen.'],
+    options: [
+      { label: 'Zwart', swatch: '#141414', on: labelColor.value === 0, pick: () => setLabelColor(0) },
+      { label: 'Beige', swatch: '#F4F1EC', on: labelColor.value === 1, pick: () => setLabelColor(1) },
+      { label: 'Groen', swatch: '#00675F', on: labelColor.value === 2, pick: () => setLabelColor(2) },
+    ],
+  }
+  const stickerColorSwitch = {
+    label: 'Labelkleur',
+    group: 'Vormgeving',
+    help: ['Alleen bij Blok met Korting op Kaart: de kleur van de kortingssticker op de kaart: zwart of beige.'],
+    options: [
+      { label: 'Zwart', swatch: '#141414', on: stickerColor.value === 0, pick: () => setStickerColor(0) },
+      { label: 'Beige', swatch: '#F4F1EC', on: stickerColor.value === 1, pick: () => setStickerColor(1) },
+    ],
+  }
   const compactSwitch = {
     label: 'Compact',
     group: 'Vormgeving',
@@ -249,9 +268,9 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Kaart', on: discountCard.value, pick: () => setDiscountCard(true) },
     ],
   }
-  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, beigeSwitch, headSwitch, discountSwitch, allInclSwitch]
+  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, posSwitch, priceSizeSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch]
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, posSwitch, priceSizeSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij

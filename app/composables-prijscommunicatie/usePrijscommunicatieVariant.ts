@@ -216,6 +216,20 @@ export function usePrijscommunicatieVariant() {
     labelPriceSmall.value = on
     labelPriceCookie.value = on ? '1' : '0'
   }
+  // Labelkleur. Bij Label de kleur van het prijslabel: 0 = Zwart (standaard), 1 = Beige, 2 = Groen. Bij Blok de kleur
+  // van de kortingssticker op de kaart: 0 = Zwart (standaard), 1 = Beige.
+  const labelColorCookie = useCookie<string>('vl_pc_labelcolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const labelColor = useState<number>('pc-label-color', () => ([1, 2].includes(Number(labelColorCookie.value)) ? Number(labelColorCookie.value) : 0))
+  function setLabelColor(nr: number) {
+    labelColor.value = nr
+    labelColorCookie.value = String(nr)
+  }
+  const stickerColorCookie = useCookie<string>('vl_pc_stickercolor', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const stickerColor = useState<number>('pc-sticker-color', () => (Number(stickerColorCookie.value) === 1 ? 1 : 0))
+  function setStickerColor(nr: number) {
+    stickerColor.value = nr
+    stickerColorCookie.value = String(nr)
+  }
   const asteriskCookie = useCookie<string>('vl_pc_asterisk', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const asterisk = useState<boolean>('pc-price-asterisk', () => String(asteriskCookie.value) !== '0')
   function setAsterisk(on: boolean) {
@@ -276,5 +290,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }
