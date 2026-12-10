@@ -170,7 +170,7 @@
                 </div>
                 <p v-else class="sidebar__disclaimer">{{ t('deal.disclaimer') }}</p>
               </template>
-              <PrijscommunicatiePriceCalc v-else class="sidebar__pc-price" title="Jouw prijs" :rows="[{ key: 'deal', quantity: 1, price: store.pricing.totalPrice, priceWas: store.pricing.originalPrice }]" :nights="currentDeal.nights" />
+              <PrijscommunicatiePriceCalc v-else class="sidebar__pc-price" title="Prijsopbouw" heading :rows="[{ key: 'deal', quantity: 1, price: store.pricing.totalPrice, priceWas: store.pricing.originalPrice }]" :nights="currentDeal.nights" />
               <button class="btn btn-primary sidebar__book" @click="goToCheckout">{{ t('deal.bookNow') }}</button>
               <PrijscommunicatieSidebarPaymentLogos />
             </div>
@@ -605,7 +605,7 @@
               </div>
               <p v-else class="sidebar__disclaimer">{{ t('deal.disclaimer') }}</p>
             </template>
-            <PrijscommunicatiePriceCalc v-else class="sidebar__pc-price" title="Jouw prijs" :rows="[{ key: 'deal', quantity: 1, price: store.pricing.totalPrice, priceWas: store.pricing.originalPrice }]" :nights="currentDeal.nights" />
+            <PrijscommunicatiePriceCalc v-else class="sidebar__pc-price" title="Prijsopbouw" heading :rows="[{ key: 'deal', quantity: 1, price: store.pricing.totalPrice, priceWas: store.pricing.originalPrice }]" :nights="currentDeal.nights" />
 
             <button class="btn btn-primary sidebar__book" @click="goToCheckout">{{ t('deal.bookNow') }}</button>
             <PrijscommunicatieSidebarPaymentLogos />

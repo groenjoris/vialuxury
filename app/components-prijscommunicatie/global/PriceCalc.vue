@@ -16,6 +16,8 @@ const props = withDefaults(defineProps<{
   /** De groene regel onderaan (besparing of percentage). */
   claim?: boolean
   smallprint?: boolean
+  /** Dealpagina: de titel als kop in het kopfont (zoals "Kies je aankomstdatum"). */
+  heading?: boolean
 }>(), { claim: true })
 
 const { totals, fmt, fmtEuro } = usePrijscommunicatiePricing()
@@ -32,7 +34,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 
 <template>
   <div class="pcalc">
-    <p v-if="title" class="pcalc__title">{{ title }}</p>
+    <p v-if="title" class="pcalc__title" :class="{ 'pcalc__title--heading': heading }">{{ title }}</p>
     <div class="pcalc__rows">
       <div v-for="(row, i) in rows" :key="row.key" class="pcalc__row">
         <span v-if="rooms" class="pcalc__qty">{{ row.quantity }}x</span>
@@ -131,6 +133,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc { display: flex; flex-direction: column; gap: 14px; font-family: var(--font-body, inherit); font-size: 14px; line-height: 1.4; color: var(--color-text-primary, #141414); text-align: left; }
 .pcalc p { margin: 0; }
 .pcalc__title { font-size: 15px; font-weight: 700; }
+.pcalc__title--heading { font-family: var(--font-heading, inherit); font-size: 20px; line-height: 1.25; }
 .pcalc__rows { display: flex; flex-direction: column; gap: 8px; }
 .pcalc__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .pcalc__qty { flex: none; width: 22px; }
@@ -142,10 +145,10 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc__amount { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pcalc__total { padding-top: 12px; border-top: 1px solid var(--color-border, #E5E5E5); }
 .pcalc__totalrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.pcalc__totallabel { font-family: var(--font-heading, inherit); font-size: 18px; font-weight: 700; }
+.pcalc__totallabel { font-size: 16px; font-weight: 700; }
 .pcalc__totalprices { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
 .pcalc__was { font-size: 14px; color: var(--color-error, #D93025); text-decoration: line-through; }
-.pcalc__totalamount { font-family: var(--font-heading, inherit); font-size: 24px; font-weight: 700; }
+.pcalc__totalamount { font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 700; }
 /* Waar je wat betaalt: een rustig vlak, zodat het leest als toelichting op het totaal. */
 .pcalc__pay { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 6px; background: var(--color-background-secondary, #FBFAF8); font-size: 13px; }
 .pcalc__good { padding: 6px 0 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
