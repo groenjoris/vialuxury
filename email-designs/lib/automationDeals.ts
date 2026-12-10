@@ -79,7 +79,7 @@ export const steenenburg: AutomationDeal = {
 };
 
 export const desIndes: AutomationDeal = {
-  hotelName: "Hotel Des Indes",
+  hotelName: "[Hotelnaam]",
   stars: 5,
   place: "Den Haag",
   packageTitle: "Verken en beleef Den Haag vanuit een luxe 5*-hotel, incl. 3-gangendiner",

@@ -194,9 +194,9 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
 }
 
 // ── Voorbeelddata ──────────────────────────────────────────────────────────────────────────
-// Het vorige verblijf: Hotel Des Indes in Den Haag. Voor de mails van de korte reeks ligt dat
+// Het vorige verblijf: [Hotelnaam] in Den Haag. Voor de mails van de korte reeks ligt dat
 // verblijf net achter de rug; voor de jaarreeks bijna een jaar geleden.
-const HOTEL = "Hotel Des Indes";
+const HOTEL = "[Hotelnaam]";
 const stayShort: Stay = { deal: desIndes, dates: "27 – 29 november 2026" };
 const stayYear: Stay = { deal: desIndes, dates: "8 – 10 december 2025" };
 

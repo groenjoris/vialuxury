@@ -3,7 +3,7 @@
     "slug": "v01_tf021_fl011_nl-NL_1_abandoned_cart",
     "title": "Winkelmandje 1 (1 uur na verlaten)",
     "description": "Kop, intro, het winkelmandje met datums, nachten, personen en prijs, en de knop Rond je boeking af. Onderaan de serviceregel. Geen alternatieven.",
-    "subject": "Je verblijf in Hotel Des Indes staat nog klaar",
+    "subject": "Je verblijf in [Hotelnaam] staat nog klaar",
     "preheader": "Rond je boeking af wanneer het jou uitkomt.",
     "variantLabel": "Naam bekend",
     "dark": true
@@ -12,7 +12,7 @@
     "slug": "v01_tf021_fl011_nl-NL_1_abandoned_cart-naam-onbekend",
     "title": "Winkelmandje 1 (1 uur na verlaten)",
     "description": "Variant voor als de voornaam niet bekend is: de kop begint zonder naam.",
-    "subject": "Je verblijf in Hotel Des Indes staat nog klaar",
+    "subject": "Je verblijf in [Hotelnaam] staat nog klaar",
     "preheader": "Rond je boeking af wanneer het jou uitkomt.",
     "variantOf": "v01_tf021_fl011_nl-NL_1_abandoned_cart",
     "variantLabel": "Naam onbekend",
@@ -22,7 +22,7 @@
     "slug": "v01_tf022_fl011_nl-NL_2_abandoned_cart",
     "title": "Winkelmandje 2 (2 dagen na verlaten)",
     "description": "Kop en brief met de aanhef, daaronder de samenvatting van het winkelmandje met de knop en de volledige hotelkaart met de prijs, en daarna Anderen boekten ook met twee vergelijkbare arrangementen.",
-    "subject": "Je verblijf in Hotel Des Indes wacht op je",
+    "subject": "Je verblijf in [Hotelnaam] wacht op je",
     "preheader": "Boek je verblijf en kijk er straks naar uit."
   },
   {
@@ -30,13 +30,13 @@
     "title": "Winkelmandje 3 (3 dagen na verlaten)",
     "description": "Hulpmail: titel en brief met de link naar de veelgestelde vragen, de samenvatting van het winkelmandje met de knop en de volledige hotelkaart met de prijs, daaronder de ViaLuxury-reviews en twee alternatieven.",
     "subject": "Sanne, we denken graag met je mee",
-    "preheader": "Je verblijf in Hotel Des Indes staat nog klaar, en lees hoe onze gasten genoten."
+    "preheader": "Je verblijf in [Hotelnaam] staat nog klaar, en lees hoe onze gasten genoten."
   },
   {
     "slug": "v01_tf024_fl011_nl-NL_4_abandoned_cart_discount_10euro",
     "title": "Winkelmandje 4 (4 dagen na verlaten)",
     "description": "Laatste mail van de flow: titel en brief, de unieke code van €10 als coupon met de adviesregel, en daaronder de samenvatting van het winkelmandje met de knop en de volledige hotelkaart met de prijs.",
-    "subject": "€10 cadeau voor je verblijf in Hotel Des Indes",
+    "subject": "€10 cadeau voor je verblijf in [Hotelnaam]",
     "preheader": "Jouw unieke code, geldig tot en met 7 december 2026."
   },
   {
