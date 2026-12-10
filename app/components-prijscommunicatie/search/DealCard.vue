@@ -621,8 +621,14 @@ const pcLabelFoot = computed<{ before: string; good: string; after: string; was?
   // H: de los-boekenprijs als gewone regel (niet doorgestreept, zonder sterretje).
   if (col?.ref && q.hotelShown != null) return { before: 'Los boeken: gemiddeld ', was: pcFmt(q.hotelShown), good: '', after: '' }
   if (col?.costsIn && !q.isPp) return null
-  if (col?.costsIn) return { before: 'De vanafprijs per persoon is ', good: 'inclusief toeristenbelasting en servicefee', after: `, minimaal ${q.persons} personen.`, star: 'price' }
-  if (col?.unit === 'pp-total') return { before: `De totaalprijs is voor het complete arrangement voor ${q.persons} personen, `, good: 'inclusief toeristenbelasting en servicefee', after: '.', star: 'total' }
+  // Maximaal twee regels in de linkerkolom. Het sterretje staat bij het bedrag dat toelichting nodig heeft.
+  // E (per persoon + totaal, alles erin): bij het totaal, want dat is het bedrag voor het hele gezelschap.
+  if (col?.costsIn && col.unit === 'pp-total') return { before: `Totaal voor ${q.persons} personen, `, good: 'incl. toeristenbelasting en servicefee', after: '.', star: 'total' }
+  // C (per persoon, alles erin): bij de prijs.
+  if (col?.costsIn) return { before: `Per persoon bij ${q.persons} personen, `, good: 'incl. toeristenbelasting en servicefee', after: '.', star: 'price' }
+  // I (per persoon zonder kosten + totaal): bij de prijs per persoon, want daar zitten de kosten niet in. De
+  // kosten staan er als één bedrag bij (ACM: niet alleen achter een i-tje).
+  if (col?.unit === 'pp-total') return { before: `Excl. ${pcFmt(q.costs)} servicefee en belasting. Totaal voor ${q.persons} personen, `, good: 'alles inbegrepen', after: '.', star: 'price' }
   return { before: `Deze vanaf-prijs is excl. ${pcFmt(q.costs)} servicefee en toeristenbelasting,${basis}.`, good: '', after: '', star: 'price' }
 })
 const price = computed(() =>
