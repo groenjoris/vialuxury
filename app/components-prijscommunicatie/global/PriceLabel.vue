@@ -24,6 +24,8 @@ const props = defineProps<{
   color?: number
   /** Prijsblok: de kleur (schakelaar "Blokkleur"). 3, 4 en 5 zijn donker (Trustpilot-groen, donkergroen, zwart): witte tekst. */
   tone?: number
+  /** Prijsblok, schakelaar "Compacte prijs": minder regels ("Vanaf" vóór de prijs, personen afgekort, "alles inbegrepen"). */
+  compact?: boolean
 }>()
 
 const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
@@ -44,16 +46,16 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 </script>
 
 <template>
-  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--dark': block && (tone ?? 0) >= 3 }">
+  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--compact': block && compact, 'pcl-label--dark': block && (tone ?? 0) >= 3 }">
     <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
          dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
     <template v-if="block">
       <p v-if="col?.ref && q.hotelShown != null" class="pcl-label__ref">Los boeken <s>{{ fmt(q.hotelShown) }}</s></p>
       <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
       <!-- Bij de los-boekenvariant (H) staat "Vanaf" vóór de prijs op dezelfde regel, anders wordt het blok te hoog. -->
-      <p v-if="!col?.ref" class="pcl-label__from">Vanaf</p>
+      <p v-if="!col?.ref && !compact" class="pcl-label__from">Vanaf</p>
       <p class="pcl-label__row">
-        <span v-if="col?.ref" class="pcl-label__from pcl-label__from--inline">Vanaf</span>
+        <span v-if="col?.ref || compact" class="pcl-label__from pcl-label__from--inline">Vanaf</span>
         <span class="pcl-label__price">{{ fmt(q.shownPrice) }}</span>
         <span v-if="q.isPp" class="pcl-label__pp">p.p.</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="!ppIntro && (col?.costsIn || hasTotal)" :intro="ppIntro" />
@@ -70,7 +72,13 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <p v-if="perNight" class="pcl-label__sub">per nacht</p>
     <!-- Prijsblok: onder de prijs voor hoeveel personen. Per persoon: het totaal voor 2 personen; een totaalprijs:
          "voor 2 personen" en wat erin zit. -->
-    <template v-if="block">
+    <template v-if="block && compact">
+      <p v-if="hasTotal" class="pcl-label__sub"><b class="pcl-label__total">Totaal {{ fmt(total) }}</b> ({{ q.persons }} pers.)</p>
+      <p v-else class="pcl-label__sub">{{ q.isPp ? 'min.' : 'voor' }} {{ q.persons }} personen</p>
+      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub">alles inbegrepen</p>
+      <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
+    </template>
+    <template v-else-if="block">
       <p v-if="hasTotal" class="pcl-label__sub"><b class="pcl-label__total">Totaal {{ fmt(total) }}</b><br>voor {{ q.persons }} personen</p>
       <p v-else-if="q.isPp" class="pcl-label__sub">min. {{ q.persons }} personen</p>
       <p v-else class="pcl-label__sub">voor {{ q.persons }} personen</p>
@@ -136,6 +144,10 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label__pp { font-size: 11px; font-weight: 600; }
 .pcl-label__row :deep(.price-info) { align-self: center; }
 .pcl-label--block .pcl-label__row { margin: 1px 0 3px; }
+/* Compacte prijs: "Vanaf", de prijs, "p.p." en het i-tje moeten samen op één regel in het blok passen. */
+.pcl-label--compact .pcl-label__row { column-gap: 2px; }
+.pcl-label--compact .pcl-label__row .pcl-label__price { font-size: 22px; }
+.pcl-label--compact .pcl-label__from--inline { font-size: 10.5px; margin-right: 0; }
 .pcl-label--block .pcl-label__sub { font-size: 11.5px; line-height: 1.35; }
 .pcl-label--block .pcl-label__was { color: #8A8A8A; }
 .pcl-label--block .pcl-label__sub { color: #4A4A4A; }

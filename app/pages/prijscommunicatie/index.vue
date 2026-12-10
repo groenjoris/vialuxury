@@ -277,9 +277,6 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Kaart', on: discountCard.value, pick: () => setDiscountCard(true) },
     ],
   }
-  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, arrSwitch, dealFirstSwitch]
-  // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, arrSwitch, dealFirstSwitch]
   // Plain: "Prijs voor" en "Compacte prijs" gaan over het gewone prijsblok en staan daarom alleen hier.
   const priceForSwitch = {
     label: 'Prijs voor',
@@ -295,13 +292,17 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     group: 'Vormgeving',
     help: [
       'Aan: het prijsblok van variant 3, 4 en 5 staat op drie regels in plaats van vier. Alles onder de prijs staat op één kleine regel: "Totaal €378 (2 pers.), alles inbegrepen" of "Min. 2 personen, alles inbegrepen".',
-      'Variant 1 en 2 zijn van zichzelf al compact; daar verandert niets.',
+      'Variant 1 en 2 zijn van zichzelf al compact; daar verandert bij Plain niets.',
+      'Bij Blok: "Vanaf" staat vóór de prijs en de regels eronder zijn korter ("voor 2 personen" of "Totaal €378 (2 pers.)", en "alles inbegrepen"), bij alle varianten.',
     ],
     options: [
       { label: 'Aan', on: compactPrice.value, pick: () => setCompactPrice(true) },
       { label: 'Uit', on: !compactPrice.value, pick: () => setCompactPrice(false) },
     ],
   }
+  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, compactPriceSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, arrSwitch, dealFirstSwitch]
+  // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, arrSwitch, dealFirstSwitch]
   return [nudgeSwitch, ...list, labelSwitch, priceForSwitch, compactPriceSwitch, arrSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
