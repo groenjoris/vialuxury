@@ -1623,6 +1623,8 @@ const includesBullets = computed<string[]>(() => {
 /* Midden: het label op een vaste afstand onder de bovenkant van de dealtitel, de plek waar het staat bij een
    titel van drie regels (3 x 23,4 px + 10 px). */
 .pcl--deal-first.pcl--pos-2 .pcl-label { grid-row: 2 / 7; align-self: start; margin-top: 80px; }
+/* Het label kan tot voorbij de inclusies reiken, dus de lijn en het hotel staan alleen in de linkerkolom. */
+.pcl--deal-first.pcl--pos-2 .pcl__divider, .pcl--deal-first.pcl--pos-2 .pcl__hotel { grid-column: 1; }
 /* Onder: lijn en hotel alleen in de linkerkolom; het label hangt op een vaste afstand boven de knop. De
    sterren staan onder de hotelnaam en de naam mag afbreken, want naast het label is weinig ruimte. */
 .pcl--deal-first.pcl--pos-3 .pcl-label { grid-row: 3 / 7; align-self: end; }
