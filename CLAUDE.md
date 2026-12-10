@@ -683,6 +683,13 @@ boven een lijst arrangementen of een themablok is `h2`, een subtitel van 20 px b
 nodig?") en de dealtitel in een kaart `h4`. De hotelnaam erboven blijft gewone tekst, want de
 dealtitel is de titel van het aanbod.
 
+Feedback 10-12-2026 op de bekeken-arrangementmails: `tf025` verwijst niet meer naar "de link"
+(onpersoonlijk), maar zet het arrangement klaar. `tf026` heeft nieuwe copy (onderwerp "Dit maakt
+[hotel] extra bijzonder", preheader "Zoveel is er al inbegrepen bij je verblijf.") met een tekstlink
+"Bekijk volledige arrangement" direct onder de intro (`introLink`), en de groet "Groetjes, team
+ViaLuxury" is uit het merkblok gehaald: dat blok komt universeel op meer plekken te staan en met een
+ondertekening lijkt het de afzender van de mail.
+
 Tussen een kaart en de volgende sectietitel staat sinds 10-12-2026 48 px, de maat uit de
 witruimtelijst in de sheet (daarvoor 44). Dat geldt in alle automation- en repeat-bookingmails, ook
 boven het codeblok, het gastenoordeel en het seizoensthema.
