@@ -93,7 +93,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
       </div>
     </template>
     <template v-else-if="b">
-      <p class="pcalc__ofwhich">waarvan {{ fmt(t.touristTax) }} toeristenbelasting<br>te betalen bij het hotel</p>
+      <p class="pcalc__ofwhich">waarvan {{ fmt(t.touristTax) }} toeristenbelasting</p>
       <div class="pcalc__total">
         <div class="pcalc__totalrow">
           <span class="pcalc__totallabel">Je betaalt nu online</span>
@@ -101,9 +101,12 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
             <span class="pcalc__totalamount">{{ fmt(t.online) }}</span>
           </span>
         </div>
-        <p class="pcalc__ofwhich pcalc__ofwhich--later">Later bij het hotel {{ fmt(t.touristTax) }}</p>
       </div>
-      <div class="pcalc__row pcalc__small">
+      <div class="pcalc__row pcalc__later">
+        <span class="pcalc__main">Toeristenbelasting, te betalen bij het hotel</span>
+        <span class="pcalc__amount">{{ fmt(t.touristTax) }}</span>
+      </div>
+      <div class="pcalc__row pcalc__all">
         <span class="pcalc__main">Totaalprijs</span>
         <span class="pcalc__amount">{{ fmt(t.total) }}</span>
       </div>
@@ -179,6 +182,6 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc__sub--amt .pcalc__amount { font-size: 14px; color: var(--color-text-primary, #141414); }
 .pcalc__ofwhich { margin-top: -8px !important; text-align: right; font-size: 12.5px; line-height: 1.4; color: #5A5A5A; }
 .pcalc__ofwhich--later { margin-top: 2px !important; }
-.pcalc__small { font-size: 13px; color: #5A5A5A; }
+.pcalc__later { margin-top: -6px; font-size: 13px; }
 .pcalc__smallprint { font-size: 12px; line-height: 1.5; color: #8A8A8A; }
 </style>
