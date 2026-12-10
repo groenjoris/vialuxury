@@ -764,10 +764,10 @@ export const emails: EmailEntry[] = [
   {
     slug: "v01_tf031_fl013_nl-NL_4_abandoned_search",
     title: "Zoekopdracht 4 (7 dagen na zoeken)",
-    description: "Laatste mail van de flow: drie arrangementen en daaronder de themakiezer met de vijf thema's van de verzendmaand plus Alle thema's.",
+    description: "Laatste mail van de flow: drie arrangementen en daaronder de themakiezer met zes thema's.",
     section: "automation",
     subject: "Nog steeds zin in Den Haag?",
-    preheader: "Kies je thema, dan sturen we je wat bij je past.",
+    preheader: "Kies je favoriete thema en ontdek wat bij je past.",
     Component: AutomationSearch,
     props: search4Props,
   },

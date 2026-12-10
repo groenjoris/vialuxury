@@ -144,6 +144,10 @@ const novemberThemes: ThemeTile[] = [
   { label: "Hotels met zwembad", href: theme("hotelkamer-zwembad"), image: carltonBeach.image },
   { label: "Culinaire experiences", href: theme("arrangementen-culinair-genieten"), image: lauswolt.image },
   { label: "Overnachting met diner", href: theme("arrangementen-overnachting-met-diner"), image: steenenburg.image },
+  // Feedback 10-12-2026: een zesde tegel, zodat de rij onderaan uitkomt. De foto is het Plein in
+  // Den Haag, uit de reeks van het Carlton Ambassador. TIJDELIJK: het pad van de themapagina moet
+  // nog bevestigd worden, in de data heet het thema "Luxe stedentrips".
+  { label: "In de stad", href: theme("luxe-stedentrips"), image: "https://asset.vialuxury.com/assets/b3c05807-91c9-47e5-ac47-99f898395c69?key=card" },
 ];
 
 /** v01_tf028_fl013_nl-NL_1_abandoned_search — 1 minuut na het zoeken. */
@@ -191,7 +195,9 @@ export const search3Props = {
 /** v01_tf031_fl013_nl-NL_4_abandoned_search — 7 dagen na het zoeken, met de themakiezer. */
 export const search4Props = {
   ...base,
-  preheader: "Kies je thema, dan sturen we je wat bij je past.",
+  // Feedback 10-12-2026: zolang de themamails er niet zijn, beloven we niet dat we over het thema
+  // gaan mailen. Preheader en de regel boven de tegels zijn daarop aangepast.
+  preheader: "Kies je favoriete thema en ontdek wat bij je past.",
   // Feedback 24-11-2026: kop bovenaan en onderaan een tekstlink. De zoekresultaten staan onder
   // de zoekopdracht, zonder eigen kop (die staat bovenaan).
   topHeading: "Waar heb jij zin in?",
@@ -201,7 +207,7 @@ export const search4Props = {
   resultsUrl: resultsUrl("retargeting_abandonedsearch_4"),
   themeSection: {
     title: "Van welk soort uitje word je blij?",
-    note: "Eén klik is genoeg, dan sturen we je voortaan wat je zoekt.",
+    note: "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen, en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema.",
     noteAbove: true,
     items: novemberThemes,
   },
