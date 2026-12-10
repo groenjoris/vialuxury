@@ -43,8 +43,6 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <p class="pcl-label__price">{{ fmt(q.shownPrice) }}<sup v-if="star === 'price'" class="pcl-label__star">*</sup></p>
     <p v-if="perNight" class="pcl-label__sub">per nacht</p>
     <p v-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template></p>
-    <!-- C (per persoon, alles erin): direct onder de prijs ook voor hoeveel personen de prijs geldt. -->
-    <p v-else-if="col?.costsIn && q.isPp" class="pcl-label__sub">min. {{ q.persons }} personen<br>alles inbegrepen</p>
     <p v-else-if="col?.costsIn" class="pcl-label__sub">alles inbegrepen</p>
     <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
   </div>

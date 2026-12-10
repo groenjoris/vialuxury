@@ -65,6 +65,9 @@ const meta = computed(() => {
   // Schakelaar "Prijs voor": de regel zegt waar de prijs voor is ("Prijs voor 2 nachten, 2 personen").
   return `${priceFor.value ? 'Prijs voor ' : ''}${parts.join(', ')}`
 })
+// C: de basis en "alles inbegrepen" staan samen op de regel onder de prijs (niet met Flexibel reisgezelschap aan,
+// dan is er geen basis en staat "alles inbegrepen" weer achter de prijs).
+const minLine = computed(() => col.value?.code === 'C' && !!basis.value)
 const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 </script>
 
@@ -90,13 +93,18 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <!-- Met kosten los staat er normaal geen i-tje (de kosten staan eronder), maar met ledenkorting
            wel: dan laat het zien hoe de ledenprijs is opgebouwd. -->
       <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && (q.was != null || isPpPlusTotal)" class="pcp__info" :lines="q.lines" :intro="isPpPlusTotal ? ppIntro : undefined" />
-      <span v-if="col?.costsIn && !isPpTotal" class="pcp__tail">
+      <span v-if="col?.costsIn && !isPpTotal && !minLine" class="pcp__tail">
         <span class="pcp__unit">alles inbegrepen</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
       </span>
     </p>
     <!-- E en I: geen regel over de basis, want het totaal staat er direct onder. C: "minimaal 2 personen". -->
-    <p v-if="q.isPp && basis && col?.unit !== 'pp-total'" class="pcp__sub">{{ col?.code === 'C' ? `Minimaal ${basis}` : `op basis van ${basis}` }}</p>
+    <!-- C: "Minimaal 2 personen, alles inbegrepen" als één regel direct achter de prijs, met het i-tje erachter. -->
+    <p v-if="minLine" class="pcp__sub pcp__tail">
+      <span>Minimaal {{ basis }}, alles inbegrepen</span>
+      <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
+    </p>
+    <p v-else-if="q.isPp && basis && col?.unit !== 'pp-total'" class="pcp__sub">op basis van {{ basis }}</p>
     <!-- E en I: het totaal voor 2 personen, met eronder in het groen wat erin zit. Bij E staat het i-tje achter het
          totaal; I heeft daar geen i-tje, dat staat al achter de prijs per persoon. -->
     <template v-if="col?.unit === 'pp-total'">
