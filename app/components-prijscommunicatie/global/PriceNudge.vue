@@ -24,20 +24,14 @@ const row = computed(() => q.value.config?.row)
 </script>
 
 <template>
-  <!-- Op de kaart: de kortingsbadge van "Huidig" (zelfde vorm en maat) met "tot" op de plek van het minteken. De tekst
-       loopt rechts van het percentage dwars door de badge: wit op het zwart, zwart op het wit. Daarvoor staat de regel
-       er twee keer: zwart eronder, en een witte kopie erboven die op de vorm van de badge is afgesneden. -->
+  <!-- Op de kaart: een grote sticker in de schuine vorm van de kortingsbadge van "Huidig", met alles erin:
+       "tot 40%", eronder "voordeliger dan" en daaronder "los boeken" met het i-tje. -->
   <div v-if="card" class="pcn-card">
-    <template v-if="row?.hotel">
-      <span class="pcn-card__shape" aria-hidden="true" />
-      <p class="pcn-card__row">
-        <span class="pcn-card__pct"><span class="pcn-card__tot">tot</span>{{ q.savingPct }}%</span><span class="pcn-card__text">voordeliger dan los&nbsp;boeken</span>
-        <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
-      </p>
-      <p class="pcn-card__row pcn-card__row--white" aria-hidden="true">
-        <span class="pcn-card__pct"><span class="pcn-card__tot">tot</span>{{ q.savingPct }}%</span><span class="pcn-card__text">voordeliger dan los&nbsp;boeken</span>
-      </p>
-    </template>
+    <p v-if="row?.hotel" class="pcn-card__sticker">
+      <span class="pcn-card__pct"><span class="pcn-card__tot">tot</span>{{ q.savingPct }}%</span>
+      <span class="pcn-card__line">voordeliger dan</span>
+      <span class="pcn-card__line">los boeken <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" /></span>
+    </p>
   </div>
   <p v-else-if="row?.saving" class="pcn">
     <PrijscommunicatieCheckoutSmileyIcon class="pcn__smiley" />
@@ -68,19 +62,17 @@ const row = computed(() => q.value.config?.row)
 .pcn__pct { font-family: var(--font-heading, inherit); font-size: 18px; letter-spacing: 0; font-weight: 700; line-height: 1; }
 .pcn :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcn :deep(.price-info:hover .price-info__icon), .pcn :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
-/* Op de kaart: de kortingsbadge van "Huidig", exact dezelfde vorm, maat (60 x 43) en tekstopmaak. */
-.pcn-card { position: relative; height: 43px; }
-.pcn-card__shape {
-  position: absolute; left: 0; top: 0; width: 60px; height: 43px;
+/* Op de kaart: grote sticker in de vorm van de kortingsbadge van "Huidig" (verhouding 145:104). De vorm loopt
+   linksboven en rechtsonder schuin weg, vandaar de ongelijke marges: alle tekst valt binnen het zwart. */
+.pcn-card { display: flex; }
+.pcn-card__sticker {
+  width: 124px; height: 89px; box-sizing: border-box; margin: 0; padding: 21px 26px 11px 11px;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; row-gap: 2px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23141414'/%3E%3C/svg%3E") center / contain no-repeat;
+  color: #fff; white-space: nowrap;
 }
-.pcn-card__row { position: relative; display: flex; align-items: center; height: 43px; margin: 0; color: #141414; white-space: nowrap; }
-.pcn-card__row--white { position: absolute; left: 0; top: 0; color: #fff; pointer-events: none; clip-path: polygon(0 8px, 60px 0, 51px 43px, 0 39px); }
-.pcn-card__pct {
-  flex: none; width: 60px; box-sizing: border-box; padding: 0 13px 0 6px; display: inline-flex; align-items: baseline; justify-content: center; column-gap: 1px;
-  font-family: var(--font-heading, inherit); font-size: 15px; font-weight: 700; letter-spacing: 0.5px; line-height: 1;
-}
-.pcn-card__tot { font-family: var(--font-body, inherit); font-size: 8px; font-weight: 400; letter-spacing: 0; }
-/* Begint direct rechts van het percentage, nog op de badge. */
-.pcn-card__text { margin-left: -10px; margin-right: 4px; font-size: 11.5px; line-height: 1.2; }
+.pcn-card__pct { display: inline-flex; align-items: baseline; column-gap: 3px; font-family: var(--font-heading, inherit); font-size: 20px; font-weight: 700; letter-spacing: 0.5px; line-height: 1; }
+.pcn-card__tot { font-family: var(--font-body, inherit); font-size: 10px; font-weight: 400; letter-spacing: 0; }
+.pcn-card__line { display: inline-flex; align-items: center; column-gap: 3px; font-size: 11px; line-height: 1.2; }
+.pcn-card :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 </style>
