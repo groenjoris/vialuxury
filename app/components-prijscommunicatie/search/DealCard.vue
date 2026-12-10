@@ -116,7 +116,12 @@
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
     <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pc-arr-${pcArrColor}`, `pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, 'pcl--note': pcBlock && !!pcNote, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
-      <div class="pcl__cols">
+      <div ref="funCols" class="pcl__cols" :class="{ 'pcl__cols--fun': pcFunPick }">
+        <!-- Schakelaar "Fun": tekeningetje linksonder met een pijltje vanaf de inclusie waar het bij hoort. -->
+        <template v-if="pcFunPick && funGeo">
+          <svg class="pcl__fun-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path :d="funGeo.path" /><path :d="funGeo.head" /></svg>
+          <span class="pcl__fun" :style="{ width: funGeo.w + 'px', height: funGeo.h + 'px' }"><PrijscommunicatieFunDoodle :kind="pcFunPick.kind" /></span>
+        </template>
         <div class="pcl__left">
           <template v-if="true">
             <!-- Dealtitel eerst: waar de prijs voor is staat als eyebrow boven de dealtitel. -->
@@ -425,6 +430,9 @@ const props = defineProps<{
   pcNote?: string
   /** Bij `pcNote`: geen cirkel maar een handgetekend pijltje dat naar de prijs wijst. */
   pcNoteArrow?: 'price' | 'total' | false
+  /** Prijscommunicatie, schakelaar "Fun" op de homepage (alleen bij Blok): een handgeschetst tekeningetje bij één
+   *  van de inclusies, in de vrije ruimte linksonder, met een pijltje vanaf die inclusie. */
+  pcFun?: boolean
   /** Red mismatch messages stacked above the meta line (hotel page). */
   mismatchMessages?: string[]
   /** Prijscommunicatie: vaste variant ("huidig" of een celcode) in plaats van de gekozen
@@ -636,6 +644,88 @@ const pcAsterisk = computed(() => pcAsteriskRaw.value || pcBlock.value)
 const pcBlock = computed(() => pcLabelRaw.value === 4)
 /** Prijsblok met de schakelaar "Korting" op Kaart: het percentage staat linksonder op de kaart in plaats van op de foto. */
 const pcDiscountOnCard = computed(() => pcBlock.value && pcDiscountCard.value)
+
+// Schakelaar "Fun": welke inclusie een tekeningetje krijgt. Eerst de bijzondere (tijger, bitterballen, sleutels...),
+// anders één van de gewone (ober, croissant, auto, wekker, strand), per deal een andere zodat een rij niet vol
+// croissants staat.
+const FUN_SPECIAL: [RegExp, string][] = [
+  [/safari|beekse|dierentuin|zoo\b/i, 'tijger'],
+  [/bitterbal/i, 'bitterbal'],
+  [/valet/i, 'keys'],
+  [/zwembad|wellness|sauna|\bspa\b/i, 'plons'],
+  [/kaas/i, 'kaas'],
+  [/cruise|rondvaart|boot/i, 'boot'],
+  [/champagne|prosecco|wijn|cocktail|bubbel|cava/i, 'proost'],
+]
+const FUN_COMMON: [RegExp, string][] = [
+  [/diner|gerecht|lunch/i, 'ober'],
+  [/ontbijt/i, 'croissant'],
+  [/parkeren|parking/i, 'auto'],
+  [/check-out|check-in/i, 'wekker'],
+  [/zee|strand/i, 'strand'],
+]
+const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
+  if (!props.pcFun || !pcBlock.value || pcDiscountOnCard.value || pcCompactOn.value) return null
+  const items = includesBullets.value
+  for (const [re, kind] of FUN_SPECIAL) {
+    const item = items.find(i => re.test(i))
+    if (item) return { item, kind }
+  }
+  const common: { item: string, kind: string }[] = []
+  for (const item of items) {
+    const hit = FUN_COMMON.find(([re]) => re.test(item))
+    if (hit) common.push({ item, kind: hit[1] })
+  }
+  if (!common.length) return null
+  let h = 0
+  for (const ch of props.deal.slug || '') h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return common[h % common.length] ?? null
+})
+// Plek van het pijltje: gemeten, want de inclusies en de vrije ruimte verschillen per kaart. Te weinig ruimte
+// onder de inclusies = geen tekening.
+const funCols = ref<HTMLElement | null>(null)
+const funGeo = ref<{ path: string, head: string, w: number, h: number } | null>(null)
+const FUN_W = 84
+const FUN_H = 64
+function measureFun() {
+  const cols = funCols.value
+  const pick = pcFunPick.value
+  if (!cols || !pick) { funGeo.value = null; return }
+  const box = cols.getBoundingClientRect()
+  const texts = [...cols.querySelectorAll<HTMLElement>('.deal-card-v2__include-text')]
+  const idx = texts.findIndex(t => (t.textContent || '').trim() === pick.item)
+  const last = texts[texts.length - 1]
+  if (idx < 0 || !last) { funGeo.value = null; return }
+  const free = box.bottom - last.getBoundingClientRect().bottom
+  // Weinig ruimte: de tekening wordt kleiner; onder de 40 px hoog laten we hem weg.
+  const h = Math.min(FUN_H, Math.floor(free - 10))
+  if (h < 40) { funGeo.value = null; return }
+  const w = Math.round(h * FUN_W / FUN_H)
+  // Tekstbreedte per inclusie (de span is zo breed als de kolom, dus via een Range).
+  const right = (el: HTMLElement) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().right - box.left }
+  const t = texts[idx]!.getBoundingClientRect()
+  const sx = right(texts[idx]!) + 6
+  const sy = t.top - box.top + 9
+  // Uitwijken langs de regels eronder, binnen de linkerkolom.
+  const colW = (cols.querySelector<HTMLElement>('.pcl__includes')?.getBoundingClientRect().width ?? 200) - 14
+  const bend = Math.min(colW, Math.max(sx, ...texts.slice(idx + 1).map(right)) + 16)
+  const ex = w + 8
+  const ey = box.height - h * 0.55
+  const c2x = Math.max(bend, ex + 40)
+  const c2y = ey + 4
+  const path = `M${sx.toFixed(1)} ${sy.toFixed(1)} C${(bend + 12).toFixed(1)} ${sy.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`
+  const a = Math.atan2(ey - c2y, ex - c2x)
+  const hp = (d: number) => `${(ex - 8 * Math.cos(a + d)).toFixed(1)} ${(ey - 8 * Math.sin(a + d)).toFixed(1)}`
+  funGeo.value = { path, head: `M${hp(0.5)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${hp(-0.5)}`, w, h }
+}
+onMounted(() => {
+  watch(pcFunPick, () => nextTick(measureFun), { flush: 'post' })
+  nextTick(measureFun)
+  // Lettertypes en beelden kunnen de hoogte nog veranderen.
+  setTimeout(measureFun, 600)
+  window.addEventListener('resize', measureFun)
+})
+onBeforeUnmount(() => window.removeEventListener('resize', measureFun))
 const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 ? 2 : pcLabelRaw.value))
 const pcLabelRaw = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
@@ -1687,6 +1777,10 @@ const includesBullets = computed<string[]>(() => {
 .pcl.pcl--note .pcl__block .pcl__note { grid-column: 2; grid-row: 2; }
 .pcl__note { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 6px 0 8px; font-family: 'Caveat', cursive; font-size: 21px; line-height: 1.02; font-weight: 600; text-align: center; color: #6B6B6B; transform: rotate(-4deg); white-space: nowrap; position: relative; }
 /* Handgetrokken cirkel om de tekst: een open lijn die net niet aansluit. */
+/* Schakelaar "Fun": tekeningetje linksonder in de linkerkolom en het pijltje ernaartoe (potloodgrijs). */
+.pcl__cols--fun { position: relative; }
+.pcl__fun { position: absolute; left: 0; bottom: 0; width: 84px; height: 64px; color: #6B6B6B; transform: rotate(-3deg); pointer-events: none; }
+.pcl__fun-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #8A8A8A; pointer-events: none; }
 .pcl__note--arrow { align-self: start; margin-top: 14px; padding: 0; font-size: 16px; line-height: 1.05; }
 .pcl__note--arrow span:nth-last-child(-n+2) { margin-top: 0; font-size: 14px; font-weight: 500; }
 .pcl__note--arrow span:nth-last-child(2) { margin-top: 4px; }
