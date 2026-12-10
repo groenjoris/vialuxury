@@ -30,10 +30,10 @@ const props = defineProps<{
 }>()
 
 const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
-// "alles inbegrepen" of (standaard) "incl. belastingen en kosten"; in het smalle label breekt die tekst vanzelf af.
+// "alles inbegrepen" of (standaard) "incl. belastingen en toeslagen"; in het smalle label breekt die tekst vanzelf af.
 const { allInWord } = usePrijscommunicatieVariant()
 // In het smalle label op twee regels.
-const allInShort = computed(() => (allInWord.value ? 'alles inbegrepen' : 'incl. belastingen\nen kosten'))
+const allInShort = computed(() => (allInWord.value ? 'alles inbegrepen' : 'incl. belastingen\nen toeslagen'))
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const col = computed(() => q.value.config?.col)
 const hasTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.unit === 'ppn-total')
@@ -46,7 +46,7 @@ const struck = computed(() => (col.value?.ref ? null : q.value.shownWas))
 const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid))
 /** I: de prijs per persoon is zonder kosten. Het i-tje begint daarom met die uitleg, met de bedragen erbij. */
 const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
-  ? `De vanafprijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting. Het totaal vanaf ${fmt(total.value)} voor ${q.value.persons} personen is ${allInWord.value ? 'alles inbegrepen' : 'inclusief belastingen en kosten'}.`
+  ? `De vanafprijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting. Het totaal vanaf ${fmt(total.value)} voor ${q.value.persons} personen is ${allInWord.value ? 'alles inbegrepen' : 'inclusief belastingen en toeslagen'}.`
   : undefined))
 </script>
 
@@ -117,7 +117,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label__sub.pcl-label__sub--sum { margin-top: 2px; font-size: 12px; font-weight: 600; color: inherit; }
 .pcl-label__sum { position: relative; display: inline-block; }
 .pcl-label__sum-star { position: absolute; left: 100%; top: -1px; margin-left: 0; font-weight: 400; }
-/* "incl. belastingen en kosten" past niet op één regel in het label: twee regels, in het schuine label iets kleiner. */
+/* "incl. belastingen en toeslagen" past niet op één regel in het label: twee regels, in het schuine label iets kleiner. */
 .pcl-label__allin { white-space: pre-line; }
 .pcl-label:not(.pcl-label--block) .pcl-label__allin--long { display: inline-block; font-size: 9.5px; line-height: 1.15; }
 .pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }

@@ -185,7 +185,7 @@ export function usePrijscommunicatieVariant() {
   const compactPriceCookie = useCookie<string>('vl_pc_compactprice', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const compactPrice = useState<boolean>('pc-compact-price', () => String(compactPriceCookie.value) === '1')
   // Copy: "alles inbegrepen" riekt naar all-inclusive (en dat zijn de arrangementen niet). Standaard dus
-  // "incl. belastingen en kosten"; de schakelaar zet de oude tekst terug.
+  // "incl. belastingen en toeslagen"; de schakelaar zet de oude tekst terug.
   const allInCookie = useCookie<string>('vl_pc_allin', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const allInWord = useState<boolean>('pc-all-in-word', () => String(allInCookie.value) === '1')
   function setAllInWord(on: boolean) {
@@ -193,7 +193,7 @@ export function usePrijscommunicatieVariant() {
     allInCookie.value = on ? '1' : '0'
   }
   /** De tekst bij een prijs waar de kosten in zitten. */
-  const allInText = computed(() => (allInWord.value ? 'alles inbegrepen' : 'incl. belastingen en kosten'))
+  const allInText = computed(() => (allInWord.value ? 'alles inbegrepen' : 'incl. belastingen en toeslagen'))
   // Plain: "met onder andere" achter het titeltje "Arrangement" (er zit meer in dan de inclusies op de kaart).
   const withOaCookie = useCookie<string>('vl_pc_oa2', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const withOa = useState<boolean>('pc-with-oa', () => String(withOaCookie.value) === '1')
@@ -353,7 +353,7 @@ export function usePrijscommunicatieVariant() {
   if (presetRef) {
     const fixed = api as Record<string, unknown>
     for (const key of Object.keys(presetRef.value)) fixed[key] = computed(() => presetRef.value[key])
-    if ('allInWord' in presetRef.value) fixed.allInText = computed(() => (presetRef.value.allInWord ? 'alles inbegrepen' : 'incl. belastingen en kosten'))
+    if ('allInWord' in presetRef.value) fixed.allInText = computed(() => (presetRef.value.allInWord ? 'alles inbegrepen' : 'incl. belastingen en toeslagen'))
   }
   return api
 }

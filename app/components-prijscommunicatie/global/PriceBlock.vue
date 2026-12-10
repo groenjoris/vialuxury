@@ -51,7 +51,7 @@ const isPpTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.un
 // I: A met het totaal eronder. De basis (2 personen) en de kosten staan niet als regel onder de
 // prijs maar in de i-tjes, want het totaal eronder is al "alles inbegrepen".
 const isPpPlusTotal = computed(() => isPpTotal.value && !col.value?.costsIn)
-const ppIntro = computed(() => `De ${props.from ? 'vanafprijs' : 'prijs'} van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting. Het totaal ${props.from ? 'vanaf' : 'van'} ${fmt(Math.ceil(q.value.shownPaid))} voor ${q.value.persons} personen is ${allInText.value === 'alles inbegrepen' ? 'alles inbegrepen' : 'inclusief belastingen en kosten'}.`)
+const ppIntro = computed(() => `De ${props.from ? 'vanafprijs' : 'prijs'} van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting. Het totaal ${props.from ? 'vanaf' : 'van'} ${fmt(Math.ceil(q.value.shownPaid))} voor ${q.value.persons} personen is ${allInText.value === 'alles inbegrepen' ? 'alles inbegrepen' : 'inclusief belastingen en toeslagen'}.`)
 // F en G (prijs per nacht): het blok begint met de prijs. De nachten staan in de regel "op basis van"
 // eronder (en op de dealkaart achter "Arrangement"); alleen "Ledenprijs" blijft erboven staan.
 const isPerNight = computed(() => col.value?.unit === 'ppn-total' || col.value?.unit === 'ppn')
@@ -71,9 +71,9 @@ const meta = computed(() => {
 })
 // C: de basis en "alles inbegrepen" staan samen op de regel onder de prijs (niet met Flexibel reisgezelschap aan,
 // dan is er geen basis en staat "alles inbegrepen" weer achter de prijs).
-// Kort, zodat het op één regel past: "Min. 2 pers., incl. belastingen + kosten".
+// Kort, zodat het op één regel past: "Min. 2 pers., incl. belastingen + toeslagen".
 const allInOld = computed(() => allInText.value === 'alles inbegrepen')
-const minText = computed(() => (allInText.value === 'alles inbegrepen' ? `Minimaal ${basis.value}, alles inbegrepen` : `Min. ${q.value.persons} pers., incl. belastingen + kosten`))
+const minText = computed(() => (allInText.value === 'alles inbegrepen' ? `Minimaal ${basis.value}, alles inbegrepen` : `Min. ${q.value.persons} pers., incl. belasting + toeslagen`))
 const minLine = computed(() => col.value?.code === 'C' && !!basis.value && !pdpC.value)
 // Schakelaar "Compacte prijs": bij E, I en C staat alles onder de prijs op één kleine regel (drie regels in plaats
 // van vier). Niet voor de varianten met een totaalprijs, die zijn al compact.

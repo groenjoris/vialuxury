@@ -168,7 +168,7 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
     { label: 'Later bij het hotel (toeristenbelasting)', amount: touristTax, strong: true },
     { label: 'Totaal', amount: paid, total: true },
   )
-  if (calcPp) lines.push({ label: 'Per persoon, incl. belastingen en kosten', amount: round2(paid / persons) })
+  if (calcPp) lines.push({ label: 'Per persoon, incl. belastingen en toeslagen', amount: round2(paid / persons) })
   if (perNight) lines.push({ label: 'Per persoon per nacht', amount: round2(paid / persons / nights) })
 
   return {

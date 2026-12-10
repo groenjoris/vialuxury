@@ -313,7 +313,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   }
   const allInSwitch = {
     label: '"Alles inbegrepen"',
-    help: ['Nee (standaard): bij een prijs waar de kosten in zitten staat "incl. belastingen en kosten".', 'Ja: daar staat "alles inbegrepen". Dat riekt naar all-inclusive, en dat zijn de arrangementen niet: vaak is er maar één avond diner en geen lunch.', 'Geldt overal waar die tekst bij de prijs staat (dealkaart, prijslabel en prijsblok, dealpagina, kalender). Niet voor "Huidig".'],
+    help: ['Nee (standaard): bij een prijs waar de kosten in zitten staat "incl. belastingen en toeslagen".', 'Ja: daar staat "alles inbegrepen". Dat riekt naar all-inclusive, en dat zijn de arrangementen niet: vaak is er maar één avond diner en geen lunch.', 'Geldt overal waar die tekst bij de prijs staat (dealkaart, prijslabel en prijsblok, dealpagina, kalender). Niet voor "Huidig".'],
     options: [
       { label: 'Ja', on: allInWord.value, pick: () => setAllInWord(true) },
       { label: 'Nee', on: !allInWord.value, pick: () => setAllInWord(false) },
