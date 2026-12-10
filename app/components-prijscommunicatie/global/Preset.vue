@@ -5,7 +5,8 @@
 import { PC_PRESET_KEY } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 
 const props = defineProps<{ settings: Record<string, unknown> }>()
-provide(PC_PRESET_KEY, props.settings)
+// Als ref, zodat de kaarten ook volgen als dit blok andere instellingen krijgt.
+provide(PC_PRESET_KEY, toRef(props, 'settings'))
 </script>
 
 <template>

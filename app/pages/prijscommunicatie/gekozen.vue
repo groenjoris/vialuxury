@@ -34,9 +34,11 @@ const exampleDeal = {
 // Prijsverzachters: in alle rondes gelijk.
 const SOFTENERS = { nudge: 2, euro: true, charm: false, member: false, points: false, flexGroup: false, allInWord: false }
 // Vormgeving ronde 1: Plain.
-const PLAIN = { ...SOFTENERS, priceLabel: 0, priceFor: true, withOa: true, compactPrice: false, compact: false, dealFirst: false, arrColor: 0 }
+// Alles staat vast, ook wat hier niet zichtbaar meedoet: geen enkele schakelaar van het overzicht mag deze pagina raken.
+const FIXED = { ...SOFTENERS, priceFor: true, withOa: true, compactPrice: false, compact: false, dealFirst: false, asterisk: true, labelColor: 0, blockColor: 1, headColor: 0, stickerColor: 0, allIncl: false, discountCard: false, labelPriceSmall: false, pctStyle: 'badge', plain: false, calcOnline: false }
+const PLAIN = { ...FIXED, priceLabel: 0, arrColor: 0 }
 // Vormgeving ronde 2: Label, positie Midden.
-const LABEL = { ...SOFTENERS, priceLabel: 2, labelColor: 0, asterisk: true, withOa: true, compact: false, dealFirst: false, arrColor: 2 }
+const LABEL = { ...FIXED, priceLabel: 2, arrColor: 2 }
 // Alternatief voor de nieuwe vormgeving: hetzelfde, met een beige prijslabel.
 const LABEL_BEIGE = { ...LABEL, labelColor: 1 }
 type Settings = typeof PLAIN | typeof LABEL

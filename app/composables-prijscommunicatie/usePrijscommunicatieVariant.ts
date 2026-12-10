@@ -349,11 +349,11 @@ export function usePrijscommunicatieVariant() {
   // Vaste instellingen voor een deel van de pagina (PrijscommunicatiePreset, pagina "Gekozen varianten"):
   // wat daar is vastgezet wint van de schakelaars, zodat kaarten met een andere vormgeving naast elkaar
   // kunnen staan. De setters blijven de gewone schakelaars bedienen.
-  const preset = hasInjectionContext() ? inject<Record<string, unknown> | null>(PC_PRESET_KEY, null) : null
-  if (preset) {
+  const presetRef = hasInjectionContext() ? inject<Ref<Record<string, unknown>> | null>(PC_PRESET_KEY, null) : null
+  if (presetRef) {
     const fixed = api as Record<string, unknown>
-    for (const key of Object.keys(preset)) fixed[key] = computed(() => preset[key])
-    if ('allInWord' in preset) fixed.allInText = computed(() => (preset.allInWord ? 'alles inbegrepen' : 'incl. belastingen en kosten'))
+    for (const key of Object.keys(presetRef.value)) fixed[key] = computed(() => presetRef.value[key])
+    if ('allInWord' in presetRef.value) fixed.allInText = computed(() => (presetRef.value.allInWord ? 'alles inbegrepen' : 'incl. belastingen en kosten'))
   }
   return api
 }
