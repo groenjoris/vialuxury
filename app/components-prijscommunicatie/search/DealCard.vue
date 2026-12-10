@@ -1685,7 +1685,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl.pcl--note .pcl__block .pcl__note { grid-column: 2; grid-row: 2; }
 .pcl__note { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 6px 0 8px; font-family: 'Caveat', cursive; font-size: 21px; line-height: 1.02; font-weight: 600; text-align: center; color: #6B6B6B; transform: rotate(-4deg); white-space: nowrap; position: relative; }
 /* Handgetrokken cirkel om de tekst: een open lijn die net niet aansluit. */
-.pcl__note-ring { position: absolute; inset: -8px -13px -10px -15px; width: calc(100% + 28px); height: calc(100% + 18px); overflow: visible; pointer-events: none; }
+.pcl__note-ring { position: absolute; inset: -14px -20px -17px -29px; width: calc(100% + 49px); height: calc(100% + 31px); transform: rotate(-3deg); overflow: visible; pointer-events: none; }
 .pcl--note .pcl__block { container-type: inline-size; }
 @container (max-width: 250px) { .pcl__note { font-size: 19px; } .pcl__note span:last-child { font-size: 16px; } }
 .pcl__note span:last-child { margin-top: 3px; font-size: 18px; font-weight: 500; }
