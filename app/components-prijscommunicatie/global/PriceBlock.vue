@@ -84,7 +84,7 @@ const pdpC = computed(() => pdpE.value && col.value?.code === 'C')
 const compactLine = computed(() => {
   if (!compactPrice.value || props.minimal || pdpC.value) return null
   const code = col.value?.code
-  if (code === 'E' || code === 'I') return `Totaal ${fmt(code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid)} (${q.value.persons} pers.), ${allInText.value}`
+  if (code === 'E' || code === 'I') return `Totaal ${props.from ? 'v.a. ' : ''}${fmt(code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid)} (${q.value.persons} pers.), ${allInText.value}`
   if (code === 'C') return basis.value ? minText.value : allInText.value.charAt(0).toUpperCase() + allInText.value.slice(1)
   return null
 })
@@ -109,13 +109,13 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
         <span v-if="q.isPp" class="pcp__unit">{{ q.unitLabel }}</span>
       </p>
       <p v-if="!q.isPp" class="pcp__sub">voor {{ q.persons }} personen</p>
-      <p v-if="col?.costsIn" class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
+      <p v-if="col?.costsIn" class="pcp__incl">Incl. belastingen en toeslagen</p>
       <!-- Kosten los (variant 4): de servicekosten zijn per boeking, dus niet "+ kosten" onder de prijs per persoon
            maar het totaal voor de kamer met alles erin. -->
       <template v-else>
         <p class="pcp__sub">minimaal {{ q.persons }} personen</p>
         <p class="pcp__sub pcp__sub--one">
-          <b>Totaal {{ fmt(q.paid) }}</b> voor {{ q.persons }} personen, <span class="pcp__incl-inline">incl. toeristenbelasting en servicekosten</span>
+          <b>Totaal {{ fmt(q.paid) }}</b> voor {{ q.persons }} personen, <span class="pcp__incl-inline">incl. belastingen en toeslagen</span>
         </p>
       </template>
     </template>
@@ -138,7 +138,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     </p>
     <!-- Variant 1 en 2 (en 5 met Flexibel reisgezelschap): zonder "alles inbegrepen" staat wat erin zit op een eigen
          regel, in het groen, gelijk aan variant 3 en 4. -->
-    <p v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine && !pdpC && !allInOld" class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
+    <p v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine && !pdpC && !allInOld" class="pcp__incl">Incl. belastingen en toeslagen</p>
     <!-- E en I: geen regel over de basis, want het totaal staat er direct onder. C: "minimaal 2 personen". -->
     <!-- C: "Minimaal 2 personen, alles inbegrepen" als één regel direct achter de prijs, met het i-tje erachter. -->
     <p v-if="compactLine" class="pcp__sub pcp__sub--compact pcp__tail">
@@ -156,13 +156,13 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     <template v-else-if="col?.unit === 'pp-total' || pdpC">
       <p class="pcp__sub pcp__sub--total pcp__tail">
         <!-- I: het totaal hier naar boven afgerond op hele euro's (alleen de weergave; i-tje en checkout tonen de centen). -->
-        <span>Totaal {{ fmt(isPpPlusTotal ? Math.ceil(q.shownPaid) : q.shownPaid) }} voor {{ q.persons }} personen<template v-if="pdpE">, {{ nightsText }}</template></span>
+        <span>Totaal <template v-if="from">v.a. </template>{{ fmt(isPpPlusTotal ? Math.ceil(q.shownPaid) : q.shownPaid) }} voor {{ q.persons }} personen<template v-if="pdpE">, {{ nightsText }}</template></span>
         <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
       </p>
-      <p class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
+      <p class="pcp__incl">Incl. belastingen en toeslagen</p>
     </template>
     <p v-else-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
-      <span>Totaal {{ fmt(q.shownPaid) }} {{ allInText }}</span>
+      <span>Totaal <template v-if="from">v.a. </template>{{ fmt(q.shownPaid) }} {{ allInText }}</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
     <p v-if="col && !col.costsIn && !isPpPlusTotal" class="pcp__sub">+ {{ fmt(q.costs) }} servicekosten en belasting</p>

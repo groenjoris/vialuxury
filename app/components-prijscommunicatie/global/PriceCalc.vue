@@ -122,7 +122,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
         </div>
         <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}</p>
         <p class="pcalc__incl">
-          <span>Incl. toeristenbelasting en servicekosten</span>
+          <span>Incl. belastingen en toeslagen</span>
           <PrijscommunicatiePriceBreakdownInfo :lines="inclLines" all-in />
         </p>
       </div>
