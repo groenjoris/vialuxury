@@ -28,15 +28,18 @@ defineProps<{ kind: string }>()
       <path d="M48 20 q3 -5 9 -6" />
       <path d="M52 5 q-2 -2 0 -4 M62 5 q2 -2 0 -4" />
     </g>
-    <!-- Valetparking: de sleutels worden overhandigd. -->
+    <!-- Valetparking: een autosleutel aan een ring, met een autootje als sleutelhanger. -->
     <g v-else-if="kind === 'keys'">
-      <circle cx="30" cy="18" r="9" />
-      <path d="M36 25 L60 46 M54 41 l-5 5 M58 45 l-4 4" />
-      <path d="M25 26 L15 44 C13 49 20 53 23 48 L32 27" />
-      <circle cx="19" cy="45" r="1.6" />
-      <path d="M62 60 C54 60 52 54 58 52 L70 50 C76 49 80 52 82 56" />
-      <path d="M58 52 C56 47 62 45 64 50 M64 50 C63 45 69 44 70 50" />
-      <path d="M48 12 l4 -4 M52 20 h6 M44 6 v-5" />
+      <circle cx="26" cy="20" r="12" />
+      <circle cx="26" cy="20" r="4.5" />
+      <path d="M36 27 L72 46 L69 52 L33 33" />
+      <path d="M52 43 l-3 6 M58 46 l-3 7 M64 49 l-3 6" />
+      <path d="M18 29 L15 38" />
+      <path d="M3 54 C3 49 5 48 9 48 L12 41 H23 L27 48 C31 48 32 50 32 54 Z" />
+      <circle cx="10" cy="55" r="3" />
+      <circle cx="25" cy="55" r="3" />
+      <path d="M14 47 L15.5 43.5 H20.5 L22.5 47 Z" />
+      <path d="M52 14 l4 -5 M58 22 h7 M46 8 v-6" />
     </g>
     <!-- Zwembad en wellness: iemand die in het water plonst. -->
     <g v-else-if="kind === 'plons'">
@@ -85,15 +88,17 @@ defineProps<{ kind: string }>()
       <path d="M70 6 h10 v12 h-10 z M73 15 v-6 h2.5 a1.7 1.7 0 0 1 0 3.4 h-2.5" />
       <path d="M75 18 v8" />
     </g>
-    <!-- Late check-out of early check-in: een wekker die nog even doorslaapt. -->
+    <!-- Late check-out of early check-in: iemand die nog lekker ligt te maffen. -->
     <g v-else-if="kind === 'wekker'">
-      <circle cx="38" cy="38" r="19" />
-      <path d="M22 22 C18 16 26 10 31 15 M54 22 C58 16 50 10 45 15" />
-      <path d="M38 19 v-5 M34 14 h8" />
-      <path d="M26 54 l-5 7 M50 54 l5 7" />
-      <path d="M29 35 q3.5 3.5 7 0 M40 35 q3.5 3.5 7 0" />
-      <path d="M33 44 q5 4 10 0" />
-      <path d="M62 20 h8 l-8 9 h8 M72 5 h6 l-6 7 h6" />
+      <path d="M7 20 V58 M7 46 H78 V58" />
+      <path d="M11 44 C10 36 14 34 20 34 C27 34 30 37 29 44" />
+      <circle cx="23" cy="29" r="7" />
+      <path d="M19 29 q2 2 4 0 M24.5 29 q2 2 4 0" />
+      <path d="M21 33 q2.5 2 5 0" />
+      <path d="M17 24 q5 -6 12 -1" />
+      <path d="M31 44 C33 31 48 28 58 33 C68 30 76 36 78 46" />
+      <path d="M40 37 q6 -3 12 0" />
+      <path d="M38 22 h6 l-6 7 h6 M50 12 h7 l-7 8 h7 M63 3 h8 l-8 9 h8" />
     </g>
     <!-- Champagne, wijn of een drankje: twee glazen die klinken. -->
     <g v-else-if="kind === 'proost'">

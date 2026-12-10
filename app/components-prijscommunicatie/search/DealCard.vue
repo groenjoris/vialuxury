@@ -681,6 +681,11 @@ const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
   if (plain && pcPlainNote.value) return null
   if (!(pcBlock.value && !pcDiscountOnCard.value) && !plain) return null
   const items = includesBullets.value
+  // Kurhaus: de late check-out (iemand die ligt te maffen), anders staan er twee croissants naast elkaar.
+  if (/kurhaus/i.test(props.hotel?.name || '')) {
+    const late = items.find(i => /check-out/i.test(i))
+    if (late) return { item: late, kind: 'wekker' }
+  }
   for (const [re, kind] of FUN_SPECIAL) {
     const item = items.find(i => re.test(i))
     if (item) return { item, kind }
