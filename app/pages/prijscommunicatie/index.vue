@@ -122,6 +122,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       'Boven: het label valt over de foto; de linkerbovenhoek ligt precies op de onderrand van de foto. De knop staat onderaan, gelijk met de onderste inclusie.',
       'Midden: het label staat naast de inclusies, de knop er direct onder.',
       'Onder: de rechteronderhoek van het label lijnt uit met de onderste inclusie. De knop staat daaronder, met de tekst van het sterretje links ervan.',
+      'Prijsblok: de indeling van Midden, maar met een beige prijsblok in plaats van het zwarte label: bovenin een zwarte kop "2 nachten, 2 personen", daaronder de prijs en de knop "Bekijk" in het blok.',
       'Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
@@ -129,6 +130,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Boven', on: priceLabel.value === 1, pick: () => setPriceLabel(1) },
       { label: 'Midden', on: priceLabel.value === 2, pick: () => setPriceLabel(2) },
       { label: 'Onder', on: priceLabel.value === 3, pick: () => setPriceLabel(3) },
+      { label: 'Prijsblok', on: priceLabel.value === 4, pick: () => setPriceLabel(4) },
     ],
   }
   const compactSwitch = {
@@ -172,6 +174,8 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Uit', on: !asterisk.value || priceLabel.value === 0, pick: () => setAsterisk(false) },
     ],
   }
+  // Prijsblok is een eigen ontwerp: de andere vormgevingsschakelaars gelden er niet en verdwijnen.
+  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij

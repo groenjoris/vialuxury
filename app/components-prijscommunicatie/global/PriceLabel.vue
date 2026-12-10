@@ -16,6 +16,8 @@ const props = defineProps<{
   star?: 'price' | 'total'
   /** Schakelaar "Asterisk" uit: de toelichting staat in het label zelf in plaats van als sterretjestekst. */
   inLabel?: boolean
+  /** Stand "Blok": geen zwarte vorm maar zwarte tekst op het beige prijsblok van de kaart. */
+  block?: boolean
 }>()
 
 const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
@@ -36,7 +38,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 </script>
 
 <template>
-  <div v-if="q.config" class="pcl-label">
+  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--block': block }">
     <p class="pcl-label__top">
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="!ppIntro && (col?.costsIn || hasTotal)" :intro="ppIntro" />
       <span>v.a.<template v-if="q.isPp"> p.p.</template></span>
@@ -68,4 +70,10 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label__sub { font-size: 10.5px; line-height: 1.2; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
 .pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
+/* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */
+.pcl-label--block { min-height: 0; padding: 10px 6px 10px; background: none; color: #141414; }
+.pcl-label--block .pcl-label__was { color: #8A8A8A; }
+.pcl-label--block .pcl-label__sub { color: #4A4A4A; }
+.pcl-label--block :deep(.price-info__icon) { color: #6B6B6B; }
+.pcl-label--block :deep(.price-info:hover .price-info__icon), .pcl-label--block :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #141414; }
 </style>

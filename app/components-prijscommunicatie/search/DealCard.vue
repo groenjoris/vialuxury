@@ -115,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot}]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock }]">
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="true">
@@ -170,7 +170,8 @@
           </template>
         </div>
         <div class="pcl__right">
-          <PrijscommunicatiePriceLabel :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+          <p v-if="pcBlock" class="pcl__block-head">{{ pcLabelMeta.replace(', ', ',\n') }}</p>
+          <PrijscommunicatiePriceLabel :block="pcBlock" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
@@ -599,7 +600,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsterisk } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -610,10 +611,15 @@ const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value <= 1 &&
 /** Prijslabel Boven (hotel eerst): het hotel staat naast het label in de smalle linkerkolom. De sterren staan
  *  dan onder de naam, de naam mag twee regels zijn en de plaats staat onder de inclusies. */
 const pcPlaceBelow = computed(() => pcLabelLayout.value === 1 && !pcDealFirstOn.value)
-const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0)
+// Prijsblok heeft geen eigen vormgevingsschakelaars: gewone volgorde en de sterretjestekst aan.
+const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0 && !pcBlock.value)
+const pcAsterisk = computed(() => pcAsteriskRaw.value || pcBlock.value)
 // Schakelaar "Prijslabel": alleen de rasterkaart van een variant, niet in het zijpaneel en niet als de kaart
 // een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
-const pcLabelLayout = computed(() =>
+/** Stand 4 ("Prijsblok") heeft de indeling van Midden (2) met een beige prijsblok in plaats van het label. */
+const pcBlock = computed(() => pcLabelRaw.value === 4)
+const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 ? 2 : pcLabelRaw.value))
+const pcLabelRaw = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
     && !(props.mismatchMessages && props.mismatchMessages.length) ? pcPriceLabel.value : 0))
 const pcLabelQuote = computed(() => quoteFor(props.pcVariant ?? pcGlobalVariant.value, { base: price.value, original: originalPrice.value, nights: props.deal.nights }, pcOpts.value))
@@ -1636,6 +1642,17 @@ const includesBullets = computed<string[]>(() => {
    inhoud met 12 px tot de voetnoot, rechts het blok. Het blok kan dus omhoog schuiven tot de bovenkant van het
    label de onderkant van de regel "Arrangement voor ..." raakt; verder niet. In een rij kaarten staan label en knop
    gelijk, want het blok hangt aan de onderkant. */
+/* BLOK: de indeling van Midden, maar label en knop zitten samen in één beige blok met ronde hoeken dat de
+   rechterkolom (een derde van de kaart) vult: bovenin een zwarte kop met het aantal nachten en personen, dan
+   de prijs in zwart, dan de knop. Het blok begint op de vaste plek van Midden en is zo hoog als zijn inhoud. */
+.pcl--block .pcl__cols { grid-template-columns: minmax(0, 2fr) minmax(112px, 1fr); column-gap: 12px; }
+.pcl--block.pcl--pos-2 .pcl__right { align-self: start; justify-content: flex-start; row-gap: 0; padding: 0 0 8px; overflow: hidden; background: #F4F1EC; border-radius: 8px; }
+.pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { margin-top: 78.2px; }
+.pcl--block.pcl--pos-2.pcl--deal-first .pcl__right { margin-top: 70.2px; }
+.pcl__block-head { margin: 0; padding: 6px 6px; background: #141414; color: #fff; font-size: 11px; line-height: 1.25; font-weight: 600; text-align: center; white-space: pre-line; }
+.pcl--block .pcl__cta { align-self: stretch; margin: 0 8px; padding: 9px 8px; }
+/* Het aantal nachten en personen staat in de kop van het blok, dus niet meer achter "Arrangement". */
+.pcl--block .pcl__for { display: none; }
 .pcl--pos-3 .pcl__right { display: flex; flex-direction: column; justify-content: flex-end; row-gap: 10px; grid-column: 2; min-width: 0; padding-top: 4px; }
 /* Gewone volgorde: het label mag de onderkant van de oranje regel raken, niet erboven uitkomen (regel 19 px). */
 .pcl--pos-3:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 20px; }
