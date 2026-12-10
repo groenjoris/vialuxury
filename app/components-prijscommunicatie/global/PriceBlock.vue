@@ -105,7 +105,13 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       </p>
       <p v-if="!q.isPp" class="pcp__sub">voor {{ q.persons }} personen</p>
       <p v-if="col?.costsIn" class="pcp__incl">Incl. toeristenbelasting en servicefee</p>
-      <p v-else class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
+      <!-- Kosten los (variant 4): de servicefee is per boeking, dus niet "+ kosten" onder de prijs per persoon
+           maar het totaal voor de kamer met alles erin. -->
+      <template v-else>
+        <p class="pcp__sub">min. {{ q.persons }} personen</p>
+        <p class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.paid) }} voor {{ q.persons }} personen</p>
+        <p class="pcp__incl">Incl. toeristenbelasting en servicefee</p>
+      </template>
     </template>
     <template v-else>
     <p class="pcp__main">
