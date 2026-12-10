@@ -314,8 +314,10 @@ export function AutomationDealRow({ deal: d, cta, top = "12px" }: { deal: Automa
             datums) houdt er één, zoals in de CRM-mails. */}
         {d.secondImage && rich ? (
           <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top" }}>
+            {/* De twee hoogtes plus de witte scheiding van 6 px zijn samen precies de kaart min de
+                randen (209 + 214 = 423), anders bleef er onder de tweede foto een wit randje staan. */}
             {[d.image, d.secondImage].map((src, i) => (
-              <Section key={src} className={`m-halfphoto${i ? " m-hide" : ""}`} style={{ height: i ? "210px" : "209px", borderTop: i ? "6px solid #FFFFFF" : undefined, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+              <Section key={src} className={`m-halfphoto${i ? " m-hide" : ""}`} style={{ height: i ? "214px" : "209px", borderTop: i ? "6px solid #FFFFFF" : undefined, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center" }}>
                 <Link href={d.url} aria-label={d.hotelName ?? cta ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "190px", minHeight: "107px" }} />
               </Section>
             ))}

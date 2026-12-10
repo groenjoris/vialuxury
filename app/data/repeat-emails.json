@@ -3,7 +3,7 @@
     "slug": "v01_tf010_fl010_nl-NL_1_repeatbooking_short_review",
     "title": "Review (1 dag na vertrek)",
     "description": "Kop, intro, de reviewsectie met vijf sterren op de beige band en daaronder het vorige verblijf met de data.",
-    "subject": "Hoe was je verblijf in Hotel Des Indes?",
+    "subject": "Hoe was je verblijf in [Hotelnaam]?",
     "preheader": "We horen graag hoe je het vond. Het kost je een minuut."
   },
   {
@@ -18,7 +18,7 @@
     "title": "Dezelfde vibe (7 dagen na vertrek)",
     "description": "Kop, intro en drie arrangementen die bij het vorige verblijf passen, met daaronder de themakiezer.",
     "subject": "Dit zijn hotels met dezelfde vibe",
-    "preheader": "Drie hotels die bij Hotel Des Indes passen."
+    "preheader": "Drie hotels die bij [Hotelnaam] passen."
   },
   {
     "slug": "v01_tf013_fl010_nl-NL_4_repeatbooking_short_discount_20euro",
@@ -74,6 +74,6 @@
     "title": "Precies een jaar geleden (1 jaar na aankomst)",
     "description": "Sfeerfoto bovenaan, de datum groot, de herinnering eronder, dan het vorige verblijf met Check beschikbaarheid, de code, drie arrangementen en de themakiezer.",
     "subject": "Vandaag precies een jaar geleden",
-    "preheader": "Toen kwam je aan in Hotel Des Indes."
+    "preheader": "Toen kwam je aan in [Hotelnaam]."
   }
 ]

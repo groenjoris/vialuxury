@@ -179,9 +179,9 @@ export default function AutomationCart({ recipientEmail, preheader, firstName, h
 }
 
 // ── Voorbeelddata ──────────────────────────────────────────────────────────────────────────
-// Het winkelmandje: Hotel Des Indes, 20 november, 2 nachten, 2 personen. De knop en de foto's
+// Het winkelmandje: [Hotelnaam], 20 november, 2 nachten, 2 personen. De knop en de foto's
 // gaan naar de dealpagina met datum en personen vooringevuld (zachte landing).
-const HOTEL = "Hotel Des Indes";
+const HOTEL = "[Hotelnaam]";
 const cart: AutomationDeal & { hotelName: string } = {
   ...desIndes,
   hotelName: HOTEL,
