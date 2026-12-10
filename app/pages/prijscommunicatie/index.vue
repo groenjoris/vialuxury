@@ -175,7 +175,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   const stickerColorSwitch = {
     label: 'Labelkleur',
     group: 'Vormgeving',
-    help: ['Alleen bij Blok met Korting op Kaart: de kleur van de kortingssticker op de kaart.'],
+    help: ['Alleen bij Blok met Percentage op Onder: de kleur van de kortingssticker op de kaart.'],
     options: [
       { label: 'Zwart', swatch: '#141414', on: stickerColor.value === 0, pick: () => setStickerColor(0) },
       { label: 'Beige', swatch: '#F4F1EC', on: stickerColor.value === 1, pick: () => setStickerColor(1) },
@@ -280,16 +280,16 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     ],
   }
   const discountSwitch = {
-    label: 'Korting',
+    label: 'Percentage',
     group: 'Vormgeving',
     help: [
       'Alleen bij Blok: waar "Tot x% voordeliger dan los boeken" staat (nudge op Percentage).',
-      'Foto: op de foto, zoals nu.',
-      'Kaart: linksonder op de kaart, naast de knop: het percentage in de schuine kortingsbadge van "Huidig" met klein "tot" ervoor, en eronder in zwart "voordeliger dan los boeken" met het i-tje.',
+      'Boven: op de foto, zoals nu.',
+      'Onder: linksonder op de kaart, naast de knop: het percentage in de schuine kortingsbadge van "Huidig" met klein "tot" ervoor, en eronder in zwart "voordeliger dan los boeken" met het i-tje.',
     ],
     options: [
-      { label: 'Foto', on: !discountCard.value, pick: () => pickDiscountCard(false) },
-      { label: 'Kaart', on: discountCard.value, pick: () => pickDiscountCard(true) },
+      { label: 'Boven', on: !discountCard.value, pick: () => pickDiscountCard(false) },
+      { label: 'Onder', on: discountCard.value, pick: () => pickDiscountCard(true) },
     ],
   }
   // Plain: "Prijs voor" en "Compacte prijs" gaan over het gewone prijsblok en staan daarom alleen hier.
