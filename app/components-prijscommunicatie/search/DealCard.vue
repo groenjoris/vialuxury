@@ -1986,7 +1986,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl__fun-arrow.pcl__note-line { color: #6B6B6B; }
 .pcl__spot { position: absolute; z-index: 1; pointer-events: none; }
 /* Ronde sticker: 10 graden naar links gekanteld, woorden nooit afgebroken; zwart of beige, met een icoontje boven de tekst. */
-.pcl__spot-round { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: #141414; color: #fff; font-family: var(--font-heading); font-weight: 700; line-height: 1.08; letter-spacing: 0.4px; text-align: center; white-space: nowrap; transform: rotate(-10deg); }
+.pcl__spot-round { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: #141414; color: #fff; font-family: 'ResotYc', var(--font-heading); font-weight: 400; line-height: 1.1; letter-spacing: 0.6px; text-transform: uppercase; text-align: center; white-space: nowrap; transform: rotate(-10deg); }
 .pcl__spot-icon { margin-bottom: 4px; }
 .pcl__spot-round--beige { background: #F4F1EC; color: #141414; }
 /* Schaarste of social proof: een badge met zwarte tekst en een icoontje, een fractie scheef geplakt. */
