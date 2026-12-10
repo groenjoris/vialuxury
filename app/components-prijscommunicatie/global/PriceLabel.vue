@@ -102,7 +102,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 /* De vorm van de kortingsbadge van het redesign (schuine banner), uitgerekt tot de maat van het label. */
 .pcl-label {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  box-sizing: border-box; width: 100%; min-height: 100px; padding: 16px 24px 12px 8px;
+  box-sizing: border-box; width: 100%; min-height: 96px; padding: 15px 22px 11px 4px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23141414'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   color: #fff; text-align: center; font-family: var(--font-body, inherit);
 }
@@ -116,7 +116,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
    hangt erachter en telt niet mee bij het centreren. */
 .pcl-label__sub.pcl-label__sub--sum { margin-top: 2px; font-size: 12px; font-weight: 600; color: inherit; }
 .pcl-label__sum { position: relative; display: inline-block; }
-.pcl-label__sum-star { position: absolute; left: 100%; top: -1px; margin-left: 2px; font-weight: 400; }
+.pcl-label__sum-star { position: absolute; left: 100%; top: -1px; margin-left: 0; font-weight: 400; }
 /* "incl. belastingen en kosten" past niet op één regel in het label: twee regels, in het schuine label iets kleiner. */
 .pcl-label__allin { white-space: pre-line; }
 .pcl-label:not(.pcl-label--block) .pcl-label__allin--long { display: inline-block; font-size: 9.5px; line-height: 1.15; }
