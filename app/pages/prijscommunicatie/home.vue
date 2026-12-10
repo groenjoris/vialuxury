@@ -107,6 +107,7 @@
               :pc-note="pcNotePlain ? (pcNoteA ? 'Dit is wat je betaalt.|Bij ons geen extra|verborgen kosten|in de checkout!|Gr. Yvette van ViaLuxury' : 'Echt een|goede deal!|Gr. Yvette') : pcNoteA ? 'Dit is wat je betaalt.|Bij ons geen|verborgen kosten!|Gr. Yvette|van ViaLuxury' : 'Echt een|goede deal!|Gr. Yvette'"
               :pc-note-arrow="pcNoteA ? pcNoteTarget : false"
               :pc-fun="pcFun"
+              :pc-spot="pcSpotKind"
             />
           </div>
         </div>
@@ -160,10 +161,9 @@
       <div class="container">
         <h2 class="home-deals__title home-deals__title--sw">
           <!-- Prototype-schakelaar (bij Prijs = Plain en Blok, desktop): handgeschetste tekeningetjes op de dealkaarten. -->
-          <span v-if="pcFunSwitch" class="pc-notesw pc-notesw--fun" role="group" aria-label="Fun">
-            <span class="pc-notesw__label">Fun</span>
-            <button type="button" class="pc-notesw__opt" :class="{ 'pc-notesw__opt--on': pcFun }" :aria-pressed="pcFun" @click="pcSetFun(true)">Aan</button>
-            <button type="button" class="pc-notesw__opt" :class="{ 'pc-notesw__opt--on': !pcFun }" :aria-pressed="!pcFun" @click="pcSetFun(false)">Uit</button>
+          <span v-if="pcFunSwitch" class="pc-notesw pc-notesw--fun pc-notesw--col" role="group" aria-label="Linksonder">
+            <span class="pc-notesw__label">Linksonder</span>
+            <button v-for="(name, i) in PC_SPOTS" :key="name" type="button" class="pc-notesw__opt" :class="{ 'pc-notesw__opt--on': pcSpot === i }" :aria-pressed="pcSpot === i" @click="pcSetSpot(i)">{{ name }}</button>
           </span>
           Eerder bekeken
         </h2>
@@ -176,6 +176,7 @@
             :grid-mode="true"
             :hide-bar="true"
             :pc-fun="pcFun"
+              :pc-spot="pcSpotKind"
           />
         </div>
       </div>
@@ -214,6 +215,7 @@ EXPERIENCES</span>
             :grid-mode="true"
             :hide-bar="true"
             :pc-fun="pcFun"
+              :pc-spot="pcSpotKind"
           />
         </div>
       </div>
@@ -248,12 +250,18 @@ const pcNoteSwitch = computed(() => !isMobile.value && !pcCurrentHome.value && [
 const pcNoteA = computed(() => pcNoteState.value !== 'b' && pcNoteAllIn.value)
 // Schakelaar "Fun" (alleen bij Blok): handgeschetste tekeningetjes bij een inclusie op elke dealkaart van de homepage.
 const pcFunCookie = useCookie<string>('vl_pc_fun', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-const pcFunState = useState<boolean>('pc-fun', () => String(pcFunCookie.value) === '1')
+// Vier standen voor de vrije ruimte op de dealkaart (bij Blok linksonder, bij Plain rechts van de inclusies):
+// 0 leeg, 1 tekening (Fun), 2 de sticker van het hotel als ronde sticker, 3 een schaarste- of social-proofbadge.
+const PC_SPOTS = ['Leeg', 'Tekening', 'Sticker', 'Schaarste']
+const pcSpotCookie = useCookie<string>('vl_pc_spot', { default: () => (String(pcFunCookie.value) === '1' ? '1' : '0'), maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+const pcSpotState = useState<number>('pc-spot', () => Number(pcSpotCookie.value) || 0)
 // Niet bij Blok met Dealtitel 1st: daar past de tekening niet (Dealtitel geldt niet bij Plain).
 const pcFunLayout = computed(() => Number(pcPriceLabelHome.value) === 0 || (Number(pcPriceLabelHome.value) === 4 && !pcDealFirstHome.value))
 const pcFunSwitch = computed(() => !isMobile.value && !pcCurrentHome.value && pcFunLayout.value)
-const pcFun = computed(() => pcFunState.value && !pcCurrentHome.value && pcFunLayout.value)
-function pcSetFun(on: boolean) { pcFunState.value = on; pcFunCookie.value = on ? '1' : '0' }
+const pcSpot = computed(() => (!pcCurrentHome.value && pcFunLayout.value ? pcSpotState.value : 0))
+const pcFun = computed(() => pcSpot.value === 1)
+const pcSpotKind = computed(() => (pcSpot.value === 2 ? 'sticker' : pcSpot.value === 3 ? 'scarcity' : undefined))
+function pcSetSpot(i: number) { pcSpotState.value = i; pcSpotCookie.value = String(i); pcFunCookie.value = i === 1 ? '1' : '0' }
 // Bij Plain heeft de uitgelichte kaart dezelfde schakelaar A | B: A met het pijltje (variant 1, 2 en 3), B zonder.
 const pcNotePlain = computed(() => !pcCurrentHome.value && Number(pcPriceLabelHome.value) === 0)
 function pcSetNote(v: 'a' | 'b') { pcNoteState.value = v; pcNoteCookie.value = v }
@@ -1181,6 +1189,12 @@ onMounted(() => { setPcNavVariant('1'); restoreHeroPhotoIndex(); restoreHomeLayo
 .pc-notesw__opt:last-child { border-radius: 0 5px 5px 0; }
 .home-deals__title--sw { position: relative; }
 .pc-notesw--fun { align-items: center; }
+.pc-notesw--col { flex-direction: column; align-items: stretch; top: 0; transform: none; }
+.pc-notesw--col .pc-notesw__label { margin: 0 0 4px; }
+.pc-notesw--col .pc-notesw__opt, .pc-notesw--col .pc-notesw__opt:first-of-type, .pc-notesw--col .pc-notesw__opt:last-child { border-radius: 0; border: 1px solid #D9D9D9; border-bottom-width: 0; text-align: left; padding: 0 7px; font-weight: 600; }
+.pc-notesw--col .pc-notesw__opt:first-of-type { border-radius: 5px 5px 0 0; }
+.pc-notesw--col .pc-notesw__opt:last-child { border-radius: 0 0 5px 5px; border-bottom-width: 1px; }
+.pc-notesw--col .pc-notesw__opt--on { border-color: #141414; }
 .pc-notesw__label { margin-right: 6px; font-size: 9px; font-weight: 400; letter-spacing: 0.6px; text-transform: uppercase; color: #8A8A8A; }
 .pc-notesw--fun .pc-notesw__opt:first-of-type { border-radius: 5px 0 0 5px; border-right: 0; }
 .pc-notesw__opt--on { background: #141414; border-color: #141414; color: #fff; }
