@@ -1906,7 +1906,7 @@ const includesBullets = computed<string[]>(() => {
 
 /* Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto, links de inhoud (75%) en rechts
    het zwarte prijslabel met de knop (25%); onderaan over de hele breedte de voetnoot. */
-.pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); column-gap: 14px; flex: 1; }
+.pcl__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(130px, 1fr); column-gap: 14px; flex: 1; }
 /* Eén raster. De linkerkolom en het vak rechts zijn geen eigen vakken (display: contents): elk onderdeel krijgt
    zijn eigen rij en kolom. De knop en de voetnoot (sterretjestekst of los-boekenregel) staan altijd op de
    onderste rij, onderaan de kaart: links de tekst, rechts de knop. Eén rij rekt mee (1fr), zodat kaarten in
