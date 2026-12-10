@@ -626,9 +626,9 @@ const pcLabelFoot = computed<{ before: string; good: string; after: string; was?
   // zitten de kosten niet in de prijs per persoon; dat legt het i-tje in het label uit (twee boodschappen in
   // de voetnoot bleek te moeilijk), en het totaal direct onder de prijs is het bedrag waar alles in zit.
   if (col?.unit === 'pp-total') return { before: `Totaal voor ${q.persons} personen, `, good: 'incl. toeristenbelasting en servicefee', after: '.', star: 'total' }
-  // C (per persoon, alles erin): bij de prijs. "Op basis van 2 personen" is de gangbare formulering voor een
-  // prijs per persoon zolang het gezelschap nog niet is ingevuld.
-  if (col?.costsIn) return { before: `Per persoon op basis van ${q.persons} personen, `, good: 'incl. toeristenbelasting en servicefee', after: '.', star: 'price' }
+  // C (per persoon, alles erin): geen voetnoot en geen sterretje. "min. 2 personen, alles inbegrepen" staat in
+  // het label zelf, direct onder de prijs.
+  if (col?.costsIn) return null
   return { before: `Deze vanaf-prijs is excl. ${pcFmt(q.costs)} servicefee en toeristenbelasting,${basis}.`, good: '', after: '', star: 'price' }
 })
 const price = computed(() =>
