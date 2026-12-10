@@ -6,6 +6,7 @@
       'deal-card-v2--has-bar': hasBar,
       'deal-card-v2--wide': wide,
       'deal-card-v2--unavailable-on-date': dateMismatch || nightsMismatch,
+      'deal-card-v2--pc-beige': pcBlock && pcBeigeCard,
     }"
     @click="onCardClick"
   >
@@ -604,7 +605,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, beigeCard: pcBeigeCard } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -1654,8 +1655,11 @@ const includesBullets = computed<string[]>(() => {
 .pcl--block .pcl__cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 0; }
 .pcl--block .pcl__includes, .pcl--block .pcl__foot { padding-right: 12px; }
 .pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; }
-.pcl__block { border: 1px solid #E0E0E0; border-radius: 8px; overflow: hidden; background: #fff; }
-.pcl__block-head { display: flex; align-items: center; justify-content: center; column-gap: 5px; margin: 0; padding: 5px 6px; background: #141414; color: #fff; font-size: 11.5px; line-height: 1.25; font-weight: 600; white-space: nowrap; }
+.pcl__block { border-radius: 8px; overflow: hidden; background: var(--color-background-secondary, #FBFAF8); }
+/* Schakelaar "Beige" op Kaart: de kaart is beige en het prijsblok wit. */
+.deal-card-v2--pc-beige { background: var(--color-background-secondary, #FBFAF8); }
+.deal-card-v2--pc-beige .pcl__block { background: #fff; }
+.pcl__block-head { display: flex; align-items: center; justify-content: flex-start; column-gap: 5px; margin: 0; padding: 5px 8px; background: #141414; color: #fff; font-size: 11.5px; line-height: 1.25; font-weight: 600; white-space: nowrap; }
 .pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
 /* Het aantal nachten staat in de kop van het blok en het aantal personen bij de prijs. */
 .pcl--block .pcl__for { display: none; }

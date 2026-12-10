@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, beigeCard, setBeigeCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -175,7 +175,20 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     ],
   }
   // Prijsblok is een eigen ontwerp: de andere vormgevingsschakelaars gelden er niet en verdwijnen.
-  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch]
+  const beigeSwitch = {
+    label: 'Beige',
+    group: 'Vormgeving',
+    help: [
+      'Alleen bij Prijsblok: welke van de twee beige is.',
+      'Blok: een witte kaart met een beige prijsblok.',
+      'Kaart: een beige kaart met een wit prijsblok.',
+    ],
+    options: [
+      { label: 'Blok', on: !beigeCard.value, pick: () => setBeigeCard(false) },
+      { label: 'Kaart', on: beigeCard.value, pick: () => setBeigeCard(true) },
+    ],
+  }
+  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch, beigeSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
