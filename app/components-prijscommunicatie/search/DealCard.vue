@@ -1668,7 +1668,7 @@ const includesBullets = computed<string[]>(() => {
 .pcl--deal-first.pcl--pos-3 .deal-card-v2__name-row { display: block; }
 .pcl--deal-first.pcl--pos-3 .deal-card-v2__name { display: block; white-space: normal; }
 .pcl--deal-first.pcl--pos-3 .deal-card-v2__stars { display: block; margin-top: 2px; }
-/* Boven en Midden zonder tekst linksonder (variant 2): de knop mag naast het hotel staan (lagere kaart); is de
+/* Boven en Midden zonder tekst linksonder (variant 1, D): de knop mag naast het hotel staan (lagere kaart); is de
    kaart hoger, dan zakt hij mee naar de onderkant. */
 .pcl--deal-first.pcl--nofoot.pcl--pos-1 .pcl__cta, .pcl--deal-first.pcl--nofoot.pcl--pos-2 .pcl__cta { grid-row: 5 / 8; margin-top: 0; }
 .pcl--deal-first.pcl--nofoot.pcl--pos-1 .pcl__hotel, .pcl--deal-first.pcl--nofoot.pcl--pos-2 .pcl__hotel { grid-column: 1; }
@@ -1684,7 +1684,7 @@ const includesBullets = computed<string[]>(() => {
 /* Altijd twee regels hoog, zodat een voetnoot van één regel de knoppen in de rij niet verschuift. */
 .pcl__foot { margin: 12px 0 0; min-height: 2.8em; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
 .pcl__foot--ref { font-size: 13px; color: #555; }
-/* Variant 1 (los boeken): de regel is één regel hoog, onderaan gelijk met de knop. */
+/* Variant 2 (H, los boeken): de regel is één regel hoog, onderaan gelijk met de knop. */
 .pcl--ref .pcl__foot { min-height: 0; }
 .pcl__foot-was { color: var(--color-error); text-decoration: line-through; }
 /* De eyebrow boven de dealtitel: de vormgeving van het oranje titeltje "Arrangement" van de gewone kaart. */

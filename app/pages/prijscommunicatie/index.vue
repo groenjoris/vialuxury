@@ -219,9 +219,9 @@ const cards = computed(() => [
 // A, B, F en G worden het niet (besluit Joris, 2026-12-09): ze staan helemaal onderaan in de sectie
 // "Concepten die het niet worden", zodat het overzicht bovenaan alleen de kandidaten toont.
 const REJECTED = ['A', 'B', 'F', 'G']
-// Volgorde bovenaan: eerst de rij met de totaalbedragen (Huidig, H, D), dan de rij per persoon (E, I, C).
+// Volgorde bovenaan: eerst de rij met de totaalbedragen (Huidig, D, H), dan de rij per persoon (E, I, C).
 // De codes blijven zoals ze zijn; alleen de plek op het overzicht wisselt.
-const MAIN_ORDER = ['', 'H', 'D', 'E', 'I', 'C']
+const MAIN_ORDER = ['', 'D', 'H', 'E', 'I', 'C']
 const mainCards = computed(() => cards.value
   .filter(c => !REJECTED.includes(c.code))
   .sort((x, y) => MAIN_ORDER.indexOf(x.code) - MAIN_ORDER.indexOf(y.code)))
@@ -314,7 +314,7 @@ function openVariant(e: MouseEvent, variant: string) {
 
       <section class="pco__rules">
         <h2>Voorgestelde A/B-test</h2>
-        <p class="pco__note pco__note--first">Huidig (A) tegen variant 5 (B) en variant 2 (C), beide met de nudge "x% voordeliger dan los boeken". Huidig toont al een kortingspercentage op de foto; dat houden we in alle drie, zodat alleen de prijsvorm verschilt. Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</p>
+        <p class="pco__note pco__note--first">Huidig (A) tegen variant 5 (B) en variant 1 (C), beide met de nudge "x% voordeliger dan los boeken". Huidig toont al een kortingspercentage op de foto; dat houden we in alle drie, zodat alleen de prijsvorm verschilt. Dat beantwoordt de hoofdvraag: werkt een prijs waar alles in zit beter dan de huidige, en dan per persoon of als totaal?</p>
         <p class="pco__note">De schakelaars (charmprijs, ledenkorting, punten) blijven gelijk en zijn kandidaten voor een latere test.</p>
       </section>
 

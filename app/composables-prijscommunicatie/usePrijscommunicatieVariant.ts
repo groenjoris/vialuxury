@@ -55,7 +55,7 @@ export const PRICE_COLS: PriceCol[] = [
 /** De naam die de beoordelaars zien: de vijf varianten die meedoen heten 1 t/m 5, in de volgorde van het
  *  overzicht, zodat ze niet verward worden met variant A, B en C van de A/B-test. De code zelf (en `?prijs=`)
  *  blijft de letter. De afgevallen concepten heten 6 t/m 9. */
-export const PRICE_NUMBERS: Record<string, string> = { H: '1', D: '2', E: '3', I: '4', C: '5', A: '6', B: '7', F: '8', G: '9' }
+export const PRICE_NUMBERS: Record<string, string> = { D: '1', H: '2', E: '3', I: '4', C: '5', A: '6', B: '7', F: '8', G: '9' }
 export const displayCode = (code: string) => PRICE_NUMBERS[code] ?? code
 
 export const PRICE_ROWS: PriceRow[] = [
