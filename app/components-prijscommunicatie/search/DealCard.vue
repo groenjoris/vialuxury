@@ -82,7 +82,7 @@
           class="deal-card-v2__panel-sticker"
         >{{ s }}</span>
       </div>
-      <div v-if="hotel?.labels && hotel.labels.length && !hideLabels" class="deal-card-v2__labels">
+      <div v-if="hotel?.labels && hotel.labels.length && !hideLabels && !pcStickerOnCard" class="deal-card-v2__labels">
         <PrijscommunicatieDealLabel
           v-for="label in hotel.labels"
           :key="label"
@@ -178,6 +178,9 @@
           </div>
           <PrijscommunicatiePriceLabel v-else :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
+        </div>
+        <div v-if="pcStickerOnCard && hotel?.labels && hotel.labels.length && !hideLabels" class="pcl__stickers">
+          <PrijscommunicatieDealLabel v-for="label in hotel.labels" :key="label" :key-name="label" />
         </div>
         <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
       </div>
@@ -605,7 +608,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, beigeCard: pcBeigeCard } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, beigeCard: pcBeigeCard, stickerCard: pcStickerCard } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -623,6 +626,8 @@ const pcAsterisk = computed(() => pcAsteriskRaw.value || pcBlock.value)
 // een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
 /** Stand 4 ("Prijsblok") heeft de indeling van Midden (2) met een beige prijsblok in plaats van het label. */
 const pcBlock = computed(() => pcLabelRaw.value === 4)
+/** Prijsblok met de schakelaar "Sticker" op Kaart: de stickers staan linksonder op de kaart in plaats van op de foto. */
+const pcStickerOnCard = computed(() => pcBlock.value && pcStickerCard.value)
 const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 ? 2 : pcLabelRaw.value))
 const pcLabelRaw = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
@@ -641,6 +646,8 @@ const pcLabelMeta = computed(() => {
 const pcLabelFoot = computed<{ before: string; good: string; after: string; was?: string; star?: 'price' | 'total' } | null>(() => {
   const q = pcLabelQuote.value
   const col = q.config?.col
+  // Prijsblok: alle toelichting staat in het blok zelf, dus geen tekst linksonder.
+  if (pcBlock.value) return null
   const basis = q.isPp ? ` op basis van ${q.persons} personen` : ` voor ${q.persons} personen`
   // H: de los-boekenprijs als gewone regel (niet doorgestreept, zonder sterretje).
   if (col?.ref && q.hotelShown != null) return { before: 'Los boeken: gemiddeld ', was: pcFmt(q.hotelShown), good: '', after: '' }
@@ -1652,7 +1659,10 @@ const includesBullets = computed<string[]>(() => {
    raster; de inclusies en de voetnoot houden zelf afstand). Bovenin een zwarte kop met het klokje en het aantal
    nachten, daaronder de prijs met voor hoeveel personen. De bovenkant lijnt uit met het woord "Arrangement".
    De knop staat los onder het kader, onderaan de kaart. */
-.pcl--block .pcl__cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 0; }
+.pcl--block .pcl__cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 0; }
+/* Stickers van het hotel linksonder op de kaart (schakelaar "Sticker" op Kaart), kleiner dan op de foto. */
+.pcl__stickers { grid-column: 1; grid-row: 6; align-self: end; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pcl__stickers :deep(.deal-label) { padding: 5px 10px; font-size: 15px; }
 .pcl--block .pcl__includes, .pcl--block .pcl__foot { padding-right: 12px; }
 .pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; }
 .pcl__block { border-radius: 8px; overflow: hidden; background: var(--color-background-secondary, #FBFAF8); }

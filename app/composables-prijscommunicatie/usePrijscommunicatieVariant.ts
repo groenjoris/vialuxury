@@ -187,6 +187,13 @@ export function usePrijscommunicatieVariant() {
     beigeCard.value = on
     blockCookie.value = on ? '1' : '0'
   }
+  // Prijsblok: de stickers van het hotel ("NIEUW!") op de foto (standaard) of linksonder op de kaart.
+  const stickerCookie = useCookie<string>('vl_pc_stickercard', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const stickerCard = useState<boolean>('pc-block-sticker-card', () => String(stickerCookie.value) === '1')
+  function setStickerCard(on: boolean) {
+    stickerCard.value = on
+    stickerCookie.value = on ? '1' : '0'
+  }
   const asteriskCookie = useCookie<string>('vl_pc_asterisk', { default: () => '1', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const asterisk = useState<boolean>('pc-price-asterisk', () => String(asteriskCookie.value) !== '0')
   function setAsterisk(on: boolean) {
@@ -247,5 +254,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, beigeCard, setBeigeCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, beigeCard, setBeigeCard, stickerCard, setStickerCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }

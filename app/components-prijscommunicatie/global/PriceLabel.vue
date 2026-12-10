@@ -39,12 +39,14 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 
 <template>
   <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--block': block }">
-    <!-- Prijsblok: links uitgelijnd. Klein "Vanaf", dan de prijs met "p.p." en het i-tje erachter. -->
+    <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
+         dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
     <template v-if="block">
-      <p class="pcl-label__top">Vanaf</p>
+      <p v-if="col?.ref && q.hotelShown != null" class="pcl-label__ref">Los boeken <s>{{ fmt(q.hotelShown) }}</s></p>
       <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
       <p class="pcl-label__row">
-        <span class="pcl-label__price">{{ fmt(q.shownPrice) }}</span><sup v-if="star === 'price'" class="pcl-label__star">*</sup>
+        <span class="pcl-label__from">Vanaf</span>
+        <span class="pcl-label__price">{{ fmt(q.shownPrice) }}</span>
         <span v-if="q.isPp" class="pcl-label__pp">p.p.</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="!ppIntro && (col?.costsIn || hasTotal)" :intro="ppIntro" />
       </p>
@@ -61,8 +63,11 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
     <!-- Prijsblok: onder de prijs voor hoeveel personen. Per persoon: het totaal voor 2 personen; een totaalprijs:
          "voor 2 personen" en wat erin zit. -->
     <template v-if="block">
-      <p v-if="q.isPp" class="pcl-label__sub"><b>Totaal {{ fmt(total) }}</b><template v-if="star === 'total'"> *</template><br>voor {{ q.persons }} personen</p>
-      <p v-else class="pcl-label__sub">voor {{ q.persons }} personen<br><template v-if="col?.costsIn">alles inbegrepen</template><template v-else>+ {{ fmt(q.costs) }} kosten</template></p>
+      <p v-if="hasTotal" class="pcl-label__sub"><b>Totaal {{ fmt(total) }}</b> voor {{ q.persons }} personen</p>
+      <p v-else-if="q.isPp" class="pcl-label__sub">min. {{ q.persons }} personen</p>
+      <p v-else class="pcl-label__sub">voor {{ q.persons }} personen</p>
+      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub pcl-label__good">alles inbegrepen</p>
+      <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
     </template>
     <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>
     <!-- C (per persoon, alles erin) zonder sterretjestekst: direct onder de prijs ook voor hoeveel personen de prijs geldt. -->
@@ -89,10 +94,15 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label :deep(.price-info__icon) { color: rgba(255, 255, 255, 0.85); }
 .pcl-label :deep(.price-info:hover .price-info__icon), .pcl-label :deep(.price-info[aria-expanded="true"] .price-info__icon) { color: #fff; }
 /* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */
-.pcl-label--block { min-height: 0; padding: 8px 6px 9px 8px; background: none; color: #141414; align-items: flex-start; text-align: left; }
+.pcl-label--block { min-height: 0; padding: 8px 6px 9px 8px; justify-content: flex-start; background: none; color: #141414; align-items: flex-start; text-align: left; }
 .pcl-label--block .pcl-label__top { font-weight: 400; color: #4A4A4A; }
-.pcl-label__row { display: flex; align-items: baseline; column-gap: 2px; white-space: nowrap; }
-.pcl-label__row .pcl-label__price { font-size: 22px; }
+.pcl-label__row { display: flex; align-items: baseline; column-gap: 3px; white-space: nowrap; }
+.pcl-label__from { font-size: 11px; color: #4A4A4A; }
+.pcl-label__ref { font-size: 11px; line-height: 1.3; color: #4A4A4A; white-space: nowrap; }
+.pcl-label__ref s { color: var(--color-sale, #E5484D); }
+.pcl-label--block .pcl-label__sub { white-space: normal; }
+.pcl-label--block .pcl-label__good { color: var(--color-discount, #27C88D); }
+.pcl-label__row .pcl-label__price { font-size: 20px; }
 .pcl-label__row .pcl-label__star { align-self: flex-start; margin-left: -2px; }
 .pcl-label__pp { font-size: 11px; font-weight: 600; }
 .pcl-label__row :deep(.price-info) { align-self: center; }

@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, beigeCard, setBeigeCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, beigeCard, setBeigeCard, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -188,7 +188,20 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Kaart', on: beigeCard.value, pick: () => setBeigeCard(true) },
     ],
   }
-  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch, beigeSwitch]
+  const stickerSwitch = {
+    label: 'Sticker',
+    group: 'Vormgeving',
+    help: [
+      'Alleen bij Prijsblok: waar de sticker van het hotel staat (bijvoorbeeld "NIEUW!").',
+      'Foto: op de foto, zoals nu.',
+      'Kaart: linksonder op de kaart, in de ruimte naast de knop.',
+    ],
+    options: [
+      { label: 'Foto', on: !stickerCard.value, pick: () => setStickerCard(false) },
+      { label: 'Kaart', on: stickerCard.value, pick: () => setStickerCard(true) },
+    ],
+  }
+  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, stickerSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
