@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelPriceSmall, setLabelPriceSmall, labelSmall, setLabelSmall, stickerCard, setStickerCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -150,6 +150,24 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Onder', on: priceLabel.value === 3, pick: () => pickPos(3) },
     ],
   }
+  const priceSizeSwitch = {
+    label: 'Prijsgrootte',
+    group: 'Vormgeving',
+    help: ['Alleen bij Label: de grootte van de prijs in het label.', 'Groot: zoals het was (26 px).', 'Klein: even groot als de prijs op de gewone kaart (22 px).'],
+    options: [
+      { label: 'Groot', on: !labelPriceSmall.value, pick: () => setLabelPriceSmall(false) },
+      { label: 'Klein', on: labelPriceSmall.value, pick: () => setLabelPriceSmall(true) },
+    ],
+  }
+  const labelSizeSwitch = {
+    label: 'Labelgrootte',
+    group: 'Vormgeving',
+    help: ['Alleen bij Label: de grootte van het hele label.', 'Groot: zoals het was.', 'Klein: 75% daarvan; alle tekst in het label schaalt mee.'],
+    options: [
+      { label: 'Groot', on: !labelSmall.value, pick: () => setLabelSmall(false) },
+      { label: 'Klein', on: labelSmall.value, pick: () => setLabelSmall(true) },
+    ],
+  }
   const compactSwitch = {
     label: 'Compact',
     group: 'Vormgeving',
@@ -242,7 +260,8 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     ],
   }
   if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, beigeSwitch, headSwitch, stickerSwitch, allInclSwitch]
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
+  // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, priceSizeSwitch, labelSizeSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), dealFirstSwitch, asteriskSwitch]
   return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
