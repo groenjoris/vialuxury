@@ -27,12 +27,16 @@ const perNight = computed(() => col.value?.unit.startsWith('ppn') ?? false)
 const struck = computed(() => (col.value?.ref ? null : q.value.shownWas))
 /** I: het totaal naar boven afgerond op hele euro's, zoals in het prijsblok. */
 const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid))
+/** I: de prijs per persoon is zonder kosten. Het i-tje begint daarom met die uitleg, met de bedragen erbij. */
+const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
+  ? `De prijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicefee en toeristenbelasting (samen ${fmt(q.value.costs)}). Het totaal van ${fmt(total.value)} voor ${q.value.persons} personen is alles inbegrepen.`
+  : undefined))
 </script>
 
 <template>
   <div v-if="q.config" class="pcl-label">
     <p class="pcl-label__top">
-      <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="col?.costsIn || hasTotal" />
+      <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" :all-in="!ppIntro && (col?.costsIn || hasTotal)" :intro="ppIntro" />
       <span>v.a.<template v-if="q.isPp"> p.p.</template></span>
     </p>
     <s v-if="struck != null" class="pcl-label__was">{{ fmt(struck) }}</s>
