@@ -159,7 +159,7 @@
     <section class="home-deals">
       <div class="container">
         <h2 class="home-deals__title home-deals__title--sw">
-          <!-- Prototype-schakelaar (alleen bij Prijs = Blok, desktop): handgeschetste tekeningetjes op de dealkaarten. -->
+          <!-- Prototype-schakelaar (bij Prijs = Plain en Blok, desktop): handgeschetste tekeningetjes op de dealkaarten. -->
           <span v-if="pcFunSwitch" class="pc-notesw pc-notesw--fun" role="group" aria-label="Fun">
             <span class="pc-notesw__label">Fun</span>
             <button type="button" class="pc-notesw__opt" :class="{ 'pc-notesw__opt--on': pcFun }" :aria-pressed="pcFun" @click="pcSetFun(true)">Aan</button>
@@ -249,8 +249,9 @@ const pcNoteA = computed(() => pcNoteState.value !== 'b' && pcNoteAllIn.value)
 // Schakelaar "Fun" (alleen bij Blok): handgeschetste tekeningetjes bij een inclusie op elke dealkaart van de homepage.
 const pcFunCookie = useCookie<string>('vl_pc_fun', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
 const pcFunState = useState<boolean>('pc-fun', () => String(pcFunCookie.value) === '1')
-const pcFunSwitch = computed(() => !isMobile.value && !pcCurrentHome.value && Number(pcPriceLabelHome.value) === 4)
-const pcFun = computed(() => pcFunState.value && !pcCurrentHome.value && Number(pcPriceLabelHome.value) === 4)
+const pcFunLayout = computed(() => [0, 4].includes(Number(pcPriceLabelHome.value)))
+const pcFunSwitch = computed(() => !isMobile.value && !pcCurrentHome.value && pcFunLayout.value)
+const pcFun = computed(() => pcFunState.value && !pcCurrentHome.value && pcFunLayout.value)
 function pcSetFun(on: boolean) { pcFunState.value = on; pcFunCookie.value = on ? '1' : '0' }
 function pcSetNote(v: 'a' | 'b') { pcNoteState.value = v; pcNoteCookie.value = v }
 
