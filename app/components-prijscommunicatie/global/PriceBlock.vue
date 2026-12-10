@@ -69,13 +69,15 @@ const meta = computed(() => {
 })
 // C: de basis en "alles inbegrepen" staan samen op de regel onder de prijs (niet met Flexibel reisgezelschap aan,
 // dan is er geen basis en staat "alles inbegrepen" weer achter de prijs).
-const minLine = computed(() => col.value?.code === 'C' && !!basis.value)
+const minLine = computed(() => col.value?.code === 'C' && !!basis.value && !pdpC.value)
 // Schakelaar "Compacte prijs": bij E, I en C staat alles onder de prijs op één kleine regel (drie regels in plaats
 // van vier). Niet voor de varianten met een totaalprijs, die zijn al compact.
 // Dealpagina (plakkende balk en zijbalk), variant 3 (E): geen nachten boven de prijs; die staan in de totaalregel.
-const pdpE = computed(() => col.value?.code === 'E' && (props.size === 'bar' || props.size === 'sidebar'))
+const pdpE = computed(() => (col.value?.code === 'E' || col.value?.code === 'C') && (props.size === 'bar' || props.size === 'sidebar') && !props.minimal)
+// Variant 5 (C) is op de dealpagina gelijk aan variant 3: het totaal op een eigen regel onder de prijs per persoon.
+const pdpC = computed(() => pdpE.value && col.value?.code === 'C')
 const compactLine = computed(() => {
-  if (!compactPrice.value || props.minimal) return null
+  if (!compactPrice.value || props.minimal || pdpC.value) return null
   const code = col.value?.code
   if (code === 'E' || code === 'I') return `Totaal ${fmt(code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid)} (${q.value.persons} pers.), alles inbegrepen`
   if (code === 'C') return basis.value ? `Min. ${basis.value}, alles inbegrepen` : 'Alles inbegrepen'
@@ -116,7 +118,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <!-- Met kosten los staat er normaal geen i-tje (de kosten staan eronder), maar met ledenkorting
            wel: dan laat het zien hoe de ledenprijs is opgebouwd. -->
       <PrijscommunicatiePriceBreakdownInfo v-if="col && !col.costsIn && (q.was != null || isPpPlusTotal)" class="pcp__info" :lines="q.lines" :intro="isPpPlusTotal ? ppIntro : undefined" />
-      <span v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine" class="pcp__tail">
+      <span v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine && !pdpC" class="pcp__tail">
         <span class="pcp__unit">alles inbegrepen</span>
         <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
       </span>
@@ -131,11 +133,11 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
       <span>Minimaal {{ basis }}, alles inbegrepen</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
-    <p v-else-if="q.isPp && basis && col?.unit !== 'pp-total'" class="pcp__sub">op basis van {{ basis }}</p>
+    <p v-else-if="q.isPp && basis && col?.unit !== 'pp-total' && !pdpC" class="pcp__sub">op basis van {{ basis }}</p>
     <!-- E en I: het totaal voor 2 personen, met eronder in het groen wat erin zit. Bij E staat het i-tje achter het
          totaal; I heeft daar geen i-tje, dat staat al achter de prijs per persoon. -->
     <template v-if="compactLine" />
-    <template v-else-if="col?.unit === 'pp-total'">
+    <template v-else-if="col?.unit === 'pp-total' || pdpC">
       <p class="pcp__sub pcp__sub--total pcp__tail">
         <!-- I: het totaal hier naar boven afgerond op hele euro's (alleen de weergave; i-tje en checkout tonen de centen). -->
         <span>Totaal {{ fmt(isPpPlusTotal ? Math.ceil(q.shownPaid) : q.shownPaid) }} voor {{ q.persons }} personen<template v-if="pdpE">, {{ nightsText }}</template></span>

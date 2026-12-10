@@ -49,41 +49,60 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
         <span class="pcalc__main">Servicefee maar één keer per boeking</span>
         <span class="pcalc__amount">- {{ fmt(t.feeSaving) }}</span>
       </div>
-      <template v-if="!t.allIn">
-        <div class="pcalc__row">
-          <span class="pcalc__main">Servicefee</span>
-          <span class="pcalc__amount">{{ fmt(t.serviceFee) }}</span>
+      <div v-if="!t.allIn" class="pcalc__row">
+        <span class="pcalc__main">Servicefee</span>
+        <span class="pcalc__amount">{{ fmt(t.serviceFee) }}</span>
+      </div>
+    </div>
+
+    <!-- Kosten los (variant 4): groot wat je nu online betaalt; de toeristenbelasting komt er ter plekke bij en het
+         totaal staat klein onderaan. -->
+    <template v-if="!t.allIn">
+      <div class="pcalc__total">
+        <div class="pcalc__totalrow">
+          <span class="pcalc__totallabel">Nu online te betalen</span>
+          <span class="pcalc__totalprices">
+            <span class="pcalc__totalamount">{{ fmt(t.online) }}</span>
+          </span>
         </div>
+        <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}</p>
+      </div>
+      <div class="pcalc__pay">
         <div class="pcalc__row">
-          <span class="pcalc__main">Toeristenbelasting</span>
+          <span class="pcalc__main">Ter plekke betaal je toeristenbelasting</span>
           <span class="pcalc__amount">{{ fmt(t.touristTax) }}</span>
         </div>
-      </template>
-    </div>
+      </div>
+      <div class="pcalc__row pcalc__all">
+        <span class="pcalc__main">Totale kosten</span>
+        <span class="pcalc__amount">{{ fmt(t.total) }}</span>
+      </div>
+    </template>
+    <template v-else>
+      <div class="pcalc__total">
+        <div class="pcalc__totalrow">
+          <span class="pcalc__totallabel">Totaalprijs</span>
+          <span class="pcalc__totalprices">
+            <span v-if="t.memberDiscount" class="pcalc__was">{{ fmt(t.nonMember) }}</span>
+            <span class="pcalc__totalamount">{{ fmt(t.total) }}</span>
+          </span>
+        </div>
+        <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}</p>
+        <p class="pcalc__incl">Incl. toeristenbelasting en servicefee</p>
+      </div>
 
-    <div class="pcalc__total">
-      <div class="pcalc__totalrow">
-        <span class="pcalc__totallabel">Totaalprijs</span>
-        <span class="pcalc__totalprices">
-          <span v-if="t.memberDiscount" class="pcalc__was">{{ fmt(t.nonMember) }}</span>
-          <span class="pcalc__totalamount">{{ fmt(t.total) }}</span>
-        </span>
+      <!-- Waar je wat betaalt. -->
+      <div class="pcalc__pay">
+        <div class="pcalc__row">
+          <span class="pcalc__main">Je betaalt nu online</span>
+          <span class="pcalc__amount">{{ fmt(t.online) }}</span>
+        </div>
+        <div class="pcalc__row">
+          <span class="pcalc__main">Later bij het hotel (toeristenbelasting)</span>
+          <span class="pcalc__amount">{{ fmt(t.touristTax) }}</span>
+        </div>
       </div>
-      <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}</p>
-      <p class="pcalc__incl">Incl. toeristenbelasting en servicefee</p>
-    </div>
-
-    <!-- Waar je wat betaalt. -->
-    <div class="pcalc__pay">
-      <div class="pcalc__row">
-        <span class="pcalc__main">Je betaalt nu online</span>
-        <span class="pcalc__amount">{{ fmt(t.online) }}</span>
-      </div>
-      <div class="pcalc__row">
-        <span class="pcalc__main">Later bij het hotel (toeristenbelasting)</span>
-        <span class="pcalc__amount">{{ fmt(t.touristTax) }}</span>
-      </div>
-    </div>
+    </template>
 
     <!-- Hier altijd de besparing als bedrag (niet het percentage; dat staat alleen op de dealkaart). -->
     <p v-if="claim && (t.config?.row.saving || t.config?.row.hotel) && t.saving > 0" class="pcalc__good">
@@ -121,5 +140,6 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc__pay { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 6px; background: var(--color-background-secondary, #FBFAF8); font-size: 13px; }
 .pcalc__good { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
 .pcalc__good :deep(.pcalc__smiley) { color: currentColor; width: 18px; height: 18px; }
+.pcalc__all { font-size: 12.5px; color: #5A5A5A; }
 .pcalc__smallprint { font-size: 12px; line-height: 1.5; color: #8A8A8A; }
 </style>
