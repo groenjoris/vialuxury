@@ -41,11 +41,6 @@
             class="start-btn start-btn--primary"
             @click="navigateTo('/prijscommunicatie')"
           >Overzicht varianten</button>
-          <button
-            type="button"
-            class="start-btn"
-            @click="startPrijscommunicatie"
-          >Prototype</button>
         </div>
       </section>
 
@@ -395,23 +390,6 @@ function startMultiHotelTripFromHome() {
   resetAllMultiHotelTrip()
   setHeroPhotoIndexMht(0)
   navigateTo('/multi-hotel-trip/home')
-}
-
-/** Prijscommunicatie — losstaande kopie van R1; start schoon op de homepage. De gekozen
- *  prijsvariant (cookie vl_pc_variant) blijft staan. */
-function startPrijscommunicatie() {
-  const { clearArrivalDate, setSearchGroup, clearDuration, setFlexibility, resetBudget, clearFilterTags, clearDestinations } = usePrijscommunicatieSearchState()
-  const { setHeroPhotoIndex } = usePrijscommunicatieHomeVariant()
-  usePrijscommunicatieFakeDoor().disable()
-  clearArrivalDate()
-  setSearchGroup(2, 1)
-  clearDuration()
-  setFlexibility(0)
-  resetBudget()
-  clearFilterTags()
-  clearDestinations()
-  setHeroPhotoIndex(0)
-  navigateTo('/prijscommunicatie/home')
 }
 
 /** MVP 12-11-2026 — losstaande kopie van MHT, teruggeschaald naar de MVP-definitie. */
