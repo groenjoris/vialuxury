@@ -146,15 +146,6 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Onder', on: priceLabel.value === 3, pick: () => pickPos(3) },
     ],
   }
-  const priceSizeSwitch = {
-    label: 'Prijsgrootte',
-    group: 'Vormgeving',
-    help: ['Alleen bij Label: de grootte van de prijs in het label.', 'Groot: zoals het was (26 px).', 'Klein: even groot als de prijs op de gewone kaart (22 px).'],
-    options: [
-      { label: 'Groot', on: !labelPriceSmall.value, pick: () => setLabelPriceSmall(false) },
-      { label: 'Klein', on: labelPriceSmall.value, pick: () => setLabelPriceSmall(true) },
-    ],
-  }
   const labelColorSwitch = {
     label: 'Labelkleur',
     group: 'Vormgeving',
@@ -276,7 +267,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   }
   if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, priceSizeSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, dealFirstSwitch]
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, dealFirstSwitch]
   // Plain: "Prijs voor" en "Compacte prijs" gaan over het gewone prijsblok en staan daarom alleen hier.
   const priceForSwitch = {
     label: 'Prijs voor',

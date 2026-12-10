@@ -175,7 +175,7 @@
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
             <PrijscommunicatiePriceLabel block :tone="pcBlockColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           </div>
-          <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" :small-price="pcLabelPriceSmall" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+          <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" small-price :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
         </div>
         <div v-if="pcDiscountOnCard" class="pcl__discount">
