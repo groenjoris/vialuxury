@@ -41,7 +41,7 @@ const struck = computed(() => (col.value?.ref ? null : q.value.shownWas))
 const total = computed(() => (col.value?.code === 'I' ? Math.ceil(q.value.shownPaid) : q.value.shownPaid))
 /** I: de prijs per persoon is zonder kosten. Het i-tje begint daarom met die uitleg, met de bedragen erbij. */
 const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
-  ? `De prijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicefee en toeristenbelasting (samen ${fmt(q.value.costs)}). Het totaal van ${fmt(total.value)} voor ${q.value.persons} personen is alles inbegrepen.`
+  ? `De prijs van ${fmt(q.value.shownPrice)} per persoon is zonder servicekosten en toeristenbelasting (samen ${fmt(q.value.costs)}). Het totaal van ${fmt(total.value)} voor ${q.value.persons} personen is alles inbegrepen.`
   : undefined))
 </script>
 
@@ -82,7 +82,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
       <p v-if="hasTotal" class="pcl-label__sub"><b class="pcl-label__total">Totaal {{ fmt(total) }}</b><br>voor {{ q.persons }} personen</p>
       <p v-else-if="q.isPp" class="pcl-label__sub">min. {{ q.persons }} personen</p>
       <p v-else class="pcl-label__sub">voor {{ q.persons }} personen</p>
-      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub">incl. servicefee en<br>toeristenbelasting</p>
+      <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub">incl. servicekosten en<br>toeristenbelasting</p>
       <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
     </template>
     <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br>alles inbegrepen</template></p>

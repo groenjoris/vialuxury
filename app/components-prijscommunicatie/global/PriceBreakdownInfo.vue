@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Prijscommunicatie: het i-tje bij de prijs. Toont de prijsopbouw (arrangement, eventueel
-// ledenkorting, servicefee, toeristenbelasting, totaal) en, als de variant een vergelijking of
+// ledenkorting, servicekosten, toeristenbelasting, totaal) en, als de variant een vergelijking of
 // besparing toont, daaronder de besparing als rekensom. Zelfde icoon en ballon als de bestaande
 // prijstoelichting (PriceInfoTooltip).
 import type { PriceLine } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'

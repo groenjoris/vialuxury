@@ -7,7 +7,7 @@
  * de doorgestreepte R1-prijs (alles los bij het hotel).
  *
  * Vaste keuzes (voorbeeldwaarden van het prototype):
- *  - servicefee €27,50 per boeking; toeristenbelasting €1,975 p.p.p.n. (2 personen, 2 nachten:
+ *  - servicekosten €27,50 per boeking; toeristenbelasting €1,975 p.p.p.n. (2 personen, 2 nachten:
  *    samen €35,40)
  *  - zonder charmprijs (schakelaar uit) toont het prijsblok de prijs naar boven afgerond op hele
  *    euro's; de kassabon rekent exact en valt dan iets lager uit
@@ -15,7 +15,7 @@
  *    voor de prijs per persoon en voor de totaalprijs waar alles in zit; de totaalprijs met kosten
  *    los is de R1-prijs zelf
  *  - ledenkorting: de ledenprijs is de gewone prijs; niet-leden betalen meer, zoveel dat de
- *    ledenprijs 10% onder de niet-ledenprijs van het arrangement ligt (niet van servicefee of
+ *    ledenprijs 10% onder de niet-ledenprijs van het arrangement ligt (niet van servicekosten of
  *    belasting). De korting maakt het dus niet goedkoper, maar duurder voor wie geen lid is
  *  - "los boeken": alles apart geboekt (hotel, diner, tickets), inclusief toeristenbelasting, op
  *    hele euro's. Heet niet "via hotel": in een arrangement zit soms meer dan het hotel levert
@@ -72,7 +72,7 @@ export interface PriceQuote {
   shownPaid: number
   /** De eenheid achter het grote bedrag: "p.p.", "p.p. per nacht" (F) of leeg (totaal). */
   unitLabel: string
-  /** Arrangement zonder servicefee en toeristenbelasting (vóór ledenkorting), totaal. */
+  /** Arrangement zonder servicekosten en toeristenbelasting (vóór ledenkorting), totaal. */
   arrangement: number
   serviceFee: number
   touristTax: number
@@ -160,10 +160,10 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
     { label: `Arrangement, ${persons} personen, ${nights} ${nights === 1 ? 'nacht' : 'nachten'}`, amount: arrangement },
   ]
   if (memberDiscount) lines.push({ label: '10% ledenkorting op het arrangement', amount: -memberDiscount })
-  // De som is gesplitst naar waar de gast betaalt: het arrangement en de servicefee nu online bij
+  // De som is gesplitst naar waar de gast betaalt: het arrangement en de servicekosten nu online bij
   // ViaLuxury, de toeristenbelasting later bij het hotel. Samen het totaal.
   lines.push(
-    { label: 'Servicefee', amount: serviceFee },
+    { label: 'Servicekosten', amount: serviceFee },
     { label: 'Nu online bij ViaLuxury', amount: round2(paid - touristTax), strong: true, rule: true },
     { label: 'Later bij het hotel (toeristenbelasting)', amount: touristTax, strong: true },
     { label: 'Totaal', amount: paid, total: true },
@@ -231,7 +231,7 @@ export interface PriceTotals {
   /** De variant rekent per persoon: per kamer de prijs per persoon (vóór ledenkorting), voor "2 personen x €189". */
   isPp: boolean
   pp: number[]
-  /** Alles inbegrepen met meer dan één kamer: de servicefee zit in elke kamerprijs maar geldt één keer per boeking;
+  /** Alles inbegrepen met meer dan één kamer: de servicekosten zitten in elke kamerprijs maar gelden één keer per boeking;
    *  dit bedrag gaat er daarom weer af (0 bij één kamer of kosten los). */
   feeSaving: number
   perPerson: number
@@ -241,7 +241,7 @@ export interface PriceTotals {
   savingLines: PriceLine[]
 }
 
-/** Kassabon: de gekozen kamers bij elkaar. De servicefee telt één keer per boeking. */
+/** Kassabon: de gekozen kamers bij elkaar. De servicekosten tellen één keer per boeking. */
 export function totalsFor(variant: string, rows: TotalsRow[], nights: number, opts: QuoteOptions = {}): PriceTotals {
   const config = priceConfigOf(variant)
   const rooms = rows.reduce((s, r) => s + r.quantity, 0)
@@ -253,7 +253,7 @@ export function totalsFor(variant: string, rows: TotalsRow[], nights: number, op
   const memberDiscount = rows.reduce((sum, r, i) => sum + r.quantity * quotes[i]!.memberDiscount, 0)
   // Alles inbegrepen: de prijs van de kamer is wat de gast betaalt, dus het totaal is de som van de kamers
   // ("4 personen x €189" klopt dan ook bij twee kamers). Kosten los: arrangement per kamer, dan één keer de
-  // servicefee per boeking en de toeristenbelasting.
+  // servicekosten per boeking en de toeristenbelasting.
   const amounts = rows.map((r, i) => round2((allIn ? quotes[i]!.paidNonMember : quotes[i]!.arrangement) * r.quantity))
   const pp = quotes.map(q => round2((allIn ? q.paidNonMember : q.arrangement) / q.persons))
   const sum = amounts.reduce((s, n) => s + n, 0)
@@ -295,7 +295,7 @@ export function usePrijscommunicatiePricing() {
     const col = config.value?.col
     if (!col) return ''
     const n = `${nights} ${nights === 1 ? 'nacht' : 'nachten'}`
-    const costs = col.costsIn ? 'alles inbegrepen' : 'exclusief servicefee en toeristenbelasting'
+    const costs = col.costsIn ? 'alles inbegrepen' : 'exclusief servicekosten en toeristenbelasting'
     if (col.unit === 'total') return `De prijzen zijn voor ${PC_PERSONS_PER_ROOM} personen, ${n}, ${costs}.`
     if (col.unit.startsWith('ppn')) return `De prijzen zijn per persoon per nacht, ${costs}.`
     return `De prijzen zijn per persoon voor ${n}, ${costs}.`

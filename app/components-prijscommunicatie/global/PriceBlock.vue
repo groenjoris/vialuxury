@@ -13,7 +13,7 @@
 //              daar staan de kosten er al onder
 //   3  disclaimers, klein: "op basis van 2 personen" (elke prijs per persoon; vervalt
 //              met flexibel reisgezelschap), "Totaal €378 alles inbegrepen" met het i-tje van de
-//              prijsopbouw (rij E), of "+ €35,40 servicefee en belasting" (kosten los)
+//              prijsopbouw (rij E), of "+ €35,40 servicekosten en belasting" (kosten los)
 //   4  onderaan hooguit één positieve regel in vriendelijk groen. Alleen zo'n claim heeft een
 //              i-tje, dat de besparing uitsplitst: "Je bespaart €241!" met smiley, of "39% voordeliger dan los
 //              boeken" met het percentage als zwarte kortingsbadge
@@ -49,7 +49,7 @@ const isPpTotal = computed(() => col.value?.unit === 'pp-total' || col.value?.un
 // I: A met het totaal eronder. De basis (2 personen) en de kosten staan niet als regel onder de
 // prijs maar in de i-tjes, want het totaal eronder is al "alles inbegrepen".
 const isPpPlusTotal = computed(() => isPpTotal.value && !col.value?.costsIn)
-const ppIntro = computed(() => `Prijs per persoon op basis van ${q.value.persons} personen. Servicefee en toeristenbelasting komen er nog bij; het totaal hieronder is alles inbegrepen.`)
+const ppIntro = computed(() => `Prijs per persoon op basis van ${q.value.persons} personen. Servicekosten en toeristenbelasting komen er nog bij; het totaal hieronder is alles inbegrepen.`)
 // F en G (prijs per nacht): het blok begint met de prijs. De nachten staan in de regel "op basis van"
 // eronder (en op de dealkaart achter "Arrangement"); alleen "Ledenprijs" blijft erboven staan.
 const isPerNight = computed(() => col.value?.unit === 'ppn-total' || col.value?.unit === 'ppn')
@@ -104,13 +104,13 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
         <span v-if="q.isPp" class="pcp__unit">{{ q.unitLabel }}</span>
       </p>
       <p v-if="!q.isPp" class="pcp__sub">voor {{ q.persons }} personen</p>
-      <p v-if="col?.costsIn" class="pcp__incl">Incl. toeristenbelasting en servicefee</p>
-      <!-- Kosten los (variant 4): de servicefee is per boeking, dus niet "+ kosten" onder de prijs per persoon
+      <p v-if="col?.costsIn" class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
+      <!-- Kosten los (variant 4): de servicekosten zijn per boeking, dus niet "+ kosten" onder de prijs per persoon
            maar het totaal voor de kamer met alles erin. -->
       <template v-else>
         <p class="pcp__sub">min. {{ q.persons }} personen</p>
         <p class="pcp__sub pcp__sub--total">Totaal {{ fmt(q.paid) }} voor {{ q.persons }} personen</p>
-        <p class="pcp__incl">Incl. toeristenbelasting en servicefee</p>
+        <p class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
       </template>
     </template>
     <template v-else>
@@ -150,13 +150,13 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
         <span>Totaal {{ fmt(isPpPlusTotal ? Math.ceil(q.shownPaid) : q.shownPaid) }} voor {{ q.persons }} personen<template v-if="pdpE">, {{ nightsText }}</template></span>
         <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
       </p>
-      <p class="pcp__incl">Incl. toeristenbelasting en servicefee</p>
+      <p class="pcp__incl">Incl. toeristenbelasting en servicekosten</p>
     </template>
     <p v-else-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
       <span>Totaal {{ fmt(q.shownPaid) }} alles inbegrepen</span>
       <PrijscommunicatiePriceBreakdownInfo :lines="q.lines" all-in />
     </p>
-    <p v-if="col && !col.costsIn && !isPpPlusTotal" class="pcp__sub">+ {{ fmt(q.costs) }} servicefee en belasting</p>
+    <p v-if="col && !col.costsIn && !isPpPlusTotal" class="pcp__sub">+ {{ fmt(q.costs) }} servicekosten en belasting</p>
     </template>
     <p v-if="claim && !minimal && row?.saving" class="pcp__good">
       <PrijscommunicatieCheckoutSmileyIcon class="pcp__smiley" />

@@ -273,7 +273,7 @@ const cardStyle = computed(() => {
                   <span class="hover-card__price-final">{{ pcFmt(pcQ.shownPrice) }}</span>
                   <span v-if="pcQ.isPp" class="hover-card__pc-unit">{{ pcQ.unitLabel }}</span>
                 </div>
-                <span v-if="pcConfig && !pcConfig.col.costsIn" class="hover-card__pc-costs">+ {{ pcFmt(pcQ.costs) }} servicefee en belasting</span>
+                <span v-if="pcConfig && !pcConfig.col.costsIn" class="hover-card__pc-costs">+ {{ pcFmt(pcQ.costs) }} servicekosten en belasting</span>
               </div>
               <span v-if="pcCurrent" class="hover-card__discount">-{{ cheapest.discountPercentage }}%</span>
               <div v-if="pcCurrent" class="hover-card__price-block">

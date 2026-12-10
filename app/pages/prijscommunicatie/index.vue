@@ -68,7 +68,7 @@ const toggles = computed(() => [
   {
     label: 'Ledenkorting', on: member.value, set: setMember,
     help: [
-      'Aan: de prijs is de ledenprijs en de hogere niet-ledenprijs staat ervoor, doorgestreept. De ledenprijs ligt 10% onder de niet-ledenprijs van het arrangement; servicefee en belasting tellen niet mee.',
+      'Aan: de prijs is de ledenprijs en de hogere niet-ledenprijs staat ervoor, doorgestreept. De ledenprijs ligt 10% onder de niet-ledenprijs van het arrangement; servicekosten en belasting tellen niet mee.',
       'Wie zijn e-mailadres invult, is lid en krijgt automatisch 10% korting. Dat zeggen we overal op de site, en wie het dan nog niet deed, doet het in de checkout. Boeken voor de hogere prijs kan, maar we sturen op lid worden.',
       'Het levert twee dingen op: een van-prijs die voordeel laat voelen, en leden.',
       `Juridisch: ${memberRisk.why}`,
@@ -336,13 +336,13 @@ type Risk = 'ok' | 'mid' | 'high'
 const RISK_LABEL: Record<Risk, string> = { ok: 'Veilig', mid: 'Verdedigbaar', high: 'Risico' }
 const colRisk: Record<string, { level: Risk; why: string }> = {
   A: { level: 'high', why: 'De gast moet rekenen: prijs per persoon, kosten per boeking.' },
-  B: { level: 'mid', why: 'Eén kostenbedrag naast de prijs. Los mag, omdat het gezelschap nog niet bekend is en de servicefee per boeking is; zeg er wel bij dat het bedrag voor 2 personen geldt.' },
+  B: { level: 'mid', why: 'Eén kostenbedrag naast de prijs. Los mag, omdat het gezelschap nog niet bekend is en de servicekosten per boeking zijn; zeg er wel bij dat het bedrag voor 2 personen geldt.' },
   C: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
   D: { level: 'ok', why: 'Alle kosten zitten in de prijs.' },
   G: { level: 'high', why: 'De gast moet twee keer rekenen: de prijs is per persoon per nacht, de kosten zijn per boeking, en er staat geen totaal bij. Dit is de zwakste van allemaal.' },
   H: { level: 'high', why: 'Alle kosten zitten in de prijs, maar los boeken staat doorgestreept naast de prijs. De ACM zegt: een andere referentieprijs dan je eigen eerdere prijs niet doorstrepen, want dat oogt als een korting. Laat dit toetsen voor je het test.' },
   F: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Wel staat het grote bedrag twee stappen van wat hij betaalt (maal personen, maal nachten), en diner en extra\'s zijn er niet per nacht. Houd het totaal goed zichtbaar en laat dit toetsen.' },
-  I: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Maar het grote bedrag is de prijs per persoon zonder servicefee en belasting: de helft van het totaal is hoger. Dat het om 2 personen gaat staat alleen in het i-tje. Laat dit toetsen.' },
+  I: { level: 'mid', why: 'Het totaal met alle kosten staat direct onder de prijs, dus de gast hoeft niet te rekenen. Maar het grote bedrag is de prijs per persoon zonder servicekosten en belasting: de helft van het totaal is hoger. Dat het om 2 personen gaat staat alleen in het i-tje. Laat dit toetsen.' },
   E: { level: 'ok', why: 'Het totaal met alle kosten staat direct onder de prijs per persoon, dus de gast hoeft niet te rekenen. Houd het totaal goed zichtbaar.' },
 }
 // Eerste A/B-testvoorstel van Joris: Huidig is variant A, C variant B en D variant C (C en D met
@@ -409,7 +409,7 @@ function openVariant(e: MouseEvent, variant: string) {
             </form>
           </dd>
         </div>
-        <div><dt>Servicefee</dt><dd>{{ fmt(PC_SERVICE_FEE) }}</dd></div>
+        <div><dt>Servicekosten</dt><dd>{{ fmt(PC_SERVICE_FEE) }}</dd></div>
         <div><dt>Toeristenbelasting</dt><dd>{{ fmt(touristTax) }}</dd></div>
         <div><dt>Los boeken</dt><dd>{{ fmt(draftChanged ? originalFor(draftValue) : EXAMPLE.original) }}</dd></div>
         <div><dt>Verblijf</dt><dd>{{ EXAMPLE.nights }} nachten, {{ EXAMPLE.persons }} personen</dd></div>

@@ -2,7 +2,7 @@
 // Prijscommunicatie: de rekensom van een boeking, in gewone taal. Eén component voor de dealpagina (onder de
 // kalender, zodra er een datum gekozen is) en voor de kassabon in de checkout, zodat de som overal dezelfde is.
 // Opbouw: per kamer wat het kost (bij een prijs per persoon als "2 personen x €189"), bij kosten los de
-// servicefee en de toeristenbelasting erbij, dan de totaalprijs, en daaronder waar je wat betaalt: nu online
+// servicekosten en de toeristenbelasting erbij, dan de totaalprijs, en daaronder waar je wat betaalt: nu online
 // bij ViaLuxury en later bij het hotel (toeristenbelasting). Vanaf hier staat er geen prijs per persoon meer
 // als eindbedrag: het aantal personen is bekend, dus het totaal telt.
 import { usePrijscommunicatiePricing } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
@@ -24,7 +24,7 @@ const { totals, fmt, fmtEuro } = usePrijscommunicatiePricing()
 // Het i-tje achter de groene regel: wat er in de totaalprijs zit.
 const inclLines = computed(() => [
   { label: 'Arrangement', amount: Math.round((t.value.total - t.value.serviceFee - t.value.touristTax) * 100) / 100 },
-  { label: 'Servicefee', amount: t.value.serviceFee },
+  { label: 'Servicekosten', amount: t.value.serviceFee },
   { label: 'Toeristenbelasting', amount: t.value.touristTax },
   { label: 'Totaalprijs', amount: t.value.total },
 ])
@@ -55,11 +55,11 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
         <span class="pcalc__amount">- {{ fmt(t.memberDiscount) }}</span>
       </div>
       <div v-if="t.feeSaving" class="pcalc__row">
-        <span class="pcalc__main">Korting servicefee</span>
+        <span class="pcalc__main">Korting servicekosten</span>
         <span class="pcalc__amount">- {{ fmt(t.feeSaving) }}</span>
       </div>
       <div v-if="!t.allIn" class="pcalc__row">
-        <span class="pcalc__main">Servicefee</span>
+        <span class="pcalc__main">Servicekosten</span>
         <span class="pcalc__amount">{{ fmt(t.serviceFee) }}</span>
       </div>
     </div>
@@ -98,7 +98,7 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
         </div>
         <p class="pcalc__sub">{{ t.persons }} personen, {{ nightsText }}</p>
         <p class="pcalc__incl">
-          <span>Incl. toeristenbelasting en servicefee</span>
+          <span>Incl. toeristenbelasting en servicekosten</span>
           <PrijscommunicatiePriceBreakdownInfo :lines="inclLines" all-in />
         </p>
       </div>

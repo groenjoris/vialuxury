@@ -19,7 +19,7 @@ export type PriceColCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I'
 
 export interface PriceCol {
   code: PriceColCode
-  /** Kosten (servicefee en toeristenbelasting) in de prijs, of los erbij. */
+  /** Kosten (servicekosten en toeristenbelasting) in de prijs, of los erbij. */
   costsIn: boolean
   /** Per persoon, totaal, per persoon met het totaal eronder, of (F) per persoon per nacht met het
    *  totaal eronder. E en F rekenen gelijk: de charmprijs geldt per persoon, dus hetzelfde totaal. */
