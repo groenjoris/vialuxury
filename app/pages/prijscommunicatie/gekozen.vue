@@ -4,7 +4,7 @@
 // Plain. Ronde 2: de winnaar in de vormgeving Label. Elke kaart heeft zijn eigen, vaste instellingen
 // (PrijscommunicatiePreset), los van de schakelaars op het overzicht. Een klik op een kaart zet de
 // schakelaars op die instellingen en opent het prototype met die variant.
-import { usePrijscommunicatieVariant, PRICE_CURRENT, PRICE_COLS, displayCode } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
+import { usePrijscommunicatieVariant, PRICE_CURRENT, PRICE_COLS } from '~/composables-prijscommunicatie/usePrijscommunicatieVariant'
 import { usePrijscommunicatiePricing, quoteFor } from '~/composables-prijscommunicatie/usePrijscommunicatiePricing'
 import { mappedHotels } from '~/data/deals-mapper'
 // Expliciet geïmporteerd: de kaarten hangen van dit blok af, dus het mag nooit als onbekend element eindigen.
@@ -58,16 +58,16 @@ const card = (ab: string, code: string, look: 'Plain' | 'Label'): Card => ({
   key: `${ab}-${look}`,
   ab,
   code,
-  name: code ? `variant ${displayCode(code)}` : 'Huidig',
+  name: code ? titleOf(code) : 'Huidig',
   variant: code ? `${code}2` : PRICE_CURRENT,
   look: code ? look : '',
   settings: look === 'Label' ? LABEL : PLAIN,
 })
 const round1 = [card('A', '', 'Plain'), card('B', 'I', 'Plain'), card('C', 'D', 'Plain')]
 const round2 = [
-  { when: 'Als B wint', text: 'B zoals in ronde 1 (Plain) tegen B met het prijslabel.', cards: [card('B', 'I', 'Plain'), card('B', 'I', 'Label')] },
-  { when: 'Als C wint', text: 'Hetzelfde, maar dan met C: Plain tegen het prijslabel.', cards: [card('C', 'D', 'Plain'), card('C', 'D', 'Label')] },
-  { when: 'Als A wint', text: 'Dan weten we nog niet of het aan de prijsvorm lag of aan de drukte van Plain. We testen A daarom opnieuw tegen B en C, nu allebei met het prijslabel.', cards: [card('A', '', 'Plain'), card('B', 'I', 'Label'), card('C', 'D', 'Label')] },
+  { when: 'Als B wint', text: 'B zoals in ronde 1 (dichtbij huidig) tegen B met het prijslabel.', cards: [card('B', 'I', 'Plain'), card('B', 'I', 'Label')] },
+  { when: 'Als C wint', text: 'Hetzelfde, maar dan met C: dichtbij huidig tegen het prijslabel.', cards: [card('C', 'D', 'Plain'), card('C', 'D', 'Label')] },
+  { when: 'Als A wint', text: 'Dan weten we nog niet of het aan de prijsvorm lag of aan de drukte van de kaart. We testen A daarom opnieuw tegen B en C, nu allebei met het prijslabel.', cards: [card('A', '', 'Plain'), card('B', 'I', 'Label'), card('C', 'D', 'Label')] },
 ]
 
 // Een klik op een kaart: de schakelaars op de instellingen van die kaart, en dan het prototype in.
@@ -108,18 +108,18 @@ function open(e: MouseEvent, c: Card) {
 
       <section class="pcg__round">
         <h2 class="pcg__h2"><span class="pcg__nr">Ronde 1</span>Welke prijsvorm werkt het best?</h2>
-        <p class="pcg__p">Een A/B/C-test: de huidige prijsweergave tegen variant 4 en variant 1. De nieuwe varianten staan in de vormgeving Plain, die het dichtst bij de huidige kaart blijft.</p>
+        <p class="pcg__p">Een A/B/C-test: de huidige prijsweergave (A) tegen twee nieuwe (B en C). De vormgeving van de nieuwe kaarten blijft dichtbij de huidige.</p>
         <div class="pcg__grid">
           <section v-for="c in round1" :key="c.key" class="pcg__item">
             <header class="pcg__desc">
               <h3 class="pcg__desc-title"><span class="pcg__code">{{ c.ab }}</span>{{ c.ab }}-variant: {{ c.name }}</h3>
-              <p class="pcg__desc-text">{{ c.code ? titleOf(c.code) : 'De prijsweergave van het redesign: totaalprijs zonder kosten, de doorgestreepte prijs ernaast en de kortingsbadge op de foto.' }}</p>
+              <p v-if="!c.code" class="pcg__desc-text">{{ 'De prijsweergave van het redesign: totaalprijs zonder kosten, de doorgestreepte prijs ernaast en de kortingsbadge op de foto.' }}</p>
               <p v-if="RISK[c.code]" class="pcg__risk" :class="`pcg__risk--${RISK[c.code]!.level}`">
                 <span class="pcg__risk-dot" aria-hidden="true" /><strong>{{ RISK_LABEL[RISK[c.code]!.level] }}.</strong> {{ RISK[c.code]!.why }}
               </p>
               <span v-if="c.code && marginOf(c.code) > 0" class="pcg__margin">+ {{ fmtEuro(marginOf(c.code)) }} marge door afronden</span>
             </header>
-            <div class="pcg__card" :title="`Open het prototype met ${c.name}`" @click.capture="open($event, c)">
+            <div class="pcg__card" :title="`Open het prototype met de ${c.ab}-variant`" @click.capture="open($event, c)">
               <PcPreset :settings="c.settings">
                 <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
               </PcPreset>
@@ -143,9 +143,9 @@ function open(e: MouseEvent, c: Card) {
           <div class="pcg__grid">
             <section v-for="c in s.cards" :key="c.key" class="pcg__item">
               <header class="pcg__desc">
-                <h4 class="pcg__desc-title pcg__desc-title--small"><span class="pcg__code">{{ c.ab }}</span>{{ c.name === 'Huidig' ? 'Huidig' : `${c.name.charAt(0).toUpperCase()}${c.name.slice(1)}, ${c.look}` }}</h4>
+                <h4 class="pcg__desc-title pcg__desc-title--small"><span class="pcg__code">{{ c.ab }}</span>{{ !c.code ? 'Huidig' : c.look === 'Label' ? 'Met prijslabel' : 'Dichtbij huidig' }}</h4>
               </header>
-              <div class="pcg__card" :title="`Open het prototype met ${c.name}`" @click.capture="open($event, c)">
+              <div class="pcg__card" :title="`Open het prototype met de ${c.ab}-variant`" @click.capture="open($event, c)">
                 <PcPreset :settings="c.settings">
                   <PrijscommunicatieDealCard :hotel="exampleHotel" :deal="exampleDeal" :pc-variant="c.variant" grid-mode hide-bar ignore-arrival />
                 </PcPreset>
