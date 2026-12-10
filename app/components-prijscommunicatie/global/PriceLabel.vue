@@ -90,7 +90,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
       <p v-if="col?.costsIn || hasTotal" class="pcl-label__sub">incl. servicekosten en<br>toeristenbelasting</p>
       <p v-else class="pcl-label__sub">+ {{ fmt(q.costs) }} kosten</p>
     </template>
-    <p v-else-if="hasTotal" class="pcl-label__sub">totaal: {{ fmt(total) }}<template v-if="star === 'total'"> *</template><template v-if="inLabel"><br><span class="pcl-label__allin" :class="{ 'pcl-label__allin--long': !allInWord }">{{ allInShort }}</span></template></p>
+    <p v-else-if="hasTotal" class="pcl-label__sub pcl-label__sub--sum"><span class="pcl-label__sum">totaal: {{ fmt(total) }}<span v-if="star === 'total'" class="pcl-label__sum-star">*</span></span><template v-if="inLabel"><br><span class="pcl-label__allin" :class="{ 'pcl-label__allin--long': !allInWord }">{{ allInShort }}</span></template></p>
     <!-- C (per persoon, alles erin) zonder sterretjestekst: direct onder de prijs ook voor hoeveel personen de prijs geldt. -->
     <p v-else-if="col?.costsIn && q.isPp && inLabel" class="pcl-label__sub">min. {{ q.persons }} personen<br><span class="pcl-label__allin" :class="{ 'pcl-label__allin--long': !allInWord }">{{ allInShort }}</span></p>
     <p v-else-if="col?.costsIn" class="pcl-label__sub"><span class="pcl-label__allin" :class="{ 'pcl-label__allin--long': !allInWord }">{{ allInShort }}</span></p>
@@ -112,6 +112,11 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 .pcl-label__price { font-family: var(--font-heading, inherit); font-size: 26px; line-height: 1.05; font-weight: 700; white-space: nowrap; }
 .pcl-label__star { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 600; vertical-align: top; line-height: 1.2; margin-left: 1px; }
 .pcl-label__sub { font-size: 10.5px; line-height: 1.2; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
+/* Het totaal onder de prijs per persoon: groter dan de overige kleine tekst en echt gecentreerd; het sterretje
+   hangt erachter en telt niet mee bij het centreren. */
+.pcl-label__sub.pcl-label__sub--sum { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: inherit; }
+.pcl-label__sum { position: relative; display: inline-block; }
+.pcl-label__sum-star { position: absolute; left: 100%; top: -1px; margin-left: 2px; font-weight: 400; }
 /* "incl. belastingen en kosten" past niet op één regel in het label: twee regels, in het schuine label iets kleiner. */
 .pcl-label__allin { white-space: pre-line; }
 .pcl-label:not(.pcl-label--block) .pcl-label__allin--long { display: inline-block; font-size: 9.5px; line-height: 1.15; }
