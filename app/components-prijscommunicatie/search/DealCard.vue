@@ -1615,10 +1615,12 @@ const includesBullets = computed<string[]>(() => {
 .pcl:not(.pcl--deal-first) .pcl__foot, .pcl:not(.pcl--deal-first) .pcl__cta { grid-row: 6; }
 /* Boven: het label rechts naast het hotel, grotendeels over de foto; de onderkant gelijk met de hotelrij. */
 .pcl--pos-1:not(.pcl--deal-first) .pcl__hotel { grid-column: 1; }
-.pcl--pos-1:not(.pcl--deal-first) .pcl-label { grid-row: 1; align-self: end; position: relative; z-index: 2; margin-top: -90px; }
+/* Vaste plek: 52 px boven de bovenkant van het hotel, de plek bij een hotelnaam van één regel met sterren
+   (onderkant gelijk met de hotelrij). Bij een naam van twee regels of zonder sterren verschuift het niet. */
+.pcl--pos-1:not(.pcl--deal-first) .pcl-label { grid-row: 1; align-self: start; position: relative; z-index: 2; margin-top: -52px; }
 .pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__name-row { display: block; margin-bottom: 0; }
 .pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
-.pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__stars { display: block; margin-top: 2px; }
+.pcl--pos-1:not(.pcl--deal-first) .deal-card-v2__stars { display: block; margin-top: 2px; min-height: 17px; }
 .pcl__place { margin-top: 10px; }
 /* Midden: het label op een vaste afstand onder de lijn, de plek waar het staat bij een dealtitel van drie
    regels (8 px marge + 3 x 23,4 px + 3 px), zodat de labels in een rij kaarten op gelijke hoogte staan. */
