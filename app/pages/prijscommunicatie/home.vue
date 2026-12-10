@@ -104,8 +104,8 @@
               :grid-mode="true"
               :hide-bar="true"
               :cta-label="isMobile ? 'Bekijk' : 'Bekijk arrangement'"
-              :pc-note="pcNoteA ? 'Dit is wat je betaalt.|Bij ons geen|verborgen kosten!|Gr. Yvette|van ViaLuxury' : 'Echt een|goede deal!|Gr. Yvette'"
-              :pc-note-arrow="pcNoteA ? pcNoteTarget : false"
+              :pc-note="pcNotePlain ? (pcNoteTarget ? 'Dit is wat je betaalt.|Bij ons geen|extra kosten!|Gr. Yvette|van ViaLuxury' : undefined) : pcNoteA ? 'Dit is wat je betaalt.|Bij ons geen|verborgen kosten!|Gr. Yvette|van ViaLuxury' : 'Echt een|goede deal!|Gr. Yvette'"
+              :pc-note-arrow="pcNoteA || pcNotePlain ? pcNoteTarget : false"
               :pc-fun="pcFun"
             />
           </div>
@@ -253,6 +253,8 @@ const pcFunLayout = computed(() => [0, 4].includes(Number(pcPriceLabelHome.value
 const pcFunSwitch = computed(() => !isMobile.value && !pcCurrentHome.value && pcFunLayout.value)
 const pcFun = computed(() => pcFunState.value && !pcCurrentHome.value && pcFunLayout.value)
 function pcSetFun(on: boolean) { pcFunState.value = on; pcFunCookie.value = on ? '1' : '0' }
+// Bij Plain staat op de uitgelichte kaart altijd de versie met het pijltje (variant 1, 2 en 3), zonder schakelaar.
+const pcNotePlain = computed(() => !pcCurrentHome.value && Number(pcPriceLabelHome.value) === 0)
 function pcSetNote(v: 'a' | 'b') { pcNoteState.value = v; pcNoteCookie.value = v }
 
 

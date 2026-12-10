@@ -179,7 +179,7 @@
           <div v-if="pcBlock" class="pcl__block">
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
             <PrijscommunicatiePriceLabel block :compact="pcCompactPrice" :tone="pcBlockColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
-            <p v-if="pcNote" class="pcl__note" :class="pcNoteArrow ? ['pcl__note--arrow', `pcl__note--to-${pcNoteArrow}`] : null" aria-label="Aanbeveling"><svg v-if="pcNoteArrow" class="pcl__note-arrow" viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 22 C30 24 16 19 4 8" /><path d="M14 6 L4 8 L7 18" /></svg><svg v-else class="pcl__note-ring" viewBox="0 0 120 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M74 5 C36 -3 5 18 5 45 C5 73 34 88 64 86 C97 84 117 64 115 40 C113 16 88 3 50 10" /></svg><span v-for="(line, i) in pcNote.split('|')" :key="i">{{ line }}</span></p>
+            <p v-if="pcNote" class="pcl__note" :class="pcNoteArrow ? ['pcl__note--arrow', `pcl__note--to-${pcNoteArrow}`] : null" aria-label="Aanbeveling"><svg v-if="pcNoteArrow" class="pcl__note-arrow" viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 22 C30 24 16 19 4 8" stroke-dasharray="13 2.5 9 2 30" /><path d="M14 6 L4 8 L7 18" /></svg><svg v-else class="pcl__note-ring" viewBox="0 0 120 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M74 5 C36 -3 5 18 5 45 C5 73 34 88 64 86 C97 84 117 64 115 40 C113 16 88 3 50 10" /></svg><span v-for="(line, i) in pcNote.split('|')" :key="i">{{ line }}</span></p>
           </div>
           <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" small-price :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
@@ -222,11 +222,16 @@
            "[Twee nachten] [type]arrangement" format (item 13). -->
       <h2 class="deal-card-v2__pitch">{{ panelTitle }}</h2>
       <!-- BODY ROW — column in grid; main-col + right-col in list -->
-      <div ref="funBody" class="deal-card-v2__body-row" :class="{ 'pcl__cols--fun': pcFunPick }">
+      <div ref="funBody" class="deal-card-v2__body-row" :class="{ 'pcl__cols--fun': pcFunPick || pcPlainNote }">
         <!-- Schakelaar "Fun" bij Plain: tekeningetje in het gat rechts, boven de knop. -->
         <template v-if="pcFunPick && funGeo">
           <svg class="pcl__fun-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path :d="funGeo.path" /></svg>
           <span class="pcl__fun pcl__fun--right" :style="{ width: funGeo.w + 'px', height: funGeo.h + 'px', top: funGeo.top + 'px' }"><PrijscommunicatieFunDoodle :kind="pcFunPick.kind" /></span>
+        </template>
+        <!-- Uitgelichte kaart bij Plain: handgeschreven tekst rechts boven de knop, met een dun pijltje naar de prijs. -->
+        <template v-if="pcPlainNote">
+          <svg v-if="noteGeo" class="pcl__fun-arrow pcl__note-line" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path :d="noteGeo.path" stroke-dasharray="30 3 46 2.5 400" /><path :d="noteGeo.head" /></svg>
+          <p ref="noteEl" class="pcl__note pcl__note--arrow pcl__note--plain" :style="{ bottom: (noteGeo?.bottom ?? 60) + 'px', visibility: noteGeo ? 'visible' : 'hidden' }" aria-label="Aanbeveling"><span v-for="(line, i) in (pcNote || '').split('|')" :key="i">{{ line }}</span></p>
         </template>
         <div class="deal-card-v2__main-col">
           <div class="deal-card-v2__includes" :class="{ 'deal-card-v2__includes--full': fullInclusions && fullInclusions.length }">
@@ -673,6 +678,7 @@ const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
   if (!props.pcFun || pcCurrent.value || pcCompactOn.value) return null
   // Blok: linksonder (niet als daar de kortingssticker staat). Plain: rechts boven de knop (alleen de rasterkaart).
   const plain = pcLabelRaw.value === 0 && props.gridMode && !props.panelMode
+  if (plain && pcPlainNote.value) return null
   if (!(pcBlock.value && !pcDiscountOnCard.value) && !plain) return null
   const items = includesBullets.value
   for (const [re, kind] of FUN_SPECIAL) {
@@ -689,6 +695,49 @@ const pcFunPick = computed<{ item: string, kind: string } | null>(() => {
   for (const ch of props.deal.slug || '') h = (h * 31 + ch.charCodeAt(0)) >>> 0
   return common[h % common.length] ?? null
 })
+// Uitgelichte kaart bij Plain: de handgeschreven tekst met het pijltje naar de prijs (of de totaalprijs).
+const pcPlainNote = computed(() => !!props.pcNote && !!props.pcNoteArrow && !pcCurrent.value && pcLabelRaw.value === 0 && !!props.gridMode && !props.panelMode)
+const noteEl = ref<HTMLElement | null>(null)
+const noteGeo = ref<{ path: string, head: string, bottom: number } | null>(null)
+async function measureNote() {
+  const body = funBody.value
+  if (!pcPlainNote.value || !body) { noteGeo.value = null; return }
+  const cta = body.querySelector<HTMLElement>('.deal-card-v2__cta')?.getBoundingClientRect()
+  const price = body.querySelector<HTMLElement>('.deal-card-v2__pc-price')
+  const target = props.pcNoteArrow === 'total' ? price?.querySelector<HTMLElement>('.pcp__sub--total') : price?.querySelector<HTMLElement>('.pcp__main')
+  const amount = props.pcNoteArrow === 'total' ? target : price?.querySelector<HTMLElement>('.pcp__amount')
+  if (!cta || !target || !amount) { noteGeo.value = null; return }
+  let box = body.getBoundingClientRect()
+  const bottom = Math.round(box.bottom - cta.top + 12)
+  noteGeo.value = { path: '', head: '', bottom }
+  await nextTick()
+  const note = noteEl.value?.getBoundingClientRect()
+  if (!note) return
+  box = body.getBoundingClientRect()
+  // Punt van de pijl: net rechts van de prijsregel, op de hoogte van het bedrag.
+  const rg = document.createRange()
+  rg.selectNodeContents(target)
+  const tx = Math.max(...[...rg.getClientRects()].map(r => r.right)) - box.left + 10
+  const a = amount.getBoundingClientRect()
+  const ty = (a.top + a.bottom) / 2 - box.top
+  const sx = note.left - box.left - 2
+  const sy = note.bottom - box.top - 22
+  const c1x = sx - 34
+  const c1y = sy + 22
+  const c2x = tx + 46
+  const c2y = ty - 4
+  const n = (v: number) => v.toFixed(1)
+  const ang = Math.atan2(ty - c2y, tx - c2x)
+  const hp = (d: number) => `${n(tx - 9 * Math.cos(ang + d))} ${n(ty - 9 * Math.sin(ang + d))}`
+  noteGeo.value = { path: `M${n(sx)} ${n(sy)} C${n(c1x)} ${n(c1y)} ${n(c2x)} ${n(c2y)} ${n(tx)} ${n(ty)}`, head: `M${hp(0.45)} L${n(tx)} ${n(ty)} L${hp(-0.45)}`, bottom }
+}
+onMounted(() => {
+  watch([pcPlainNote, () => props.pcNote, () => props.pcNoteArrow], () => nextTick(measureNote), { flush: 'post' })
+  nextTick(measureNote)
+  setTimeout(measureNote, 700)
+  window.addEventListener('resize', measureNote)
+})
+onBeforeUnmount(() => window.removeEventListener('resize', measureNote))
 // Plek van het pijltje: gemeten, want de inclusies en de vrije ruimte verschillen per kaart. Te weinig ruimte
 // onder de inclusies = geen tekening.
 const funCols = ref<HTMLElement | null>(null)
@@ -1804,6 +1853,8 @@ const includesBullets = computed<string[]>(() => {
 /* Schakelaar "Fun": tekeningetje linksonder in de linkerkolom en het pijltje ernaartoe (potloodgrijs). */
 .pcl__cols--fun { position: relative; }
 .pcl__fun { position: absolute; left: 0; bottom: 0; width: 84px; height: 64px; color: #6B6B6B; transform: rotate(-3deg); pointer-events: none; }
+.pcl__note--plain { position: absolute; right: 4px; margin: 0; color: #6B6B6B; z-index: 1; }
+.pcl__note-line { color: #6B6B6B; }
 .pcl__fun--right { left: auto; right: 0; bottom: auto; transform: rotate(3deg); }
 .pcl__fun-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: #6B6B6B; pointer-events: none; }
 .pcl__note--arrow { align-self: start; margin-top: 14px; padding: 0; font-size: 16px; line-height: 1.05; }
