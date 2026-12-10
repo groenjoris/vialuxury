@@ -855,6 +855,12 @@
           <button type="button" class="deal-page__cta-bar-btn" @click="handleMobileBook">
             {{ t('deal.bookNow') }}
           </button>
+          <!-- Prototype-schakelaar: opbouw van de rekensom (A totaalprijs groot, B online bedrag groot). -->
+          <div v-if="pcCalcSwitch" class="pc-calcsw" role="group" aria-label="Prijsopbouw">
+            <span class="pc-calcsw__label">Prijsopbouw</span>
+            <button type="button" class="pc-calcsw__opt" :class="{ 'pc-calcsw__opt--on': !pcCalcOnline }" :aria-pressed="!pcCalcOnline" title="Totaalprijs groot" @click="pcSetCalcOnline(false)">A</button>
+            <button type="button" class="pc-calcsw__opt" :class="{ 'pc-calcsw__opt--on': pcCalcOnline }" :aria-pressed="pcCalcOnline" title="Nu online te betalen groot" @click="pcSetCalcOnline(true)">B</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1430,7 +1436,10 @@ watch(() => store.checkInDate, (val) => {
     }
   }
 })
-const { isCurrent: pcCurrent, dayPrice: pcDayPrice, priceKind: pcPriceKind } = usePrijscommunicatiePricing()
+const { isCurrent: pcCurrent, dayPrice: pcDayPrice, priceKind: pcPriceKind, config: pcConfig } = usePrijscommunicatiePricing()
+// Prijsopbouw A | B: alleen bij een variant waar alles in de prijs zit (bij kosten los staat het online bedrag al groot).
+const { calcOnline: pcCalcOnline, setCalcOnline: pcSetCalcOnline } = usePrijscommunicatieVariant()
+const pcCalcSwitch = computed(() => !pcCurrent.value && !!pcConfig.value?.col.costsIn)
 const calAvailability = computed(() => {
   if (!store.currentDeal) return []
   // Prototype: calendar prices always show the 2-person / 1-room price,
@@ -2834,4 +2843,14 @@ onMounted(() => {
     padding-bottom: 96px;
   }
 }
+/* Prijscommunicatie: prototype-schakelaar voor de opbouw van de rekensom, rechts van de knop in de plakkende balk. */
+.pc-calcsw { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; margin-left: 10px; flex: none; }
+.pc-calcsw__label { font-size: 9px; letter-spacing: 0.6px; text-transform: uppercase; color: #8A8A8A; line-height: 1; }
+.pc-calcsw > .pc-calcsw__opt { display: inline-block; }
+.pc-calcsw { display: inline-grid; grid-template-columns: auto auto; }
+.pc-calcsw__label { grid-column: 1 / -1; text-align: center; }
+.pc-calcsw__opt { min-width: 26px; height: 24px; padding: 0 6px; border: 1px solid #D9D9D9; background: #fff; font-size: 12px; font-weight: 700; color: #141414; cursor: pointer; }
+.pc-calcsw__opt:first-of-type { border-radius: 5px 0 0 5px; border-right: 0; }
+.pc-calcsw__opt:last-of-type { border-radius: 0 5px 5px 0; }
+.pc-calcsw__opt--on { background: #141414; border-color: #141414; color: #fff; }
 </style>

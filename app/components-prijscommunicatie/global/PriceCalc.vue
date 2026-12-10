@@ -21,6 +21,9 @@ const props = withDefaults(defineProps<{
 }>(), { claim: true })
 
 const { totals, fmt, fmtEuro } = usePrijscommunicatiePricing()
+// Opbouw B (schakelaar in de plakkende balk van de dealpagina): groot wat je nu online betaalt, de totaalprijs klein.
+const { calcOnline } = usePrijscommunicatieVariant()
+const b = computed(() => calcOnline.value && t.value.allIn)
 // Het i-tje achter de groene regel: wat er in de totaalprijs zit.
 const inclLines = computed(() => [
   { label: 'Arrangement', amount: Math.round((t.value.total - t.value.serviceFee - t.value.touristTax) * 100) / 100 },
@@ -41,14 +44,16 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
         <div class="pcalc__main">
           <p class="pcalc__label">Arrangement<template v-if="!rooms">, {{ nightsText }}</template></p>
           <p v-if="rooms && row.roomName" class="pcalc__sub">{{ row.quantity }}x {{ row.roomName }}</p>
-          <p v-if="t.isPp" class="pcalc__sub">{{ row.quantity * 2 }} personen x {{ fmt(t.pp[i] ?? 0) }}</p>
-          <p v-else class="pcalc__sub">{{ row.quantity * 2 }} personen</p>
+          <p class="pcalc__sub" :class="{ 'pcalc__sub--amt': b }">
+            <span>{{ row.quantity * 2 }} personen<template v-if="t.isPp"> x {{ fmt(t.pp[i] ?? 0) }}</template></span>
+            <span v-if="b" class="pcalc__amount">{{ fmt(t.amounts[i] ?? 0) }}</span>
+          </p>
           <template v-if="rooms && row.flexible != null">
             <p v-if="row.flexible" class="pcalc__sub pcalc__sub--good">Flexibel annuleren</p>
             <p v-else class="pcalc__sub">Niet-terugbetaalbaar</p>
           </template>
         </div>
-        <span class="pcalc__amount">{{ fmt(t.amounts[i] ?? 0) }}</span>
+        <span v-if="!b" class="pcalc__amount">{{ fmt(t.amounts[i] ?? 0) }}</span>
       </div>
       <div v-if="t.memberDiscount" class="pcalc__row">
         <span class="pcalc__main">10% ledenkorting</span>
@@ -84,6 +89,22 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
       </div>
       <div class="pcalc__row pcalc__all">
         <span class="pcalc__main">Totaal</span>
+        <span class="pcalc__amount">{{ fmt(t.total) }}</span>
+      </div>
+    </template>
+    <template v-else-if="b">
+      <p class="pcalc__ofwhich">waarvan {{ fmt(t.touristTax) }} toeristenbelasting<br>te betalen bij het hotel</p>
+      <div class="pcalc__total">
+        <div class="pcalc__totalrow">
+          <span class="pcalc__totallabel">Je betaalt nu online</span>
+          <span class="pcalc__totalprices">
+            <span class="pcalc__totalamount">{{ fmt(t.online) }}</span>
+          </span>
+        </div>
+        <p class="pcalc__ofwhich pcalc__ofwhich--later">Later bij het hotel {{ fmt(t.touristTax) }}</p>
+      </div>
+      <div class="pcalc__row pcalc__small">
+        <span class="pcalc__main">Totaalprijs</span>
         <span class="pcalc__amount">{{ fmt(t.total) }}</span>
       </div>
     </template>
@@ -154,5 +175,10 @@ const nightsText = computed(() => `${props.nights} ${props.nights === 1 ? 'nacht
 .pcalc__good { padding: 6px 0 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; font-weight: 700; color: var(--color-discount, #27C88D); }
 .pcalc__good :deep(.pcalc__smiley) { color: currentColor; width: 18px; height: 18px; }
 .pcalc__all { font-size: 13px; font-weight: 700; }
+.pcalc__sub--amt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pcalc__sub--amt .pcalc__amount { font-size: 14px; color: var(--color-text-primary, #141414); }
+.pcalc__ofwhich { margin-top: -8px !important; text-align: right; font-size: 12.5px; line-height: 1.4; color: #5A5A5A; }
+.pcalc__ofwhich--later { margin-top: 2px !important; }
+.pcalc__small { font-size: 13px; color: #5A5A5A; }
 .pcalc__smallprint { font-size: 12px; line-height: 1.5; color: #8A8A8A; }
 </style>

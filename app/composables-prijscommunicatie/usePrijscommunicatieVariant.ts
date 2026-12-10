@@ -188,6 +188,13 @@ export function usePrijscommunicatieVariant() {
     withOa.value = on
     withOaCookie.value = on ? '1' : '0'
   }
+  // Prijsopbouw B: groot wat je nu online betaalt, de totaalprijs klein (schakelaar in de plakkende balk van de dealpagina).
+  const calcOnlineCookie = useCookie<string>('vl_pc_calc', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const calcOnline = useState<boolean>('pc-calc-online', () => String(calcOnlineCookie.value) === '1')
+  function setCalcOnline(on: boolean) {
+    calcOnline.value = on
+    calcOnlineCookie.value = on ? '1' : '0'
+  }
   function setCompactPrice(on: boolean) {
     compactPrice.value = on
     compactPriceCookie.value = on ? '1' : '0'
@@ -325,5 +332,5 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  return { withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  return { calcOnline, setCalcOnline, withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
 }
