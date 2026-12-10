@@ -115,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pc-arr-${pcArrColor}`, `pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pc-arr-${pcArrColor}`, `pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, 'pcl--note': pcBlock && !!pcNote, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
       <div class="pcl__cols">
         <div class="pcl__left">
           <template v-if="true">
@@ -172,8 +172,9 @@
         <div class="pcl__right">
           <!-- Prijsblok: wit kader met een zwarte kop (klokje van de zoekbalk + aantal nachten) en daaronder de prijs. -->
           <div v-if="pcBlock" class="pcl__block">
-            <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
+            <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}<template v-if="pcNote && pcLabelMeta.split(', ')[1]"><svg class="pcl__block-head-who" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{{ pcLabelMeta.split(', ')[1] }}</template></p>
             <PrijscommunicatiePriceLabel block :compact="pcCompactPrice" :tone="pcBlockColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
+            <p v-if="pcNote" class="pcl__note" aria-label="Aanbeveling"><svg class="pcl__note-ring" viewBox="0 0 120 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M74 5 C36 -3 5 18 5 45 C5 73 34 88 64 86 C97 84 117 64 115 40 C113 16 88 3 50 10" /></svg><span v-for="(line, i) in pcNote.split('|')" :key="i">{{ line }}</span></p>
           </div>
           <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" small-price :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
@@ -419,6 +420,9 @@ const props = defineProps<{
   /** Override the default "Bekijk" CTA copy. Used for the featured card
    *  on /home which says "Bekijk arrangement" instead. */
   ctaLabel?: string
+  /** Prijscommunicatie, alleen bij Blok: handgeschreven tekst rechts in het prijsblok, dat dan de helft van de kaart
+   *  breed is (de brede uitgelichte kaart op de homepage). Regels gescheiden door "|". */
+  pcNote?: string
   /** Red mismatch messages stacked above the meta line (hotel page). */
   mismatchMessages?: string[]
   /** Prijscommunicatie: vaste variant ("huidig" of een celcode) in plaats van de gekozen
@@ -767,6 +771,10 @@ const includesBullets = computed<string[]>(() => {
 
 // Label rendering moved to <PrijscommunicatieDealLabel>; the old PNG/SVG lookup is gone.
 </script>
+
+<style>
+@font-face { font-family: 'Caveat'; src: url('/fonts/caveat/Caveat-Variable.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+</style>
 
 <style scoped>
 .deal-card-v2 {
@@ -1668,6 +1676,22 @@ const includesBullets = computed<string[]>(() => {
 /* Stickers van het hotel linksonder op de kaart (schakelaar "Sticker" op Kaart), even groot als op de foto. */
 .pcl__discount { grid-column: 1; grid-row: 6; align-self: end; margin-top: 12px; padding-right: 12px; }
 .pcl--block .pcl__includes, .pcl--block .pcl__foot { padding-right: 12px; }
+/* Uitzondering voor de brede uitgelichte kaart (prop `pc-note`): het blok is de helft van de kaart en rechts van de
+   prijs staat een handgeschreven aanbeveling (Caveat, zoals de gastquote in de mails), gecentreerd: kort, lang, kort. */
+.pcl--block.pcl--note .pcl__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pcl--note .pcl__block { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.pcl--note .pcl__block-head { grid-column: 1 / -1; }
+.pcl.pcl--note .pcl__block .pcl-label { grid-column: 1; grid-row: 2; }
+.pcl.pcl--note .pcl__block .pcl__note { grid-column: 2; grid-row: 2; }
+.pcl__note { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 6px 16px 8px 0; font-family: 'Caveat', cursive; font-size: 22px; line-height: 1.02; font-weight: 600; text-align: center; color: #141414; transform: rotate(-4deg); white-space: nowrap; position: relative; }
+/* Handgetrokken cirkel om de tekst: een open lijn die net niet aansluit. */
+.pcl__note-ring { position: absolute; inset: -4px -7px -6px -9px; width: calc(100% + 16px); height: calc(100% + 10px); overflow: visible; pointer-events: none; opacity: 0.85; }
+.pcl--note .pcl__block { container-type: inline-size; }
+.pcl__block-head-who { margin-left: 9px; }
+@container (max-width: 250px) { .pcl__note { font-size: 20px; padding-right: 12px; } .pcl__note span:last-child { font-size: 16px; } }
+.pcl__note span:last-child { margin-top: 3px; font-size: 18px; font-weight: 500; }
+.pcl--tone-3 .pcl__note, .pcl--tone-4 .pcl__note, .pcl--tone-5 .pcl__note { color: #fff; }
+@media (max-width: 480px) { .pcl__note { font-size: 19px; padding-left: 0; } .pcl__note span:last-child { font-size: 16px; } }
 /* De bovenkant van het blok ligt gelijk met de bovenste inclusie; de knop staat los daarvan onderaan de kaart
    (minstens 10 px onder het blok). */
 .pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; justify-content: space-between; row-gap: 10px; }

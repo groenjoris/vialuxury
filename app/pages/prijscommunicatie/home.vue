@@ -97,6 +97,7 @@
               :grid-mode="true"
               :hide-bar="true"
               :cta-label="isMobile ? 'Bekijk' : 'Bekijk arrangement'"
+              pc-note="Echt een|goede deal!|Yvette"
             />
           </div>
         </div>
