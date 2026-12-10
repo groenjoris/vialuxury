@@ -305,7 +305,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   const withOaSwitch = {
     label: '"Met o.a."',
     group: 'Vormgeving',
-    help: ['Uit: boven de inclusies staat "Arrangement".', 'Aan: er staat "Arrangement met o.a.". Op de kaart staan hooguit vijf inclusies, terwijl er vaak meer in het arrangement zit; zo is duidelijk dat de lijst niet compleet is.', 'Geldt niet voor "Huidig".'],
+    help: ['Uit: boven de inclusies staat "Arrangement".', 'Aan: er staat "Arrangement met o.a.". Op de kaart staan hooguit vijf inclusies, terwijl er vaak meer in het arrangement zit; zo is duidelijk dat de lijst niet compleet is.', 'Bij Label en Blok staat het achter het titeltje: "Arrangement van 2 nachten voor 2 personen, met o.a." en "Arrangement met o.a.".', 'Geldt niet voor "Huidig".'],
     options: [
       { label: 'Aan', on: withOa.value, pick: () => setWithOa(true) },
       { label: 'Uit', on: !withOa.value, pick: () => setWithOa(false) },
@@ -324,9 +324,9 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Uit', on: !compactPrice.value, pick: () => setCompactPrice(false) },
     ],
   }
-  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, compactPriceSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, arrSwitch, dealFirstSwitch]
+  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, compactPriceSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
-  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, arrSwitch, dealFirstSwitch]
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   return [nudgeSwitch, ...list, labelSwitch, priceForSwitch, withOaSwitch, compactPriceSwitch, arrSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij

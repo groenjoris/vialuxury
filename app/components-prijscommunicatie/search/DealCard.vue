@@ -120,7 +120,7 @@
         <div class="pcl__left">
           <template v-if="true">
             <!-- Dealtitel eerst: waar de prijs voor is staat als eyebrow boven de dealtitel. -->
-            <p v-if="pcDealFirstOn" class="pcl__eyebrow">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 1 }">{{ pcLabelLayout !== 1 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}</span></p>
+            <p v-if="pcDealFirstOn" class="pcl__eyebrow">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 1 }">{{ pcLabelLayout !== 1 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}<template v-if="pcWithOaOn && !pcBlock">, met o.a.</template></span><template v-if="pcWithOaOn && pcBlock"> met o.a.</template></p>
             <div v-if="showHotelInfo && hotel" class="deal-card-v2__hotel-info pcl__hotel">
               <NuxtLink :to="`/prijscommunicatie/hotel/${hotel.slug}`" :target="linkTarget" class="deal-card-v2__name-link" @click.stop>
                 <h3 class="deal-card-v2__name-row">
@@ -146,7 +146,7 @@
               <!-- Waar de prijs voor is staat in het oranje titeltje. Midden: op een eigen regel ("Arrangement" en
                    eronder "2 nachten, 2 personen"), want het label staat ernaast. Boven en Onder: op één regel
                    ("Arrangement voor 2 nachten, 2 personen"), daar is de ruimte ervoor. -->
-              <span v-if="!pcDealFirstOn" class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 2 }">{{ pcLabelLayout !== 2 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}</span></span>
+              <span v-if="!pcDealFirstOn" class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 2 }">{{ pcLabelLayout !== 2 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}<template v-if="pcWithOaOn && !pcBlock">, met o.a.</template></span><template v-if="pcWithOaOn && pcBlock"> met o.a.</template></span>
               <p v-if="pcCompactOn" class="pcl__inline-includes">
                 <span v-for="item in includesBullets" :key="item" class="pcl__inline-item"><span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>{{ item }}</span>
               </p>
