@@ -89,6 +89,8 @@ const toggles = computed(() => [
 ])
 // Elke schakelaar als een rij knoppen: aan/uit, of (Percentage) drie standen.
 type SwitchOption = { label: string; on: boolean; pick: () => void }
+// De laatst gekozen plek van het prijslabel, zodat "Label" daarheen teruggaat (standaard Onder).
+const lastLabelPos = ref([1, 2, 3].includes(priceLabel.value) ? priceLabel.value : 3)
 const switches = computed<{ label: string; help: string[]; options: SwitchOption[]; group?: string; disabled?: boolean }[]>(() => {
   const list = toggles.value.map(t => ({
     label: t.label,
@@ -113,24 +115,39 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     ],
   }
   // De nudge eerst; Flexibel reisgezelschap blijft achteraan.
+  // Hoofdkeuze van de vormgeving: hoe de prijs op de kaart staat. De andere vormgevingsschakelaars hangen
+  // ervan af en staan er alleen als ze bij de gekozen stand horen.
+  const mode = priceLabel.value === 0 ? 'plain' : priceLabel.value === 4 ? 'blok' : 'label'
   const labelSwitch = {
-    label: 'Prijslabel',
+    label: 'Prijs',
     group: 'Vormgeving',
     help: [
-      'Uit: de gewone dealkaart, met de prijs als regels onder de inclusies.',
-      'Aan: de prijs staat rechts als zwart label in de vorm van de kortingsbadge, met de knop "Bekijk" erbij. De drie standen zeggen waar het label staat.',
-      'Boven: het label valt over de foto; de linkerbovenhoek ligt precies op de onderrand van de foto. De knop staat onderaan, gelijk met de onderste inclusie.',
-      'Midden: het label staat naast de inclusies, de knop er direct onder.',
-      'Onder: de rechteronderhoek van het label lijnt uit met de onderste inclusie. De knop staat daaronder, met de tekst van het sterretje links ervan.',
-      'Prijsblok: de indeling van Midden, maar met een beige prijsblok in plaats van het zwarte label: bovenin een zwarte kop "2 nachten, 2 personen", daaronder de prijs en de knop "Bekijk" in het blok.',
+      'Hoe de prijs op de dealkaart staat. De schakelaars erachter horen bij de gekozen stand.',
+      'Plain: de gewone dealkaart, met de prijs als regels onder de inclusies.',
+      'Label: de prijs rechts als zwart label in de vorm van de kortingsbadge, met de knop "Bekijk" erbij.',
+      'Blok: de prijs rechts in een blok met een kop met het aantal nachten; de knop staat eronder.',
       'Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
-      { label: 'Uit', on: priceLabel.value === 0, pick: () => setPriceLabel(0) },
-      { label: 'Boven', on: priceLabel.value === 1, pick: () => setPriceLabel(1) },
-      { label: 'Midden', on: priceLabel.value === 2, pick: () => setPriceLabel(2) },
-      { label: 'Onder', on: priceLabel.value === 3, pick: () => setPriceLabel(3) },
-      { label: 'Prijsblok', on: priceLabel.value === 4, pick: () => setPriceLabel(4) },
+      { label: 'Plain', on: mode === 'plain', pick: () => setPriceLabel(0) },
+      { label: 'Label', on: mode === 'label', pick: () => setPriceLabel(lastLabelPos.value) },
+      { label: 'Blok', on: mode === 'blok', pick: () => setPriceLabel(4) },
+    ],
+  }
+  const pickPos = (nr: number) => { lastLabelPos.value = nr; setPriceLabel(nr) }
+  const posSwitch = {
+    label: 'Plek label',
+    group: 'Vormgeving',
+    help: [
+      'Alleen bij Label: waar het prijslabel staat.',
+      'Boven: het label valt over de onderrand van de foto. De knop staat onderaan.',
+      'Midden: het label staat naast de inclusies, op een vaste plek onder de dealtitel.',
+      'Onder: het label hangt aan de knop, onderaan de kaart.',
+    ],
+    options: [
+      { label: 'Boven', on: priceLabel.value === 1, pick: () => pickPos(1) },
+      { label: 'Midden', on: priceLabel.value === 2, pick: () => pickPos(2) },
+      { label: 'Onder', on: priceLabel.value === 3, pick: () => pickPos(3) },
     ],
   }
   const compactSwitch = {
@@ -224,8 +241,9 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Kaart', on: stickerCard.value, pick: () => setStickerCard(true) },
     ],
   }
-  if (priceLabel.value === 4) return [nudgeSwitch, ...list, labelSwitch, beigeSwitch, headSwitch, stickerSwitch, allInclSwitch]
-  return [nudgeSwitch, ...list, labelSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
+  if (mode === 'blok') return [nudgeSwitch, ...list, labelSwitch, dealFirstSwitch, beigeSwitch, headSwitch, stickerSwitch, allInclSwitch]
+  if (mode === 'label') return [nudgeSwitch, ...list, labelSwitch, posSwitch, compactSwitch, dealFirstSwitch, asteriskSwitch]
+  return [nudgeSwitch, ...list, labelSwitch, compactSwitch]
 })
 // Twee groepen schakelaars onder elkaar: "Prijsverzachters" (alles wat de prijs zelf en de tekst erbij
 // zachter maakt) en "Vormgeving" (hoe de kaart eruitziet; daar komen er nog meer bij).

@@ -618,8 +618,8 @@ const pcCompactOn = computed(() => pcCompact.value && pcPriceLabel.value <= 1 &&
 /** Prijslabel Boven (hotel eerst): het hotel staat naast het label in de smalle linkerkolom. De sterren staan
  *  dan onder de naam, de naam mag twee regels zijn en de plaats staat onder de inclusies. */
 const pcPlaceBelow = computed(() => pcLabelLayout.value === 1 && !pcDealFirstOn.value)
-// Prijsblok heeft geen eigen vormgevingsschakelaars: gewone volgorde en de sterretjestekst aan.
-const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0 && !pcBlock.value)
+// Prijsblok: alle toelichting staat in het blok, dus de schakelaar Asterisk doet daar niets.
+const pcDealFirstOn = computed(() => pcDealFirst.value && pcLabelLayout.value > 0)
 const pcAsterisk = computed(() => pcAsteriskRaw.value || pcBlock.value)
 // Schakelaar "Prijslabel": alleen de rasterkaart van een variant, niet in het zijpaneel en niet als de kaart
 // een melding over datum of beschikbaarheid toont (die staat in de gewone prijsrij).
@@ -1668,6 +1668,17 @@ const includesBullets = computed<string[]>(() => {
 .pcl--block.pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 4 / 7; padding-top: 2px; justify-content: space-between; row-gap: 10px; }
 /* Het titeltje "Arrangement" vervalt: de vinkjes beginnen direct onder de dealtitel. Een inclusie wordt niet
    afgekort maar loopt door op een volgende regel; het vinkje blijft bij de eerste regel staan. */
+/* Prijsblok met Dealtitel eerst: dealtitel, inclusies, lijn, hotel; het blok begint gelijk met de bovenste
+   inclusie en de knop staat onderaan. Geen eyebrow (het woord "Arrangement" vervalt ook hier); lijn en hotel
+   staan in de linkerkolom en houden afstand tot het blok. */
+.pcl--block.pcl--pos-2.pcl--deal-first .pcl__right { grid-row: 3 / 8; margin-top: 0; padding-top: 2px; justify-content: space-between; row-gap: 10px; }
+.pcl--block.pcl--deal-first .pcl__eyebrow { display: none; }
+.pcl--block.pcl--deal-first .pcl__divider { width: calc(100% - 12px); }
+.pcl--block.pcl--deal-first .pcl__hotel { padding-right: 12px; }
+.pcl--block.pcl--deal-first .pcl__stickers { grid-row: 7; }
+/* De hotelnaam mag afbreken (de kolom is smal); de sterren staan eronder. */
+.pcl--block.pcl--deal-first .deal-card-v2__name-row { display: block; }
+.pcl--block.pcl--deal-first .deal-card-v2__name { display: block; white-space: normal; }
 /* De knop is zo breed als het blok. */
 .pcl--block .pcl__cta { align-self: stretch; padding-left: 8px; padding-right: 8px; }
 .pcl--block .pcl__package { display: none; }
