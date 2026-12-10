@@ -820,6 +820,8 @@ const pcSpotShow = computed<{ kind: 'sticker' | 'scarcity', text: string, icon?:
   const c = SPOT_CLAIMS[h % SPOT_CLAIMS.length]!
   return { kind: 'scarcity', text: c.text, icon: c.icon }
 })
+// Alle ronde stickers zijn even groot; past hij niet, dan vervalt hij op die kaart.
+const SPOT_ROUND = 104
 const spotGeo = ref<{ style: Record<string, string>, size: number } | null>(null)
 function measureSpot() {
   const cols = funCols.value ?? funBody.value
@@ -842,16 +844,16 @@ function measureSpot() {
     const left = textRight - box.left + 16
     const avail = box.right - textRight - 20
     const room = cta.top - first.top - 8
-    const size = round ? Math.min(128, Math.floor(avail), Math.floor(room)) : badgeH
-    if ((round && size < 88) || (!round && (avail < 130 || room < size))) { spotGeo.value = null; return }
+    const size = round ? SPOT_ROUND : badgeH
+    if ((round && (avail < size || room < size)) || (!round && (avail < 130 || room < size))) { spotGeo.value = null; return }
     const top = first.top - box.top + Math.max(0, (Math.min(last.bottom, cta.top - 10) - first.top - size) / 2)
     spotGeo.value = { size, style: { left: `${Math.round(left)}px`, top: `${Math.round(top)}px`, maxWidth: `${Math.round(Math.min(avail, 210))}px` } }
     return
   }
   const free = box.bottom - last.bottom
   const w = (cols.querySelector<HTMLElement>('.pcl__includes')?.getBoundingClientRect().width ?? 200) - 16
-  const size = round ? Math.min(128, Math.floor(free - 10), Math.floor(w)) : badgeH
-  if ((round && size < 88) || (!round && free < size + 8)) { spotGeo.value = null; return }
+  const size = round ? SPOT_ROUND : badgeH
+  if ((round && (free - 6 < size || w < size)) || (!round && free < size + 8)) { spotGeo.value = null; return }
   spotGeo.value = { size, style: { left: '0px', bottom: '0px', maxWidth: `${Math.round(w + 14)}px` } }
 }
 onMounted(() => {
