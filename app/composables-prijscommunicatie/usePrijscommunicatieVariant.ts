@@ -163,8 +163,9 @@ export function usePrijscommunicatieVariant() {
   // het label staat: 1 boven (over de onderrand van de foto), 2 midden (naast de inclusies, de knop eronder),
   // 3 onder (naast de inclusies, de knop daaronder naast de voetnoot). 4 = Blok: de indeling van Midden, maar
   // in plaats van het zwarte label een beige prijsblok met een zwarte kop, de prijs en de knop erin. Standaard uit.
+  // 5 = Label 2: de indeling van Midden, met boven op het label een zwarte kop met de nachten en de personen.
   const labelCookie = useCookie<string>('vl_pc_label', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-  const priceLabel = useState<number>('pc-price-label', () => ([1, 2, 3, 4].includes(Number(labelCookie.value)) ? Number(labelCookie.value) : 0))
+  const priceLabel = useState<number>('pc-price-label', () => ([1, 2, 3, 4, 5].includes(Number(labelCookie.value)) ? Number(labelCookie.value) : 0))
   function setPriceLabel(nr: number) {
     priceLabel.value = nr
     labelCookie.value = String(nr)

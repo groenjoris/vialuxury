@@ -93,7 +93,7 @@ const lastLabelPos = ref([1, 2, 3].includes(priceLabel.value) ? priceLabel.value
 // Terug naar 2nd zet Arr. weer op zwart, alleen als hij nog oranje is. Daarna los te wijzigen.
 function pickDealFirst(on: boolean) {
   setDealFirst(on)
-  const label = priceLabel.value >= 1 && priceLabel.value <= 3
+  const label = (priceLabel.value >= 1 && priceLabel.value <= 3) || priceLabel.value === 5
   if (!label) return
   if (on && arrColor.value === 2) setArrColor(0)
   if (!on && arrColor.value === 0) setArrColor(2)
@@ -137,7 +137,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   // De nudge eerst; Flexibel reisgezelschap blijft achteraan.
   // Hoofdkeuze van de vormgeving: hoe de prijs op de kaart staat. De andere vormgevingsschakelaars hangen
   // ervan af en staan er alleen als ze bij de gekozen stand horen.
-  const mode = priceLabel.value === 0 ? 'plain' : priceLabel.value === 4 ? 'blok' : 'label'
+  const mode = priceLabel.value === 0 ? 'plain' : priceLabel.value === 4 ? 'blok' : priceLabel.value === 5 ? 'label2' : 'label'
   const labelSwitch = {
     label: 'Prijs',
     group: 'Vormgeving',
@@ -145,12 +145,14 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       'Hoe de prijs op de dealkaart staat. De schakelaars erachter horen bij de gekozen stand.',
       'Plain: de gewone dealkaart, met de prijs als regels onder de inclusies.',
       'Label: de prijs rechts als zwart label in de vorm van de kortingsbadge, met de knop "Bekijk" erbij.',
+      'Label 2: het label van Midden met een zwarte kop erboven: recht aan de bovenkant, met in het wit het aantal nachten en personen. Die regel staat dan niet meer boven de inclusies.',
       'Blok: de prijs rechts in een blok met een kop met het aantal nachten; de knop staat eronder.',
       'Geldt voor de dealkaarten in het raster, niet voor "Huidig".',
     ],
     options: [
       { label: 'Plain', on: mode === 'plain', pick: () => setPriceLabel(0) },
       { label: 'Label', on: mode === 'label', pick: () => setPriceLabel(lastLabelPos.value) },
+      { label: 'Label 2', on: mode === 'label2', pick: () => setPriceLabel(5) },
       { label: 'Blok', on: mode === 'blok', pick: () => setPriceLabel(4) },
     ],
   }
@@ -343,6 +345,8 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   }
   if (mode === 'blok') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, beigeSwitch, headSwitch, compactPriceSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
+  // Label 2: de plek ligt vast (Midden), dus geen Positie en geen Compact.
+  if (mode === 'label2') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, labelColorSwitch, asteriskSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   if (mode === 'label') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   return [nudgeSwitch, ...list, allInSwitch, labelSwitch, priceForSwitch, withOaSwitch, compactPriceSwitch, arrSwitch]
 })

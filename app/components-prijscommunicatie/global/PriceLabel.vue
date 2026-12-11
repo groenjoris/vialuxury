@@ -27,6 +27,8 @@ const props = defineProps<{
   tone?: number
   /** Prijsblok, schakelaar "Compacte prijs": minder regels ("Vanaf" vóór de prijs, personen afgekort, "alles inbegrepen"). */
   compact?: boolean
+  /** Label 2: scherpe bovenhoeken, zodat de vorm aansluit op de zwarte kop die de kaart erboven zet. */
+  sharp?: boolean
 }>()
 
 const { variant: active, fmt, opts } = usePrijscommunicatiePricing()
@@ -51,7 +53,7 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 </script>
 
 <template>
-  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--block': block, 'pcl-label--compact': block && compact, 'pcl-label--dark': block && (tone ?? 0) >= 3 }">
+  <div v-if="q.config" class="pcl-label" :class="{ 'pcl-label--beige': (color === 1 || color === 3) && !block, 'pcl-label--mint': color === 3 && !block, 'pcl-label--green': color === 2 && !block, 'pcl-label--small-price': smallPrice && !block, 'pcl-label--sharp': sharp && !block, 'pcl-label--block': block, 'pcl-label--compact': block && compact, 'pcl-label--dark': block && (tone ?? 0) >= 3 }">
     <!-- Prijsblok: links uitgelijnd en alle toelichting in het blok zelf. Variant H begint met de los-boekenprijs;
          dan één regel met "Vanaf", de prijs, "p.p." en het i-tje. -->
     <template v-if="block">
@@ -131,6 +133,11 @@ const ppIntro = computed(() => (hasTotal.value && !col.value?.costsIn
 /* Lichtgroen: de tekstkleuren van beige, alleen de vorm is lichtgroen. */
 .pcl-label--mint { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%23E8F5E9'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .pcl-label--green { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M123.24 100.853L144.909 4.88359C145.524 2.16058 143.231 -0.33886 140.466 0.0394912L3.4576 18.7817C1.47641 19.0527 -0.000259399 20.7451 -0.000259399 22.7448V90.5564C-0.000259399 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853Z' fill='%2300675F'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+/* Label 2: dezelfde vorm met scherpe bovenhoeken (de onderhoeken blijven rond); de kaart zet er een zwarte kop boven. */
+.pcl-label--sharp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M145 0L0 19.25V90.5564C0 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853L145 0Z' fill='%23141414'/%3E%3C/svg%3E"); }
+.pcl-label--sharp.pcl-label--beige { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M145 0L0 19.25V90.5564C0 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853L145 0Z' fill='%23F4F1EC'/%3E%3C/svg%3E"); }
+.pcl-label--sharp.pcl-label--mint { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M145 0L0 19.25V90.5564C0 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853L145 0Z' fill='%23E8F5E9'/%3E%3C/svg%3E"); }
+.pcl-label--sharp.pcl-label--green { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 104' preserveAspectRatio='none'%3E%3Cpath d='M145 0L0 19.25V90.5564C0 92.6393 1.59824 94.3736 3.67427 94.5431L119.013 103.959C120.999 104.121 122.801 102.797 123.24 100.853L145 0Z' fill='%2300675F'/%3E%3C/svg%3E"); }
 /* Prijsgrootte Klein: de prijs zo groot als op de gewone kaart. */
 .pcl-label--small-price .pcl-label__price { font-size: 22px; }
 /* Blok: zwarte tekst, de achtergrond komt van het beige blok op de kaart. */

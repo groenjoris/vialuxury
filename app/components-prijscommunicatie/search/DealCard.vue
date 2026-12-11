@@ -115,7 +115,7 @@
     <!-- Prijscommunicatie, schakelaar "Prijslabel": twee kolommen onder de foto. Links de inhoud (drie
          indelingen: 1 dealtitel bovenaan, 2 de volgorde van de gewone kaart, 3 compact), rechts de prijs
          als zwart label met de knop eronder. Onderaan over de hele breedte de voetnoot bij de prijs. -->
-    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pc-arr-${pcArrColor}`, `pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--widecta': !!ctaLabel, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, 'pcl--note': pcBlock && !!pcNote, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
+    <div v-if="pcLabelLayout" class="deal-card-v2__content pcl" :class="[`pc-arr-${pcArrColor}`, `pcl--pos-${pcLabelLayout}`, pcCompactOn ? 'pcl--compact' : 'pcl--full', { 'pcl--deal-first': pcDealFirstOn, 'pcl--widecta': !!ctaLabel, 'pcl--ref': pcLabelFoot && !pcLabelFoot.star, 'pcl--nofoot': !pcLabelFoot, 'pcl--block': pcBlock, 'pcl--label2': pcLabel2, 'pcl--note': pcBlock && !!pcNote, [`pcl--tone-${pcBlockColor}`]: pcBlock, [`pcl--head-${pcHeadColor}`]: pcBlock }]">
       <div ref="funCols" class="pcl__cols" :class="{ 'pcl__cols--fun': pcFunPick || pcSpotShow }">
         <span v-if="pcSpotShow && spotGeo" class="pcl__spot" :class="`pcl__spot--${pcSpotShow.kind}`" :style="spotGeo.style">
           <span v-if="pcSpotShow.kind === 'sticker'" class="pcl__spot-round" :class="`pcl__spot-round--${pcSpotShow.tone}`" :style="{ width: spotGeo.size + 'px', height: spotGeo.size + 'px', fontSize: (spotGeo.size * 0.128).toFixed(1) + 'px' }"><svg v-if="pcSpotShow.path" class="pcl__spot-icon" viewBox="0 0 24 24" :width="Math.round(spotGeo.size * 0.24)" :height="Math.round(spotGeo.size * 0.24)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="pcSpotShow.path" /></svg><span v-for="w in pcSpotShow.text.split(' ')" :key="w">{{ w }}</span></span>
@@ -134,7 +134,7 @@
         <div class="pcl__left">
           <template v-if="true">
             <!-- Dealtitel eerst: waar de prijs voor is staat als eyebrow boven de dealtitel. -->
-            <p v-if="pcDealFirstOn" class="pcl__eyebrow">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 1 }">{{ pcLabelLayout !== 1 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}<template v-if="pcWithOaOn && !pcBlock">, met o.a.</template></span><template v-if="pcWithOaOn && pcBlock"> met o.a.</template></p>
+            <p v-if="pcDealFirstOn" class="pcl__eyebrow">{{ packageLabel }}<span v-if="!pcLabel2" class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 1 }">{{ pcLabelLayout !== 1 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}<template v-if="pcWithOaOn && !pcBlock">, met o.a.</template></span><template v-if="pcWithOaOn && (pcBlock || pcLabel2)"> met o.a.</template></p>
             <div v-if="showHotelInfo && hotel" class="deal-card-v2__hotel-info pcl__hotel">
               <NuxtLink :to="`/prijscommunicatie/hotel/${hotel.slug}`" :target="linkTarget" class="deal-card-v2__name-link" @click.stop>
                 <h3 class="deal-card-v2__name-row">
@@ -160,7 +160,7 @@
               <!-- Waar de prijs voor is staat in het oranje titeltje. Midden: op een eigen regel ("Arrangement" en
                    eronder "2 nachten, 2 personen"), want het label staat ernaast. Boven en Onder: op één regel
                    ("Arrangement voor 2 nachten, 2 personen"), daar is de ruimte ervoor. -->
-              <span v-if="!pcDealFirstOn" class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 2 }">{{ pcLabelLayout !== 2 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}<template v-if="pcWithOaOn && !pcBlock">, met o.a.</template></span><template v-if="pcWithOaOn && pcBlock"> met o.a.</template></span>
+              <span v-if="!pcDealFirstOn" class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span v-if="!pcLabel2" class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 2 }">{{ pcLabelLayout !== 2 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}<template v-if="pcWithOaOn && !pcBlock">, met o.a.</template></span><template v-if="pcWithOaOn && (pcBlock || pcLabel2)"> met o.a.</template></span>
               <p v-if="pcCompactOn" class="pcl__inline-includes">
                 <span v-for="item in includesBullets" :key="item" class="pcl__inline-item"><span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>{{ item }}</span>
               </p>
@@ -189,6 +189,14 @@
             <p class="pcl__block-head"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</p>
             <PrijscommunicatiePriceLabel block :compact="pcCompactPrice" :tone="pcBlockColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
             <p v-if="pcNote" class="pcl__note" :class="pcNoteArrow ? ['pcl__note--arrow', `pcl__note--to-${pcNoteArrow}`] : null" aria-label="Aanbeveling"><svg v-if="pcNoteArrow" class="pcl__note-arrow" viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 22 C30 24 16 19 4 8" stroke-dasharray="13 2.5 9 2 30" /><path d="M14 6 L4 8 L7 18" /></svg><svg v-else class="pcl__note-ring" viewBox="0 0 120 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M74 5 C36 -3 5 18 5 45 C5 73 34 88 64 86 C97 84 117 64 115 40 C113 16 88 3 50 10" /></svg><span v-for="(line, i) in pcNote.split('|')" :key="i">{{ line }}</span></p>
+          </div>
+          <!-- Label 2: boven op het label een zwarte kop, recht aan de bovenkant, met in het wit de nachten en de personen. -->
+          <div v-else-if="pcLabel2" class="pcl__label2">
+            <p class="pcl__label2-head">
+              <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</span>
+              <span><svg width="14" height="12" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><circle cx="20" cy="7" r="4"/><path d="M20 14h1a5 5 0 0 1 5 5v2"/></svg>{{ pcLabelMeta.split(', ')[1] }}</span>
+            </p>
+            <PrijscommunicatiePriceLabel sharp :color="pcLabelColor" small-price :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           </div>
           <PrijscommunicatiePriceLabel v-else :color="pcLabelColor" small-price :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           <NuxtLink :to="dealHref" :target="linkTarget" rel="noopener" class="deal-card-v2__cta pcl__cta">{{ ctaLabel || 'Bekijk' }}</NuxtLink>
@@ -924,7 +932,9 @@ onMounted(() => {
   window.addEventListener('resize', measureFun)
 })
 onBeforeUnmount(() => window.removeEventListener('resize', measureFun))
-const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 ? 2 : pcLabelRaw.value))
+const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 || pcLabelRaw.value === 5 ? 2 : pcLabelRaw.value))
+/** Label 2: de indeling van Midden, met een zwarte kop (nachten en personen) boven op het label. */
+const pcLabel2 = computed(() => pcLabelRaw.value === 5)
 const pcLabelRaw = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
     && !(props.mismatchMessages && props.mismatchMessages.length) ? pcPriceLabel.value : 0))
@@ -1956,6 +1966,18 @@ const includesBullets = computed<string[]>(() => {
 .pcl--pos-2 .pcl__right { display: flex; flex-direction: column; justify-content: space-between; row-gap: 10px; grid-column: 2; min-width: 0; }
 .pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 3 / 7; padding-top: 78.2px; }
 .pcl--pos-2 .pcl__cta { margin-top: 0; }
+/* LABEL 2: boven op het label een zwarte kop. De bovenkant is recht, de zijkanten lopen loodrecht naar de bovenste
+   hoeken van de schuine vorm, die daar scherp zijn: samen één figuur. De kop loopt 20 px door achter het label en
+   vult zo de wig boven de schuine bovenrand; rechts volgt hij de schuine zijkant van het label. */
+.pcl__label2 { display: flex; flex-direction: column; }
+.pcl__label2-head {
+  display: flex; flex-direction: column; row-gap: 3px; margin: 0 0 -20px; padding: 9px 10px 22px;
+  background: #141414; color: #fff; font-family: var(--font-body, inherit); font-size: 12px; line-height: 1.2; font-weight: 600;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 3.9px) 100%, 0 100%);
+}
+.pcl__label2-head span { display: flex; align-items: center; column-gap: 6px; white-space: nowrap; }
+.pcl__label2-head svg { flex: none; width: 14px; }
+.pcl__label2 :deep(.pcl-label) { position: relative; }
 /* ONDER (beide volgordes): label en knop zijn samen één blok rechts onderaan (label, 10 px, knop), dat van de
    inclusies tot en met de onderste rij loopt. De kaart is zo laag als de hoogste van de twee kolommen: links de
    inhoud met 12 px tot de voetnoot, rechts het blok. Het blok kan dus omhoog schuiven tot de bovenkant van het
