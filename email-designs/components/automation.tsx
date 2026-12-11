@@ -509,12 +509,19 @@ export function ReviewSection({ question, note = "Selecteer het gewenste aantal 
 
 /** S3 Seizoensthemasectie: sfeerbeeld, kop en intro van het thema van de maand; de drie
  *  hoteldeals van dat thema staan er los onder. */
-export function SeasonSection({ image, title, intro }: { image: string; title: string; intro: string }) {
+export function SeasonSection({ image, title, intro, cta }: { image?: string; title: string; intro: string; cta?: { label: string; href: string } }) {
   return (
     <>
-      <Img src={image} alt="" width="586" height="330" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "6px" }} />
-      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: "18px 0 0" }}>{title}</Heading>
+      {/* Feedback 10-12-2026: zonder sfeerbeeld staan de hotelkaarten hoger in de mail. Het beeld
+          leidde af en deed weinig. De kop staat dan direct bovenaan de sectie. */}
+      {image && <Img src={image} alt="" width="586" height="330" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "6px" }} />}
+      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: image ? "18px 0 0" : 0 }}>{title}</Heading>
       <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{intro}</Text>
+      {cta && (
+        <Section style={{ marginTop: "18px" }}>
+          <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
+        </Section>
+      )}
     </>
   );
 }

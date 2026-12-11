@@ -547,10 +547,10 @@ export const emails: EmailEntry[] = [
   {
     slug: "v01_tf015_fl010_nl-NL_6_repeatbooking_short_memories",
     title: "Seizoensthema (60 dagen na vertrek)",
-    description: "Kop, intro, de seizoensthemasectie met sfeerbeeld, kop en intro, de drie arrangementen van dat thema en de themakiezer.",
+    description: "Kop, aanhef en intro, de seizoensthemasectie met kop, tekst en knop, de drie arrangementen van dat thema en de themakiezer.",
     section: "repeat",
-    subject: "Hier is inspiratie voor de komende weken",
-    preheader: "Inspiratie voor de komende weken.",
+    subject: "Maak in het nieuwe jaar tijd voor jezelf",
+    preheader: "Even helemaal bijkomen, met een bubbelbad op je eigen kamer.",
     Component: AutomationRepeat,
     props: repeat6Props,
   },
