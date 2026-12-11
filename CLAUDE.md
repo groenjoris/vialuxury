@@ -731,6 +731,14 @@ het thema gaan mailen. De preheader is "Kies je favoriete thema en ontdek wat bi
 regel onder de thema's "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen,
 en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema."
 
+Feedback 10-12-2026 op de seizoensthemamail (`tf015`): die moet heel Q1 2027 kloppen, dus geen
+maand of feestdagen in de tekst. Onderwerp "Maak in het nieuwe jaar tijd voor jezelf", een aanhef
+boven de intro, het thema is een bubbelbad op de kamer met een knop "Ontdek onze bubbelbadkamers",
+en het sfeerbeeld boven de hotelkaarten is eruit: dat leidde af en zette de kaarten te laag.
+De thema's bij de keuzeknoppen in de repeat-bookingmails zijn nu overnachting met diner,
+stedentrips, in de natuur, wellness en weekendje weg; zoekopdracht 4 houdt de thema's van zijn
+verzendmaand.
+
 Eén themablok (10-12-2026): de beeldende tegels met foto's uit `tf031` zijn vervallen. Alle elf de
 mails met een themasectie (`tf011` t/m `tf020` en `tf031`) gebruiken dezelfde opzet, de keuzeknoppen
 met "Alle thema's" erbij, met dezelfde regel eronder. Reden: twee vormen betekent in Klaviyo twee

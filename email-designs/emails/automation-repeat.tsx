@@ -4,6 +4,7 @@ import { type Pill, s, site } from "../components/crm";
 import {
   AutomationBand,
   AutomationHeader,
+  AutomationLetter,
   AutomationCodeBlock,
   AutomationDealRow,
   AutomationFeaturedDeal,
@@ -56,7 +57,9 @@ type Props = {
   /** S10 Codesectie met de adviesregel eronder. */
   code?: { code: string; value: string; deadline: string; advice: string };
   /** S3 Seizoensthemasectie (alleen tf015): sfeerbeeld, kop en intro van het thema van de maand. */
-  season?: { image: string; title: string; intro: string };
+  season?: { image?: string; title: string; intro: string; cta?: { label: string; href: string } };
+  /** Aanhef "Beste [voornaam]," boven de intro (tf015). */
+  firstName?: string;
   /** S4 Hoteldeals: drie arrangementen in de sfeer van het vorige verblijf. */
   deals?: AutomationDeal[];
   /** Titel boven de deals. Leeg → geen titel. */
@@ -74,7 +77,7 @@ type Props = {
   question?: { title: string; note?: string; items: Pill[] };
 };
 
-export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, stay, review, code, season, deals, dealsTitle, themeSection, themeAtTop, hero, question }: Props) {
+export default function AutomationRepeat({ recipientEmail, preheader, heading, intro, firstName, stay, review, code, season, deals, dealsTitle, themeSection, themeAtTop, hero, question }: Props) {
   const c = newsletter.light;
   // Eindigt de mail op een beige band, dan vervalt de witruimte eronder en sluit die band aan op
   // het klantenserviceblok. De laatste sectie is de themakiezer, anders het laatste blok in de
@@ -109,7 +112,11 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
           {/* Kop en intro */}
           <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
             <Heading as="h1" className="m-h1 d-head" style={{ ...s.h1, marginBottom: "16px" }}>{heading}</Heading>
-            <Text className="d-text" style={{ ...s.body, margin: 0 }}>{intro}</Text>
+            {firstName ? (
+              <AutomationLetter firstName={firstName}>{intro}</AutomationLetter>
+            ) : (
+              <Text className="d-text" style={{ ...s.body, margin: 0 }}>{intro}</Text>
+            )}
           </Section>
 
         </Container>
@@ -209,12 +216,14 @@ const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path
 /** De thema's van de verzendmaand. De sheet vraagt hier om de compacte versie van S7: witte
  *  snelfilterknoppen in een raster van twee, met "Alle thema's" erbij, niet de beeldende tegels
  *  van de zoekflow. Zonder `image` valt `ThemeSection` daar vanzelf op terug. */
+// Feedback 10-12-2026: andere thema's bij de keuzeknoppen. "Alle thema's" komt er vanzelf bij.
+// TIJDELIJK: de paden van "In de natuur" en "Weekendje weg" moeten nog bevestigd worden.
 const themeTiles: ThemeTile[] = [
-  { label: "Wellness", href: theme("wellness") },
-  { label: "Bubbelbad op kamer", href: theme("bubbelbad-op-kamer") },
-  { label: "Hotels met zwembad", href: theme("hotels-met-zwembad") },
-  { label: "Culinaire experiences", href: theme("culinaire-experiences") },
-  { label: "Overnachting met diner", href: theme("overnachting-met-diner") },
+  { label: "Overnachting met diner", href: theme("arrangementen-overnachting-met-diner") },
+  { label: "Stedentrips", href: theme("luxe-stedentrips") },
+  { label: "In de natuur", href: theme("in-de-natuur") },
+  { label: "Wellness", href: theme("arrangementen-wellness-overnachting") },
+  { label: "Weekendje weg", href: theme("weekendje-weg") },
 ];
 // Feedback Joris 7-12-2026: "Niet jouw ding?" legt de lezer een negatief oordeel in de mond.
 const themeSection = {
@@ -308,15 +317,16 @@ export const repeat5Props = {
 /** tf015 — 60 dagen na vertrek: het seizoensthema van de maand. */
 export const repeat6Props = {
   ...base,
-  preheader: "Inspiratie voor de komende weken.",
+  // Feedback 10-12-2026: deze mail moet heel Q1 2027 kloppen, dus geen verwijzing naar een maand
+  // of naar de feestdagen. Het thema is een bubbelbad op de kamer.
+  preheader: "Even helemaal bijkomen, met een bubbelbad op je eigen kamer.",
   heading: "Klaar voor de volgende?",
-  intro: `Een paar maanden geleden genoot je van ${HOTEL}. Misschien is het tijd voor een nieuw moment voor jezelf. Dit zijn onze tips voor de komende weken.`,
+  firstName: "Sanne",
+  intro: `Een paar maanden geleden genoot je van ${HOTEL}. Zin om weer een moment voor jezelf te plannen?`,
   season: {
-    // Sfeerbeeld van het thema; een arrangementfoto als plaatsvervanger, en niet een van de drie
-    // foto's eronder, anders staat dezelfde foto twee keer in de mail.
-    image: desIndes.secondImage!,
-    title: "Je eigen spa, gewoon op je kamer",
-    intro: "Na de drukke feestdagen even helemaal bijkomen, met de spa op je eigen kamer.",
+    title: "Je eigen bubbelbad, gewoon op je kamer",
+    intro: "Lekker opwarmen op koude dagen en helemaal tot rust komen, zonder je kamer uit te gaan.",
+    cta: { label: "Ontdek onze bubbelbadkamers", href: theme("hotelkamer-jacuzzi") },
   },
   deals: seasonDeals,
   themeSection,
