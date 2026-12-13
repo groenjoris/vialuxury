@@ -35,7 +35,7 @@ const exampleDeal = {
 const SOFTENERS = { nudge: 2, euro: true, charm: false, member: false, points: false, flexGroup: false, allInWord: false }
 // Vormgeving ronde 1: Plain.
 // Alles staat vast, ook wat hier niet zichtbaar meedoet: geen enkele schakelaar van het overzicht mag deze pagina raken.
-const FIXED = { ...SOFTENERS, priceFor: true, withOa: true, compactPrice: false, compact: false, dealFirst: false, asterisk: true, labelColor: 0, blockColor: 1, headColor: 0, stickerColor: 0, allIncl: false, discountCard: false, labelPriceSmall: false, pctStyle: 'badge', plain: false, calcOnline: false }
+const FIXED = { ...SOFTENERS, priceFor: false, withOa: false, compactPrice: false, compact: false, dealFirst: false, asterisk: true, labelColor: 0, blockColor: 1, headColor: 0, stickerColor: 0, allIncl: false, discountCard: false, labelPriceSmall: false, pctStyle: 'badge', plain: false, calcOnline: false }
 const PLAIN = { ...FIXED, priceLabel: 0, arrColor: 0 }
 // Vormgeving ronde 2: Label, positie Midden.
 // De nieuwe vormgeving: het prijslabel in beige. Het alternatief is hetzelfde met een zwart prijslabel.
@@ -93,10 +93,10 @@ function open(e: MouseEvent, c: Card) {
   v.setAllInWord(SOFTENERS.allInWord)
   v.setPriceLabel(s.priceLabel as number)
   v.setArrColor(s.arrColor as number)
-  v.setWithOa(true)
+  v.setWithOa(false)
   v.setCompact(false)
   v.setDealFirst(false)
-  if ('priceFor' in s) { v.setPriceFor(true); v.setCompactPrice(false) }
+  if ('priceFor' in s) { v.setPriceFor(false); v.setCompactPrice(false) }
   if ('labelColor' in s) { v.setLabelColor(s.labelColor as number); v.setAsterisk(true) }
   navigateTo(`/prijscommunicatie/home?prijs=${c.variant}`)
 }
