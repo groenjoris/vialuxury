@@ -204,7 +204,7 @@
         <div v-if="pcDiscountOnCard" class="pcl__discount">
           <PrijscommunicatiePriceNudge card :color="pcStickerColor" :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" />
         </div>
-        <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
+        <p v-if="pcLabelFoot" class="pcl__foot" :class="{ 'pcl__foot--ref': !pcLabelFoot.star, 'pcl__foot--star': !!pcLabelFoot.star }"><template v-if="pcLabelFoot.star">* </template>{{ pcLabelFoot.before }}<s v-if="pcLabelFoot.was" class="pcl__foot-was">{{ pcLabelFoot.was }}</s><span v-if="pcLabelFoot.good" class="pcl__foot-good">{{ pcLabelFoot.good }}</span>{{ pcLabelFoot.after }}</p>
       </div>
     </div>
     <div v-else class="deal-card-v2__content" :class="{ [`pc-arr-${pcArrColor}`]: !pcCurrent, 'pcc': pcCompactOn, 'pcc--deal-first': pcDealFirstOn, 'pcc-var': !pcCurrent }">
@@ -968,9 +968,9 @@ const pcLabelFoot = computed<{ before: string; good: string; after: string; was?
   // E en I (per persoon + totaal): bij het totaal, één boodschap: voor wie het is en dat alles erin zit. Bij I
   // zitten de kosten niet in de prijs per persoon; dat legt het i-tje in het label uit (twee boodschappen in
   // de voetnoot bleek te moeilijk), en het totaal direct onder de prijs is het bedrag waar alles in zit.
-  if (col?.unit === 'pp-total') return { before: `Totaal voor ${q.persons} personen, `, good: 'incl. belastingen en toeslagen', after: '.', star: 'total' }
+  if (col?.unit === 'pp-total') return { before: `Totaal voor ${q.persons} personen, `, good: 'inclusief belastingen en toeslagen', after: '.', star: 'total' }
   // C (per persoon, alles erin): bij de prijs.
-  if (col?.costsIn) return { before: `Per persoon op basis van ${q.persons} personen, `, good: 'incl. belastingen en toeslagen', after: '.', star: 'price' }
+  if (col?.costsIn) return { before: `Per persoon op basis van ${q.persons} personen, `, good: 'inclusief belastingen en toeslagen', after: '.', star: 'price' }
   return { before: `Deze vanaf-prijs is excl. ${pcFmt(q.costs)} servicekosten en toeristenbelasting,${basis}.`, good: '', after: '', star: 'price' }
 })
 const price = computed(() =>
@@ -2142,6 +2142,8 @@ const includesBullets = computed<string[]>(() => {
 /* Altijd twee regels hoog, zodat een voetnoot van één regel de knoppen in de rij niet verschuift. */
 .pcl__foot { margin: 12px 0 0; min-height: 2.8em; font-size: 11px; line-height: 1.4; color: #8A8A8A; }
 .pcl__foot--ref { font-size: 13px; color: #555; }
+/* Sterretjestekst: de tweede regel springt in tot onder de tekst, het sterretje hangt ervoor. */
+.pcl .pcl__foot--star { padding-left: 8px; text-indent: -8px; }
 /* Variant 2 (H, los boeken): de regel is één regel hoog, onderaan gelijk met de knop. */
 .pcl--ref .pcl__foot { min-height: 0; }
 .pcl__foot-was { color: var(--color-error); text-decoration: line-through; }

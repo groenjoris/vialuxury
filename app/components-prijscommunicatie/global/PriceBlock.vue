@@ -138,7 +138,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
     </p>
     <!-- Variant 1 en 2 (en 5 met Flexibel reisgezelschap): zonder "alles inbegrepen" staat wat erin zit op een eigen
          regel, in het groen, gelijk aan variant 3 en 4. -->
-    <p v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine && !pdpC && !allInOld" class="pcp__incl">Incl. belastingen en toeslagen</p>
+    <p v-if="col?.costsIn && !isPpTotal && !minLine && !compactLine && !pdpC && !allInOld" class="pcp__incl">Inclusief belastingen en toeslagen</p>
     <!-- E en I: geen regel over de basis, want het totaal staat er direct onder. C: "minimaal 2 personen". -->
     <!-- C: "Minimaal 2 personen, alles inbegrepen" als één regel direct achter de prijs, met het i-tje erachter. -->
     <p v-if="compactLine" class="pcp__sub pcp__sub--compact pcp__tail">
@@ -159,7 +159,7 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
         <span>Totaal <template v-if="from">v.a. </template>{{ fmt(isPpPlusTotal ? Math.ceil(q.shownPaid) : q.shownPaid) }} voor {{ q.persons }} personen<template v-if="pdpE">, {{ nightsText }}</template></span>
         <PrijscommunicatiePriceBreakdownInfo v-if="!isPpPlusTotal" :lines="q.lines" all-in />
       </p>
-      <p class="pcp__incl">Incl. belastingen en toeslagen</p>
+      <p class="pcp__incl">Inclusief belastingen en toeslagen</p>
     </template>
     <p v-else-if="isPpTotal" class="pcp__sub pcp__sub--total pcp__tail">
       <span>Totaal <template v-if="from">v.a. </template>{{ fmt(q.shownPaid) }} {{ allInText }}</span>
