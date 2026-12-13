@@ -162,10 +162,10 @@
                    ("Arrangement voor 2 nachten, 2 personen"), daar is de ruimte ervoor. -->
               <span v-if="!pcDealFirstOn" class="deal-card-v2__package-label pcl__package">{{ packageLabel }}<span v-if="!pcLabel2" class="pcl__for" :class="{ 'pcl__for--inline': pcLabelLayout !== 2 }">{{ pcLabelLayout !== 2 ? ` van ${pcLabelMeta.replace(', ', ' voor ')}` : pcLabelMeta }}<template v-if="pcWithOaOn && !pcBlock">, met o.a.</template></span><template v-if="pcWithOaOn && (pcBlock || pcLabel2)"> met o.a.</template></span>
               <p v-if="pcCompactOn" class="pcl__inline-includes">
-                <span v-for="item in includesBullets" :key="item" class="pcl__inline-item"><span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>{{ item }}</span>
+                <span v-for="item in pcBullets" :key="item" class="pcl__inline-item"><span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>{{ item }}</span>
               </p>
               <div v-else class="deal-card-v2__includes-list">
-                <span v-for="item in includesBullets" :key="item" class="deal-card-v2__include">
+                <span v-for="item in pcBullets" :key="item" class="deal-card-v2__include">
                   <span class="deal-card-v2__check"><svg class="icon-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" style="vertical-align:-0.125em"><path d="M3 13L8 19L21 5"/></svg></span>
                   <span class="deal-card-v2__include-text">{{ item }}</span>
                 </span>
@@ -193,8 +193,8 @@
           <!-- Label 2: boven op het label een zwarte kop, recht aan de bovenkant, met in het wit de nachten en de personen. -->
           <div v-else-if="pcLabel2" class="pcl__label2">
             <p class="pcl__label2-head">
-              <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</span>
-              <span><svg width="14" height="12" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><circle cx="20" cy="7" r="4"/><path d="M20 14h1a5 5 0 0 1 5 5v2"/></svg>{{ pcLabelMeta.split(', ')[1] }}</span>
+              <span v-if="pcLabelQuote.isPp"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</span>
+              <span v-else><svg width="14" height="12" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><circle cx="20" cy="7" r="4"/><path d="M20 14h1a5 5 0 0 1 5 5v2"/></svg>{{ pcLabelMeta.split(', ')[1] }}</span>
             </p>
             <PrijscommunicatiePriceLabel sharp :color="pcLabelColor" small-price :variant="pcVariant" :base="price" :original="originalPrice" :nights="deal.nights" :star="pcLabelFoot?.star" :in-label="!pcAsterisk" />
           </div>
@@ -935,6 +935,10 @@ onBeforeUnmount(() => window.removeEventListener('resize', measureFun))
 const pcLabelLayout = computed(() => (pcLabelRaw.value === 4 || pcLabelRaw.value === 5 ? 2 : pcLabelRaw.value))
 /** Label 2: de indeling van Midden, met een zwarte kop (nachten en personen) boven op het label. */
 const pcLabel2 = computed(() => pcLabelRaw.value === 5)
+/** Label 2 bij een totaalprijs: in de kop staan alleen de personen, dus de nachten staan als bovenste vinkje ("2x overnachting"). */
+const pcBullets = computed<string[]>(() => (pcLabel2.value && !pcLabelQuote.value.isPp
+  ? [`${props.deal.nights}x overnachting`, ...includesBullets.value]
+  : includesBullets.value))
 const pcLabelRaw = computed(() =>
   (!pcCurrent.value && props.gridMode && !props.panelMode && !props.unavailable && !props.dateMismatch && !props.nightsMismatch
     && !(props.mismatchMessages && props.mismatchMessages.length) ? pcPriceLabel.value : 0))
@@ -1966,16 +1970,17 @@ const includesBullets = computed<string[]>(() => {
 .pcl--pos-2 .pcl__right { display: flex; flex-direction: column; justify-content: space-between; row-gap: 10px; grid-column: 2; min-width: 0; }
 .pcl--pos-2:not(.pcl--deal-first) .pcl__right { grid-row: 3 / 7; padding-top: 78.2px; }
 .pcl--pos-2 .pcl__cta { margin-top: 0; }
-/* LABEL 2: boven op het label een zwarte kop. De bovenkant is recht, de zijkanten lopen loodrecht naar de bovenste
-   hoeken van de schuine vorm, die daar scherp zijn: samen één figuur. De kop loopt 20 px door achter het label en
-   vult zo de wig boven de schuine bovenrand; rechts volgt hij de schuine zijkant van het label. */
+/* LABEL 2: boven op het label een zwarte kop van 26 px. De bovenrand loopt parallel aan de schuine bovenrand van
+   het label (17,8 px verval over de breedte), de zijkanten staan loodrecht op de bovenste hoeken, die daar scherp
+   zijn: samen één figuur. De kop loopt 20 px door achter het label en vult zo de wig boven die schuine rand; rechts
+   volgt hij de schuine zijkant van het label. De tekst loopt mee met de helling. */
 .pcl__label2 { display: flex; flex-direction: column; }
 .pcl__label2-head {
-  display: flex; flex-direction: column; row-gap: 3px; margin: 0 0 -20px; padding: 9px 10px 22px;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 46px; margin: 0 0 -20px; padding: 9px 0 11.2px;
   background: #141414; color: #fff; font-family: var(--font-body, inherit); font-size: 12px; line-height: 1.2; font-weight: 600;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 3.9px) 100%, 0 100%);
+  clip-path: polygon(0 17.8px, 100% 0, 100% calc(100% - 20px), calc(100% - 3.9px) 100%, 0 100%);
 }
-.pcl__label2-head span { display: flex; align-items: center; column-gap: 6px; white-space: nowrap; }
+.pcl__label2-head span { display: flex; align-items: center; column-gap: 6px; white-space: nowrap; transform: rotate(-8.4deg); }
 .pcl__label2-head svg { flex: none; width: 14px; }
 .pcl__label2 :deep(.pcl-label) { position: relative; }
 /* ONDER (beide volgordes): label en knop zijn samen één blok rechts onderaan (label, 10 px, knop), dat van de
