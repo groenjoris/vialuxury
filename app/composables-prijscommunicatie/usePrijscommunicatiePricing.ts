@@ -156,20 +156,43 @@ export function quoteFor(variant: string, input: QuoteInput, opts: QuoteOptions 
   const hotelShown = Math.round(viaHotel / div)
   const savingShown = Math.round(hotelShown - paid / div)
 
-  const lines: PriceLine[] = [
-    { label: `Arrangement, ${persons} personen, ${nights} ${nights === 1 ? 'nacht' : 'nachten'}`, amount: arrangement },
-  ]
-  if (memberDiscount) lines.push({ label: '10% ledenkorting op het arrangement', amount: -memberDiscount })
-  // De som is gesplitst naar waar de gast betaalt: het arrangement en de servicekosten nu online bij
-  // ViaLuxury, de toeristenbelasting later bij het hotel. Samen het totaal.
-  lines.push(
-    { label: 'Servicekosten', amount: serviceFee },
-    { label: 'Nu online bij ViaLuxury', amount: round2(paid - touristTax), strong: true, rule: true },
-    { label: 'Later bij het hotel (toeristenbelasting)', amount: touristTax, strong: true },
-    { label: 'Totaal', amount: paid, total: true },
-  )
-  if (calcPp) lines.push({ label: 'Per persoon, incl. belastingen en toeslagen', amount: round2(paid / persons) })
-  if (perNight) lines.push({ label: 'Per persoon per nacht', amount: round2(paid / persons / nights) })
+  const eur = (n: number) => `€${n.toLocaleString('nl-NL', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  const nightsWord = `${nights} ${nights === 1 ? 'nacht' : 'nachten'}`
+  let lines: PriceLine[]
+  if (calcPp && !perNight && !memberDiscount) {
+    // Prijs per persoon: de som laat zien dat de prijs maal het aantal personen gaat ("2 personen x €165"),
+    // dan een rechte optelsom tot het totaal, en als kleine regel eronder waar de gast wat betaalt.
+    const where: PriceLine = { label: `Je betaalt ${eur(round2(paid - touristTax))} nu online bij ViaLuxury en ${eur(touristTax)} toeristenbelasting later bij het hotel.`, amount: 0, note: true }
+    lines = costsIn
+      ? [
+          { label: `Totaal: ${persons} personen x ${eur(price)}`, amount: paid, strong: true },
+          { label: 'Servicekosten en toeristenbelasting zitten in de prijs.', amount: 0, note: true },
+          where,
+        ]
+      : [
+          { label: `Arrangement: ${persons} personen x ${eur(price)}`, amount: arrangement, strong: true },
+          { label: 'Servicekosten (per boeking)', amount: serviceFee },
+          { label: `Toeristenbelasting (${persons} personen, ${nightsWord})`, amount: touristTax },
+          { label: `Totaal voor ${persons} personen`, amount: paid, total: true },
+          where,
+        ]
+  }
+  else {
+    lines = [
+      { label: `Arrangement, ${persons} personen, ${nights} ${nights === 1 ? 'nacht' : 'nachten'}`, amount: arrangement },
+    ]
+    if (memberDiscount) lines.push({ label: '10% ledenkorting op het arrangement', amount: -memberDiscount })
+    // De som is gesplitst naar waar de gast betaalt: het arrangement en de servicekosten nu online bij
+    // ViaLuxury, de toeristenbelasting later bij het hotel. Samen het totaal.
+    lines.push(
+      { label: 'Servicekosten', amount: serviceFee },
+      { label: 'Nu online bij ViaLuxury', amount: round2(paid - touristTax), strong: true, rule: true },
+      { label: 'Later bij het hotel (toeristenbelasting)', amount: touristTax, strong: true },
+      { label: 'Totaal', amount: paid, total: true },
+    )
+    if (calcPp) lines.push({ label: 'Per persoon, incl. belastingen en toeslagen', amount: round2(paid / persons) })
+    if (perNight) lines.push({ label: 'Per persoon per nacht', amount: round2(paid / persons / nights) })
+  }
 
   return {
     config, nights, persons, isPp, price, was, arrangement, serviceFee, touristTax, costs, memberDiscount,

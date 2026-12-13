@@ -31,7 +31,7 @@ const cls = (l: PriceLine) => ({ 'pc-breakdown__row--total': l.total, 'pc-breakd
       <span v-if="intro" class="pc-breakdown__intro">{{ intro }}</span>
       <template v-if="lines.length">
         <span class="pc-breakdown__title">Zo is de prijs opgebouwd</span>
-        <span v-for="l in lines" :key="l.label" class="pc-breakdown__row" :class="cls(l)">
+        <span v-for="(l, i) in lines" :key="`${i}-${l.label}`" class="pc-breakdown__row" :class="cls(l)">
           <span :class="{ 'pc-breakdown__note': l.note }">{{ l.label }}</span>
           <span v-if="!l.note" class="pc-breakdown__amount">{{ l.amount < 0 ? '- ' : '' }}{{ fmt(l.amount) }}</span>
         </span>
