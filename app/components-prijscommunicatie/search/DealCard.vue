@@ -192,7 +192,7 @@
           </div>
           <!-- Label 2: boven op het label een zwarte kop, recht aan de bovenkant, met in het wit de nachten en de personen. -->
           <div v-else-if="pcLabel2" class="pcl__label2">
-            <p class="pcl__label2-head">
+            <p class="pcl__label2-head" :class="`pcl__label2-head--${pcHead2Color}`">
               <span v-if="pcLabelQuote.isPp"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>{{ pcLabelMeta.split(', ')[0] }}</span>
               <span v-else><svg width="14" height="12" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><circle cx="20" cy="7" r="4"/><path d="M20 14h1a5 5 0 0 1 5 5v2"/></svg>{{ pcLabelMeta.split(', ')[1] }}</span>
             </p>
@@ -661,7 +661,7 @@ const effectiveArrival = computed(() => (props.ignoreArrival ? null : arrivalDat
 // Prototype: card prices + the "X personen" label both use PRICED_PERSONS
 // (the party size the price is for). The picker doesn't scale prices yet.
 // Prijscommunicatie: "Huidig" = de R1-prijsregels, anders het prijsblok van de variant.
-const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, labelColor: pcLabelColor, stickerColor: pcStickerColor, arrColor: pcArrColor, compactPrice: pcCompactPrice, labelPriceSmall: pcLabelPriceSmall, discountCard: pcDiscountCard } = usePrijscommunicatieVariant()
+const { isCurrent: pcGlobalCurrent, member: pcMember, variant: pcGlobalVariant, priceLabel: pcPriceLabel, head2Color: pcHead2Color, compact: pcCompact, dealFirst: pcDealFirst, asterisk: pcAsteriskRaw, blockColor: pcBlockColor, headColor: pcHeadColor, allIncl: pcAllIncl, labelColor: pcLabelColor, stickerColor: pcStickerColor, arrColor: pcArrColor, compactPrice: pcCompactPrice, labelPriceSmall: pcLabelPriceSmall, discountCard: pcDiscountCard } = usePrijscommunicatieVariant()
 const { opts: pcOpts, fmt: pcFmt } = usePrijscommunicatiePricing()
 const pcPerNight = computed(() => priceConfigOf(props.pcVariant ?? pcGlobalVariant.value)?.col.unit.startsWith('ppn') ?? false)
 const pcCurrent = computed(() => (props.pcVariant ? !priceConfigOf(props.pcVariant) : pcGlobalCurrent.value))
@@ -1977,12 +1977,17 @@ const includesBullets = computed<string[]>(() => {
 .pcl__label2 { display: flex; flex-direction: column; }
 .pcl__label2-head {
   display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 46px; margin: 0 0 -20px; padding: 9px 0 11.2px;
-  /* De vorm als SVG in plaats van een clip-path, zodat de twee bovenhoeken rond zijn (straal 4 px, zoals de onderhoeken van het label). */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V21.8Q0 17.8 3.96 17.21L116.04 0.59Q120 0 120 4V26L116.1 46Z' fill='%23141414'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  /* De vorm is een SVG-masker (ronde bovenhoeken, straal 4 px), zodat de kleur gewoon de achtergrondkleur is. */
+  background: #141414; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V21.8Q0 17.8 3.96 17.21L116.04 0.59Q120 0 120 4V26L116.1 46Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V21.8Q0 17.8 3.96 17.21L116.04 0.59Q120 0 120 4V26L116.1 46Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   color: #fff; font-family: var(--font-body, inherit); font-size: 12px; line-height: 1.2; font-weight: 600;
 }
 .pcl__label2-head span { display: flex; align-items: center; column-gap: 6px; white-space: nowrap; transform: rotate(-8.4deg); }
 .pcl__label2-head svg { flex: none; width: 14px; }
+/* Headerkleur bij Label 2: dezelfde kleuren als de kop van het Prijsblok. */
+.pcl__label2-head--2 { background: #F4F1EC; color: #141414; }
+.pcl__label2-head--3 { background: #E8F5E9; color: #141414; }
+.pcl__label2-head--4 { background: #00B67A; color: #fff; }
+.pcl__label2-head--5 { background: #00675F; color: #fff; }
 .pcl__label2 :deep(.pcl-label) { position: relative; }
 /* ONDER (beide volgordes): label en knop zijn samen één blok rechts onderaan (label, 10 px, knop), dat van de
    inclusies tot en met de onderste rij loopt. De kaart is zo laag als de hoogste van de twee kolommen: links de

@@ -13,7 +13,7 @@ import { pickPrimaryDeal } from '~/utils-prijscommunicatie/primaryDeal'
 
 useHead({ title: 'Prijscommunicatie — varianten' })
 
-const { allInWord, setAllInWord, withOa, setWithOa, cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
+const { head2Color, setHead2Color, allInWord, setAllInWord, withOa, setWithOa, cols, rows, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, nudge, setNudge } = usePrijscommunicatieVariant()
 const { fmt, fmtEuro } = usePrijscommunicatiePricing()
 
 // Eén voorbeeld voor alle kaarten, zodat alleen de prijsweergave verschilt. Het arrangementsbedrag
@@ -267,6 +267,18 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
       { label: 'Donkergroen', swatch: '#00675F', on: headColor.value === 5, pick: () => setHeadColor(5) },
     ],
   }
+  const head2Switch = {
+    label: 'Headerkleur',
+    group: 'Vormgeving',
+    help: ['Alleen bij Label 2: de kleur van de kop boven op het label, met het aantal nachten of personen.'],
+    options: [
+      { label: 'Beige', swatch: '#F4F1EC', on: head2Color.value === 2, pick: () => setHead2Color(2) },
+      { label: 'Zwart', swatch: '#141414', on: head2Color.value === 0, pick: () => setHead2Color(0) },
+      { label: 'Lichtgroen', swatch: '#E8F5E9', on: head2Color.value === 3, pick: () => setHead2Color(3) },
+      { label: 'Trustpilot-groen', swatch: '#00B67A', on: head2Color.value === 4, pick: () => setHead2Color(4) },
+      { label: 'Donkergroen', swatch: '#00675F', on: head2Color.value === 5, pick: () => setHead2Color(5) },
+    ],
+  }
   const arrSwitch = {
     label: 'Arr.',
     group: 'Vormgeving',
@@ -346,7 +358,7 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
   if (mode === 'blok') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, beigeSwitch, headSwitch, compactPriceSwitch, discountSwitch, ...(discountCard.value ? [stickerColorSwitch] : []), allInclSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   // Compact geldt bij Label alleen met het label Boven; anders staat de schakelaar er niet.
   // Label 2: de plek ligt vast (Midden), dus geen Positie en geen Compact.
-  if (mode === 'label2') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, labelColorSwitch, asteriskSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
+  if (mode === 'label2') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, labelColorSwitch, head2Switch, asteriskSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   if (mode === 'label') return [nudgeSwitch, ...list, allInSwitch, labelSwitch, posSwitch, labelColorSwitch, ...(priceLabel.value === 1 ? [compactSwitch] : []), asteriskSwitch, withOaSwitch, arrSwitch, dealFirstSwitch]
   return [nudgeSwitch, ...list, allInSwitch, labelSwitch, priceForSwitch, withOaSwitch, compactPriceSwitch, arrSwitch]
 })

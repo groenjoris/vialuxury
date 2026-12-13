@@ -227,6 +227,13 @@ export function usePrijscommunicatieVariant() {
     blockCookie.value = String(nr)
   }
   // Prijsblok: de kleur van de kop met het aantal nachten. 0 = Zwart, 2 = Beige (standaard); 1 was Oranje en is vervallen.
+  // Label 2: de kleur van de kop boven op het label, met dezelfde kleuren als de kop van het Prijsblok, maar een eigen stand.
+  const head2Cookie = useCookie<string>('vl_pc_head2', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const head2Color = useState<number>('pc-label2-head', () => ([2, 3, 4, 5].includes(Number(head2Cookie.value)) ? Number(head2Cookie.value) : 0))
+  function setHead2Color(nr: number) {
+    head2Color.value = nr
+    head2Cookie.value = String(nr)
+  }
   const headCookie = useCookie<string>('vl_pc_blockhead3', { default: () => '0', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const headColor = useState<number>('pc-block-head', () => ([2, 3, 4, 5].includes(Number(headCookie.value)) ? Number(headCookie.value) : 0))
   function setHeadColor(nr: number) {
@@ -346,7 +353,7 @@ export function usePrijscommunicatieVariant() {
     cookie.value = known
   }
 
-  const api = { allInWord, setAllInWord, allInText, calcOnline, setCalcOnline, withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
+  const api = { head2Color, setHead2Color, allInWord, setAllInWord, allInText, calcOnline, setCalcOnline, withOa, setWithOa, cols: PRICE_COLS, rows: PRICE_ROWS, variant, config, isCurrent, label, setVariant, euro, setEuro, flexGroup, setFlexGroup, charm, setCharm, member, setMember, points, setPoints, priceFor, setPriceFor, priceLabel, setPriceLabel, compact, setCompact, compactPrice, setCompactPrice, dealFirst, setDealFirst, asterisk, setAsterisk, blockColor, setBlockColor, headColor, setHeadColor, allIncl, setAllIncl, labelColor, setLabelColor, stickerColor, setStickerColor, arrColor, setArrColor, labelPriceSmall, setLabelPriceSmall, discountCard, setDiscountCard, pctStyle, setPctStyle, plain, setPlain, nudge, setNudge }
   // Vaste instellingen voor een deel van de pagina (PrijscommunicatiePreset, pagina "Gekozen varianten"):
   // wat daar is vastgezet wint van de schakelaars, zodat kaarten met een andere vormgeving naast elkaar
   // kunnen staan. De setters blijven de gewone schakelaars bedienen.
