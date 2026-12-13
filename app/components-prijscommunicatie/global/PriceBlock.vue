@@ -207,6 +207,8 @@ const pp = computed(() => (q.value.unitLabel ? ` ${q.value.unitLabel}` : ''))
 .pcp__incl { font-size: 12px; line-height: 1.3; color: var(--color-discount, #27C88D); }
 .pcp__sub--compact { white-space: nowrap; }
 .pcp__sub--total { font-size: 14px; font-weight: 600; color: var(--color-text-primary, #141414); }
+/* Dealkaart: de totaalregel heeft hetzelfde font als de regel met het aantal nachten erboven (13 px, vet). */
+.pcp--card .pcp__sub--total { font-size: 13px; line-height: 1.2; font-weight: 700; }
 /* De ene positieve regel onderaan: vriendelijk groen (de kleur van voordeel op de site), vet. */
 .pcp__good {
   display: inline-flex; align-items: center; column-gap: 5px; margin-top: 2px;
