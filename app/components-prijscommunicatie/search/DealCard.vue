@@ -1976,12 +1976,12 @@ const includesBullets = computed<string[]>(() => {
    volgt hij de schuine zijkant van het label. De tekst loopt mee met de helling. */
 .pcl__label2 { display: flex; flex-direction: column; }
 .pcl__label2-head {
-  display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 46px; margin: 0 0 -20px; padding: 9px 0 11.2px;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 50px; margin: 0 0 -20px; padding: 9px 0 11.2px;
   /* De vorm als SVG in plaats van een clip-path, zodat de twee bovenhoeken rond zijn (straal 4 px, zoals de onderhoeken van het label). */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V21.8Q0 17.8 3.96 17.21L116.04 0.59Q120 0 120 4V26L116.1 46Z' fill='%23141414'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 50' preserveAspectRatio='none'%3E%3Cpath d='M0 50V21.8Q0 17.8 3.96 17.21L116.04 0.59Q120 0 120 4V30L116.1 50Z' fill='%23141414'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   color: #fff; font-family: var(--font-body, inherit); font-size: 12px; line-height: 1.2; font-weight: 600;
 }
-.pcl__label2-head span { display: flex; align-items: center; column-gap: 6px; white-space: nowrap; transform: rotate(-8.4deg); }
+.pcl__label2-head span { display: flex; align-items: center; column-gap: 6px; white-space: nowrap; }
 .pcl__label2-head svg { flex: none; width: 14px; }
 .pcl__label2 :deep(.pcl-label) { position: relative; }
 /* ONDER (beide volgordes): label en knop zijn samen één blok rechts onderaan (label, 10 px, knop), dat van de
