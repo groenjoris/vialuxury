@@ -1977,8 +1977,9 @@ const includesBullets = computed<string[]>(() => {
 .pcl__label2 { display: flex; flex-direction: column; }
 .pcl__label2-head {
   display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 46px; margin: 0 0 -20px; padding: 9px 0 11.2px;
-  background: #141414; color: #fff; font-family: var(--font-body, inherit); font-size: 12px; line-height: 1.2; font-weight: 600;
-  clip-path: polygon(0 17.8px, 100% 0, 100% calc(100% - 20px), calc(100% - 3.9px) 100%, 0 100%);
+  /* De vorm als SVG in plaats van een clip-path, zodat de twee bovenhoeken rond zijn (straal 4 px, zoals de onderhoeken van het label). */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V21.8Q0 17.8 3.96 17.21L116.04 0.59Q120 0 120 4V26L116.1 46Z' fill='%23141414'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  color: #fff; font-family: var(--font-body, inherit); font-size: 12px; line-height: 1.2; font-weight: 600;
 }
 .pcl__label2-head span { display: flex; align-items: center; column-gap: 6px; white-space: nowrap; transform: rotate(-8.4deg); }
 .pcl__label2-head svg { flex: none; width: 14px; }
