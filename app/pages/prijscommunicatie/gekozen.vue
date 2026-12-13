@@ -38,9 +38,9 @@ const SOFTENERS = { nudge: 2, euro: true, charm: false, member: false, points: f
 const FIXED = { ...SOFTENERS, priceFor: true, withOa: true, compactPrice: false, compact: false, dealFirst: false, asterisk: true, labelColor: 0, blockColor: 1, headColor: 0, stickerColor: 0, allIncl: false, discountCard: false, labelPriceSmall: false, pctStyle: 'badge', plain: false, calcOnline: false }
 const PLAIN = { ...FIXED, priceLabel: 0, arrColor: 0 }
 // Vormgeving ronde 2: Label, positie Midden.
-const LABEL = { ...FIXED, priceLabel: 2, arrColor: 2 }
-// Alternatief voor de nieuwe vormgeving: hetzelfde, met een beige prijslabel.
-const LABEL_BEIGE = { ...LABEL, labelColor: 1 }
+// De nieuwe vormgeving: het prijslabel in beige. Het alternatief is hetzelfde met een zwart prijslabel.
+const LABEL = { ...FIXED, priceLabel: 2, arrColor: 2, labelColor: 1 }
+const LABEL_BLACK = { ...LABEL, labelColor: 0 }
 type Settings = typeof PLAIN | typeof LABEL
 
 type Risk = 'ok' | 'mid' | 'high'
@@ -71,10 +71,10 @@ const round1 = [card('A', '', 'Plain'), card('B', 'I', 'Plain'), card('C', 'D', 
 // Ronde 2 is per scenario een nieuwe test met eigen letters: A is wat er al stond, B (en C) de nieuwe vormgeving.
 const r2 = (ab: string, label: string, code: string, look: 'Plain' | 'Label') => ({ ...card(ab, code, look), key: `${ab}-${label}`, label, alt: false })
 // Het alternatief staat rechts naast B, iets los van de test zelf.
-const alt = (label: string, code: string) => ({ ...r2('B', label, code, 'Label'), key: `alt-${code}`, ab: 'B alt', settings: LABEL_BEIGE, alt: true })
+const alt = (label: string, code: string) => ({ ...r2('B', label, code, 'Label'), key: `alt-${code}`, ab: 'B alt', settings: LABEL_BLACK, alt: true })
 const round2 = [
-  { when: 'Als "prijs per persoon" wint', text: 'Een A/B-test: de prijs per persoon in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Prijs per persoon, huidige vormgeving', 'I', 'Plain'), r2('B', 'Prijs per persoon, nieuwe vormgeving', 'I', 'Label'), alt('Alternatief: beige prijslabel', 'I')] },
-  { when: 'Als "totaalprijs" wint', text: 'Een A/B-test: de totaalprijs in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Totaalprijs, huidige vormgeving', 'D', 'Plain'), r2('B', 'Totaalprijs, nieuwe vormgeving', 'D', 'Label'), alt('Alternatief: beige prijslabel', 'D')] },
+  { when: 'Als "prijs per persoon" wint', text: 'Een A/B-test: de prijs per persoon in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Prijs per persoon, huidige vormgeving', 'I', 'Plain'), r2('B', 'Prijs per persoon, nieuwe vormgeving', 'I', 'Label'), alt('Alternatief: zwart prijslabel', 'I')] },
+  { when: 'Als "totaalprijs" wint', text: 'Een A/B-test: de totaalprijs in de huidige vormgeving tegen dezelfde prijs in de nieuwe vormgeving, met het prijslabel.', cards: [r2('A', 'Totaalprijs, huidige vormgeving', 'D', 'Plain'), r2('B', 'Totaalprijs, nieuwe vormgeving', 'D', 'Label'), alt('Alternatief: zwart prijslabel', 'D')] },
   { when: 'Als "huidig" wint', text: 'Dan weten we nog niet of het aan de prijsvorm lag of aan de drukte van de kaart. We doen daarom opnieuw een A/B/C-test: huidig tegen de twee nieuwe prijsvormen, nu allebei in de nieuwe vormgeving.', cards: [r2('A', 'Huidig', '', 'Plain'), r2('B', 'Prijs per persoon, nieuwe vormgeving', 'I', 'Label'), r2('C', 'Totaalprijs, nieuwe vormgeving', 'D', 'Label')] },
 ]
 
