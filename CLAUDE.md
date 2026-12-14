@@ -731,6 +731,18 @@ het thema gaan mailen. De preheader is "Kies je favoriete thema en ontdek wat bi
 regel onder de thema's "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen,
 en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema."
 
+Feedback 11-12-2026, tweede deel, op de laatste vijf repeat-bookingmails: `tf016` krijgt een
+aanhef, een intro over inspiratie (geen belofte van themamails) en een eigen themarijtje
+(kastelen en landgoederen, aan zee, mini vakanties, culinair, hond mee). `tf017` krijgt de kop
+"Weet je nog? Jouw verblijf in [Hotelnaam]" boven de kaart en houdt zijn thema's. `tf018` krijgt
+een nieuw onderwerp en preheader, eigen koppen boven beide kaartblokken en weer een ander
+themarijtje (aan zee, hond mee, bubbelbad op kamer, overnachting incl. diner, kastelen en
+landgoederen). In `tf019` vervalt het themablok, want dat zou de derde mail op rij zijn met
+dezelfde vraag; daar staat nu een tekstlink "Bekijk alle ViaLuxury arrangementen" onder de kaarten,
+en de intro belooft niet meer dat dezelfde periode nog vrij is. In `tf020` staat "Laatste kans:
+€20 cadeau" in het codeblok. Het themablok heeft dus per mail een eigen rijtje: dezelfde vorm, maar
+afwisseling tussen de mails.
+
 Feedback 11-12-2026 op de repeat-bookingflow: `tf011` en `tf012` krijgen een aanhef en een nieuwe
 intro die begint met "We hopen dat je nog nageniet van je verblijf in [Hotelnaam]". `tf012` gaat
 niet meer over hotels met dezelfde sfeer, want dat kunnen we niet uit de data halen: het onderwerp
