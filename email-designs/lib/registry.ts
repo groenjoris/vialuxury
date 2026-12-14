@@ -517,10 +517,10 @@ export const emails: EmailEntry[] = [
   {
     slug: "v01_tf012_fl010_nl-NL_3_repeatbooking_short_memories",
     title: "Dezelfde vibe (7 dagen na vertrek)",
-    description: "Kop, intro en drie arrangementen die bij het vorige verblijf passen, met daaronder de themakiezer.",
+    description: "Kop, aanhef en intro, drie arrangementen waar gasten van hetzelfde hotel van genoten, met daaronder de themakiezer.",
     section: "repeat",
-    subject: "Dit zijn hotels met dezelfde vibe",
-    preheader: "Drie hotels die bij [Hotelnaam] passen.",
+    subject: "Gasten van [Hotelnaam] genoten ook hiervan",
+    preheader: "Inspiratie voor je volgende verblijf.",
     Component: AutomationRepeat,
     props: repeat3Props,
   },

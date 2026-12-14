@@ -731,6 +731,14 @@ het thema gaan mailen. De preheader is "Kies je favoriete thema en ontdek wat bi
 regel onder de thema's "Eén klik is genoeg: we laten je direct arrangementen zien die bij je passen,
 en houden je voortaan op de hoogte van mooie hoteldeals binnen dit thema."
 
+Feedback 11-12-2026 op de repeat-bookingflow: `tf011` en `tf012` krijgen een aanhef en een nieuwe
+intro die begint met "We hopen dat je nog nageniet van je verblijf in [Hotelnaam]". `tf012` gaat
+niet meer over hotels met dezelfde sfeer, want dat kunnen we niet uit de data halen: het onderwerp
+is "Gasten van [Hotelnaam] genoten ook hiervan", de titel "Dit vonden andere gasten ook fijn" en de
+kop boven de deals "Geliefd bij gasten van [Hotelnaam]". In `tf013` staat boven de hotelkaarten
+"Gebruik hier je €20 korting:"; `tf014`, de herinnering aan diezelfde code, houdt voorlopig "Hier
+gebruik je je €20".
+
 Feedback 10-12-2026 op de seizoensthemamail (`tf015`): die moet heel Q1 2027 kloppen, dus geen
 maand of feestdagen in de tekst. Onderwerp "Maak in het nieuwe jaar tijd voor jezelf", een aanhef
 boven de intro, het thema is een bubbelbad op de kamer met een knop "Ontdek onze bubbelbadkamers",
