@@ -265,7 +265,9 @@ export const repeat2Props = {
   ...base,
   preheader: "Eén klik, dan sturen we je op tijd wat bij je past.",
   heading: "Wanneer ga je weer weg?",
-  intro: `Je bent net terug van ${HOTEL}. Laat je ons weten wanneer je volgende vakantie ongeveer is? Dan sturen we je op tijd de mooiste arrangementen voor die periode, en niets daartussenin.`,
+  // Feedback 11-12-2026: een aanhef en een kortere intro.
+  firstName: "Sanne",
+  intro: `We hopen dat je nog nageniet van je verblijf in ${HOTEL}. Wanneer heb je weer zin in een paar dagen weg? Laat het ons weten, dan stemmen we onze tips af op jouw moment.`,
   question: {
     title: "Wanneer heb je weer wat gepland?",
     note: "Eén klik is genoeg, je kunt het later altijd aanpassen.",
@@ -281,12 +283,14 @@ export const repeat2Props = {
 /** tf012 — 7 dagen na vertrek: meer in dezelfde sfeer. */
 export const repeat3Props = {
   ...base,
-  // Feedback Joris 7-12-2026: "in de sfeer" stond drie keer boven in de mail.
-  preheader: `Drie hotels die bij ${HOTEL} passen.`,
-  heading: "Hotels met dezelfde vibe",
-  intro: `Je verblijf in ${HOTEL} smaakte hopelijk naar meer. Deze drie hotels hebben datzelfde gevoel, voor als je alvast wilt dromen over de volgende keer.`,
+  // Feedback 11-12-2026: uit de data kunnen we geen aanbod met dezelfde sfeer halen, dus de mail
+  // gaat over wat andere gasten van dat hotel kozen.
+  preheader: "Inspiratie voor je volgende verblijf.",
+  heading: "Dit vonden andere gasten ook fijn",
+  firstName: "Sanne",
+  intro: `We hopen dat je nog nageniet van je verblijf in ${HOTEL}. Gasten die daar ook verbleven, genoten van deze arrangementen. Misschien iets voor jouw volgende keer?`,
   deals: sfeerDeals,
-  dealsTitle: "Dit zou je volgende kunnen zijn",
+  dealsTitle: `Geliefd bij gasten van ${HOTEL}`,
   themeSection,
 } satisfies Props;
 
@@ -299,7 +303,8 @@ export const repeat4Props = {
   // Feedback Joris 7-12-2026: het vorige verblijf hoeft er niet in, het gaat om de coupon.
   code: codeBlock("31 december 2026"),
   deals: sfeerDeals,
-  dealsTitle: "Hier gebruik je je €20",
+  // Feedback 11-12-2026: duidelijker dat de korting hier te gebruiken is.
+  dealsTitle: "Gebruik hier je €20 korting:",
   themeSection,
 } satisfies Props;
 
