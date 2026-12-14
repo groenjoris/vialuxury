@@ -58,14 +58,14 @@
   {
     "slug": "v01_tf018_fl010_nl-NL_9_repeatbooking_year_discount_25euro",
     "title": "Terugkomactie jaar (11 maanden na vertrek)",
-    "description": "Kop, intro, het vorige verblijf, de code met de adviesregel, drie arrangementen en de themakiezer.",
-    "subject": "Een jaar later: €20 cadeau voor jou",
-    "preheader": "Herbeleef je verblijf. Geldig tot en met 31 januari."
+    "description": "Kop, intro, het vorige verblijf, de code met de adviesregel, drie arrangementen en de themakiezer met een eigen rijtje thema's.",
+    "subject": "Bijna een jaar na [Hotelnaam]: €20 korting om opnieuw te genieten.",
+    "preheader": "Omdat je vorig jaar met ons op pad ging. Jouw unieke kortingscode, beperkt geldig."
   },
   {
     "slug": "v01_tf019_fl010_nl-NL_10_repeatbooking_year_discount_25euro",
     "title": "Herinnering jaar (11,5 maand na vertrek)",
-    "description": "Kop, intro, de code, drie arrangementen en de themakiezer. Zonder het vorige verblijf.",
+    "description": "Kop, intro, de code, drie arrangementen en een tekstlink naar alle arrangementen. Zonder het vorige verblijf en zonder themakiezer.",
     "subject": "Nog twee weken: je €20 cadeau",
     "preheader": "Geldig tot en met 31 januari."
   },
