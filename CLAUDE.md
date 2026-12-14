@@ -696,6 +696,11 @@ Feedback 10-12-2026 op de bekeken-arrangementmails: `tf025` verwijst niet meer n
 ViaLuxury" is uit het merkblok gehaald: dat blok komt universeel op meer plekken te staan en met een
 ondertekening lijkt het de afzender van de mail.
 
+Staat een blok direct onder de intro, dan is die afstand 32 px, de maat "Intro → eerste blok" uit
+de witruimtelijst; de 48 px geldt alleen tussen een kaart en de volgende sectietitel. In de
+repeat-bookingmails regelt `blokTop` dat. Komt er een band tussen (de vraag, de themakiezer bovenaan
+of de reviewsectie), dan houdt het blok eronder zijn eigen afstand.
+
 Tussen een kaart en de volgende sectietitel staat sinds 10-12-2026 48 px, de maat uit de
 witruimtelijst in de sheet (daarvoor 44). Dat geldt in alle automation- en repeat-bookingmails, ook
 boven het codeblok, het gastenoordeel en het seizoensthema.

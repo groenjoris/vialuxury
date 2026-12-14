@@ -84,6 +84,12 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
   // Eindigt de mail op een beige band, dan vervalt de witruimte eronder en sluit die band aan op
   // het klantenserviceblok. De laatste sectie is de themakiezer, anders het laatste blok in de
   // kolom (deals, seizoen, code of het vorige verblijf), anders de reviewsectie of de vraag.
+  /* De 48 px geldt tussen een kaart en de volgende sectietitel. Staat het blok direct onder de
+     intro, dan is het 32 px (witruimtelijst: "Intro → eerste blok"). Komt er een band tussen (de
+     vraag, de themakiezer bovenaan of de reviewsectie), dan houdt het blok zijn eigen afstand. */
+  const naBand = !!question || !!themeAtTop || !!review;
+  const eersteBlok = naBand ? null : stay ? "stay" : code ? "code" : season ? "season" : deals && deals.length > 0 ? "deals" : null;
+  const blokTop = (naam: string) => (eersteBlok === naam ? "32px 20px 0" : "48px 20px 0");
   const eindigtOpBand = themeSection && !themeAtTop
     ? true
     : (deals && deals.length > 0) || !!code || !!season || !!stay
@@ -160,7 +166,7 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
           )}
           {/* S10 Codesectie met de adviesregel */}
           {code && (
-            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: blokTop("code") }}>
               <AutomationCodeBlock title={code.title ?? `${code.value} cadeau`} code={code.code} label="Jouw unieke code" deadline={code.deadline} />
               <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{code.advice}</Text>
             </Section>
@@ -168,14 +174,14 @@ export default function AutomationRepeat({ recipientEmail, preheader, heading, i
 
           {/* S3 Seizoensthemasectie */}
           {season && (
-            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: blokTop("season") }}>
               <SeasonSection {...season} />
             </Section>
           )}
 
           {/* S4 Hoteldeals: de bovenste als grote kaart, de rest als dealrij */}
           {deals && deals.length > 0 && (
-            <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : "48px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: season ? "20px 20px 0" : blokTop("deals") }}>
               {dealsTitle && <Heading as="h2" className="m-h2 d-head" style={h2Style}>{dealsTitle}</Heading>}
               {/* De bovenste kaart van een mail is de grote kaart. Staat het vorige verblijf er al
                   boven, dan is dát de grote kaart en zijn deze alle drie dealrijen. */}
