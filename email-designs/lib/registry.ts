@@ -560,7 +560,7 @@ export const emails: EmailEntry[] = [
     description: "Kop, intro, de keuzeknoppen bovenaan op de beige band en daaronder drie arrangementen.",
     section: "repeat",
     subject: "Zo krijg je echt de beste persoonlijke aanbiedingen!",
-    preheader: "Kies je thema, dan sturen we je wat bij je past.",
+    preheader: "Kies je favoriete thema en laat je inspireren.",
     Component: AutomationRepeat,
     props: repeat7Props,
   },
