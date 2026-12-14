@@ -35,6 +35,8 @@ export interface PriceRow {
   hotel: boolean
   /** Onderaan staat het bespaarde bedrag. Nooit samen met `hotel`: één groene regel onderaan. */
   saving: boolean
+  /** "Alleen op ViaLuxury €299": de prijs van de variant nog een keer, als exclusiviteit. */
+  only?: boolean
   title: string
 }
 
@@ -62,6 +64,7 @@ export const PRICE_ROWS: PriceRow[] = [
   { nr: 1, hotel: false, saving: false, title: 'Alleen de prijs' },
   { nr: 2, hotel: true, saving: false, title: '+ voordeliger dan los boeken' },
   { nr: 3, hotel: false, saving: true, title: '+ besparing' },
+  { nr: 4, hotel: false, saving: false, only: true, title: '+ alleen op ViaLuxury' },
 ]
 
 export type PctStyle = 'badge' | 'groen' | 'zwart'
@@ -73,7 +76,7 @@ export interface PriceConfig { code: string; col: PriceCol; row: PriceRow }
 /** "C4" -> kolom C, rij 4. `null` voor "huidig" of een onbekende code. */
 export function priceConfigOf(id: unknown): PriceConfig | null {
   if (typeof id !== 'string') return null
-  const m = /^([A-I])([1-3])$/.exec(id.toUpperCase())
+  const m = /^([A-I])([1-4])$/.exec(id.toUpperCase())
   if (!m) return null
   const col = PRICE_COLS.find(c => c.code === m[1])!
   const row = PRICE_ROWS.find(r => r.nr === Number(m[2]))!

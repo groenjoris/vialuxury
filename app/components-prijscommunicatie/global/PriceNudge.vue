@@ -21,7 +21,7 @@ const props = defineProps<{
   hidePct?: boolean
 }>()
 
-const { variant: active, fmtEuro, opts } = usePrijscommunicatiePricing()
+const { variant: active, fmt, fmtEuro, opts } = usePrijscommunicatiePricing()
 const q = computed(() => quoteFor(props.variant ?? active.value, { base: props.base, original: props.original, nights: props.nights }, opts.value))
 const row = computed(() => q.value.config?.row)
 // De sticker is de schuine vorm van de kortingsbadge als SVG-achtergrond, zodat de ballon van het i-tje niet wordt
@@ -53,6 +53,12 @@ const stickerBg = computed(() => {
     <PrijscommunicatieCheckoutSmileyIcon class="pcn__smiley" />
     <span>Je bespaart gemiddeld {{ fmtEuro(q.savingShown) }}{{ q.unitLabel ? ` ${q.unitLabel}` : '' }}!</span>
     <PrijscommunicatiePriceBreakdownInfo :lines="[]" :saving-lines="q.savingLines" />
+  </p>
+  <!-- "Alleen VL": de prijs van de variant nog een keer, groot zoals het percentage. Geen i-tje: er is geen vergelijking. -->
+  <p v-else-if="row?.only" class="pcn pcn--pct">
+    <span>Alleen op ViaLuxury</span>
+    <span class="pcn__pct">{{ fmt(q.shownPrice) }}</span>
+    <span v-if="q.unitLabel">{{ q.unitLabel }}</span>
   </p>
   <!-- Het percentage staat groter dan de tekst erachter; bij de besparing is alles even groot. -->
   <p v-else-if="row?.hotel && !hidePct" class="pcn pcn--pct">

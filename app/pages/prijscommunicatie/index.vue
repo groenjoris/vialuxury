@@ -126,12 +126,14 @@ const switches = computed<{ label: string; help: string[]; options: SwitchOption
     help: [
       'Een add-on bij elke variant, op de foto op de plek van de kortingsbadge: een zwart vlak met wit font.',
       'Percentage: "Tot 39% voordeliger dan los boeken". Besparing: "Je bespaart gemiddeld €241!" met smiley.',
+      'Alleen VL: "Alleen op ViaLuxury €369", de prijs van de variant nog een keer, zonder vergelijking met los boeken.',
       nudgeRisk,
     ],
     options: [
       { label: 'Uit', on: nudge.value === 1, pick: () => setNudge(1) },
       { label: 'Percentage', on: nudge.value === 2, pick: () => setNudge(2) },
       { label: 'Besparing', on: nudge.value === 3, pick: () => setNudge(3) },
+      { label: 'Alleen VL', on: nudge.value === 4, pick: () => setNudge(4) },
     ],
   }
   // De nudge eerst; Flexibel reisgezelschap blijft achteraan.
