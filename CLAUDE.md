@@ -827,6 +827,33 @@ basiskaart-tegels via `app/utils/mapTiles.ts`: CARTO Voyager mét API-key
 carto.com/basemaps/api-key), zonder key OpenStreetMap-tegels. CARTO geeft
 sinds sept. 2026 zonder key alleen "API KEY REQUIRED"-tegels terug.
 
+## KPN Attentkalender, opvolgflow (sinds 2026-12-15)
+
+De mails na de KPN Attentkalender, voor de 9000 mensen die in december op dag 2 hun code van €40
+ophaalden en via de knop "Naar ViaLuxury" binnenkwamen. Bron: de briefing van Anoeska van
+14-12-2026. Twee sporen: N (niet-boekers, t/m 10 januari 2x per week) en B (boekers, maximaal 1x
+per week), plus de servicemail C1.
+
+Eigen omgeving, los van de automationpreview: registry-sectie `"kpn"`, lijst
+`app/data/kpn-emails.json`, preview `/kpn-adventkalender/<slug>` (paneel links per spoor) en een
+eigen knop "KPN adventkalender opvolgflow" op het startscherm. Eén component
+`email-designs/emails/kpn-advent.tsx`, met per mail de secties aan of uit: sfeerbeeld → kop →
+intro → stappenblok → tekstblokken → hoofdknop → themasectie op de beige band → servicestrook.
+Bouwstenen komen uit `components/automation.tsx`, dus de CRM-mails blijven onaangeroerd.
+
+Afspraken uit de briefing die in elke mail gelden:
+
+- Geen KPN in de onderwerpregel of de preheader, en nooit een link naar de MijnKPN app; in de
+  tekst mag je er wel naar verwijzen. De herkenning zit in de eerste zin van de mail.
+- Bij elk arrangement de prijs inclusief de korting ("Vanaf €249, met je code €209"), zodat €40
+  tastbaar wordt.
+- Onderaan de vaste servicestrook: tot wanneer de code geldig is en waar je hem terugvindt.
+- Geen aanhef: van deze ontvangers kennen we de naam niet.
+
+V1 (15-12-2026) is alleen N1 "Je cadeau staat nog klaar". De foto's komen nog uit het bestaande
+aanbod en de hotels van de actie (onder andere Ter Zand) volgen nog, net als de Klaviyo-namen voor
+de slugs.
+
 ## Werkwijze
 
 - Verifieer wijzigingen in de browser (dev server `npm run dev`, poort 3000,
