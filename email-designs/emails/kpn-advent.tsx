@@ -150,14 +150,13 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
                 {inc}
               </Text>
             ))}
-            {/* Prijsblok, kort: de vanafprijs, de €40 die eraf gaat en wat je dan betaalt */}
-            <Section style={{ marginTop: "14px" }}>
-              <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>{d.price}</Text>
-              <Text style={{ ...s.muted, color: kpnGroen, fontWeight: 700, margin: "2px 0 0" }}>&minus; €40</Text>
-            </Section>
-            <Row style={{ marginTop: "8px" }}>
+            {/* Prijsrij: de vanafprijs, de €40 die de code eraf haalt en wat je dan betaalt,
+                op één regel naast elkaar, met de knop ernaast. */}
+            <Row style={{ marginTop: "14px" }}>
               <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
                 <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
+                  <span className="d-muted" style={{ color: c.muted }}>{d.price}</span>
+                  <span style={{ color: kpnGroen, fontWeight: 700, margin: "0 8px" }}>&minus; €40</span>
                   <span className="m-price-big" style={{ fontSize: "20px", fontWeight: 700 }}>{metCode(d.price)}</span>
                 </Text>
               </Column>
