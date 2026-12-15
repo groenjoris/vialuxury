@@ -157,7 +157,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
               <Column className="m-pricecell" style={{ verticalAlign: "middle", paddingRight: "16px" }}>
                 <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "28px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
                   <span className="d-muted" style={{ color: c.muted, fontSize: "15px", textDecoration: "line-through" }}>{d.price}</span>
-                  <span style={{ display: "inline-block", backgroundColor: "#E6F9E6", color: "#0A7A0A", borderRadius: "4px", fontSize: "13px", fontWeight: 700, lineHeight: "18px", padding: "2px 7px", margin: "0 8px", verticalAlign: "2px" }}>&minus;€40</span>
+                  <span style={{ color: kpnGroen, fontWeight: 700, margin: "0 10px" }}>&minus;€40</span>
                   <span className="m-price-big" style={{ fontSize: "22px", fontWeight: 700 }}>{metCode(d.price)}</span>
                 </Text>
               </Column>
