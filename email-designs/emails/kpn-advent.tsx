@@ -118,6 +118,12 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
  *  het kortingsblokje, de oude prijs, de nieuwe prijs en de knop. Eigen versie voor deze flow:
  *  `AutomationDealRow` zet de hotelnaam bovenaan en heeft de kop "Arrangement" boven de
  *  inclusies, en die mails mogen hier niet door veranderen. */
+/** De prijs met de €40 van de code eraf, uit de vanafprijs van het arrangement. */
+function metCode(prijs?: string) {
+  const bedrag = Number((prijs ?? "").replace(/[^0-9]/g, ""));
+  return bedrag ? `€${bedrag - 40}` : prijs;
+}
+
 function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   const check = `${baseUrl}/images/mail/check.png`;
   return (
@@ -141,26 +147,44 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
                 {inc}
               </Text>
             ))}
-            {/* Prijsrij: kortingsblokje, de oude prijs doorgestreept, de nieuwe prijs en de knop */}
+            {/* Prijsblok: eerst de gewone prijs met het kortingsblokje, dan de regel die laat zien
+                dat de €40 van de code er nog af gaat, en daaronder wat je dan betaalt. */}
             <Row style={{ marginTop: "16px" }}>
-              <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
+              <Column style={{ verticalAlign: "middle" }}>
                 <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: "collapse" }}>
                   <tbody>
                     <tr>
                       {d.discount && (
                         <td className="m-badge-cell" style={{ verticalAlign: "middle", paddingRight: "12px" }}>
-                          <span className="m-badge d-badge" style={{ display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 12px" }}>{d.discount}</span>
+                          <span className="m-badge d-badge" style={{ display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "9px 12px" }}>{d.discount}</span>
                         </td>
                       )}
-                      <td className="m-pricetext-cell" style={{ verticalAlign: "middle" }}>
-                        <Text className="m-price d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
+                      <td style={{ verticalAlign: "middle" }}>
+                        <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
                           {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginRight: "10px" }}>{d.original}</span>}
-                          <span className="m-price-big" style={{ fontSize: "20px", fontWeight: 700 }}>{d.price}</span>
+                          Vanaf <span style={{ fontWeight: 700 }}>{d.price}</span>
                         </Text>
                       </td>
                     </tr>
                   </tbody>
                 </table>
+              </Column>
+            </Row>
+            <Section className="d-band" style={{ backgroundColor: "#F4F1EC", borderRadius: "6px", padding: "10px 12px", marginTop: "10px" }}>
+              <Row>
+                <Column style={{ verticalAlign: "middle" }}>
+                  <Text className="d-text" style={{ ...s.name, margin: 0 }}>Extra korting</Text>
+                </Column>
+                <Column align="right" style={{ verticalAlign: "middle", width: "1%" }}>
+                  <Text className="d-text" style={{ ...s.name, margin: 0, whiteSpace: "nowrap" }}>&minus; €40</Text>
+                </Column>
+              </Row>
+            </Section>
+            <Row style={{ marginTop: "12px" }}>
+              <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
+                <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
+                  Nu vanaf <span className="m-price-big" style={{ fontSize: "20px", fontWeight: 700 }}>{metCode(d.price)}</span>
+                </Text>
               </Column>
               <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
                 <span className="m-cta" style={{ display: "inline-block", backgroundColor: c.cta, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 20px", whiteSpace: "nowrap" }}>Bekijk &#8250;</span>
