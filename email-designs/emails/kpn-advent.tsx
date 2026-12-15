@@ -523,7 +523,8 @@ export const b1Props = {
   blokken: [
     {
       title: "Jouw extra code",
-      code: { title: "€40 cadeau", code: "VIA-40-2027", label: "Jouw unieke code", deadline: "17 januari 2027" },
+      // De echte code volgt; KPNVL-##### is voorlopig de opzet ervan.
+      code: { title: "€40 cadeau", code: "KPNVL-#####", label: "Jouw unieke code", deadline: "17 januari 2027" },
       naCode: "1 code per boeking. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
     },
     {
