@@ -379,10 +379,31 @@ const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path
  *  "Waar vind je je code?" hetzelfde al uit. Blijft klaarstaan voor de volgende mails. */
 export const SERVICE = "Je €40 code is geldig t/m 10 januari. Code kwijt? Kijk in de MijnKPN app bij de Attentkalender, dag 2, of in je mailbox.";
 
+/** Hotel Ter Zand, het kusthotel van deze actie (Jesse, 15-12-2026). Gegevens van de dealpagina
+ *  zelf: vanaf €289 voor 2 nachten in plaats van €601. Staat hier en niet in `automationDeals`,
+ *  want hij hoort bij deze campagne. */
+const terZand: AutomationDeal = {
+  hotelName: "Hotel Ter Zand",
+  stars: 4,
+  place: "Burgh-Haamstede",
+  packageTitle: "Exclusieve deal: ontdek het mooiste van Zeeland in 3 dagen, incl. 3-gangendiner",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-ter-zand-handwritten-collection-exclusieve-deal-2-nachten-incl-diner?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/5b843ba1-e0b1-4faa-9f33-f53d60e4810e?key=card",
+  includes: [
+    "2x overnachting met kamerupgrade",
+    "Dagelijks ontbijtbuffet",
+    "Culinair 3-gangendiner",
+    "Gebruik van zwembad en wellness",
+  ],
+  discount: "-52%",
+  price: "€289",
+  original: "€601",
+};
+
 /** De drie thema's uit de briefing, nu als arrangement: wellness, kust en bourgondisch. In de
  *  kaart staat boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. De
  *  hotels van de actie (onder andere Ter Zand bij de kust) volgen nog. */
-const arrangementen: AutomationDeal[] = [lauswolt, carltonBeach, steenenburg];
+const arrangementen: AutomationDeal[] = [lauswolt, terZand, steenenburg];
 
 export const n1Props = {
   recipientEmail: "sanne.dejong@gmail.com",
