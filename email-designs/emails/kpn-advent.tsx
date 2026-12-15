@@ -31,12 +31,13 @@ import { baseUrl, font, newsletter } from "../components/theme";
 
 const c = newsletter.light;
 
-/** Eigen regels van deze flow, naast die van de automationmails: het sfeerbeeld bovenaan is op een
- *  telefoon lager, anders vult het het halve scherm. De cel telt mee, want die bepaalt met zijn
- *  regelhoogte de hoogte van het vlak. */
+/** Eigen regels van deze flow, naast die van de automationmails: het sfeerbeeld bovenaan houdt op
+ *  een telefoon zijn verhouding van 16:9. Een vaste hoogte kan niet, want de breedte verschilt per
+ *  toestel; padding van 56,25 % van de breedte maakt het vlak even hoog als het hoort. */
 const kpnCss = `
 @media only screen and (max-width: 600px) {
-  .m-hero, .m-hero td { height: 150px !important; line-height: 150px !important; }
+  .m-hero { height: auto !important; }
+  .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 56.25% !important; }
 }
 `;
 
@@ -73,6 +74,8 @@ type Props = {
   preheader: string;
   /** Sfeerbeeld bovenaan, over de volle breedte. */
   hero?: string;
+  /** Het beeld is al op maat gemaakt en wordt in zijn geheel getoond, niet bijgesneden. */
+  heroVolledig?: boolean;
   /** Het samenwerkingslogo ViaLuxury × kpn, direct onder het sfeerbeeld. */
   lockup?: boolean;
   heading: string;
@@ -269,7 +272,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledig, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
@@ -301,10 +304,15 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
               verhouding van het beeld zelf (1252 bij 414), dus zonder bijsnijden. */}
           {hero && (
             <>
-              {/* Het beeld sluit aan op de zwarte kopbalk en is 207 px hoog (op een telefoon 150).
-                  De foto vult dat vlak als achtergrond, zodat een staande of vierkante foto uit het
-                  aanbod niet het halve scherm vult. */}
-              <Section className="m-hero" style={{ height: "207px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: "center", fontSize: 0, lineHeight: "207px" }}>&nbsp;</Section>
+              {/* Het beeld sluit aan op de zwarte kopbalk en staat in 16:9 (626 bij 352). Een foto
+                  uit het aanbod vult dat vlak als achtergrond, zodat een staande of vierkante foto
+                  niet het halve scherm vult. Een beeld dat al op maat gemaakt is (heroVolledig)
+                  staat er in zijn geheel in, zonder bijsnijden. */}
+              {heroVolledig ? (
+                <Img src={hero} alt="" width="626" style={{ display: "block", width: "100%", height: "auto" }} />
+              ) : (
+                <Section className="m-hero" style={{ height: "352px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: "center", fontSize: 0, lineHeight: "352px" }}>&nbsp;</Section>
+              )}
             </>
           )}
 
@@ -544,6 +552,7 @@ export const n1Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Kies je arrangement en boek met je code. Geldig t/m 10 januari.",
   hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
+  heroVolledig: true,
   lockup: true,
   heading: "Je nachtje weg wacht op je",
   intro: "Je hebt in de KPN Attentkalender je code voor een nachtje weg met €40 korting opgehaald. Fijn dat je er bent. Bij ViaLuxury boek je geen kale hotelkamer, maar een compleet arrangement met overnachting, ontbijt en vaak een diner. Jij hoeft alleen nog maar in te pakken.",
@@ -581,6 +590,7 @@ export const n2Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Dit zit er allemaal in een ViaLuxury arrangement. Plus 4 hotels die we je aanraden.",
   hero: `${baseUrl}/images/mail/kpn/n2-hero.jpg`,
+  heroVolledig: true,
   lockup: true,
   heading: "Alles geregeld, jij hoeft alleen te genieten",
   intro: "Een arrangement is alles wat een paar dagen weg fijn maakt, al voor je geregeld. Je checkt in, geniet van de wellness of maakt een frisse wandeling, schuift aan voor het diner en wordt de volgende ochtend wakker zonder wekker. Wat er precies bij zit, hangt af van het arrangement dat je kiest.",
@@ -611,6 +621,7 @@ export const b1Props = {
   // Zelfde drieluik als N1, zodat de flow herkenbaar blijft. De foto van het geboekte hotel
   // (dynamisch uit de briefing) komt hier later voor in de plaats.
   hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
+  heroVolledig: true,
   lockup: true,
   heading: "Welkom bij ViaLuxury",
   // Opzet 15-12-2026: de intro vertelt het cadeau meteen, daaronder de code met de knop en pas
