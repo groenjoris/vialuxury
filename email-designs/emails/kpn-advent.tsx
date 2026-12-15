@@ -78,8 +78,9 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
   return (
     <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden" }}>
       <Row>
-        <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top", backgroundImage: `url(${item.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-          <Link href={item.href} aria-label={item.label} className="m-rowphoto" style={{ display: "block", width: "190px", minHeight: "107px" }} />
+        {/* De foto is de halve rij: 293 px van de 586 px binnen de band. */}
+        <Column className="stack m-rowphoto-cell" style={{ width: "293px", verticalAlign: "top", backgroundImage: `url(${item.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+          <Link href={item.href} aria-label={item.label} className="m-rowphoto" style={{ display: "block", width: "293px", minHeight: "165px" }} />
         </Column>
         <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "16px 18px" }}>
           <Link href={item.href} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
