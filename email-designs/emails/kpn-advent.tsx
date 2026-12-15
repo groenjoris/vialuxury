@@ -37,6 +37,10 @@ const c = newsletter.light;
 const kpnCss = `
 @media only screen and (max-width: 600px) {
   .m-hero { height: auto !important; }
+  /* De tweede dag staat onder de eerste: het lijntje gaat van links naar boven. De kolommen
+     houden hun ruimte tot de rand, want de regel voor stack haalt de padding weg. */
+  .m-dagkolom { border-left: 0 !important; border-top: 1px solid #F0F0F0 !important; }
+  .m-dagpad { padding: 18px 20px !important; box-sizing: border-box !important; }
   .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 56.25% !important; }
 }
 `;
@@ -67,7 +71,8 @@ type TextBlok = {
 type Stappen = { title: string; steps: string[] };
 
 /** Voorbeelddagindeling: per dag een kaartje met wat je die dag doet. */
-type Dagen = { title: string; note?: string; days: { label: string; items: string[] }[] };
+type DagMoment = { icon: string; text: string };
+type Dagen = { title: string; note?: string; days: { label: string; items: DagMoment[] }[] };
 
 type Props = {
   recipientEmail: string;
@@ -114,23 +119,23 @@ function DagenBlok({ title, note, days }: Dagen) {
     <>
       <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{title}</Heading>
       {note && <Text className="d-muted" style={{ ...s.muted, margin: "6px 0 0" }}>{note}</Text>}
-      {days.map((dag, i) => (
-        // Het kaartje lijnt links uit, ook in een mail met gecentreerde tekst: het bolletje staat
-        // links naast de regel.
-        <Section key={dag.label} className="d-card" style={{ ...cardStyle, marginTop: i ? cardGap : "16px", padding: "18px 20px", textAlign: "left" }}>
-          <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "17px", margin: 0 }}>{dag.label}</Heading>
-          {dag.items.map((item, j) => (
-            <Row key={item} style={{ marginTop: j ? "8px" : "12px" }}>
-              <Column style={{ width: "18px", verticalAlign: "top" }}>
-                <Section style={{ width: "8px", height: "8px", backgroundColor: c.cta, borderRadius: "4px", marginTop: "9px" }}>&nbsp;</Section>
-              </Column>
-              <Column style={{ verticalAlign: "top" }}>
-                <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(item)}</Text>
-              </Column>
-            </Row>
+      {/* De twee dagen staan naast elkaar in één kaart, met een dun lijntje ertussen; op een
+          telefoon komen ze onder elkaar te staan en wordt dat lijntje een scheiding bovenin. */}
+      <Section className="d-card" style={{ ...cardStyle, marginTop: "16px", textAlign: "left" }}>
+        <Row>
+          {days.map((dag, i) => (
+            <Column key={dag.label} className={`stack m-dagpad${i ? " m-dagkolom" : ""}`} style={{ width: "50%", verticalAlign: "top", padding: "20px 22px", borderLeft: i ? "1px solid #F0F0F0" : undefined }}>
+              <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "17px", margin: 0 }}>{dag.label}</Heading>
+              {dag.items.map((item, j) => (
+                <Text key={item.text} className="d-text" style={{ ...s.body, margin: `${j ? 10 : 14}px 0 0`, paddingLeft: "28px", textIndent: "-28px" }}>
+                  <Img src={`${baseUrl}/images/mail/theme-${item.icon}.png`} alt="" width="18" height="18" style={{ display: "inline-block", verticalAlign: "-3px", marginRight: "10px" }} />
+                  {item.text}
+                </Text>
+              ))}
+            </Column>
           ))}
-        </Section>
-      ))}
+        </Row>
+      </Section>
     </>
   );
 }
@@ -605,8 +610,22 @@ export const n2Props = {
     title: "Zo kan jouw verblijf eruitzien",
     note: "Ter inspiratie, elk arrangement is net even anders.",
     days: [
-      { label: "Dag 1", items: ["Inchecken met een welkomstdrankje", "De middag vrij: wellness, wandelen of niets", "Aanschuiven voor een driegangendiner"] },
-      { label: "Dag 2", items: ["Uitgebreid ontbijten", "Wellness of een frisse wandeling", "Rustig uitchecken"] },
+      {
+        label: "Dag 1",
+        items: [
+          { icon: "wine", text: "Inchecken met een welkomstdrankje" },
+          { icon: "bath", text: "De middag vrij: wellness, wandelen of niets" },
+          { icon: "utensils", text: "Aanschuiven voor een driegangendiner" },
+        ],
+      },
+      {
+        label: "Dag 2",
+        items: [
+          { icon: "utensils", text: "Uitgebreid ontbijten" },
+          { icon: "leaf", text: "Wellness of een frisse wandeling" },
+          { icon: "building", text: "Rustig uitchecken" },
+        ],
+      },
     ],
   },
   dealSection: {

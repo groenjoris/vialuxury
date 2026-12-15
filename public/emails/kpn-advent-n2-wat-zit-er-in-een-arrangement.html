@@ -12,6 +12,11 @@
       rel="preload"
       as="image"
       href="/images/mail/kpn/vialuxury-x-kpn.png" />
+    <link rel="preload" as="image" href="/images/mail/theme-wine.png" />
+    <link rel="preload" as="image" href="/images/mail/theme-bath.png" />
+    <link rel="preload" as="image" href="/images/mail/theme-utensils.png" />
+    <link rel="preload" as="image" href="/images/mail/theme-leaf.png" />
+    <link rel="preload" as="image" href="/images/mail/theme-building.png" />
     <link rel="preload" as="image" href="/images/mail/check.png" />
     <link rel="preload" as="image" href="/images/mail/icon-phone-orange.png" />
     <link rel="preload" as="image" href="/images/mail/icon-instagram.png" />
@@ -78,6 +83,10 @@
     <style>
       @media only screen and (max-width: 600px) {
         .m-hero { height: auto !important; }
+        /* De tweede dag staat onder de eerste: het lijntje gaat van links naar boven. De kolommen
+           houden hun ruimte tot de rand, want de regel voor stack haalt de padding weg. */
+        .m-dagkolom { border-left: 0 !important; border-top: 1px solid #F0F0F0 !important; }
+        .m-dagpad { padding: 18px 20px !important; box-sizing: border-box !important; }
         .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 56.25% !important; }
       }
     </style>
@@ -311,273 +320,102 @@
                               cellspacing="0"
                               role="presentation"
                               class="d-card"
-                              style="background-color:#FFFFFF;border:1px solid #F0F0F0;border-radius:6px;box-shadow:0 2px 8px 0 rgba(0, 0, 0, 0.08);margin-top:16px;padding:18px 20px;text-align:left">
+                              style="background-color:#FFFFFF;border:1px solid #F0F0F0;border-radius:6px;box-shadow:0 2px 8px 0 rgba(0, 0, 0, 0.08);margin-top:16px;text-align:left">
                               <tbody>
                                 <tr>
                                   <td>
-                                    <h3
-                                      class="d-head"
-                                      style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:17px;line-height:1.3;color:#141414;margin:0">
-                                      Dag 1
-                                    </h3>
                                     <table
                                       align="center"
                                       width="100%"
                                       border="0"
                                       cellpadding="0"
                                       cellspacing="0"
-                                      role="presentation"
-                                      style="margin-top:12px">
+                                      role="presentation">
                                       <tbody style="width:100%">
                                         <tr style="width:100%">
                                           <td
+                                            class="stack m-dagpad"
                                             data-id="__react-email-column"
-                                            style="width:18px;vertical-align:top">
-                                            <table
-                                              align="center"
-                                              width="100%"
-                                              border="0"
-                                              cellpadding="0"
-                                              cellspacing="0"
-                                              role="presentation"
-                                              style="width:8px;height:8px;background-color:#FB862C;border-radius:4px;margin-top:9px">
-                                              <tbody>
-                                                <tr>
-                                                  <td> </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </td>
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="vertical-align:top">
+                                            style="width:50%;vertical-align:top;padding:20px 22px">
+                                            <h3
+                                              class="d-head"
+                                              style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:17px;line-height:1.3;color:#141414;margin:0">
+                                              Dag 1
+                                            </h3>
                                             <p
                                               class="d-text"
-                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
-                                              Inchecken met een welkomstdrankje
+                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:14px 0 0;padding-left:28px;text-indent:-28px;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              <img
+                                                alt=""
+                                                height="18"
+                                                src="/images/mail/theme-wine.png"
+                                                style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:10px"
+                                                width="18" />Inchecken met een
+                                              welkomstdrankje
+                                            </p>
+                                            <p
+                                              class="d-text"
+                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:10px 0 0;padding-left:28px;text-indent:-28px;margin-top:10px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              <img
+                                                alt=""
+                                                height="18"
+                                                src="/images/mail/theme-bath.png"
+                                                style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:10px"
+                                                width="18" />De middag vrij:
+                                              wellness, wandelen of niets
+                                            </p>
+                                            <p
+                                              class="d-text"
+                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:10px 0 0;padding-left:28px;text-indent:-28px;margin-top:10px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              <img
+                                                alt=""
+                                                height="18"
+                                                src="/images/mail/theme-utensils.png"
+                                                style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:10px"
+                                                width="18" />Aanschuiven voor
+                                              een driegangendiner
                                             </p>
                                           </td>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                    <table
-                                      align="center"
-                                      width="100%"
-                                      border="0"
-                                      cellpadding="0"
-                                      cellspacing="0"
-                                      role="presentation"
-                                      style="margin-top:8px">
-                                      <tbody style="width:100%">
-                                        <tr style="width:100%">
                                           <td
+                                            class="stack m-dagpad m-dagkolom"
                                             data-id="__react-email-column"
-                                            style="width:18px;vertical-align:top">
-                                            <table
-                                              align="center"
-                                              width="100%"
-                                              border="0"
-                                              cellpadding="0"
-                                              cellspacing="0"
-                                              role="presentation"
-                                              style="width:8px;height:8px;background-color:#FB862C;border-radius:4px;margin-top:9px">
-                                              <tbody>
-                                                <tr>
-                                                  <td> </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </td>
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="vertical-align:top">
+                                            style="width:50%;vertical-align:top;padding:20px 22px;border-left:1px solid #F0F0F0">
+                                            <h3
+                                              class="d-head"
+                                              style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:17px;line-height:1.3;color:#141414;margin:0">
+                                              Dag 2
+                                            </h3>
                                             <p
                                               class="d-text"
-                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
-                                              De middag vrij: wellness, wandelen
-                                              of niets
+                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:14px 0 0;padding-left:28px;text-indent:-28px;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              <img
+                                                alt=""
+                                                height="18"
+                                                src="/images/mail/theme-utensils.png"
+                                                style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:10px"
+                                                width="18" />Uitgebreid
+                                              ontbijten
                                             </p>
-                                          </td>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                    <table
-                                      align="center"
-                                      width="100%"
-                                      border="0"
-                                      cellpadding="0"
-                                      cellspacing="0"
-                                      role="presentation"
-                                      style="margin-top:8px">
-                                      <tbody style="width:100%">
-                                        <tr style="width:100%">
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="width:18px;vertical-align:top">
-                                            <table
-                                              align="center"
-                                              width="100%"
-                                              border="0"
-                                              cellpadding="0"
-                                              cellspacing="0"
-                                              role="presentation"
-                                              style="width:8px;height:8px;background-color:#FB862C;border-radius:4px;margin-top:9px">
-                                              <tbody>
-                                                <tr>
-                                                  <td> </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </td>
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="vertical-align:top">
                                             <p
                                               class="d-text"
-                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
-                                              Aanschuiven voor een
-                                              driegangendiner
+                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:10px 0 0;padding-left:28px;text-indent:-28px;margin-top:10px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              <img
+                                                alt=""
+                                                height="18"
+                                                src="/images/mail/theme-leaf.png"
+                                                style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:10px"
+                                                width="18" />Wellness of een
+                                              frisse wandeling
                                             </p>
-                                          </td>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
-                            <table
-                              align="center"
-                              width="100%"
-                              border="0"
-                              cellpadding="0"
-                              cellspacing="0"
-                              role="presentation"
-                              class="d-card"
-                              style="background-color:#FFFFFF;border:1px solid #F0F0F0;border-radius:6px;box-shadow:0 2px 8px 0 rgba(0, 0, 0, 0.08);margin-top:24px;padding:18px 20px;text-align:left">
-                              <tbody>
-                                <tr>
-                                  <td>
-                                    <h3
-                                      class="d-head"
-                                      style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:17px;line-height:1.3;color:#141414;margin:0">
-                                      Dag 2
-                                    </h3>
-                                    <table
-                                      align="center"
-                                      width="100%"
-                                      border="0"
-                                      cellpadding="0"
-                                      cellspacing="0"
-                                      role="presentation"
-                                      style="margin-top:12px">
-                                      <tbody style="width:100%">
-                                        <tr style="width:100%">
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="width:18px;vertical-align:top">
-                                            <table
-                                              align="center"
-                                              width="100%"
-                                              border="0"
-                                              cellpadding="0"
-                                              cellspacing="0"
-                                              role="presentation"
-                                              style="width:8px;height:8px;background-color:#FB862C;border-radius:4px;margin-top:9px">
-                                              <tbody>
-                                                <tr>
-                                                  <td> </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </td>
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="vertical-align:top">
                                             <p
                                               class="d-text"
-                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
-                                              Uitgebreid ontbijten
-                                            </p>
-                                          </td>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                    <table
-                                      align="center"
-                                      width="100%"
-                                      border="0"
-                                      cellpadding="0"
-                                      cellspacing="0"
-                                      role="presentation"
-                                      style="margin-top:8px">
-                                      <tbody style="width:100%">
-                                        <tr style="width:100%">
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="width:18px;vertical-align:top">
-                                            <table
-                                              align="center"
-                                              width="100%"
-                                              border="0"
-                                              cellpadding="0"
-                                              cellspacing="0"
-                                              role="presentation"
-                                              style="width:8px;height:8px;background-color:#FB862C;border-radius:4px;margin-top:9px">
-                                              <tbody>
-                                                <tr>
-                                                  <td> </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </td>
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="vertical-align:top">
-                                            <p
-                                              class="d-text"
-                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
-                                              Wellness of een frisse wandeling
-                                            </p>
-                                          </td>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                    <table
-                                      align="center"
-                                      width="100%"
-                                      border="0"
-                                      cellpadding="0"
-                                      cellspacing="0"
-                                      role="presentation"
-                                      style="margin-top:8px">
-                                      <tbody style="width:100%">
-                                        <tr style="width:100%">
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="width:18px;vertical-align:top">
-                                            <table
-                                              align="center"
-                                              width="100%"
-                                              border="0"
-                                              cellpadding="0"
-                                              cellspacing="0"
-                                              role="presentation"
-                                              style="width:8px;height:8px;background-color:#FB862C;border-radius:4px;margin-top:9px">
-                                              <tbody>
-                                                <tr>
-                                                  <td> </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </td>
-                                          <td
-                                            data-id="__react-email-column"
-                                            style="vertical-align:top">
-                                            <p
-                                              class="d-text"
-                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
-                                              Rustig uitchecken
+                                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:10px 0 0;padding-left:28px;text-indent:-28px;margin-top:10px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              <img
+                                                alt=""
+                                                height="18"
+                                                src="/images/mail/theme-building.png"
+                                                style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:10px"
+                                                width="18" />Rustig uitchecken
                                             </p>
                                           </td>
                                         </tr>
