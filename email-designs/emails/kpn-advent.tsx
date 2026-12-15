@@ -144,6 +144,13 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{intro}</Text>
           </Section>
 
+          {/* De hoofdknop staat direct onder de intro, boven de uitleg */}
+          {cta && (
+            <Section className="m-pad" style={{ padding: "24px 20px 0" }}>
+              <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
+            </Section>
+          )}
+
           {/* Zo gebruik je je code: de drie stappen van kiezen tot boeken */}
           {stappen && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
@@ -159,12 +166,6 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             </Section>
           ))}
 
-          {/* De enige hoofdknop van de mail */}
-          {cta && (
-            <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-              <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
-            </Section>
-          )}
         </Container>
 
         {/* S7 Themasectie: de thema's als tegels op de beige band */}
