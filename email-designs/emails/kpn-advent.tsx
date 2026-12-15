@@ -85,13 +85,19 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
         <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* Hoofdbeeld: de drie thema's naast elkaar (wellness, kamer aan zee en culinair), in de
               verhouding van het beeld zelf (1252 bij 414), dus zonder bijsnijden. */}
-          {hero && <Img src={hero} alt="" width="626" height="207" style={{ display: "block", width: "100%", height: "auto" }} />}
+          {hero && (
+            <>
+              {/* Lucht tussen de zwarte kopbalk en het beeld */}
+              <Section style={{ height: "24px", lineHeight: "24px", fontSize: 0 }}>&nbsp;</Section>
+              <Img src={hero} alt="" width="626" height="207" style={{ display: "block", width: "100%", height: "auto" }} />
+            </>
+          )}
 
           {/* Samenwerkingslogo onder het beeld: ViaLuxury × kpn. Dat mag wel in de mail zelf, de
               merkafspraak gaat over de onderwerpregel en de preheader. */}
           {lockup && (
-            <Section className="m-pad" style={{ padding: "20px 20px 0", textAlign: "center" }}>
-              <Img src={`${baseUrl}/images/mail/kpn/vialuxury-x-kpn.png`} alt="ViaLuxury × kpn" width="420" height="45" style={{ display: "inline-block", width: "420px", maxWidth: "100%", height: "auto" }} />
+            <Section className="m-pad" style={{ padding: "24px 20px 0", textAlign: "center" }}>
+              <Img src={`${baseUrl}/images/mail/kpn/vialuxury-x-kpn.png`} alt="ViaLuxury × kpn" width="300" height="32" style={{ display: "inline-block", width: "300px", maxWidth: "100%", height: "auto" }} />
             </Section>
           )}
 
