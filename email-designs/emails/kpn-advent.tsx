@@ -13,7 +13,7 @@ import {
   type ThemeTile,
 } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
-import { carltonBeach, dePlesman, lauswolt, steenenburg, villaRuimzicht } from "../lib/automationDeals";
+import { carltonBeach, dePlesman, lauswolt, villaRuimzicht } from "../lib/automationDeals";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Opvolgflow na de KPN Attentkalender (briefing Anoeska 14-12-2026). De ontvanger haalde op dag 2
@@ -416,10 +416,11 @@ const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path
  *  "Waar vind je je code?" hetzelfde al uit. Blijft klaarstaan voor de volgende mails. */
 export const SERVICE = "Je €40 code is geldig t/m 10 januari. Code kwijt? Kijk in de MijnKPN app bij de Attentkalender, dag 2, of in je mailbox.";
 
-/** Hotel Ter Zand, het kusthotel van deze actie (Jesse, 15-12-2026). Gegevens van de dealpagina
+/** Hotel Ter Zand, het kusthotel van deze actie (Jesse, 15-12-2026). Staat sinds de nieuwe
+ *  arrangementen niet meer in N1, maar blijft klaar voor een volgende mail. Gegevens van de dealpagina
  *  zelf: vanaf €289 voor 2 nachten in plaats van €601. Staat hier en niet in `automationDeals`,
  *  want hij hoort bij deze campagne. */
-const terZand: AutomationDeal = {
+export const terZand: AutomationDeal = {
   hotelName: "Hotel Ter Zand",
   stars: 4,
   place: "Burgh-Haamstede",
@@ -437,10 +438,49 @@ const terZand: AutomationDeal = {
   original: "€601",
 };
 
-/** De drie thema's uit de briefing, nu als arrangement: wellness, kust en bourgondisch. In de
- *  kaart staat boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. De
- *  hotels van de actie (onder andere Ter Zand bij de kust) volgen nog. */
-const arrangementen: AutomationDeal[] = [lauswolt, terZand, steenenburg];
+/** Hotel Villa Ruimzicht, het culinaire arrangement van deze actie (Jesse, 15-12-2026). Gegevens
+ *  van de dealpagina zelf: vanaf €249 voor 1 nacht in plaats van €382. */
+const villaRuimzichtKpn: AutomationDeal = {
+  hotelName: "Hotel Villa Ruimzicht",
+  stars: 4,
+  place: "Doetinchem",
+  packageTitle: "Culinair verblijf in een monumentale villa, incl. 4-gangendiner",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-villa-ruimzicht-2-daags-verblijf-in-een-monumentale-villa-incl-4-gangendiner?nights=1&rooms=1",
+  image: "https://asset.vialuxury.com/assets/8e9e4c45-ae41-49a5-be41-3ec8d6fc915c?key=card",
+  includes: [
+    "1x overnachting in een stijlvolle kamer",
+    "Live cooking ontbijt",
+    "4-Gangendiner (Gault&Millau)",
+    "Late check-out en gratis parkeren",
+  ],
+  discount: "-35%",
+  price: "€249",
+  original: "€382",
+};
+
+/** Inntel Hotels Den Haag Marina Beach, het wellnessarrangement van deze actie (Jesse,
+ *  15-12-2026). Gegevens van de dealpagina zelf: vanaf €229 voor 1 nacht in plaats van €452. */
+const inntelMarinaBeach: AutomationDeal = {
+  hotelName: "Inntel Hotels Den Haag Marina Beach",
+  stars: 4,
+  place: "Scheveningen",
+  packageTitle: "Overnacht in een luxe spa-kamer met whirlpool en uitzicht, incl. 3-gangendiner",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/inntel-hotels-den-haag-marina-beach-overnacht-in-een-luxe-spa-kamer-met-whirlpool-en-uitzicht-incl-3-gangendiner?nights=1&rooms=1",
+  image: "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb?key=card",
+  includes: [
+    "1x overnachting in een spa-kamer met whirlpool",
+    "Ontbijtbuffet met bubbels",
+    "3-Gangen verrassingsdiner",
+    "Onbeperkt gebruik van spa en zwembad",
+  ],
+  discount: "-49%",
+  price: "€229",
+  original: "€452",
+};
+
+/** De arrangementen van de actie (Jesse, 15-12-2026): culinair en wellness. In de kaart staat
+ *  boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. */
+const arrangementen: AutomationDeal[] = [villaRuimzichtKpn, inntelMarinaBeach];
 
 export const n1Props = {
   // Feedback 15-12-2026: de tekst staat gecentreerd, net als in B1.
