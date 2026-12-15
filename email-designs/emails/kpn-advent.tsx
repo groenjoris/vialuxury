@@ -3,6 +3,7 @@ import * as React from "react";
 import { PrimaryButton, TextLink, s, site } from "../components/crm";
 import {
   AutomationBand,
+  AutomationCodeBlock,
   AutomationFooter,
   AutomationHeader,
   automationCss,
@@ -36,7 +37,7 @@ type TextBlok = {
   title: string;
   body: string;
   links?: { label: string; href: string }[];
-  code?: { code: string; label?: string; deadline: string };
+  code?: { title?: string; code: string; label?: string; deadline: string };
   /** Zin onder de code, bijvoorbeeld de tip over flexibel boeken. */
   naCode?: string;
 };
@@ -70,21 +71,6 @@ type Props = {
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
 };
-
-/** De kortingscode in de stijl van deze flow: dezelfde kaart als de dealrijen, links uitgelijnd
- *  net als de rest van de mail, met de code op een beige vlak. Het gestippelde oranje kader van
- *  `AutomationCodeBlock` hoort bij de automationmails en staat hier te schreeuwerig. */
-function KpnCodeBlok({ code, label = "Jouw kortingscode", deadline }: { code: string; label?: string; deadline: string }) {
-  return (
-    <Section className="d-card" style={{ ...cardStyle, padding: "20px" }}>
-      <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>{label}</Text>
-      <Section className="d-band" style={{ backgroundColor: "#F4F1EC", borderRadius: "6px", padding: "12px 16px", marginTop: "8px" }}>
-        <Text className="d-head" style={{ fontFamily: font.heading, fontWeight: 700, fontSize: "22px", lineHeight: "28px", letterSpacing: "0.02em", color: c.text, margin: 0 }}>{code}</Text>
-      </Section>
-      <Text className="d-muted" style={{ ...s.muted, margin: "10px 0 0" }}>Geldig t/m {deadline}. Vul de code in bij het boeken.</Text>
-    </Section>
-  );
-}
 
 /** De dagen als kaartjes onder elkaar: de dag in de kop, daaronder wat je die dag doet met een
  *  oranje stip ervoor. Twee kolommen naast elkaar wordt in een mailclient te smal, dus ze staan
@@ -313,7 +299,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
               <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{accent(b.body)}</Text>
               {b.code && (
                 <Section style={{ marginTop: "16px" }}>
-                  <KpnCodeBlok code={b.code.code} label={b.code.label} deadline={b.code.deadline} />
+                  <AutomationCodeBlock title={b.code.title} code={b.code.code} label={b.code.label} deadline={b.code.deadline} />
                 </Section>
               )}
               {b.naCode && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.naCode)}</Text>}
@@ -471,7 +457,7 @@ export const b1Props = {
     {
       title: "Nog een uitje in het vooruitzicht",
       body: "Met zo'n hotelbeleving in het vooruitzicht kunnen we ons voorstellen dat je er niet één, maar twee wilt hebben. Daarom krijg je van ons een extra €40 kortingscode voor een boeking later in 2027. Zulke hoge kortingen geven we in 2027 maar zelden, dit is een uitzondering voor jou als nieuwe klant.",
-      code: { code: "VIA-40-2027", label: "Jouw extra kortingscode", deadline: "17 januari 2027" },
+      code: { title: "€40 cadeau", code: "VIA-40-2027", label: "Jouw unieke code", deadline: "17 januari 2027" },
       naCode: "Per boeking gebruik je 1 code. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
     },
   ],
