@@ -475,8 +475,9 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
 
 /* Kassabon: grijs kader met wit vlak erin */
 .cf__receipt-wrap { padding: 16px; border-radius: var(--radius); background: var(--c-surface); }
-/* Titel boven de kassabon, in het grijze kader; het ViaLuxury Ordernummer rechts op dezelfde hoogte. */
-.cf__receipt-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px 12px 16px; }
+/* Titel boven de kassabon, in het grijze kader; het ViaLuxury Ordernummer rechts op dezelfde hoogte, met het beige vlakje
+   tegen de rechterrand van het witte vlak (rechts geen marge; de titel houdt links 12 px). */
+.cf__receipt-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 4px 0 16px 12px; }
 .cf__receipt-title { margin: 0; }
 .cf__receipt { padding: 28px 28px 24px; border-radius: var(--radius-sm); background: var(--c-white); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
 .cf__trip-title { margin: 0 0 6px; font-size: var(--t-h2); line-height: 1.2; } /* reisnaam één stap onder de blokkop 'Jouw boeking' (h1) */
