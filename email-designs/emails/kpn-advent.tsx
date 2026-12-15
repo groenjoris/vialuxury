@@ -147,40 +147,12 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
                 {inc}
               </Text>
             ))}
-            {/* Prijsblok: eerst de gewone prijs met het kortingsblokje, dan de regel die laat zien
-                dat de €40 van de code er nog af gaat, en daaronder wat je dan betaalt. */}
-            <Row style={{ marginTop: "16px" }}>
-              <Column style={{ verticalAlign: "middle" }}>
-                <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: "collapse" }}>
-                  <tbody>
-                    <tr>
-                      {d.discount && (
-                        <td className="m-badge-cell" style={{ verticalAlign: "middle", paddingRight: "12px" }}>
-                          <span className="m-badge d-badge" style={{ display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "9px 12px" }}>{d.discount}</span>
-                        </td>
-                      )}
-                      <td style={{ verticalAlign: "middle" }}>
-                        <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
-                          {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginRight: "10px" }}>{d.original}</span>}
-                          Vanaf <span style={{ fontWeight: 700 }}>{d.price}</span>
-                        </Text>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </Column>
-            </Row>
-            <Section className="d-band" style={{ backgroundColor: "#F4F1EC", borderRadius: "6px", padding: "10px 12px", marginTop: "10px" }}>
-              <Row>
-                <Column style={{ verticalAlign: "middle" }}>
-                  <Text className="d-text" style={{ ...s.name, margin: 0 }}>Extra korting</Text>
-                </Column>
-                <Column align="right" style={{ verticalAlign: "middle", width: "1%" }}>
-                  <Text className="d-text" style={{ ...s.name, margin: 0, whiteSpace: "nowrap" }}>&minus; €40</Text>
-                </Column>
-              </Row>
+            {/* Prijsblok, kort: de vanafprijs, de €40 die eraf gaat en wat je dan betaalt */}
+            <Section style={{ marginTop: "14px" }}>
+              <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>Vanaf {d.price}</Text>
+              <Text style={{ ...s.muted, color: c.cta, fontWeight: 700, margin: "2px 0 0" }}>Extra korting &minus; €40</Text>
             </Section>
-            <Row style={{ marginTop: "12px" }}>
+            <Row style={{ marginTop: "8px" }}>
               <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
                 <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
                   Nu vanaf <span className="m-price-big" style={{ fontSize: "20px", fontWeight: 700 }}>{metCode(d.price)}</span>
