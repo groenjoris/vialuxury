@@ -186,11 +186,13 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
         <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* Vaste servicestrook: geldigheid van de code en waar je hem terugvindt */}
           {service && (
-            <Section className="m-pad" style={{ padding: "28px 20px 0" }}>
+            <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
               <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>{service}</Text>
             </Section>
           )}
-          <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>
+          {/* Evenveel lucht boven als onder de servicestrook: 32 px. Zonder die strook de 44 px
+              die de andere mails tussen de inhoud en de footer houden. */}
+          <Section style={{ height: service ? "32px" : "44px", lineHeight: service ? "32px" : "44px", fontSize: 0 }}>&nbsp;</Section>
         </Container>
         <AutomationFooter recipientEmail={recipientEmail} reason="omdat je je via de actie van KPN hebt aangemeld voor de nieuwsbrief van ViaLuxury" />
       </Body>
