@@ -517,14 +517,14 @@ export const b1Props = {
   lockup: true,
   heading: "Welkom bij ViaLuxury",
   // Opzet 15-12-2026: de intro vertelt het cadeau meteen, daaronder de code met de knop en pas
-  // daarna het account. De geldigheid staat onder het kader en niet erin, anders staat hij er
-  // twee keer vlak onder elkaar.
+  // daarna het account. Het kader houdt zijn eigen geldigheidsregel, dus die staat niet nog eens
+  // in de zin eronder.
   intro: "Bedankt voor je boeking, wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Met zo'n uitje in het vooruitzicht kunnen we ons voorstellen dat je er niet één, maar twee wilt. Daarom krijg je van ons een extra €40 korting voor een boeking later in 2027. Zo'n korting geven we zelden: dit is ons welkomstcadeau voor jou als nieuwe klant.",
   blokken: [
     {
       title: "Jouw extra code",
-      code: { code: "VIA-40-2027", label: "Jouw unieke code" },
-      naCode: "Geldig t/m 17 januari 2027, 1 code per boeking. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
+      code: { title: "€40 cadeau", code: "VIA-40-2027", label: "Jouw unieke code", deadline: "17 januari 2027" },
+      naCode: "1 code per boeking. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
     },
     {
       title: "Alles bij de hand",
