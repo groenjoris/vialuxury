@@ -90,13 +90,14 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {/* Samenwerkingslogo onder het beeld: ViaLuxury × kpn. Dat mag wel in de mail zelf, de
               merkafspraak gaat over de onderwerpregel en de preheader. */}
           {lockup && (
-            <Section className="m-pad" style={{ padding: "28px 20px 0", textAlign: "center" }}>
-              <Img src={`${baseUrl}/images/mail/kpn/vialuxury-x-kpn.png`} alt="ViaLuxury × kpn" width="320" height="35" style={{ display: "inline-block", width: "320px", maxWidth: "100%", height: "auto" }} />
+            <Section className="m-pad" style={{ padding: "20px 20px 0", textAlign: "center" }}>
+              <Img src={`${baseUrl}/images/mail/kpn/vialuxury-x-kpn.png`} alt="ViaLuxury × kpn" width="420" height="45" style={{ display: "inline-block", width: "420px", maxWidth: "100%", height: "auto" }} />
             </Section>
           )}
 
-          {/* Kop en intro. Geen aanhef: we weten de naam van deze ontvanger niet. */}
-          <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
+          {/* Kop en intro. Geen aanhef: we weten de naam van deze ontvanger niet. Staat het
+              samenwerkingslogo erboven, dan hoort de kop daar dicht tegenaan. */}
+          <Section className="m-pad" style={{ padding: lockup ? "20px 20px 0" : "32px 20px 0" }}>
             <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>
             <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{intro}</Text>
           </Section>
