@@ -154,7 +154,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
                 het groene blokje zegt in twee tekens waar de €40 vandaan komt, en de prijs met de
                 code erin is de grote. Zo is het geen sommetje maar een prijs met een reden. */}
             <Row style={{ marginTop: "20px" }}>
-              <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
+              <Column className="m-pricecell" style={{ verticalAlign: "middle", paddingRight: "16px" }}>
                 <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "28px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
                   <span className="d-muted" style={{ color: c.muted, fontSize: "15px", textDecoration: "line-through" }}>{d.price}</span>
                   <span style={{ display: "inline-block", backgroundColor: "#E6F9E6", color: "#0A7A0A", borderRadius: "4px", fontSize: "13px", fontWeight: 700, lineHeight: "18px", padding: "2px 7px", margin: "0 8px", verticalAlign: "2px" }}>&minus;€40</span>
