@@ -24,7 +24,7 @@ import AutomationRepeat, { repeat1Props, repeat2Props, repeat3Props, repeat4Prop
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
 import AutomationBrowse, { browse1Props, browse1ZonderNaamProps, browse2Props, browse3Props, browse3ZonderNaamProps } from "../emails/automation-browse";
 import AutomationSearch, { search1Props, search2Props, search2ZonderNaamProps, search3Props, search4Props } from "../emails/automation-search";
-import KpnAdvent, { n1Props } from "../emails/kpn-advent";
+import KpnAdvent, { b1Props, n1Props, n2Props } from "../emails/kpn-advent";
 
 /** MVP: geen accountdetailpagina, boekingslinks gaan naar het boekingenoverzicht. */
 const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
@@ -787,6 +787,26 @@ export const emails: EmailEntry[] = [
     preheader: "Kies je arrangement en boek met je code. Geldig t/m 10 januari.",
     Component: KpnAdvent,
     props: n1Props,
+  },
+  {
+    slug: "kpn-advent-n2-wat-zit-er-in-een-arrangement",
+    title: "N2 Wat zit er in een arrangement (vr 18 dec)",
+    description: "Tweede mail voor niet-boekers: wat je voor je geld krijgt, met een voorbeelddag en vier hotels voor deze winter.",
+    section: "kpn",
+    subject: "Een paar dagen weg, nergens aan denken",
+    preheader: "Dit zit er allemaal in een ViaLuxury arrangement. Plus 4 hotels die we je aanraden.",
+    Component: KpnAdvent,
+    props: n2Props,
+  },
+  {
+    slug: "kpn-advent-b1-welkom-extra-code",
+    title: "B1 Welkom en een extra €40 code (7 dagen na boeking)",
+    description: "Eerste mail voor boekers: welkom, je account en klantenservice, en een extra code van €40 voor een tweede uitje in 2027.",
+    section: "kpn",
+    subject: "Welkom bij ViaLuxury, we hebben nog iets voor je",
+    preheader: "Een extra €40 kortingscode voor je volgende uitje in 2027.",
+    Component: KpnAdvent,
+    props: b1Props,
   },
 ];
 

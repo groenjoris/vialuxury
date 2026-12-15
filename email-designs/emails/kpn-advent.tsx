@@ -1,8 +1,9 @@
 import { Body, Column, Container, Head, Heading, Html, Img, Link, Preview, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
-import { PrimaryButton, s, site } from "../components/crm";
+import { PrimaryButton, TextLink, s, site } from "../components/crm";
 import {
   AutomationBand,
+  AutomationCodeBlock,
   AutomationFooter,
   AutomationHeader,
   automationCss,
@@ -12,7 +13,7 @@ import {
   type ThemeTile,
 } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
-import { carltonBeach, lauswolt, steenenburg } from "../lib/automationDeals";
+import { carltonBeach, dePlesman, lauswolt, steenenburg, villaRuimzicht } from "../lib/automationDeals";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Opvolgflow na de KPN Attentkalender (briefing Anoeska 14-12-2026). De ontvanger haalde op dag 2
@@ -30,11 +31,22 @@ import { baseUrl, font, newsletter } from "../components/theme";
 
 const c = newsletter.light;
 
-/** Een tekstblok onder een eigen kop, bijvoorbeeld "Waar vind je je code?". */
-type TextBlok = { title: string; body: string };
+/** Een tekstblok onder een eigen kop, bijvoorbeeld "Waar vind je je code?". Een blok kan ook
+ *  tekstlinks onder zich hebben, en een kortingscode in het gestippelde kader. */
+type TextBlok = {
+  title: string;
+  body: string;
+  links?: { label: string; href: string; body?: string }[];
+  code?: { title?: string; code: string; label?: string; deadline: string };
+  /** Zin onder de code, bijvoorbeeld de tip over flexibel boeken. */
+  naCode?: string;
+};
 
 /** Het stappenblok "Zo gebruik je je code": genummerde stappen onder een kop. */
 type Stappen = { title: string; steps: string[] };
+
+/** Voorbeelddagindeling: per dag een kaartje met wat je die dag doet. */
+type Dagen = { title: string; note?: string; days: { label: string; items: string[] }[] };
 
 type Props = {
   recipientEmail: string;
@@ -46,14 +58,49 @@ type Props = {
   heading: string;
   intro: string;
   stappen?: Stappen;
+  dagen?: Dagen;
   blokken?: TextBlok[];
   themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
   /** S4 Hoteldeals: de arrangementen als dealrij, met een knop eronder. */
   dealSection?: { title: string; deals: AutomationDeal[]; cta?: { label: string; href: string } };
   cta?: { label: string; href: string };
+  /** Tweede, lichtere knop onder de hoofdknop, bijvoorbeeld "Naar mijn account". */
+  ctaTweede?: { label: string; href: string };
+  /** Tekstlink onder de knoppen, bijvoorbeeld "Bekijk alle arrangementen". */
+  tekstlink?: { label: string; href: string };
+  /** Waar de knoppen staan. "boven" (standaard) is direct onder de intro, zoals in N1. "onder"
+   *  zet ze na de tekstblokken, voor mails waar de knop pas slaat op wat je net gelezen hebt. */
+  knoppen?: "boven" | "onder";
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
 };
+
+/** De dagen als kaartjes onder elkaar: de dag in de kop, daaronder wat je die dag doet met een
+ *  oranje stip ervoor. Twee kolommen naast elkaar wordt in een mailclient te smal, dus ze staan
+ *  onder elkaar, net als de dealrijen. */
+function DagenBlok({ title, note, days }: Dagen) {
+  return (
+    <>
+      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{title}</Heading>
+      {note && <Text className="d-muted" style={{ ...s.muted, margin: "6px 0 0" }}>{note}</Text>}
+      {days.map((dag, i) => (
+        <Section key={dag.label} className="d-card" style={{ ...cardStyle, marginTop: i ? cardGap : "16px", padding: "18px 20px" }}>
+          <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "17px", margin: 0 }}>{dag.label}</Heading>
+          {dag.items.map((item, j) => (
+            <Row key={item} style={{ marginTop: j ? "8px" : "12px" }}>
+              <Column style={{ width: "18px", verticalAlign: "top" }}>
+                <Section style={{ width: "8px", height: "8px", backgroundColor: c.cta, borderRadius: "4px", marginTop: "9px" }}>&nbsp;</Section>
+              </Column>
+              <Column style={{ verticalAlign: "top" }}>
+                <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(item)}</Text>
+              </Column>
+            </Row>
+          ))}
+        </Section>
+      ))}
+    </>
+  );
+}
 
 /** De stappen als genummerde regels: het cijfer in een oranje rondje, de tekst ernaast. Een echte
  *  <ol> is in een mailclient niet te sturen, dus elke stap is een rij van twee kolommen. */
@@ -124,9 +171,9 @@ const kpnGroen = "#00C400";
 /** Zet "€40" in de tekst vet en in het groen van het KPN-logo, met het woord "korting" erbij als
  *  dat er direct achter staat, zodat de korting in de hele mail hetzelfde oogt. */
 function accent(tekst: string) {
-  return tekst.split(/(€40(?: korting)?|\n)/).map((deel, i) => {
+  return tekst.split(/((?:extra )?€40(?: kortingscode| korting\b)?|\n)/).map((deel, i) => {
     if (deel === "\n") return <br key={i} />;
-    return deel.startsWith("€40") ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel;
+    return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel;
   });
 }
 
@@ -184,7 +231,21 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, blokken, themeSection, dealSection, cta, service }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service }: Props) {
+  /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
+     `knoppen` direct onder de intro (N1, N2) of na de tekstblokken (B1). */
+  const knoppenBlok = cta ? (
+    <Section className="m-pad" style={{ padding: "24px 20px 0" }}>
+      <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
+      {ctaTweede && (
+        <Section style={{ marginTop: "12px" }}>
+          <Link href={ctaTweede.href} style={{ display: "inline-block", border: `1px solid ${c.cta}`, borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.cta, textDecoration: "none", padding: "11px 20px" }}>{ctaTweede.label}</Link>
+        </Section>
+      )}
+      {tekstlink && <Text style={{ margin: 0 }}><TextLink href={tekstlink.href}>{tekstlink.label}</TextLink></Text>}
+    </Section>
+  ) : null;
+
   return (
     <Html lang="nl">
       <Head>
@@ -220,12 +281,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{accent(intro)}</Text>
           </Section>
 
-          {/* De hoofdknop staat direct onder de intro, boven de uitleg */}
-          {cta && (
-            <Section className="m-pad" style={{ padding: "24px 20px 0" }}>
-              <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
-            </Section>
-          )}
+          {knoppen === "boven" && knoppenBlok}
 
           {/* Zo gebruik je je code: de drie stappen van kiezen tot boeken */}
           {stappen && (
@@ -234,13 +290,34 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             </Section>
           )}
 
+          {/* Zo kan jouw verblijf eruitzien: de voorbeelddagindeling */}
+          {dagen && (
+            <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
+              <DagenBlok {...dagen} />
+            </Section>
+          )}
+
           {/* Tekstblokken, bijvoorbeeld waar je je code terugvindt */}
           {blokken?.map((b) => (
             <Section key={b.title} className="m-pad" style={{ padding: "32px 20px 0" }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>
               <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{accent(b.body)}</Text>
+              {b.code && (
+                <Section style={{ marginTop: "16px" }}>
+                  <AutomationCodeBlock title={b.code.title} code={b.code.code} label={b.code.label} deadline={b.code.deadline} />
+                </Section>
+              )}
+              {b.naCode && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.naCode)}</Text>}
+              {b.links?.map((l) => (
+                <React.Fragment key={l.href}>
+                  {l.body && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(l.body)}</Text>}
+                  <Text style={{ margin: 0 }}><TextLink href={l.href}>{l.label}</TextLink></Text>
+                </React.Fragment>
+              ))}
             </Section>
           ))}
+
+          {knoppen === "onder" && knoppenBlok}
 
           {/* S4 Hoteldeals: de arrangementen als dealrij, zoals op de site en in de andere mails */}
           {dealSection && (
@@ -302,10 +379,31 @@ const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path
  *  "Waar vind je je code?" hetzelfde al uit. Blijft klaarstaan voor de volgende mails. */
 export const SERVICE = "Je €40 code is geldig t/m 10 januari. Code kwijt? Kijk in de MijnKPN app bij de Attentkalender, dag 2, of in je mailbox.";
 
+/** Hotel Ter Zand, het kusthotel van deze actie (Jesse, 15-12-2026). Gegevens van de dealpagina
+ *  zelf: vanaf €289 voor 2 nachten in plaats van €601. Staat hier en niet in `automationDeals`,
+ *  want hij hoort bij deze campagne. */
+const terZand: AutomationDeal = {
+  hotelName: "Hotel Ter Zand",
+  stars: 4,
+  place: "Burgh-Haamstede",
+  packageTitle: "Exclusieve deal: ontdek het mooiste van Zeeland in 3 dagen, incl. 3-gangendiner",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-ter-zand-handwritten-collection-exclusieve-deal-2-nachten-incl-diner?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/5b843ba1-e0b1-4faa-9f33-f53d60e4810e?key=card",
+  includes: [
+    "2x overnachting met kamerupgrade",
+    "Dagelijks ontbijtbuffet",
+    "Culinair 3-gangendiner",
+    "Gebruik van zwembad en wellness",
+  ],
+  discount: "-52%",
+  price: "€289",
+  original: "€601",
+};
+
 /** De drie thema's uit de briefing, nu als arrangement: wellness, kust en bourgondisch. In de
  *  kaart staat boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. De
  *  hotels van de actie (onder andere Ter Zand bij de kust) volgen nog. */
-const arrangementen: AutomationDeal[] = [lauswolt, carltonBeach, steenenburg];
+const arrangementen: AutomationDeal[] = [lauswolt, terZand, steenenburg];
 
 export const n1Props = {
   recipientEmail: "sanne.dejong@gmail.com",
@@ -335,6 +433,72 @@ export const n1Props = {
     deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
+} satisfies Props;
+
+/** De vier tips voor deze winter in N2: wellness, kust, kasteel en stad. Echte hotels van de
+ *  actie volgen nog. */
+const winterTips: AutomationDeal[] = [lauswolt, carltonBeach, villaRuimzicht, dePlesman];
+
+/** N2, vrijdag 18 december: wat zit er nu eigenlijk in een arrangement? Deze mail verkoopt niet
+ *  de korting maar het product, met een voorbeelddag als bewijs. De servicestrook staat hier wel
+ *  onderaan: er is geen blok meer dat de code uitlegt. */
+export const n2Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Dit zit er allemaal in een ViaLuxury arrangement. Plus 4 hotels die we je aanraden.",
+  hero: `${baseUrl}/images/mail/kpn/n2-hero.jpg`,
+  lockup: true,
+  heading: "Alles geregeld, jij hoeft alleen te genieten",
+  intro: "Een arrangement is alles wat een paar dagen weg fijn maakt, al voor je geregeld. Je checkt in, geniet van de wellness of maakt een frisse wandeling, schuift aan voor het diner en wordt de volgende ochtend wakker zonder wekker. Wat er precies bij zit, hangt af van het arrangement dat je kiest.",
+  cta: { label: "Ontdek alle arrangementen", href: `${site}/first-release/search` },
+  dagen: {
+    title: "Zo kan jouw verblijf eruitzien",
+    note: "Ter inspiratie, elk arrangement is net even anders.",
+    days: [
+      { label: "Dag 1", items: ["Inchecken met een welkomstdrankje", "De middag vrij: wellness, wandelen of niets", "Aanschuiven voor een driegangendiner"] },
+      { label: "Dag 2", items: ["Uitgebreid ontbijten", "Wellness of een frisse wandeling", "Rustig uitchecken"] },
+    ],
+  },
+  dealSection: {
+    title: "Onze tips voor deze winter",
+    deals: winterTips,
+  },
+  service: SERVICE,
+} satisfies Props;
+
+/** B1, zeven dagen na de boeking: welkom bij ViaLuxury, met het account, de klantenservice en een
+ *  extra code van €40 voor een tweede uitje later in 2027. Geen dealsectie: deze mail gaat over de
+ *  boeking die er al is, de tekstlink leidt naar het aanbod. De servicestrook gaat hier over de
+ *  extra code, niet over de code uit de kalender. */
+export const b1Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Een extra €40 kortingscode voor je volgende uitje in 2027.",
+  // Zelfde drieluik als N1, zodat de flow herkenbaar blijft. De foto van het geboekte hotel
+  // (dynamisch uit de briefing) komt hier later voor in de plaats.
+  hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
+  lockup: true,
+  heading: "Welkom bij ViaLuxury",
+  intro: "Bedankt voor je boeking. Wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Net als KPN houden wij van trouwe klanten. Daarom maken we het je graag zo makkelijk mogelijk, met goed advies en hulp waar je die nodig hebt.",
+  blokken: [
+    {
+      title: "Alles bij de hand",
+      body: "In je account vind je alle informatie over je boeking. Log in met je e-mailadres, je ontvangt direct een inlogcode per mail.",
+      links: [
+        { label: "Log in en bekijk je boeking", href: `${site}/first-release/account/boekingen` },
+        { body: "Hulp nodig? Bekijk onze FAQ of neem contact op, onze klantenservice helpt je graag.", label: "Naar de FAQ", href: `${site}/first-release/faq` },
+      ],
+    },
+    {
+      title: "Nog een uitje in het vooruitzicht",
+      body: "Met zo'n hotelbeleving in het vooruitzicht kunnen we ons voorstellen dat je er niet één, maar twee wilt hebben. Daarom krijg je van ons een extra €40 kortingscode voor een boeking later in 2027. Zulke hoge kortingen geven we in 2027 maar zelden, dit is een uitzondering voor jou als nieuwe klant.",
+      code: { title: "€40 cadeau", code: "VIA-40-2027", label: "Jouw unieke code", deadline: "17 januari 2027" },
+      naCode: "Per boeking gebruik je 1 code. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
+    },
+  ],
+  knoppen: "onder",
+  // Eén actie onderaan. "Naar mijn account" staat al als link in "Alles bij de hand" en
+  // "Bekijk alle arrangementen" wees naar dezelfde pagina als de knop zelf.
+  cta: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
+  service: "Je extra code van €40 is geldig t/m 17 januari 2027 en geldt voor een verblijf later in 2027.",
 } satisfies Props;
 
 KpnAdvent.PreviewProps = n1Props;
