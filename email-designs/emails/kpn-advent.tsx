@@ -124,9 +124,10 @@ const kpnGroen = "#00C400";
 /** Zet "€40" in de tekst vet en in het groen van het KPN-logo, met het woord "korting" erbij als
  *  dat er direct achter staat, zodat de korting in de hele mail hetzelfde oogt. */
 function accent(tekst: string) {
-  return tekst.split(/(€40(?: korting)?)/).map((deel, i) =>
-    deel.startsWith("€40") ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel,
-  );
+  return tekst.split(/(€40(?: korting)?|\n)/).map((deel, i) => {
+    if (deel === "\n") return <br key={i} />;
+    return deel.startsWith("€40") ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel;
+  });
 }
 
 /** De prijs met de €40 van de code eraf, uit de vanafprijs van het arrangement. */
@@ -314,7 +315,7 @@ export const n1Props = {
     title: "Zo gebruik je je code",
     steps: [
       "Kies een arrangement op vialuxury.nl.",
-      "Gebruik je code uit de KPN Attentkalender tijdens het boeken. De €40 gaat er direct af.",
+      "Gebruik je code uit de KPN Attentkalender tijdens het boeken.\nDe €40 gaat er direct af.",
       "Boek uiterlijk 10 januari. Liever later in 2027 op pad? Dat is geen probleem, je verblijf mag ook na 10 januari zijn. Per boeking gebruik je 1 code.",
     ],
   },
