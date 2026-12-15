@@ -10,12 +10,14 @@
   /* Colors */
   --c-white: #ffffff;
   --c-black: #000000;
-  --c-via-black: #1a1e1e;      /* primary text / dark surfaces */
+  /* Tekstkleuren gelijk aan de site (variables.css: --color-text-primary #141414, --color-text-secondary #555555,
+     --color-text-muted #999999), zodat de checkout en de bevestigingspagina dezelfde kleurcodes hebben als de rest. */
+  --c-via-black: #141414;      /* primary text / dark surfaces */
   --c-via-orange: #ff7e00;     /* primary CTA */
   --c-via-orange-hover: #e67100;
   --c-via-green: #36c890;      /* accent / recommended / discount */
-  --c-dark-grey: #515454;      /* secondary text, radio outline */
-  --c-medium-grey: #888989;    /* tertiary text */
+  --c-dark-grey: #555555;      /* secondary text, radio outline */
+  --c-medium-grey: #999999;    /* tertiary text */
   --c-light-grey: #d9d9d9;     /* borders */
   --c-surface: #f7f7f7;        /* subtle backgrounds */
   --c-green-soft: #eaf9f2;     /* soft green background */
