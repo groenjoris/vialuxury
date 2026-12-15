@@ -110,10 +110,10 @@ function DagenBlok({ title, note, days }: Dagen) {
 
 /** De stappen als genummerde regels: het cijfer in een oranje rondje, de tekst ernaast. Een echte
  *  <ol> is in een mailclient niet te sturen, dus elke stap is een rij van twee kolommen. */
-function StappenBlok({ title, steps }: Stappen) {
+function StappenBlok({ title, steps, midden }: Stappen & { midden?: boolean }) {
   return (
     <>
-      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{title}</Heading>
+      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0, textAlign: midden ? "center" : undefined }}>{title}</Heading>
       {steps.map((step, i) => (
         <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
           <Column style={{ width: "42px", verticalAlign: "top" }}>
@@ -295,7 +295,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {/* Zo gebruik je je code: de drie stappen van kiezen tot boeken */}
           {stappen && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-              <StappenBlok {...stappen} />
+              <StappenBlok {...stappen} midden={gecentreerd} />
             </Section>
           )}
 
@@ -331,12 +331,12 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {/* S4 Hoteldeals: de arrangementen als dealrij, zoals op de site en in de andere mails */}
           {dealSection && (
             <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
-              <Heading as="h2" className="m-h2 d-head" style={h2Style}>{dealSection.title}</Heading>
+              <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, ...midden }}>{dealSection.title}</Heading>
               {dealSection.deals.map((d, i) => (
                 <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
               ))}
               {dealSection.cta && (
-                <Section style={{ marginTop: "24px" }}>
+                <Section style={{ marginTop: "24px", ...midden }}>
                   <PrimaryButton href={dealSection.cta.href}>{dealSection.cta.label}</PrimaryButton>
                 </Section>
               )}
@@ -415,6 +415,8 @@ const terZand: AutomationDeal = {
 const arrangementen: AutomationDeal[] = [lauswolt, terZand, steenenburg];
 
 export const n1Props = {
+  // Feedback 15-12-2026: de tekst staat gecentreerd, net als in B1.
+  gecentreerd: true,
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Kies je arrangement en boek met je code. Geldig t/m 10 januari.",
   hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
