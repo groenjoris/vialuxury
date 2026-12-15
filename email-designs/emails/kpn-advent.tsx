@@ -204,8 +204,9 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
 const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path}`;
 const img = (id: string) => `https://asset.vialuxury.com/assets/${id}?key=card`;
 
-/** De vaste servicestrook uit de briefing, onderaan elke mail van deze flow. */
-const SERVICE = "Je €40 code is geldig t/m 10 januari. Code kwijt? Kijk in de MijnKPN app bij de Attentkalender, dag 2, of in je mailbox.";
+/** De servicestrook uit de briefing. Staat bewust niet in N1 (15-12-2026): daar legt het blok
+ *  "Waar vind je je code?" hetzelfde al uit. Blijft klaarstaan voor de volgende mails. */
+export const SERVICE = "Je €40 code is geldig t/m 10 januari. Code kwijt? Kijk in de MijnKPN app bij de Attentkalender, dag 2, of in je mailbox.";
 
 /** De drie thema's uit de briefing, met bij elk arrangement de prijs inclusief de korting, zodat
  *  €40 tastbaar wordt. De foto's komen uit het bestaande aanbod; de echte hotels van de actie
@@ -259,7 +260,6 @@ export const n1Props = {
     items: themes,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
-  service: SERVICE,
 } satisfies Props;
 
 KpnAdvent.PreviewProps = n1Props;

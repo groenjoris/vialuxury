@@ -847,7 +847,8 @@ Afspraken uit de briefing die in elke mail gelden:
   tekst mag je er wel naar verwijzen. De herkenning zit in de eerste zin van de mail.
 - Bij elk arrangement de prijs inclusief de korting ("Vanaf €249, met je code €209"), zodat €40
   tastbaar wordt.
-- Onderaan de vaste servicestrook: tot wanneer de code geldig is en waar je hem terugvindt.
+- De vaste servicestrook (geldigheid van de code en waar je hem terugvindt) staat klaar in
+  `SERVICE`, maar niet in N1: daar zegt het blok "Waar vind je je code?" hetzelfde al.
 - Geen aanhef: van deze ontvangers kennen we de naam niet.
 
 V1 (15-12-2026) is alleen N1 "Je cadeau staat nog klaar". De foto's komen nog uit het bestaande
