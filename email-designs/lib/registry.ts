@@ -780,7 +780,7 @@ export const emails: EmailEntry[] = [
   // Klaviyo-naam zodra die bekend is.
   {
     slug: "kpn-advent-n1-cadeau-staat-klaar",
-    title: "N1 Je cadeau staat nog klaar (di 15 dec)",
+    title: "N1 Je cadeau staat nog klaar (di 16 dec)",
     description: "Eerste mail voor niet-boekers: herkenning via de Attentkalender in de eerste zin, uitleg hoe je de code gebruikt, waar je hem terugvindt en drie thema's met de prijs inclusief korting.",
     section: "kpn",
     subject: "Je €40 korting voor een weekendje weg staat nog klaar",

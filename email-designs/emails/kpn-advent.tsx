@@ -501,6 +501,30 @@ const inntelMarinaBeach: AutomationDeal = {
  *  staat boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. */
 const arrangementen: AutomationDeal[] = [villaRuimzichtKpn, inntelMarinaBeach, terZand];
 
+/** De drie thema's van N1 (briefing 15-12-2026), elk met het arrangement van de actie erachter.
+ *  De prijs staat per persoon: de helft van de prijs voor twee, naar boven afgerond, en daarnaast
+ *  wat je met de code betaalt. */
+const themategels: ThemeTile[] = [
+  {
+    label: "Wellness en tot rust komen",
+    note: "vanaf €115 p.p., met jouw code €95 p.p.",
+    href: inntelMarinaBeach.url,
+    image: inntelMarinaBeach.image,
+  },
+  {
+    label: "Kust en uitwaaien",
+    note: "vanaf €145 p.p., met jouw code €125 p.p.",
+    href: terZand.url,
+    image: terZand.image,
+  },
+  {
+    label: "Bourgondisch genieten",
+    note: "vanaf €125 p.p., met jouw code €105 p.p.",
+    href: villaRuimzichtKpn.url,
+    image: villaRuimzichtKpn.image,
+  },
+];
+
 export const n1Props = {
   // Feedback 15-12-2026: de tekst staat gecentreerd, net als in B1.
   gecentreerd: true,
@@ -526,9 +550,9 @@ export const n1Props = {
     },
   ],
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
-  dealSection: {
+  themeSection: {
     title: "Waar heb jij zin in?",
-    deals: arrangementen,
+    items: themategels,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
 } satisfies Props;
@@ -642,6 +666,17 @@ const brabantFietsroute: AutomationDeal = {
   original: "€1.870",
 };
 
+const ardennenRoute: AutomationDeal = {
+  hotelName: "Marcourt-en-Ardenne · Ribeauvillé",
+  packageTitle: "Verken de Ardennen & wijnstreek Elzas in 6 dagen",
+  url: "https://vialuxury.com/nl-NL/vakanties/6-daagse-rondreis-ardennen-elzas?nights=5",
+  image: "https://asset.vialuxury.com/assets/3cbd06ba-051b-48fe-b2ad-460df5569671?key=card",
+  includes: ["5x overnachting in 2 hotels", "Dagelijks ontbijt", "Door de Ardennen en de Elzas", "De route ligt klaar"],
+  discount: "-40%",
+  price: "€669",
+  original: "€1.120",
+};
+
 /** N3, dinsdag 22 december: na de feestdagen iets om naar uit te kijken. Kort gehouden, want
  *  vlak voor kerst heeft niemand tijd. */
 export const n3Props = {
@@ -679,9 +714,8 @@ export const n3bProps = {
   heading: "Samen op route",
   intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de datum kies je zelf.",
   blokken: [
-    { title: "Met de auto op pad", deals: [parijsRoute, veluweRoute] },
-    // Het aanbod heeft op dit moment één fietsvakantie; een tweede komt erbij zodra die er is.
-    { title: "Op de fiets", deals: [brabantFietsroute] },
+    // Auto en fiets door elkaar, zoals op de pagina auto- en fietsvakanties zelf.
+    { title: "Van hotel naar hotel", deals: [parijsRoute, brabantFietsroute, veluweRoute, ardennenRoute] },
   ],
   knoppen: "onder",
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
@@ -773,7 +807,7 @@ export const n7Props = {
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
   ctaTweede: { label: "Vragen? Onze klantenservice helpt je graag", href: "https://vialuxury.com/nl-NL/service-center/faqs" },
-  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
+  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
 
@@ -794,7 +828,7 @@ export const n8Props = {
   ],
   knoppen: "onder",
   cta: { label: "Boek vandaag met korting", href: `${site}/first-release/search` },
-  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
+  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
 
