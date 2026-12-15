@@ -24,6 +24,7 @@ import AutomationRepeat, { repeat1Props, repeat2Props, repeat3Props, repeat4Prop
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
 import AutomationBrowse, { browse1Props, browse1ZonderNaamProps, browse2Props, browse3Props, browse3ZonderNaamProps } from "../emails/automation-browse";
 import AutomationSearch, { search1Props, search2Props, search2ZonderNaamProps, search3Props, search4Props } from "../emails/automation-search";
+import KpnAdvent, { n1Props } from "../emails/kpn-advent";
 
 /** MVP: geen accountdetailpagina, boekingslinks gaan naar het boekingenoverzicht. */
 const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
@@ -33,10 +34,12 @@ const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
 // app/data/commercieel-emails.json, preview /commercieel/<slug>).
 // "repeat": de mails van de herhaalboekingflow fl010 (eigen omgeving /repeat-booking, lijst
 // app/data/repeat-emails.json).
+// "kpn": de opvolgflow na de KPN Attentkalender (alleen light, eigen lijst
+// app/data/kpn-emails.json, preview /kpn-adventkalender/<slug>).
 // "automation": de uitgewerkte automationmails voor Klaviyo (alleen light, eigen lijst
 // app/data/automation-emails.json). De slug is exact de Klaviyo-naam uit de briefing, zodat de
 // geëxporteerde HTML (public/emails/<slug>.html) net zo heet als de template in Klaviyo.
-export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel";
+export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel" | "kpn";
 
 export type EmailEntry = {
   slug: string;
@@ -770,6 +773,20 @@ export const emails: EmailEntry[] = [
     preheader: "Kies je favoriete thema en ontdek wat bij je past.",
     Component: AutomationSearch,
     props: search4Props,
+  },
+
+  // ── KPN Attentkalender, opvolgflow (briefing Anoeska 14-12-2026) ─────────────────────────
+  // Spoor N (niet-boekers) en spoor B (boekers). V1: alleen N1. De slugs krijgen hun
+  // Klaviyo-naam zodra die bekend is.
+  {
+    slug: "kpn-advent-n1-cadeau-staat-klaar",
+    title: "N1 Je cadeau staat nog klaar (di 15 dec)",
+    description: "Eerste mail voor niet-boekers: herkenning via de Attentkalender in de eerste zin, uitleg hoe je de code gebruikt, waar je hem terugvindt en drie thema's met de prijs inclusief korting.",
+    section: "kpn",
+    subject: "Je €40 korting voor een weekendje weg staat nog klaar",
+    preheader: "Kies je arrangement en boek met je code. Geldig t/m 10 januari.",
+    Component: KpnAdvent,
+    props: n1Props,
   },
 ];
 

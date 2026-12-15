@@ -93,6 +93,8 @@
           <NuxtLink class="start-btn" to="/automation/v01_tf021_fl011_nl-NL_1_abandoned_cart">Automations</NuxtLink>
           <!-- De herhaalboekingflow (fl010) heeft een eigen omgeving. -->
           <NuxtLink class="start-btn" to="/repeat-booking/v01_tf010_fl010_nl-NL_1_repeatbooking_short_review">Repeated booking</NuxtLink>
+          <!-- De opvolgmails na de KPN Attentkalender (briefing 14-12-2026). -->
+          <NuxtLink class="start-btn" to="/kpn-adventkalender/kpn-advent-n1-cadeau-staat-klaar">KPN adventkalender opvolgflow</NuxtLink>
         </div>
       </section>
 
