@@ -83,9 +83,9 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
       <Body className="d-bg" style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
         <AutomationHeader />
         <Container style={{ width: "100%", maxWidth: "626px" }}>
-          {/* Sfeerbeeld: in de briefing een ontbijt op bed in een lichte hotelkamer. Dit is nog een
-              foto uit het bestaande aanbod; de definitieve foto volgt. */}
-          {hero && <Img src={hero} alt="" width="626" height="352" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />}
+          {/* Hoofdbeeld: de drie thema's naast elkaar (wellness, kamer aan zee en culinair), in de
+              verhouding van het beeld zelf (1252 bij 414), dus zonder bijsnijden. */}
+          {hero && <Img src={hero} alt="" width="626" height="207" style={{ display: "block", width: "100%", height: "auto" }} />}
 
           {/* Samenwerkingslogo onder het beeld: ViaLuxury × kpn. Dat mag wel in de mail zelf, de
               merkafspraak gaat over de onderwerpregel en de preheader. */}
@@ -180,7 +180,7 @@ const themes: ThemeTile[] = [
 export const n1Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Kies je arrangement en boek met je code. Geldig t/m 10 januari.",
-  hero: img("d30a6e61-eacd-471a-9305-8e8aa2fef321"),
+  hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
   lockup: true,
   heading: "Je nachtje weg wacht op je",
   intro: "Je hebt in de KPN Attentkalender je code voor een nachtje weg met €40 korting opgehaald. Fijn dat je er bent. Bij ViaLuxury boek je geen kale hotelkamer, maar een compleet arrangement met overnachting, ontbijt en vaak een diner. Jij hoeft alleen nog maar in te pakken.",
