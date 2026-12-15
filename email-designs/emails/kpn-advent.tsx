@@ -1,4 +1,4 @@
-import { Body, Column, Container, Head, Heading, Html, Img, Preview, Row, Section, Text } from "@react-email/components";
+import { Body, Column, Container, Head, Heading, Html, Img, Link, Preview, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { PrimaryButton, s, site } from "../components/crm";
 import {
@@ -6,8 +6,8 @@ import {
   AutomationFooter,
   AutomationHeader,
   automationCss,
+  cardStyle,
   h2Style,
-  ThemeSection,
   type ThemeTile,
 } from "../components/automation";
 import { baseUrl, font, newsletter } from "../components/theme";
@@ -69,6 +69,27 @@ function StappenBlok({ title, steps }: Stappen) {
         </Row>
       ))}
     </>
+  );
+}
+
+/** Een thema als liggende rij: de foto links, de naam, de prijsregel en de link rechts. Dezelfde
+ *  opzet als de dealrij in de andere mails, dus op een telefoon schuift de foto boven de tekst. */
+function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
+  return (
+    <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden" }}>
+      <Row>
+        <Column className="stack m-rowphoto-cell" style={{ width: "190px", verticalAlign: "top", backgroundImage: `url(${item.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+          <Link href={item.href} aria-label={item.label} className="m-rowphoto" style={{ display: "block", width: "190px", minHeight: "107px" }} />
+        </Column>
+        <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "16px 18px" }}>
+          <Link href={item.href} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+            <Text className="d-text" style={{ ...s.name, margin: 0 }}>{item.label}</Text>
+            {item.note && <Text className="d-muted" style={{ ...s.muted, margin: "4px 0 0" }}>{item.note}</Text>}
+            <Text style={{ fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "1.4", color: c.link, textDecoration: "underline", margin: "12px 0 0" }}>Bekijk</Text>
+          </Link>
+        </Column>
+      </Row>
+    </Section>
   );
 }
 
@@ -134,7 +155,11 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
         {/* S7 Themasectie: de thema's als tegels op de beige band */}
         {themeSection && (
           <AutomationBand top="48px">
-            <ThemeSection title={themeSection.title} note={themeSection.note} items={themeSection.items} />
+            <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, marginBottom: "16px" }}>{themeSection.title}</Heading>
+            {themeSection.items.map((item, i) => (
+              <ThemeRow key={item.href} item={item} top={i ? "16px" : "0"} />
+            ))}
+            <Text className="d-muted" style={{ ...s.muted, margin: "16px 0 0" }}>{themeSection.note}</Text>
           </AutomationBand>
         )}
 
