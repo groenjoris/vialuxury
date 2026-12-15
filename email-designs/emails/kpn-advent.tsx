@@ -37,6 +37,8 @@ type TextBlok = {
   title: string;
   body: string;
   links?: { label: string; href: string; body?: string }[];
+  /** Tweede alinea onder de body, voor een zin die zelf al een link in de tekst heeft. */
+  extra?: string;
   code?: { title?: string; code: string; label?: string; deadline: string };
   /** Zin onder de code, bijvoorbeeld de tip over flexibel boeken. */
   naCode?: string;
@@ -317,6 +319,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             <Section key={b.title} className="m-pad" style={{ padding: "32px 20px 0", ...midden }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>
               <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{accent(b.body, accentKleur)}</Text>
+              {b.extra && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.extra, accentKleur)}</Text>}
               {b.code && (
                 <Section style={{ marginTop: "16px" }}>
                   <AutomationCodeBlock title={b.code.title} code={b.code.code} label={b.code.label} deadline={b.code.deadline} />
@@ -499,9 +502,7 @@ export const b1Props = {
     {
       title: "Alles bij de hand",
       body: `In je account vind je alle informatie over je boeking. [Log in met je e-mailadres](${site}/first-release/account/boekingen), je ontvangt direct een inlogcode per mail.`,
-      links: [
-        { body: "Hulp nodig? Bekijk onze FAQ of neem contact op, onze klantenservice helpt je graag.", label: "Naar de FAQ", href: `${site}/first-release/faq` },
-      ],
+      extra: `Hulp nodig? [Bekijk onze FAQ](${site}/first-release/faq) of neem contact op, onze klantenservice helpt je graag.`,
     },
     {
       title: "Nog een uitje in het vooruitzicht",
