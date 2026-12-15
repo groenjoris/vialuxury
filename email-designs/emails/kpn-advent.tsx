@@ -451,7 +451,9 @@ export const n2Props = {
 export const b1Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Een extra €40 kortingscode voor je volgende uitje in 2027.",
-  hero: `${baseUrl}/images/mail/kpn/b1-hero.jpg`,
+  // Zelfde drieluik als N1, zodat de flow herkenbaar blijft. De foto van het geboekte hotel
+  // (dynamisch uit de briefing) komt hier later voor in de plaats.
+  hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
   lockup: true,
   heading: "Welkom bij ViaLuxury",
   intro: "Bedankt voor je boeking. Wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Net als KPN houden wij van trouwe klanten. Daarom maken we het je graag zo makkelijk mogelijk, met goed advies en hulp waar je die nodig hebt.",
