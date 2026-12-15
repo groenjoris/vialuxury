@@ -118,6 +118,9 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
  *  het kortingsblokje, de oude prijs, de nieuwe prijs en de knop. Eigen versie voor deze flow:
  *  `AutomationDealRow` zet de hotelnaam bovenaan en heeft de kop "Arrangement" boven de
  *  inclusies, en die mails mogen hier niet door veranderen. */
+/** Het groen uit het KPN-logo, voor het bedrag dat de code eraf haalt. */
+const kpnGroen = "#00C400";
+
 /** De prijs met de €40 van de code eraf, uit de vanafprijs van het arrangement. */
 function metCode(prijs?: string) {
   const bedrag = Number((prijs ?? "").replace(/[^0-9]/g, ""));
@@ -150,7 +153,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
             {/* Prijsblok, kort: de vanafprijs, de €40 die eraf gaat en wat je dan betaalt */}
             <Section style={{ marginTop: "14px" }}>
               <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>Vanaf {d.price}</Text>
-              <Text style={{ ...s.muted, color: c.cta, fontWeight: 700, margin: "2px 0 0" }}>Extra korting &minus; €40</Text>
+              <Text style={{ ...s.muted, color: kpnGroen, fontWeight: 700, margin: "2px 0 0" }}>&minus; €40</Text>
             </Section>
             <Row style={{ marginTop: "8px" }}>
               <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
