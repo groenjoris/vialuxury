@@ -237,21 +237,23 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
             </ol>
 
             <h2 class="cf__h2 cf__h2--todo">Wat je zelf doet</h2>
+            <!-- Iconen uit de core icons (assets/icons/core icons: circle-check, passport, money-bill); de fiets is
+                 dezelfde als op de site bij de fietsvakantie (public/icons/mht/bike.svg). -->
             <ul class="cf__todos">
               <li class="cf__todo">
-                <svg class="cf__todo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" /><path d="M8 12.5l2.5 2.5L16 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg class="cf__todo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" stroke-linecap="square" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" /><path d="M7 13L10 16L17 8" /></svg>
                 <span class="t-body">Je hoeft nu niks te doen: je boeking is rond.</span>
               </li>
               <li class="cf__todo">
-                <svg class="cf__todo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="2" /><path d="M9 16.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                <svg class="cf__todo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" stroke-linecap="square" aria-hidden="true"><path d="M12.0001 6.5C13.3707 8.63205 13.3707 11.3679 12.0001 13.5C10.6295 11.3679 10.6295 8.63205 12.0001 6.5Z" fill="currentColor" stroke="none" /><path d="M15.5 10.0001C13.368 11.3707 10.6321 11.3707 8.5 10.0001C10.6321 8.62952 13.368 8.62951 15.5 10.0001Z" fill="currentColor" stroke="none" /><path d="M18 2C19.1046 2 20 2.89543 20 4V20C20 21.1046 19.1046 22 18 22H4V2H18Z" /><path d="M9 18H15" /><path d="M12 14C14.2091 14 16 12.2091 16 10C16 7.79086 14.2091 6 12 6C9.79086 6 8 7.79086 8 10C8 12.2091 9.79086 14 12 14Z" /></svg>
                 <span class="t-body">Zorg dat je op vakantie een geldig identiteitsbewijs bij je hebt (paspoort, rijbewijs of ID-kaart); de hotels vragen daar bij het inchecken om.</span>
               </li>
               <li class="cf__todo">
-                <svg class="cf__todo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="2" /><path d="M6.5 9.5h.01M17.5 14.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+                <svg class="cf__todo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" stroke-linecap="square" aria-hidden="true"><path d="M1 5V19H23V5H1Z" /><path d="M12 14.5C13.3807 14.5 14.5 13.3807 14.5 12C14.5 10.6193 13.3807 9.5 12 9.5C10.6193 9.5 9.5 10.6193 9.5 12C9.5 13.3807 10.6193 14.5 12 14.5Z" /><path d="M5 15H6" /><path d="M18 9H19" /></svg>
                 <span class="t-body">Hou er rekening mee dat de hotels een borgsom kunnen vragen.</span>
               </li>
               <li v-if="isBike" class="cf__todo">
-                <svg class="cf__todo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5" stroke="currentColor" stroke-width="2" /><circle cx="18.5" cy="17" r="3.5" stroke="currentColor" stroke-width="2" /><path d="M5.5 17l3.5-8h5l4.5 8M9 9H6.5M13.5 9l-3 8M14 6h2.5l2 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg class="cf__todo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" stroke-linecap="square" aria-hidden="true"><path d="M19 20C21.2091 20 23 18.2091 23 16C23 13.7909 21.2091 12 19 12C16.7909 12 15 13.7909 15 16C15 18.2091 16.7909 20 19 20Z" /><path d="M5 20C7.20914 20 9 18.2091 9 16C9 13.7909 7.20914 12 5 12C2.79086 12 1 13.7909 1 16C1 18.2091 2.79086 20 5 20Z" /><path d="M5 15.5L6.5 9H17.5H16.5" /><path d="M19 15.5L16.7039 5.55028C16.4945 4.64282 15.6864 4 14.7551 4H14" /><path d="M9 6H5" /></svg>
                 <span class="t-body">Zorg dat je een goed onderhouden fiets bij je hebt. Fietshuur is niet bij de boeking inbegrepen.</span>
               </li>
             </ul>
