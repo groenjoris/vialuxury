@@ -76,6 +76,8 @@ type Props = {
   hero?: string;
   /** Het beeld is al op maat gemaakt en wordt in zijn geheel getoond, niet bijgesneden. */
   heroVolledig?: boolean;
+  /** Lucht tussen de zwarte kopbalk en het beeld. */
+  heroLucht?: boolean;
   /** Het samenwerkingslogo ViaLuxury × kpn, direct onder het sfeerbeeld. */
   lockup?: boolean;
   heading: string;
@@ -272,7 +274,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledig, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledig, heroLucht, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
@@ -310,8 +312,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
                   staat er in zijn geheel in, zonder bijsnijden. */}
               {heroVolledig ? (
                 <>
-                  {/* Een eigen header krijgt lucht boven zich, zoals in de eerste mails. */}
-                  <Section style={{ height: "24px", lineHeight: "24px", fontSize: 0 }}>&nbsp;</Section>
+                  {heroLucht && <Section style={{ height: "24px", lineHeight: "24px", fontSize: 0 }}>&nbsp;</Section>}
                   <Img src={hero} alt="" width="626" style={{ display: "block", width: "100%", height: "auto" }} />
                 </>
               ) : (
@@ -557,6 +558,7 @@ export const n1Props = {
   preheader: "Kies je arrangement en boek met je code. Geldig t/m 10 januari.",
   hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
   heroVolledig: true,
+  heroLucht: true,
   lockup: true,
   heading: "Je nachtje weg wacht op je",
   intro: "Je hebt in de KPN Attentkalender je code voor een nachtje weg met €40 korting opgehaald. Fijn dat je er bent. Bij ViaLuxury boek je geen kale hotelkamer, maar een compleet arrangement met overnachting, ontbijt en vaak een diner. Jij hoeft alleen nog maar in te pakken.",
@@ -626,6 +628,7 @@ export const b1Props = {
   // (dynamisch uit de briefing) komt hier later voor in de plaats.
   hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
   heroVolledig: true,
+  heroLucht: true,
   lockup: true,
   heading: "Welkom bij ViaLuxury",
   // Opzet 15-12-2026: de intro vertelt het cadeau meteen, daaronder de code met de knop en pas
