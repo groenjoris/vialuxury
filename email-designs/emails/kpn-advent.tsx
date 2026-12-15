@@ -84,9 +84,23 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
         </Column>
         <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "16px 18px" }}>
           <Link href={item.href} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
-            <Text className="d-text" style={{ ...s.name, margin: 0 }}>{item.label}</Text>
-            {item.note && <Text className="d-muted" style={{ ...s.muted, margin: "4px 0 0" }}>{item.note}</Text>}
-            <Text style={{ fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "1.4", color: c.link, textDecoration: "underline", margin: "12px 0 0" }}>Bekijk</Text>
+            {/* De tekstkolom is even hoog als de foto min de marges (165 - 32), zodat "Bekijk"
+                onderaan de rij uitlijnt. Op een telefoon vervalt die hoogte (`m-auto-h`). */}
+            <table role="presentation" cellPadding={0} cellSpacing={0} border={0} className="m-auto-h" style={{ width: "100%", height: "133px", borderCollapse: "collapse" }}>
+              <tbody>
+                <tr>
+                  <td style={{ verticalAlign: "top" }}>
+                    <Text className="d-text" style={{ ...s.name, margin: 0 }}>{item.label}</Text>
+                    {item.note && <Text className="d-muted" style={{ ...s.muted, margin: "4px 0 0" }}>{item.note}</Text>}
+                  </td>
+                </tr>
+                <tr>
+                  <td style={{ verticalAlign: "bottom", height: "1px" }}>
+                    <Text style={{ fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "1.4", color: c.link, textDecoration: "underline", margin: "12px 0 0" }}>Bekijk</Text>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </Link>
         </Column>
       </Row>
