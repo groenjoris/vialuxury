@@ -256,9 +256,9 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
                   <span v-else class="cf__stay-img cf__stay-img--empty" aria-hidden="true" />
                   <div class="cf__stay-body">
                     <p class="cf__stay-name">{{ h.name }} <span v-if="h.starRating" class="cf__stars" aria-hidden="true"><span v-for="n in h.starRating" :key="n"><svg class="icon-star" viewBox="0 0 18 18" width="1em" height="1em" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M16.963,6.786c-.088-.271-.323-.469-.605-.51l-4.62-.671L9.672,1.418c-.252-.512-1.093-.512-1.345,0l-2.066,4.186-4.62,.671c-.282,.041-.517,.239-.605,.51-.088,.271-.015,.57,.19,.769l3.343,3.258-.79,4.601c-.048,.282,.067,.566,.298,.734,.231,.167,.538,.189,.79,.057l4.132-2.173,4.132,2.173c.11,.058,.229,.086,.349,.086,.155,0,.31-.048,.441-.143,.231-.168,.347-.452,.298-.734l-.79-4.601,3.343-3.258c.205-.199,.278-.498,.19-.769Z"/></svg></span></span></p>
-                    <p class="t-caption c-mgrey cf__stay-meta">{{ h.city }} · {{ h.nights }} {{ h.nights === 1 ? 'nacht' : 'nachten' }} · {{ h.from }} t/m {{ h.to }}</p>
+                    <p class="t-body c-mgrey cf__stay-meta">{{ h.city }} · {{ h.nights }} {{ h.nights === 1 ? 'nacht' : 'nachten' }} · {{ h.from }} t/m {{ h.to }}</p>
                     <ul class="cf__stay-items">
-                      <li v-for="item in h.items" :key="item" class="t-caption c-grey">
+                      <li v-for="item in h.items" :key="item" class="t-body c-grey">
                         <!-- Vinkje in de tekstkleur (niet groen: te druk), zelfde vinkje als in het account en op de PDP. -->
                         <svg class="cf__stay-check" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" aria-hidden="true"><path d="M3 13L8 19L21 5" /></svg>
                         <span>{{ item }}</span>
@@ -277,14 +277,14 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
                   <svg v-else class="cf__extra-icon cf__extra-icon--off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
                   <div>
                     <p class="cf__stay-name">{{ isFlex ? 'Flexibel annuleren' : 'Niet terugbetaalbaar' }}</p>
-                    <p class="t-caption c-grey">{{ isFlex ? `Tot ${cancelDate} 23:59 uur (31 dagen voor aankomst) kosteloos annuleren van de gehele vakantie.` : 'Bij zowel wijzigen als annuleren ontvang je geen bedrag retour.' }}</p>
+                    <p class="t-body c-grey">{{ isFlex ? `Tot ${cancelDate} 23:59 uur (31 dagen voor aankomst) kosteloos annuleren van de gehele vakantie.` : 'Bij zowel wijzigen als annuleren ontvang je geen bedrag retour.' }}</p>
                   </div>
                 </li>
                 <li v-if="hasBaggage" class="cf__extra">
                   <svg class="cf__extra-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6v14M17 6v14" stroke="currentColor" stroke-width="2" stroke-linecap="square" /><path d="M9 6V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" stroke="currentColor" stroke-width="2" stroke-linecap="square" /><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" stroke="currentColor" stroke-width="2" /></svg>
                   <div>
                     <p class="cf__stay-name">Bagagetransfer</p>
-                    <p class="t-caption c-grey">Je bagage reist elke etappe vooruit naar het volgende hotel; jij fietst met alleen een dagtas.</p>
+                    <p class="t-body c-grey">Je bagage reist elke etappe vooruit naar het volgende hotel; jij fietst met alleen een dagtas.</p>
                   </div>
                 </li>
               </ul>
@@ -294,11 +294,11 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
                 <div class="cf__price-row"><span class="t-body">{{ trip.typeLabel }}, {{ persons }} personen{{ isFlex ? ', incl. flexibel annuleren' : '' }}</span><span class="t-body">{{ money(listTotal) }}</span></div>
                 <div class="cf__price-row"><span class="t-body">Korting ({{ discountPct }}%)</span><span class="t-body">−{{ money(discount) }}</span></div>
                 <div class="cf__price-row"><span class="t-body">Boekingskosten</span><span class="t-body">{{ money(BOOKING_FEE) }}</span></div>
-                <div class="cf__price-row cf__price-row--total"><span class="t-body t-bold">Totaal</span><span class="t-body t-bold">{{ money(total) }}</span></div>
+                <div class="cf__price-row cf__price-row--total"><span class="t-body-lg t-bold">Totaal</span><span class="t-body-lg t-bold">{{ money(total) }}</span></div>
                 <div class="cf__price-row"><span class="t-body">Betaald</span><span class="t-body">{{ money(total) }}</span></div>
-                <div class="cf__price-row cf__price-row--due"><span class="t-body t-bold">Te betalen</span><span class="t-body t-bold">{{ money(0) }}</span></div>
+                <div class="cf__price-row cf__price-row--due"><span class="t-body-lg t-bold">Te betalen</span><span class="t-body-lg t-bold">{{ money(0) }}</span></div>
                 <!-- Wat ter plekke nog komt, direct onder het nulbedrag ("nog wel", niet "alleen"). -->
-                <p class="t-caption c-mgrey cf__price-note">Bij aankomst betaal je nog wel<br>de lokale toeristenbelasting.</p>
+                <p class="t-body c-mgrey cf__price-note">Bij aankomst betaal je nog wel<br>de lokale toeristenbelasting.</p>
               </div>
             </div>
           </section>
@@ -349,8 +349,9 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
 
 <style scoped>
 /* Typografie: alleen de zes maten van de checkout-tokens — 32 display (titel op de foto), 24 h1 (blokkoppen 'Wat er nu
-   gebeurt' en 'Jouw boeking'), 20 h2 (overige koppen, reisnaam), 16 body-lg (staptitels, hotelnamen, FAQ-vragen),
-   14 body (alle lopende tekst, links, prijsregels, boekingsnummervlakjes) en 12 caption (bijschriften, inclusies,
+   gebeurt' en 'Jouw boeking'), 20 h2 (overige koppen, reisnaam), 16 body-lg (staptitels, hotelnamen, FAQ-vragen,
+   Totaal en Te betalen), 14 body (alle lopende tekst: ook de inclusies, plaats/datums, de tekst onder annuleren en
+   bagagetransfer en de toeristenbelastingregel; links, prijsregels, boekingsnummervlakjes) en 12 caption (alleen
    eyebrow, nummerbollen, sterren). Geen losse pixelmaten ertussen. */
 .page { position: relative; min-height: 100vh; display: flex; flex-direction: column; }
 .page--white { background: var(--c-white); }
@@ -458,7 +459,7 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
 /* Wat je krijgt: kamer + alle inclusies onder elkaar (zoals in de bevestigingsmail). */
 .cf__stay-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .cf__stay-items li { display: flex; align-items: flex-start; gap: 6px; }
-.cf__stay-check { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+.cf__stay-check { flex-shrink: 0; font-size: 14px; margin-top: 3px; }
 .cf__stay-ref { margin-top: 8px; }
 
 /* Flexibel annuleren / bagagetransfer: het icoon staat in de kolom van de nummerbolletjes (zelfde raster als de hotels). */
@@ -529,7 +530,6 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
   .cf__stay-items { gap: 4px; }
   .cf__stay-check { font-size: 16px; margin-top: 4px; }
   .cf__stay-ref { margin-top: 12px; }
-  .cf .cf__stay-meta, .cf .cf__stay-items li, .cf .cf__extra .t-caption, .cf .cf__price-note { font-size: var(--t-body); line-height: var(--lh-body); }
   .cf__extras { padding-left: 0; }
   .cf__extra { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
   .cf__gift-img { max-width: 300px; margin: 0 auto; }
