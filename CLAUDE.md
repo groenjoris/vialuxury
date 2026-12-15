@@ -852,7 +852,9 @@ Afspraken uit de briefing die in elke mail gelden:
   `SERVICE`, maar niet in N1: daar zegt het blok "Waar vind je je code?" hetzelfde al.
 - Geen aanhef: van deze ontvangers kennen we de naam niet.
 
-V1 (15-12-2026) is alleen N1 "Je cadeau staat nog klaar". De foto's komen nog uit het bestaande
+Gebouwd: N1 "Je cadeau staat nog klaar" (15-12-2026) en N2 "Wat zit er in een arrangement"
+(18-12-2026, met de voorbeelddagindeling `dagen` en vier hoteltips; hier staat de servicestrook
+wel onderaan). De foto's komen nog uit het bestaande
 aanbod en de hotels van de actie (onder andere Ter Zand) volgen nog, net als de Klaviyo-namen voor
 de slugs.
 

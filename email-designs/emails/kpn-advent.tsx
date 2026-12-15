@@ -12,7 +12,7 @@ import {
   type ThemeTile,
 } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
-import { carltonBeach, lauswolt, steenenburg } from "../lib/automationDeals";
+import { carltonBeach, dePlesman, lauswolt, steenenburg, villaRuimzicht } from "../lib/automationDeals";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Opvolgflow na de KPN Attentkalender (briefing Anoeska 14-12-2026). De ontvanger haalde op dag 2
@@ -36,6 +36,9 @@ type TextBlok = { title: string; body: string };
 /** Het stappenblok "Zo gebruik je je code": genummerde stappen onder een kop. */
 type Stappen = { title: string; steps: string[] };
 
+/** Voorbeelddagindeling: per dag een kaartje met wat je die dag doet. */
+type Dagen = { title: string; note?: string; days: { label: string; items: string[] }[] };
+
 type Props = {
   recipientEmail: string;
   preheader: string;
@@ -46,6 +49,7 @@ type Props = {
   heading: string;
   intro: string;
   stappen?: Stappen;
+  dagen?: Dagen;
   blokken?: TextBlok[];
   themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
   /** S4 Hoteldeals: de arrangementen als dealrij, met een knop eronder. */
@@ -54,6 +58,33 @@ type Props = {
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
 };
+
+/** De dagen als kaartjes onder elkaar: de dag in de kop, daaronder wat je die dag doet met een
+ *  oranje stip ervoor. Twee kolommen naast elkaar wordt in een mailclient te smal, dus ze staan
+ *  onder elkaar, net als de dealrijen. */
+function DagenBlok({ title, note, days }: Dagen) {
+  return (
+    <>
+      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{title}</Heading>
+      {note && <Text className="d-muted" style={{ ...s.muted, margin: "6px 0 0" }}>{note}</Text>}
+      {days.map((dag, i) => (
+        <Section key={dag.label} className="d-card" style={{ ...cardStyle, marginTop: i ? cardGap : "16px", padding: "18px 20px" }}>
+          <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "17px", margin: 0 }}>{dag.label}</Heading>
+          {dag.items.map((item, j) => (
+            <Row key={item} style={{ marginTop: j ? "8px" : "12px" }}>
+              <Column style={{ width: "18px", verticalAlign: "top" }}>
+                <Section style={{ width: "8px", height: "8px", backgroundColor: c.cta, borderRadius: "4px", marginTop: "9px" }}>&nbsp;</Section>
+              </Column>
+              <Column style={{ verticalAlign: "top" }}>
+                <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(item)}</Text>
+              </Column>
+            </Row>
+          ))}
+        </Section>
+      ))}
+    </>
+  );
+}
 
 /** De stappen als genummerde regels: het cijfer in een oranje rondje, de tekst ernaast. Een echte
  *  <ol> is in een mailclient niet te sturen, dus elke stap is een rij van twee kolommen. */
@@ -184,7 +215,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, blokken, themeSection, dealSection, cta, service }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, service }: Props) {
   return (
     <Html lang="nl">
       <Head>
@@ -231,6 +262,13 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {stappen && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
               <StappenBlok {...stappen} />
+            </Section>
+          )}
+
+          {/* Zo kan jouw verblijf eruitzien: de voorbeelddagindeling */}
+          {dagen && (
+            <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
+              <DagenBlok {...dagen} />
             </Section>
           )}
 
@@ -335,6 +373,36 @@ export const n1Props = {
     deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
+} satisfies Props;
+
+/** De vier tips voor deze winter in N2: wellness, kust, kasteel en stad. Echte hotels van de
+ *  actie volgen nog. */
+const winterTips: AutomationDeal[] = [lauswolt, carltonBeach, villaRuimzicht, dePlesman];
+
+/** N2, vrijdag 18 december: wat zit er nu eigenlijk in een arrangement? Deze mail verkoopt niet
+ *  de korting maar het product, met een voorbeelddag als bewijs. De servicestrook staat hier wel
+ *  onderaan: er is geen blok meer dat de code uitlegt. */
+export const n2Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Dit zit er allemaal in een ViaLuxury arrangement. Plus 4 hotels die we je aanraden.",
+  hero: `${baseUrl}/images/mail/kpn/n2-hero.jpg`,
+  lockup: true,
+  heading: "Alles geregeld, jij hoeft alleen te genieten",
+  intro: "Een arrangement is alles wat een paar dagen weg fijn maakt, al voor je geregeld. Je checkt in, geniet van de wellness of maakt een frisse wandeling, schuift aan voor het diner en wordt de volgende ochtend wakker zonder wekker. Wat er precies bij zit, hangt af van het arrangement dat je kiest.",
+  cta: { label: "Ontdek alle arrangementen", href: `${site}/first-release/search` },
+  dagen: {
+    title: "Zo kan jouw verblijf eruitzien",
+    note: "Ter inspiratie, elk arrangement is net even anders.",
+    days: [
+      { label: "Dag 1", items: ["Inchecken met een welkomstdrankje", "De middag vrij: wellness, wandelen of niets", "Aanschuiven voor een driegangendiner"] },
+      { label: "Dag 2", items: ["Uitgebreid ontbijten", "Wellness of een frisse wandeling", "Rustig uitchecken"] },
+    ],
+  },
+  dealSection: {
+    title: "Onze tips voor deze winter",
+    deals: winterTips,
+  },
+  service: SERVICE,
 } satisfies Props;
 
 KpnAdvent.PreviewProps = n1Props;
