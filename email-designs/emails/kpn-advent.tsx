@@ -31,6 +31,15 @@ import { baseUrl, font, newsletter } from "../components/theme";
 
 const c = newsletter.light;
 
+/** Eigen regels van deze flow, naast die van de automationmails: het sfeerbeeld bovenaan is op een
+ *  telefoon lager, anders vult het het halve scherm. De cel telt mee, want die bepaalt met zijn
+ *  regelhoogte de hoogte van het vlak. */
+const kpnCss = `
+@media only screen and (max-width: 600px) {
+  .m-hero, .m-hero td { height: 150px !important; line-height: 150px !important; }
+}
+`;
+
 /** Een tekstblok onder een eigen kop, bijvoorbeeld "Waar vind je je code?". Een blok kan ook
  *  tekstlinks onder zich hebben, en een kortingscode in het gestippelde kader. */
 type TextBlok = {
@@ -280,6 +289,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <style>{automationCss}</style>
+        <style>{kpnCss}</style>
       </Head>
       <Preview>{preheader}</Preview>
       <Body className="d-bg" style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>

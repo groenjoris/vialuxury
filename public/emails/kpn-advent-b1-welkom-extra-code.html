@@ -30,9 +30,6 @@
            maakt dat vlak 16:9, want een achtergrondfoto heeft zelf geen hoogte. */
         .m-rowphoto { width: 100% !important; height: 0 !important; min-height: 0 !important; padding-top: 56.25% !important; }
         .m-rowphoto-cell { padding: 0 !important; }
-        /* Het sfeerbeeld bovenaan is op een telefoon lager, anders vult het het halve scherm. De cel
-           telt mee: die bepaalt met zijn regelhoogte de hoogte van het vlak. */
-        .m-hero, .m-hero td { height: 150px !important; line-height: 150px !important; }
         /* Twee foto's onder elkaar: de halve hoogte vervalt en de tweede foto valt weg, zodat de kaart
            er op een telefoon hetzelfde uitziet als elke andere dealrij. */
         .m-halfphoto { height: auto !important; }
@@ -76,6 +73,11 @@
       }
       @media only screen and (max-width: 339px) {
         .m-cta-wide { min-width: 0 !important; }
+      }
+    </style>
+    <style>
+      @media only screen and (max-width: 600px) {
+        .m-hero, .m-hero td { height: 150px !important; line-height: 150px !important; }
       }
     </style>
   </head>
