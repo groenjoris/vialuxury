@@ -239,7 +239,8 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
                 </Text>
               </Column>
               <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
-                <span className="m-cta" style={{ display: "inline-block", backgroundColor: c.cta, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 20px", whiteSpace: "nowrap" }}>Bekijk &#8250;</span>
+                <span className="m-cta" style={{ display: "inline-block", backgroundColor: c.cta, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 20px", whiteSpace: "nowrap" }}>{/* Vaste spatie: op een telefoon mag de knop
+                  van de regel af breken, maar het chevronnetje hoort bij "Bekijk". */}Bekijk&#160;&#8250;</span>
               </Column>
             </Row>
           </Link>
