@@ -141,8 +141,11 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   return (
     <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden" }}>
       <Row>
-        <Column className="stack m-rowphoto-cell" style={{ width: "293px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-          <Link href={d.url} aria-label={d.hotelName ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "293px", minHeight: "165px" }} />
+        {/* De foto is 272 px breed, niet de halve kaart: samen met de prijsrij, die op één regel
+            blijft staan, past de kaart dan precies binnen de 586 px van de mail. Bij een bredere
+            foto rekt de hele mail op en steekt hij onder de zwarte kopbalk uit. */}
+        <Column className="stack m-rowphoto-cell" style={{ width: "272px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+          <Link href={d.url} aria-label={d.hotelName ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "272px", minHeight: "165px" }} />
         </Column>
         <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "20px" }}>
           <Link href={d.url} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
@@ -163,7 +166,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
                 het groene blokje zegt in twee tekens waar de €40 vandaan komt, en de prijs met de
                 code erin is de grote. Zo is het geen sommetje maar een prijs met een reden. */}
             <Row style={{ marginTop: "20px" }}>
-              <Column className="m-pricecell" style={{ verticalAlign: "middle", paddingRight: "16px" }}>
+              <Column className="m-pricecell" style={{ verticalAlign: "middle", paddingRight: "12px" }}>
                 <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "28px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
                   <span className="d-muted" style={{ color: c.muted, fontSize: "15px", textDecoration: "line-through" }}>{d.price}</span>
                   <span style={{ color: kpnGroen, fontWeight: 700, margin: "0 10px" }}>&minus;€40</span>
