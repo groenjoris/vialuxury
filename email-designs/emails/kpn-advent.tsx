@@ -3,7 +3,6 @@ import * as React from "react";
 import { PrimaryButton, s, site } from "../components/crm";
 import {
   AutomationBand,
-  AutomationDealRow,
   AutomationFooter,
   AutomationHeader,
   automationCss,
@@ -114,6 +113,66 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
   );
 }
 
+/** Dealrij zoals op de site: de foto links over de halve breedte, rechts de titel van het
+ *  arrangement, het hotel met sterren, de inclusies met een vinkje en onderaan de prijsrij met
+ *  het kortingsblokje, de oude prijs, de nieuwe prijs en de knop. Eigen versie voor deze flow:
+ *  `AutomationDealRow` zet de hotelnaam bovenaan en heeft de kop "Arrangement" boven de
+ *  inclusies, en die mails mogen hier niet door veranderen. */
+function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
+  const check = `${baseUrl}/images/mail/check.png`;
+  return (
+    <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden" }}>
+      <Row>
+        <Column className="stack m-rowphoto-cell" style={{ width: "293px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+          <Link href={d.url} aria-label={d.hotelName ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "293px", minHeight: "165px" }} />
+        </Column>
+        <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "16px 18px 18px" }}>
+          <Link href={d.url} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+            <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "18px", margin: 0 }}>{d.packageTitle}</Heading>
+            {d.hotelName && (
+              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>
+                {d.hotelName}
+                {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
+              </Text>
+            )}
+            {d.includes?.slice(0, 3).map((inc) => (
+              <Text key={inc} className="d-text" style={{ ...s.body, margin: "6px 0 0", paddingLeft: "22px", textIndent: "-22px" }}>
+                <Img src={check} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
+                {inc}
+              </Text>
+            ))}
+            {/* Prijsrij: kortingsblokje, de oude prijs doorgestreept, de nieuwe prijs en de knop */}
+            <Row style={{ marginTop: "16px" }}>
+              <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
+                <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: "collapse" }}>
+                  <tbody>
+                    <tr>
+                      {d.discount && (
+                        <td className="m-badge-cell" style={{ verticalAlign: "middle", paddingRight: "12px" }}>
+                          <span className="m-badge d-badge" style={{ display: "inline-block", whiteSpace: "nowrap", backgroundColor: c.text, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 12px" }}>{d.discount}</span>
+                        </td>
+                      )}
+                      <td className="m-pricetext-cell" style={{ verticalAlign: "middle" }}>
+                        <Text className="m-price d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
+                          {d.original && <span className="d-old" style={{ color: "#D32F2F", textDecoration: "line-through", marginRight: "10px" }}>{d.original}</span>}
+                          <span className="m-price-big" style={{ fontSize: "20px", fontWeight: 700 }}>{d.price}</span>
+                        </Text>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </Column>
+              <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
+                <span className="m-cta" style={{ display: "inline-block", backgroundColor: c.cta, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 20px", whiteSpace: "nowrap" }}>Bekijk &#8250;</span>
+              </Column>
+            </Row>
+          </Link>
+        </Column>
+      </Row>
+    </Section>
+  );
+}
+
 export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, blokken, themeSection, dealSection, cta, service }: Props) {
   return (
     <Html lang="nl">
@@ -177,7 +236,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               <Heading as="h2" className="m-h2 d-head" style={h2Style}>{dealSection.title}</Heading>
               {dealSection.deals.map((d, i) => (
-                <AutomationDealRow key={d.url} deal={d} top={i ? cardGap : undefined} />
+                <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
               ))}
               {dealSection.cta && (
                 <Section style={{ marginTop: "24px" }}>
@@ -235,16 +294,7 @@ export const SERVICE = "Je €40 code is geldig t/m 10 januari. Code kwijt? Kijk
 /** De drie thema's uit de briefing, nu als arrangement: wellness, kust en bourgondisch. In de
  *  kaart staat boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. De
  *  hotels van de actie (onder andere Ter Zand bij de kust) volgen nog. */
-const metCode = (deal: AutomationDeal, thema: string, metKorting: string): AutomationDeal => ({
-  ...deal,
-  lines: [thema, `Met je code van €40: ${metKorting}`],
-});
-
-const arrangementen: AutomationDeal[] = [
-  metCode(lauswolt, "Wellness en tot rust komen", "€389"),
-  metCode(carltonBeach, "Kust en uitwaaien", "€189"),
-  metCode(steenenburg, "Bourgondisch genieten", "€209"),
-];
+const arrangementen: AutomationDeal[] = [lauswolt, carltonBeach, steenenburg];
 
 export const n1Props = {
   recipientEmail: "sanne.dejong@gmail.com",
