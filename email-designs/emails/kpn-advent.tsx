@@ -121,11 +121,11 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
 /** Het groen uit het KPN-logo, voor het bedrag dat de code eraf haalt. */
 const kpnGroen = "#00C400";
 
-/** Zet elk bedrag van €40 in de tekst vet en in het groen van het KPN-logo, zodat de korting in
- *  de hele mail hetzelfde oogt. */
+/** Zet "€40" in de tekst vet en in het groen van het KPN-logo, met het woord "korting" erbij als
+ *  dat er direct achter staat, zodat de korting in de hele mail hetzelfde oogt. */
 function accent(tekst: string) {
-  return tekst.split(/(€40)/).map((deel, i) =>
-    deel === "€40" ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel,
+  return tekst.split(/(€40(?: korting)?)/).map((deel, i) =>
+    deel.startsWith("€40") ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel,
   );
 }
 
