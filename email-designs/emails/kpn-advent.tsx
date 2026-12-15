@@ -135,17 +135,17 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
         <Column className="stack m-rowphoto-cell" style={{ width: "293px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
           <Link href={d.url} aria-label={d.hotelName ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "293px", minHeight: "165px" }} />
         </Column>
-        <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "16px 18px 18px" }}>
+        <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "20px" }}>
           <Link href={d.url} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
             <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "18px", margin: 0 }}>{d.packageTitle}</Heading>
             {d.hotelName && (
-              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>
+              <Text className="d-text" style={{ ...s.body, margin: "6px 0 0" }}>
                 {d.hotelName}
                 {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
               </Text>
             )}
-            {d.includes?.slice(0, 4).map((inc) => (
-              <Text key={inc} className="d-text" style={{ ...s.body, margin: "6px 0 0", paddingLeft: "22px", textIndent: "-22px" }}>
+            {d.includes?.slice(0, 4).map((inc, i) => (
+              <Text key={inc} className="d-text" style={{ ...s.body, margin: `${i ? 4 : 14}px 0 0`, paddingLeft: "22px", textIndent: "-22px" }}>
                 <Img src={check} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
                 {inc}
               </Text>
@@ -153,7 +153,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
             {/* Prijsrij: één prijs is de hoofdrol. De normale prijs staat klein en doorgestreept,
                 het groene blokje zegt in twee tekens waar de €40 vandaan komt, en de prijs met de
                 code erin is de grote. Zo is het geen sommetje maar een prijs met een reden. */}
-            <Row style={{ marginTop: "16px" }}>
+            <Row style={{ marginTop: "20px" }}>
               <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
                 <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "28px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
                   <span className="d-muted" style={{ color: c.muted, fontSize: "15px", textDecoration: "line-through" }}>{d.price}</span>
