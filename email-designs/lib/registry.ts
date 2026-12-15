@@ -24,7 +24,7 @@ import AutomationRepeat, { repeat1Props, repeat2Props, repeat3Props, repeat4Prop
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
 import AutomationBrowse, { browse1Props, browse1ZonderNaamProps, browse2Props, browse3Props, browse3ZonderNaamProps } from "../emails/automation-browse";
 import AutomationSearch, { search1Props, search2Props, search2ZonderNaamProps, search3Props, search4Props } from "../emails/automation-search";
-import KpnAdvent, { b1Props, n1Props, n2Props } from "../emails/kpn-advent";
+import KpnAdvent, { b1Props, n1Props, n2Props, n3Props, n3bProps, n4Props, n5Props, n6Props, n7Props, n8Props } from "../emails/kpn-advent";
 
 /** MVP: geen accountdetailpagina, boekingslinks gaan naar het boekingenoverzicht. */
 const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
@@ -780,7 +780,7 @@ export const emails: EmailEntry[] = [
   // Klaviyo-naam zodra die bekend is.
   {
     slug: "kpn-advent-n1-cadeau-staat-klaar",
-    title: "N1 Je cadeau staat nog klaar (di 15 dec)",
+    title: "N1 Je cadeau staat nog klaar (di 16 dec)",
     description: "Eerste mail voor niet-boekers: herkenning via de Attentkalender in de eerste zin, uitleg hoe je de code gebruikt, waar je hem terugvindt en drie thema's met de prijs inclusief korting.",
     section: "kpn",
     subject: "Je €40 korting voor een weekendje weg staat nog klaar",
@@ -797,6 +797,76 @@ export const emails: EmailEntry[] = [
     preheader: "Dit zit er allemaal in een ViaLuxury arrangement. Plus 4 hotels die we je aanraden.",
     Component: KpnAdvent,
     props: n2Props,
+  },
+  {
+    slug: "kpn-advent-n3-begin-het-nieuwe-jaar-goed",
+    title: "N3 Begin het nieuwe jaar goed (di 22 dec)",
+    description: "Kort voor kerst: iets om naar uit te kijken in januari of het voorjaar, met de André Rieu-cadeautip en twee arrangementen.",
+    section: "kpn",
+    subject: "Na de feestdagen even helemaal niks",
+    preheader: "Begin het nieuwe jaar met iets om naar uit te kijken. Met €40 korting.",
+    Component: KpnAdvent,
+    props: n3Props,
+  },
+  {
+    slug: "kpn-advent-n3b-samen-erop-uit",
+    title: "N3b Samen erop uit (za 26 dec)",
+    description: "Tweede kerstdag, 10:00: samen plannen maken. Auto- en fietsroutes van hotel naar hotel, met de prijs inclusief korting.",
+    section: "kpn",
+    subject: "Samen erop uit? Ga op route met de auto of de fiets",
+    preheader: "Elke dag een ander hotel, de route ligt al klaar. Met €40 korting.",
+    Component: KpnAdvent,
+    props: n3bProps,
+  },
+  {
+    slug: "kpn-advent-n4-nog-2-weken",
+    title: "N4 Nog 2 weken je €40 (ma 28 dec)",
+    description: "De korting loopt nog 13 dagen. Hotel Ter Zand uitgelicht als dubbel voordeel, met daaronder wat deze week populair is.",
+    section: "kpn",
+    subject: "Nog 2 weken voor je €40 korting",
+    preheader: "Boek vóór 10 januari, verblijf wanneer het jou uitkomt in 2027.",
+    Component: KpnAdvent,
+    props: n4Props,
+  },
+  {
+    slug: "kpn-advent-n5-waar-was-je-code",
+    title: "N5 Waar was je code ook alweer? (wo 30 dec)",
+    description: "Korte mail voor warme niet-boekers: morgen staat de code voor het laatst in de MijnKPN app, met drie tips.",
+    section: "kpn",
+    subject: "Waar was je code ook alweer?",
+    preheader: "Tot en met morgen zie je hem nog in de MijnKPN app. Nog 11 dagen geldig.",
+    Component: KpnAdvent,
+    props: n5Props,
+  },
+  {
+    slug: "kpn-advent-n6-eerste-uitje-van-2027",
+    title: "N6 Je eerste uitje van 2027 (ma 4 jan)",
+    description: "Het nieuwe jaar is begonnen: de meest geboekte arrangementen voor 2027 en de uitleg over flexibel boeken.",
+    section: "kpn",
+    subject: "Je eerste uitje van 2027 al gepland?",
+    preheader: "Boek nu met €40 korting, ook voor later dit jaar. Nog 6 dagen.",
+    Component: KpnAdvent,
+    props: n6Props,
+  },
+  {
+    slug: "kpn-advent-n7-zondag-verloopt-je-korting",
+    title: "N7 Zondag verloopt je korting (do 7 jan)",
+    description: "Nog drie dagen: wat andere KPN-klanten het vaakst boekten, met de aftelklok en een tweede knop naar de klantenservice.",
+    section: "kpn",
+    subject: "Zondag verloopt je €40 korting",
+    preheader: "Nog 3 dagen voor een compleet verzorgd verblijf met korting.",
+    Component: KpnAdvent,
+    props: n7Props,
+  },
+  {
+    slug: "kpn-advent-n8-vandaag-laatste-kans",
+    title: "N8 Vandaag laatste kans (zo 10 jan)",
+    description: "De laatste dag: het laatst bekeken arrangement (of de top drie) en flexibel boeken, zodat vooruit boeken geen risico is.",
+    section: "kpn",
+    subject: "Vandaag kan het nog",
+    preheader: "Om middernacht vervalt je €40 korting.",
+    Component: KpnAdvent,
+    props: n8Props,
   },
   {
     slug: "kpn-advent-b1-welkom-extra-code",
