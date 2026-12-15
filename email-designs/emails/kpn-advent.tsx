@@ -416,8 +416,7 @@ const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path
  *  "Waar vind je je code?" hetzelfde al uit. Blijft klaarstaan voor de volgende mails. */
 export const SERVICE = "Je €40 code is geldig t/m 10 januari. Code kwijt? Kijk in de MijnKPN app bij de Attentkalender, dag 2, of in je mailbox.";
 
-/** Hotel Ter Zand, het kusthotel van deze actie (Jesse, 15-12-2026). Staat sinds de nieuwe
- *  arrangementen niet meer in N1, maar blijft klaar voor een volgende mail. Gegevens van de dealpagina
+/** Hotel Ter Zand, het kusthotel van deze actie (Jesse, 15-12-2026). Gegevens van de dealpagina
  *  zelf: vanaf €289 voor 2 nachten in plaats van €601. Staat hier en niet in `automationDeals`,
  *  want hij hoort bij deze campagne. */
 export const terZand: AutomationDeal = {
@@ -478,9 +477,9 @@ const inntelMarinaBeach: AutomationDeal = {
   original: "€452",
 };
 
-/** De arrangementen van de actie (Jesse, 15-12-2026): culinair en wellness. In de kaart staat
- *  boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. */
-const arrangementen: AutomationDeal[] = [villaRuimzichtKpn, inntelMarinaBeach];
+/** De arrangementen van de actie (Jesse, 15-12-2026): culinair, wellness en de kust. In de kaart
+ *  staat boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. */
+const arrangementen: AutomationDeal[] = [villaRuimzichtKpn, inntelMarinaBeach, terZand];
 
 export const n1Props = {
   // Feedback 15-12-2026: de tekst staat gecentreerd, net als in B1.
