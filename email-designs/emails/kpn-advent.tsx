@@ -83,7 +83,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heading, in
         <Container style={{ width: "100%", maxWidth: "626px" }}>
           {/* Sfeerbeeld: in de briefing een ontbijt op bed in een lichte hotelkamer. Dit is nog een
               foto uit het bestaande aanbod; de definitieve foto volgt. */}
-          {hero && <Img src={hero} alt="" width="626" height="330" style={{ display: "block", width: "100%", height: "auto" }} />}
+          {hero && <Img src={hero} alt="" width="626" height="352" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />}
 
           {/* Kop en intro. Geen aanhef: we weten de naam van deze ontvanger niet. */}
           <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
