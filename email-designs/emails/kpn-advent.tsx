@@ -600,7 +600,7 @@ const winterTips: AutomationDeal[] = [lauswolt, carltonBeach, villaRuimzicht, de
 export const n2Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Dit zit er allemaal in een ViaLuxury arrangement. Plus 4 hotels die we je aanraden.",
-  hero: `${baseUrl}/images/mail/kpn/n2-hero.jpg`,
+  hero: `${baseUrl}/images/mail/kpn/n2-hero-16x9.jpg`,
   heroVolledig: true,
   lockup: true,
   heading: "Alles geregeld, jij hoeft alleen te genieten",
