@@ -855,8 +855,10 @@ Afspraken uit de briefing die in elke mail gelden:
 Gebouwd: N1 "Je cadeau staat nog klaar" (15-12-2026), N2 "Wat zit er in een arrangement"
 (18-12-2026, met de voorbeelddagindeling `dagen` en vier hoteltips; hier staat de servicestrook
 wel onderaan) en B1 "Welkom en een extra €40 code" (7 dagen na de boeking, met tekstlinks in een
-blok, de code in het gestippelde kader, een tweede knop en een eigen servicezin over de extra
-code). In de lopende tekst zet `accent()` elke "€40" (met "korting" erachter als dat er staat)
+blok, de code in het gestippelde kader van de automationmails, een tweede knop en een eigen
+servicezin over de extra code). De knoppen staan standaard direct onder de intro (N1, N2); met
+`knoppen: "onder"` staan ze na de tekstblokken, zoals de briefing B1 opbouwt: eerst het account
+en de code, dan pas "Plan je tweede uitje". In de lopende tekst zet `accent()` elke "€40" (met "korting" erachter als dat er staat)
 vet in het KPN-groen #00C400; een `\n` in een tekst wordt een regelovergang. De foto's komen nog uit het bestaande
 aanbod en de hotels van de actie (onder andere Ter Zand) volgen nog, net als de Klaviyo-namen voor
 de slugs.

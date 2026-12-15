@@ -36,7 +36,7 @@ const c = newsletter.light;
 type TextBlok = {
   title: string;
   body: string;
-  links?: { label: string; href: string }[];
+  links?: { label: string; href: string; body?: string }[];
   code?: { title?: string; code: string; label?: string; deadline: string };
   /** Zin onder de code, bijvoorbeeld de tip over flexibel boeken. */
   naCode?: string;
@@ -68,6 +68,9 @@ type Props = {
   ctaTweede?: { label: string; href: string };
   /** Tekstlink onder de knoppen, bijvoorbeeld "Bekijk alle arrangementen". */
   tekstlink?: { label: string; href: string };
+  /** Waar de knoppen staan. "boven" (standaard) is direct onder de intro, zoals in N1. "onder"
+   *  zet ze na de tekstblokken, voor mails waar de knop pas slaat op wat je net gelezen hebt. */
+  knoppen?: "boven" | "onder";
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
 };
@@ -228,7 +231,21 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, service }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service }: Props) {
+  /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
+     `knoppen` direct onder de intro (N1, N2) of na de tekstblokken (B1). */
+  const knoppenBlok = cta ? (
+    <Section className="m-pad" style={{ padding: "24px 20px 0" }}>
+      <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
+      {ctaTweede && (
+        <Section style={{ marginTop: "12px" }}>
+          <Link href={ctaTweede.href} style={{ display: "inline-block", border: `1px solid ${c.cta}`, borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.cta, textDecoration: "none", padding: "11px 20px" }}>{ctaTweede.label}</Link>
+        </Section>
+      )}
+      {tekstlink && <Text style={{ margin: 0 }}><TextLink href={tekstlink.href}>{tekstlink.label}</TextLink></Text>}
+    </Section>
+  ) : null;
+
   return (
     <Html lang="nl">
       <Head>
@@ -264,19 +281,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{accent(intro)}</Text>
           </Section>
 
-          {/* De hoofdknop staat direct onder de intro, boven de uitleg. Een tweede knop of een
-              tekstlink hangt er vlak onder. */}
-          {cta && (
-            <Section className="m-pad" style={{ padding: "24px 20px 0" }}>
-              <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
-              {ctaTweede && (
-                <Section style={{ marginTop: "12px" }}>
-                  <Link href={ctaTweede.href} style={{ display: "inline-block", border: `1px solid ${c.cta}`, borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.cta, textDecoration: "none", padding: "11px 20px" }}>{ctaTweede.label}</Link>
-                </Section>
-              )}
-              {tekstlink && <Text style={{ margin: 0 }}><TextLink href={tekstlink.href}>{tekstlink.label}</TextLink></Text>}
-            </Section>
-          )}
+          {knoppen === "boven" && knoppenBlok}
 
           {/* Zo gebruik je je code: de drie stappen van kiezen tot boeken */}
           {stappen && (
@@ -304,10 +309,15 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
               )}
               {b.naCode && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.naCode)}</Text>}
               {b.links?.map((l) => (
-                <Text key={l.href} style={{ margin: 0 }}><TextLink href={l.href}>{l.label}</TextLink></Text>
+                <React.Fragment key={l.href}>
+                  {l.body && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(l.body)}</Text>}
+                  <Text style={{ margin: 0 }}><TextLink href={l.href}>{l.label}</TextLink></Text>
+                </React.Fragment>
               ))}
             </Section>
           ))}
+
+          {knoppen === "onder" && knoppenBlok}
 
           {/* S4 Hoteldeals: de arrangementen als dealrij, zoals op de site en in de andere mails */}
           {dealSection && (
@@ -451,7 +461,7 @@ export const b1Props = {
       body: "In je account vind je alle informatie over je boeking. Log in met je e-mailadres, je ontvangt direct een inlogcode per mail.",
       links: [
         { label: "Log in en bekijk je boeking", href: `${site}/first-release/account/boekingen` },
-        { label: "Hulp nodig? Naar de FAQ", href: `${site}/first-release/faq` },
+        { body: "Hulp nodig? Bekijk onze FAQ of neem contact op, onze klantenservice helpt je graag.", label: "Naar de FAQ", href: `${site}/first-release/faq` },
       ],
     },
     {
@@ -461,6 +471,7 @@ export const b1Props = {
       naCode: "Per boeking gebruik je 1 code. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
     },
   ],
+  knoppen: "onder",
   cta: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
   ctaTweede: { label: "Naar mijn account", href: `${site}/first-release/account/boekingen` },
   tekstlink: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
