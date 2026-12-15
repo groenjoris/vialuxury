@@ -10,7 +10,7 @@ import {
   ThemeSection,
   type ThemeTile,
 } from "../components/automation";
-import { font, newsletter } from "../components/theme";
+import { baseUrl, font, newsletter } from "../components/theme";
 
 // Opvolgflow na de KPN Attentkalender (briefing Anoeska 14-12-2026). De ontvanger haalde op dag 2
 // van de kalender een code voor €40 korting op en kwam via de knop "Naar ViaLuxury" binnen. Hij of
@@ -21,7 +21,7 @@ import { font, newsletter } from "../components/theme";
 // verwijzen, zonder link.
 // Eén component voor de hele flow, net als bij de andere automationflows; de secties staan per mail
 // aan of uit:
-//   S1 Header (logo) → sfeerbeeld → Kop → Intro → stappenblok → tekstblokken → hoofdknop →
+//   S1 Header (logo) → sfeerbeeld → samenwerkingslogo → Kop → Intro → stappenblok → tekstblokken → hoofdknop →
 //   S7 Themasectie op de beige band → servicestrook → S13 Footer.
 // V1: alleen N1 "Je cadeau staat nog klaar" (di 15 december).
 
@@ -38,6 +38,8 @@ type Props = {
   preheader: string;
   /** Sfeerbeeld bovenaan, over de volle breedte. */
   hero?: string;
+  /** Het samenwerkingslogo ViaLuxury × kpn, direct onder het sfeerbeeld. */
+  lockup?: boolean;
   heading: string;
   intro: string;
   stappen?: Stappen;
@@ -70,7 +72,7 @@ function StappenBlok({ title, steps }: Stappen) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, heading, intro, stappen, blokken, themeSection, cta, service }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, blokken, themeSection, cta, service }: Props) {
   return (
     <Html lang="nl">
       <Head>
@@ -84,6 +86,14 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heading, in
           {/* Sfeerbeeld: in de briefing een ontbijt op bed in een lichte hotelkamer. Dit is nog een
               foto uit het bestaande aanbod; de definitieve foto volgt. */}
           {hero && <Img src={hero} alt="" width="626" height="352" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} />}
+
+          {/* Samenwerkingslogo onder het beeld: ViaLuxury × kpn. Dat mag wel in de mail zelf, de
+              merkafspraak gaat over de onderwerpregel en de preheader. */}
+          {lockup && (
+            <Section className="m-pad" style={{ padding: "28px 20px 0", textAlign: "center" }}>
+              <Img src={`${baseUrl}/images/mail/kpn/vialuxury-x-kpn.png`} alt="ViaLuxury × kpn" width="260" height="61" style={{ display: "inline-block", width: "260px", maxWidth: "100%", height: "auto" }} />
+            </Section>
+          )}
 
           {/* Kop en intro. Geen aanhef: we weten de naam van deze ontvanger niet. */}
           <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
@@ -171,6 +181,7 @@ export const n1Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Kies je arrangement en boek met je code. Geldig t/m 10 januari.",
   hero: img("d30a6e61-eacd-471a-9305-8e8aa2fef321"),
+  lockup: true,
   heading: "Je nachtje weg wacht op je",
   intro: "Je hebt in de KPN Attentkalender je code voor een nachtje weg met €40 korting opgehaald. Fijn dat je er bent. Bij ViaLuxury boek je geen kale hotelkamer, maar een compleet arrangement met overnachting, ontbijt en vaak een diner. Jij hoeft alleen nog maar in te pakken.",
   stappen: {
