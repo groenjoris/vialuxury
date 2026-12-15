@@ -209,8 +209,10 @@ function metCode(prijs?: string) {
 
 function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   const check = `${baseUrl}/images/mail/check.png`;
+  // De kaart lijnt altijd links uit, ook in een mail waarin de tekst gecentreerd staat: anders
+  // zweven de inclusies en de hotelnaam midden in de kolom.
   return (
-    <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden" }}>
+    <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden", textAlign: "left" }}>
       <Row>
         {/* De foto is 272 px breed, niet de halve kaart: samen met de prijsrij, die op één regel
             blijft staan, past de kaart dan precies binnen de 586 px van de mail. Bij een bredere
