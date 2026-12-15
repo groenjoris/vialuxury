@@ -495,9 +495,9 @@ export const b1Props = {
     },
   ],
   knoppen: "onder",
+  // Eén actie onderaan. "Naar mijn account" staat al als link in "Alles bij de hand" en
+  // "Bekijk alle arrangementen" wees naar dezelfde pagina als de knop zelf.
   cta: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
-  ctaTweede: { label: "Naar mijn account", href: `${site}/first-release/account/boekingen` },
-  tekstlink: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   service: "Je extra code van €40 is geldig t/m 17 januari 2027 en geldt voor een verblijf later in 2027.",
 } satisfies Props;
 
