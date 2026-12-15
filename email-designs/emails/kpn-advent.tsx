@@ -13,7 +13,7 @@ import {
   type ThemeTile,
 } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
-import { carltonBeach, dePlesman, lauswolt, villaRuimzicht } from "../lib/automationDeals";
+import { carltonBeach, dePlesman, lauswolt, steenenburg, villaRuimzicht, voco } from "../lib/automationDeals";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Opvolgflow na de KPN Attentkalender (briefing Anoeska 14-12-2026). De ontvanger haalde op dag 2
@@ -45,6 +45,12 @@ type TextBlok = {
   code?: { title?: string; code: string; label?: string; deadline?: string };
   /** Zin onder de code, bijvoorbeeld de tip over flexibel boeken. */
   naCode?: string;
+  /** Arrangementen onder het blok, als dealrij. Zo kan een mail meer dan één lijst tonen. */
+  deals?: AutomationDeal[];
+  /** Knop onder de dealrijen van dit blok. */
+  dealCta?: { label: string; href: string };
+  /** Beeld over de volle breedte onder de tekst, bijvoorbeeld de aftelklok. */
+  beeldBreed?: string;
 };
 
 /** Het stappenblok "Zo gebruik je je code": genummerde stappen onder een kop. */
@@ -337,6 +343,15 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
                     <Text style={{ margin: 0 }}><TextLink href={l.href}>{l.label}</TextLink></Text>
                   </React.Fragment>
                 ))}
+                {b.beeldBreed && <Img src={b.beeldBreed} alt="" width="586" style={{ display: "block", width: "100%", height: "auto", margin: "16px 0 0" }} />}
+                {b.deals?.map((d, i) => (
+                  <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
+                ))}
+                {b.dealCta && (
+                  <Section style={{ marginTop: "24px", ...midden }}>
+                    <PrimaryButton href={b.dealCta.href}>{b.dealCta.label}</PrimaryButton>
+                  </Section>
+                )}
               </>
             );
             return (
@@ -582,6 +597,202 @@ export const b1Props = {
   tekstlink: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   eigenCode: true,
   // Feedback 15-12-2026: in deze welkomstmail staat de tekst gecentreerd, zoals het codeblok.
+  gecentreerd: true,
+} satisfies Props;
+
+// ── Mails N3 t/m N8 (briefing Anoeska 15-12-2026) ──────────────────────────────────────────
+
+/** Waar je een nieuwe code aanvraagt als je hem kwijt bent. TIJDELIJK: de echte pagina volgt. */
+const CODE_KWIJT = "https://vialuxury.com/nl-NL/service-center/faqs";
+
+/** De auto- en fietsroutes van de site, met de gegevens van het overzicht zelf (15-12-2026). Een
+ *  route heeft geen sterren: op de plek van de hotelnaam staan de plaatsen van de route. */
+const parijsRoute: AutomationDeal = {
+  hotelName: "Valenciennes · Parijs",
+  packageTitle: "5-Daagse rondreis door Noord-Frankrijk & Parijs",
+  url: "https://vialuxury.com/nl-NL/vakanties/5-daagse-luxe-rondreis-noord-frankrijk-en-parijs?nights=4",
+  image: "https://asset.vialuxury.com/assets/4c2f2ee1-c963-4d1d-ad11-d4bca7749971?key=card",
+  includes: ["4x overnachting in 2 bijzondere hotels", "Dagelijks ontbijt", "De route ligt klaar", "Met de auto, in je eigen tempo"],
+  discount: "-39%",
+  price: "€899",
+  original: "€1.478",
+};
+
+const veluweRoute: AutomationDeal = {
+  hotelName: "Elspeet · Bronkhorst · Enschede",
+  packageTitle: "7-Daagse rondreis door de Veluwe, Achterhoek & Twente",
+  url: "https://vialuxury.com/nl-NL/vakanties/7-daagse-rondreis-door-de-veluwe-achterhoek-en-twente?nights=6",
+  image: "https://asset.vialuxury.com/assets/6ead64f6-6894-4b4f-94c1-45be6efc0354?key=card",
+  includes: ["6x overnachting in 3 hotels", "Dagelijks ontbijt", "Elke avond ergens anders aan tafel", "Dicht bij huis, zonder grens"],
+  discount: "-47%",
+  price: "€799",
+  original: "€1.513",
+};
+
+const brabantFietsroute: AutomationDeal = {
+  hotelName: "Asten · Nederweert · Helmond",
+  packageTitle: "7-Daagse fietsvakantie door Brabant & Limburg, ca. 56 km per dag",
+  url: "https://vialuxury.com/nl-NL/vakanties/7-daagse-fietsvakantie-door-brabant-en-limburg?nights=6",
+  image: "https://asset.vialuxury.com/assets/7a41bef7-2e3f-41c0-89a3-3ee1da35527f?key=card",
+  includes: ["6x overnachting in 3 hotels", "Dagelijks ontbijt", "Uitgestippelde fietsroutes", "Bagage gaat met je mee"],
+  discount: "-36%",
+  price: "€1.199",
+  original: "€1.870",
+};
+
+/** N3, dinsdag 22 december: na de feestdagen iets om naar uit te kijken. Kort gehouden, want
+ *  vlak voor kerst heeft niemand tijd. */
+export const n3Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Begin het nieuwe jaar met iets om naar uit te kijken. Met €40 korting.",
+  // TIJDELIJK sfeerbeeld uit het aanbod (Kasteel Steenenburg); het experience-beeld volgt.
+  hero: "https://asset.vialuxury.com/assets/67fadf3c-0b73-4afa-9c44-9eebbf26ad8f?key=card",
+  lockup: true,
+  heading: "Iets om naar uit te kijken",
+  intro: "Na de drukte van de feestdagen is het fijn om iets te hebben om naar uit te kijken. Een paar dagen weg in januari of februari, of alvast een uitje in het voorjaar. Zonder kookbeurten of afwas, alles voor je geregeld. Boek jouw verblijf, met datum naar keuze, met je code uit de KPN Attentkalender. Dat kan tot uiterlijk 10 januari.",
+  blokken: [
+    {
+      title: "Cadeautip voor de kerst",
+      // TIJDELIJK: de André Rieu-arrangementen staan nog niet online, dus hier nog geen kaarten.
+      body: "Nog op zoek naar een cadeau? Verras iemand met een André Rieu-arrangement: het concert op het Vrijthof, een overnachting in Maastricht en een diner erbij. Met je code €40 korting, boeken kan tot en met 10 januari.",
+      dealCta: { label: "Bekijk de André Rieu-arrangementen", href: "https://vialuxury.com/nl-NL/luxe-hotels/stad/maastricht" },
+    },
+    {
+      title: "Het jaar goed beginnen of alvast naar het voorjaar",
+      deals: [lauswolt, carltonBeach],
+    },
+  ],
+  knoppen: "onder",
+  cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
+  service: SERVICE,
+  gecentreerd: true,
+} satisfies Props;
+
+/** N3b, tweede kerstdag om 10:00: samen op de bank, samen iets plannen. Kort en mobiel. */
+export const n3bProps = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Elke dag een ander hotel, de route ligt al klaar. Met €40 korting.",
+  hero: "https://asset.vialuxury.com/assets/6ead64f6-6894-4b4f-94c1-45be6efc0354?key=card",
+  lockup: true,
+  heading: "Samen op route",
+  intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de datum kies je zelf.",
+  blokken: [
+    { title: "Met de auto op pad", deals: [parijsRoute, veluweRoute] },
+    // Het aanbod heeft op dit moment één fietsvakantie; een tweede komt erbij zodra die er is.
+    { title: "Op de fiets", deals: [brabantFietsroute] },
+  ],
+  knoppen: "onder",
+  cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
+  tekstlink: { label: "Liever een weekendje weg? Bekijk het overige aanbod", href: "https://vialuxury.com/nl-NL/zoeken?theme=weekendje-weg" },
+  service: SERVICE,
+  gecentreerd: true,
+} satisfies Props;
+
+/** N4, maandag 28 december: nog twee weken, met Ter Zand als dubbel voordeel. */
+export const n4Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Boek vóór 10 januari, verblijf wanneer het jou uitkomt in 2027.",
+  // TIJDELIJK: de kamer met uitzicht; het beeld met de Attentkalender op de telefoon volgt.
+  hero: "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb?key=card",
+  lockup: true,
+  heading: "Je korting loopt nog 13 dagen",
+  intro: "Je €40 code is geldig tot en met 10 januari. Je hoeft niet meteen te gaan: boek nu en kies een datum later in 2027. Zo heb je iets om naar uit te kijken.",
+  blokken: [
+    {
+      title: "Dubbel voordeel bij Hotel Ter Zand",
+      body: "Geniet nog van onze exclusieve deal bij Hotel Ter Zand: een scherpe prijs én je €40 korting. 2 nachten voor 2 personen, inclusief diner en wellness, vanaf €289. Met jouw code betaal je vanaf €249. Geldig voor een verblijf in januari en februari.",
+      deals: [terZand],
+      dealCta: { label: "Bekijk de deals bij Ter Zand", href: "https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&rooms=1" },
+    },
+    { title: "Populair deze week", deals: [lauswolt, voco, carltonBeach, steenenburg] },
+  ],
+  knoppen: "onder",
+  cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
+  gecentreerd: true,
+} satisfies Props;
+
+/** N5, woensdag 30 december: de code staat morgen voor het laatst in de app. Korte mail, dus
+ *  zonder groot sfeerbeeld. */
+export const n5Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Tot en met morgen zie je hem nog in de MijnKPN app. Nog 11 dagen geldig.",
+  lockup: true,
+  heading: "Je code staat nog even in de app",
+  intro: "Tot en met morgen vind je je €40 code in de MijnKPN app: open de Attentkalender en tik op dag 2. Daarna staat hij alleen nog in de mail die je kreeg toen je hem ophaalde. Boeken kan tot en met 10 januari, je verblijf mag later in 2027. Alvast een fijne jaarwisseling.",
+  blokken: [
+    { title: "Onze tips voor je volgende uitje", deals: [villaRuimzichtKpn, carltonBeach, lauswolt] },
+  ],
+  knoppen: "onder",
+  cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
+  gecentreerd: true,
+} satisfies Props;
+
+/** N6, maandag 4 januari: het eerste uitje van het nieuwe jaar. */
+export const n6Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Boek nu met €40 korting, ook voor later dit jaar. Nog 6 dagen.",
+  // TIJDELIJK: een terras uit het aanbod, tot het voorjaarsbeeld er is.
+  hero: "https://asset.vialuxury.com/assets/8e9e4c45-ae41-49a5-be41-3ec8d6fc915c?key=card",
+  lockup: true,
+  heading: "Nieuw jaar, iets om naar uit te kijken",
+  intro: "Het nieuwe jaar is begonnen, en wat is er fijner dan iets leuks in het vooruitzicht? Boek nu met je €40 korting en kies zelf wanneer je gaat, ook later in 2027. Alles is voor je geregeld, jij hoeft alleen nog te genieten.",
+  blokken: [
+    { title: "Meest geboekt voor 2027", deals: [lauswolt, steenenburg, voco, carltonBeach] },
+    {
+      title: "Zonder risico vooruit boeken",
+      body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
+    },
+  ],
+  knoppen: "onder",
+  cta: { label: "Plan je uitje van 2027", href: `${site}/first-release/search` },
+  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
+  gecentreerd: true,
+} satisfies Props;
+
+/** N7, donderdag 7 januari: zondag verloopt de korting. Wat andere KPN-klanten boekten doet hier
+ *  het werk, want het merk is nog nieuw voor deze ontvanger. */
+export const n7Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Nog 3 dagen voor een compleet verzorgd verblijf met korting.",
+  // TIJDELIJK: de hotelfoto met de hoogste klikratio komt hier zodra die bekend is.
+  hero: "https://asset.vialuxury.com/assets/57455675-0f6e-4334-aaa2-bc3d1747f31f?key=card",
+  lockup: true,
+  heading: "Nog even, dan is je korting weg",
+  intro: "Op zondag 10 januari vervalt je code. Zonde van €40. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
+  blokken: [
+    // De vier hotels komen later uit de echte boekingsdata van deze actie.
+    { title: "Meest geboekt door KPN-klanten", deals: [villaRuimzichtKpn, inntelMarinaBeach, terZand, carltonBeach] },
+    {
+      title: "Nog 3 dagen te gaan",
+      // TIJDELIJK: hier komt de aftelklok tot 10 januari als dynamische afbeelding.
+      body: "[Hier komt de aftelklok tot 10 januari.]",
+    },
+  ],
+  knoppen: "onder",
+  cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
+  ctaTweede: { label: "Vragen? Onze klantenservice helpt je graag", href: "https://vialuxury.com/nl-NL/service-center/faqs" },
+  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
+  gecentreerd: true,
+} satisfies Props;
+
+/** N8, zondag 10 januari: de laatste dag. */
+export const n8Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Om middernacht vervalt je €40 korting.",
+  lockup: true,
+  heading: "Je favoriet, nu nog met korting",
+  intro: "Je keek al rond, dus misschien heb je al een favoriet. Vandaag is de laatste dag om je code te gebruiken.",
+  blokken: [
+    // Staat het laatst bekeken arrangement klaar, dan komt dat hier; anders deze drie uit N7.
+    { deals: [villaRuimzichtKpn, inntelMarinaBeach, terZand] },
+    {
+      title: "Zonder risico vooruit boeken",
+      body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
+    },
+  ],
+  knoppen: "onder",
+  cta: { label: "Boek vandaag met korting", href: `${site}/first-release/search` },
+  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
 

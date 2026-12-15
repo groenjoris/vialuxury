@@ -14,6 +14,55 @@
     "preheader": "Dit zit er allemaal in een ViaLuxury arrangement. Plus 4 hotels die we je aanraden."
   },
   {
+    "slug": "kpn-advent-n3-begin-het-nieuwe-jaar-goed",
+    "title": "N3 Begin het nieuwe jaar goed (di 22 dec)",
+    "description": "Kort voor kerst: iets om naar uit te kijken in januari of het voorjaar, met de André Rieu-cadeautip en twee arrangementen.",
+    "subject": "Na de feestdagen even helemaal niks",
+    "preheader": "Begin het nieuwe jaar met iets om naar uit te kijken. Met €40 korting."
+  },
+  {
+    "slug": "kpn-advent-n3b-samen-erop-uit",
+    "title": "N3b Samen erop uit (za 26 dec)",
+    "description": "Tweede kerstdag, 10:00: samen plannen maken. Auto- en fietsroutes van hotel naar hotel, met de prijs inclusief korting.",
+    "subject": "Samen erop uit? Ga op route met de auto of de fiets",
+    "preheader": "Elke dag een ander hotel, de route ligt al klaar. Met €40 korting."
+  },
+  {
+    "slug": "kpn-advent-n4-nog-2-weken",
+    "title": "N4 Nog 2 weken je €40 (ma 28 dec)",
+    "description": "De korting loopt nog 13 dagen. Hotel Ter Zand uitgelicht als dubbel voordeel, met daaronder wat deze week populair is.",
+    "subject": "Nog 2 weken voor je €40 korting",
+    "preheader": "Boek vóór 10 januari, verblijf wanneer het jou uitkomt in 2027."
+  },
+  {
+    "slug": "kpn-advent-n5-waar-was-je-code",
+    "title": "N5 Waar was je code ook alweer? (wo 30 dec)",
+    "description": "Korte mail voor warme niet-boekers: morgen staat de code voor het laatst in de MijnKPN app, met drie tips.",
+    "subject": "Waar was je code ook alweer?",
+    "preheader": "Tot en met morgen zie je hem nog in de MijnKPN app. Nog 11 dagen geldig."
+  },
+  {
+    "slug": "kpn-advent-n6-eerste-uitje-van-2027",
+    "title": "N6 Je eerste uitje van 2027 (ma 4 jan)",
+    "description": "Het nieuwe jaar is begonnen: de meest geboekte arrangementen voor 2027 en de uitleg over flexibel boeken.",
+    "subject": "Je eerste uitje van 2027 al gepland?",
+    "preheader": "Boek nu met €40 korting, ook voor later dit jaar. Nog 6 dagen."
+  },
+  {
+    "slug": "kpn-advent-n7-zondag-verloopt-je-korting",
+    "title": "N7 Zondag verloopt je korting (do 7 jan)",
+    "description": "Nog drie dagen: wat andere KPN-klanten het vaakst boekten, met de aftelklok en een tweede knop naar de klantenservice.",
+    "subject": "Zondag verloopt je €40 korting",
+    "preheader": "Nog 3 dagen voor een compleet verzorgd verblijf met korting."
+  },
+  {
+    "slug": "kpn-advent-n8-vandaag-laatste-kans",
+    "title": "N8 Vandaag laatste kans (zo 10 jan)",
+    "description": "De laatste dag: het laatst bekeken arrangement (of de top drie) en flexibel boeken, zodat vooruit boeken geen risico is.",
+    "subject": "Vandaag kan het nog",
+    "preheader": "Om middernacht vervalt je €40 korting."
+  },
+  {
     "slug": "kpn-advent-b1-welkom-extra-code",
     "title": "B1 Welkom en een extra €40 code (7 dagen na boeking)",
     "description": "Eerste mail voor boekers: welkom, je account en klantenservice, en een extra code van €40 voor een tweede uitje in 2027.",
