@@ -309,7 +309,11 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
                   niet het halve scherm vult. Een beeld dat al op maat gemaakt is (heroVolledig)
                   staat er in zijn geheel in, zonder bijsnijden. */}
               {heroVolledig ? (
-                <Img src={hero} alt="" width="626" style={{ display: "block", width: "100%", height: "auto" }} />
+                <>
+                  {/* Een eigen header krijgt lucht boven zich, zoals in de eerste mails. */}
+                  <Section style={{ height: "24px", lineHeight: "24px", fontSize: 0 }}>&nbsp;</Section>
+                  <Img src={hero} alt="" width="626" style={{ display: "block", width: "100%", height: "auto" }} />
+                </>
               ) : (
                 <Section className="m-hero" style={{ height: "352px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: "center", fontSize: 0, lineHeight: "352px" }}>&nbsp;</Section>
               )}
