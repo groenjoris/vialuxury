@@ -57,7 +57,7 @@ function StappenBlok({ title, steps }: Stappen) {
     <>
       <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{title}</Heading>
       {steps.map((step, i) => (
-        <Row key={i} style={{ marginTop: i ? "14px" : "16px" }}>
+        <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
           <Column style={{ width: "34px", verticalAlign: "top" }}>
             <Section style={{ width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", textAlign: "center" }}>
               <Text style={{ fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", margin: 0 }}>{i + 1}</Text>
