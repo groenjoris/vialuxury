@@ -110,7 +110,9 @@ function DagenBlok({ title, note, days }: Dagen) {
       <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{title}</Heading>
       {note && <Text className="d-muted" style={{ ...s.muted, margin: "6px 0 0" }}>{note}</Text>}
       {days.map((dag, i) => (
-        <Section key={dag.label} className="d-card" style={{ ...cardStyle, marginTop: i ? cardGap : "16px", padding: "18px 20px" }}>
+        // Het kaartje lijnt links uit, ook in een mail met gecentreerde tekst: het bolletje staat
+        // links naast de regel.
+        <Section key={dag.label} className="d-card" style={{ ...cardStyle, marginTop: i ? cardGap : "16px", padding: "18px 20px", textAlign: "left" }}>
           <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "17px", margin: 0 }}>{dag.label}</Heading>
           {dag.items.map((item, j) => (
             <Row key={item} style={{ marginTop: j ? "8px" : "12px" }}>
@@ -596,6 +598,7 @@ export const n2Props = {
     deals: winterTips,
   },
   service: SERVICE,
+  gecentreerd: true,
 } satisfies Props;
 
 /** B1, zeven dagen na de boeking: welkom bij ViaLuxury, met het account, de klantenservice en een
