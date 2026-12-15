@@ -141,7 +141,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
                 {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
               </Text>
             )}
-            {d.includes?.slice(0, 3).map((inc) => (
+            {d.includes?.slice(0, 4).map((inc) => (
               <Text key={inc} className="d-text" style={{ ...s.body, margin: "6px 0 0", paddingLeft: "22px", textIndent: "-22px" }}>
                 <Img src={check} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
                 {inc}
