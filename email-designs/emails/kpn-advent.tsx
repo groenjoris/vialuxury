@@ -171,9 +171,9 @@ const kpnGroen = "#00C400";
 /** Zet "€40" in de tekst vet en in het groen van het KPN-logo, met het woord "korting" erbij als
  *  dat er direct achter staat, zodat de korting in de hele mail hetzelfde oogt. */
 function accent(tekst: string) {
-  return tekst.split(/(€40(?: kortingscode| korting\b)?|\n)/).map((deel, i) => {
+  return tekst.split(/((?:extra )?€40(?: kortingscode| korting\b)?|\n)/).map((deel, i) => {
     if (deel === "\n") return <br key={i} />;
-    return deel.startsWith("€40") ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel;
+    return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel;
   });
 }
 
