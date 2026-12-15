@@ -150,14 +150,15 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
                 {inc}
               </Text>
             ))}
-            {/* Prijsrij: de vanafprijs, de €40 die de code eraf haalt en wat je dan betaalt,
-                op één regel naast elkaar, met de knop ernaast. */}
-            <Row style={{ marginTop: "14px" }}>
+            {/* Prijsrij: één prijs is de hoofdrol. De normale prijs staat klein en doorgestreept,
+                het groene blokje zegt in twee tekens waar de €40 vandaan komt, en de prijs met de
+                code erin is de grote. Zo is het geen sommetje maar een prijs met een reden. */}
+            <Row style={{ marginTop: "16px" }}>
               <Column className="m-pricecell" style={{ verticalAlign: "middle" }}>
-                <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
-                  <span className="d-muted" style={{ color: c.muted }}>{d.price}</span>
-                  <span style={{ color: kpnGroen, fontWeight: 700, margin: "0 8px" }}>&minus; €40</span>
-                  <span className="m-price-big" style={{ fontSize: "20px", fontWeight: 700 }}>{metCode(d.price)}</span>
+                <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "28px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
+                  <span className="d-muted" style={{ color: c.muted, fontSize: "15px", textDecoration: "line-through" }}>{d.price}</span>
+                  <span style={{ display: "inline-block", backgroundColor: "#E6F9E6", color: "#0A7A0A", borderRadius: "4px", fontSize: "13px", fontWeight: 700, lineHeight: "18px", padding: "2px 7px", margin: "0 8px", verticalAlign: "2px" }}>&minus;€40</span>
+                  <span className="m-price-big" style={{ fontSize: "22px", fontWeight: 700 }}>{metCode(d.price)}</span>
                 </Text>
               </Column>
               <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
