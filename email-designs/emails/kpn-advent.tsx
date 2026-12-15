@@ -289,9 +289,10 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
               verhouding van het beeld zelf (1252 bij 414), dus zonder bijsnijden. */}
           {hero && (
             <>
-              {/* Lucht tussen de zwarte kopbalk en het beeld */}
-              <Section style={{ height: "24px", lineHeight: "24px", fontSize: 0 }}>&nbsp;</Section>
-              <Img src={hero} alt="" width="626" height="207" style={{ display: "block", width: "100%", height: "auto" }} />
+              {/* Het beeld sluit aan op de zwarte kopbalk en is 207 px hoog (op een telefoon 150).
+                  De foto vult dat vlak als achtergrond, zodat een staande of vierkante foto uit het
+                  aanbod niet het halve scherm vult. */}
+              <Section className="m-hero" style={{ height: "207px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: "center", fontSize: 0, lineHeight: "207px" }}>&nbsp;</Section>
             </>
           )}
 

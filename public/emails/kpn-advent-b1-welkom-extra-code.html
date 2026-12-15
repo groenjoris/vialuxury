@@ -7,7 +7,6 @@
       as="image"
       href="/images/logo-vialuxury-horizontal.png" />
     <link rel="preload" as="image" href="/images/mail/trustpilot-16000.png" />
-    <link rel="preload" as="image" href="/images/mail/kpn/n1-hero.jpg" />
     <link
       rel="preload"
       as="image"
@@ -31,6 +30,9 @@
            maakt dat vlak 16:9, want een achtergrondfoto heeft zelf geen hoogte. */
         .m-rowphoto { width: 100% !important; height: 0 !important; min-height: 0 !important; padding-top: 56.25% !important; }
         .m-rowphoto-cell { padding: 0 !important; }
+        /* Het sfeerbeeld bovenaan is op een telefoon lager, anders vult het het halve scherm. De cel
+           telt mee: die bepaalt met zijn regelhoogte de hoogte van het vlak. */
+        .m-hero, .m-hero td { height: 150px !important; line-height: 150px !important; }
         /* Twee foto's onder elkaar: de halve hoogte vervalt en de tweede foto valt weg, zodat de kaart
            er op een telefoon hetzelfde uitziet als elke andere dealrij. */
         .m-halfphoto { height: auto !important; }
@@ -181,19 +183,14 @@
                       cellpadding="0"
                       cellspacing="0"
                       role="presentation"
-                      style="height:24px;line-height:24px;font-size:0">
+                      class="m-hero"
+                      style="height:207px;background-image:url(/images/mail/kpn/n1-hero.jpg);background-size:cover;background-position:center;font-size:0;line-height:207px">
                       <tbody>
                         <tr>
                           <td> </td>
                         </tr>
                       </tbody>
                     </table>
-                    <img
-                      alt=""
-                      height="207"
-                      src="/images/mail/kpn/n1-hero.jpg"
-                      style="display:block;outline:none;border:none;text-decoration:none;width:100%;height:auto"
-                      width="626" />
                     <table
                       align="center"
                       width="100%"
