@@ -76,6 +76,9 @@ type Props = {
   /** De code in deze mail komt van ons en niet uit de Attentkalender (B1). De bedragen in de tekst
    *  staan dan in het oranje van ViaLuxury in plaats van het groen van KPN. */
   eigenCode?: boolean;
+  /** Zet de tekst van de mail gecentreerd: de kop, de intro, de tekstblokken, de knop en de
+   *  servicestrook. De dealkaarten en de themarijen houden hun eigen uitlijning. */
+  gecentreerd?: boolean;
 };
 
 /** De dagen als kaartjes onder elkaar: de dag in de kop, daaronder wat je die dag doet met een
@@ -235,12 +238,13 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
+  const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
      `knoppen` direct onder de intro (N1, N2) of na de tekstblokken (B1). */
   const knoppenBlok = cta ? (
-    <Section className="m-pad" style={{ padding: "24px 20px 0" }}>
+    <Section className="m-pad" style={{ padding: "24px 20px 0", ...midden }}>
       <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
       {ctaTweede && (
         <Section style={{ marginTop: "12px" }}>
@@ -281,7 +285,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
 
           {/* Kop en intro. Geen aanhef: we weten de naam van deze ontvanger niet. Staat het
               samenwerkingslogo erboven, dan hoort de kop daar dicht tegenaan. */}
-          <Section className="m-pad" style={{ padding: lockup ? "20px 20px 0" : "32px 20px 0" }}>
+          <Section className="m-pad" style={{ padding: lockup ? "20px 20px 0" : "32px 20px 0", ...midden }}>
             <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>
             <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{accent(intro, accentKleur)}</Text>
           </Section>
@@ -304,7 +308,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
 
           {/* Tekstblokken, bijvoorbeeld waar je je code terugvindt */}
           {blokken?.map((b) => (
-            <Section key={b.title} className="m-pad" style={{ padding: "32px 20px 0" }}>
+            <Section key={b.title} className="m-pad" style={{ padding: "32px 20px 0", ...midden }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>
               <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{accent(b.body, accentKleur)}</Text>
               {b.code && (
@@ -361,7 +365,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {/* Vaste servicestrook: geldigheid van de code en waar je hem terugvindt */}
           {service && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-              <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>{accent(service, accentKleur)}</Text>
+              <Text className="d-muted" style={{ ...s.muted, margin: 0, ...midden }}>{accent(service, accentKleur)}</Text>
             </Section>
           )}
           {/* Witruimte tussen de inhoud en de footer. Eindigt de mail op de beige band, dan
@@ -505,6 +509,8 @@ export const b1Props = {
   cta: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
   service: "Je extra code van €40 is geldig t/m 17 januari 2027 en geldt voor een verblijf in heel 2027.",
   eigenCode: true,
+  // Feedback 15-12-2026: in deze welkomstmail staat de tekst gecentreerd, zoals het codeblok.
+  gecentreerd: true,
 } satisfies Props;
 
 KpnAdvent.PreviewProps = n1Props;
