@@ -178,9 +178,15 @@ const kpnGroen = "#00C400";
  *  direct achter staat, zodat de korting in de hele mail hetzelfde oogt. Standaard het groen van
  *  het KPN-logo; gaat de mail over een code van onszelf (B1), dan het oranje van ViaLuxury. */
 function accent(tekst: string, kleur: string = kpnGroen) {
-  return tekst.split(/((?:extra )?€40(?: kortingscode| korting\b)?|\n)/).map((deel, i) => {
-    if (deel === "\n") return <br key={i} />;
-    return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={i} style={{ color: kleur, fontWeight: 700 }}>{deel}</span> : deel;
+  // Een link midden in de zin schrijf je als [tekst](url); hij staat in het oranje en onderstreept,
+  // zoals op de site, en blijft gewoon in de regel meelopen.
+  return tekst.split(/(\[[^\]]+\]\([^)]+\))/).flatMap((stuk, j) => {
+    const link = stuk.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) return [<Link key={`l${j}`} href={link[2]} style={{ color: c.link, textDecoration: "underline" }}>{link[1]}</Link>];
+    return stuk.split(/((?:extra )?€40(?: kortingscode| korting\b)?|\n)/).map((deel, i) => {
+      if (deel === "\n") return <br key={`b${j}-${i}`} />;
+      return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={`a${j}-${i}`} style={{ color: kleur, fontWeight: 700 }}>{deel}</span> : deel;
+    });
   });
 }
 
@@ -492,9 +498,8 @@ export const b1Props = {
   blokken: [
     {
       title: "Alles bij de hand",
-      body: "In je account vind je alle informatie over je boeking. Log in met je e-mailadres, je ontvangt direct een inlogcode per mail.",
+      body: `In je account vind je alle informatie over je boeking. [Log in met je e-mailadres](${site}/first-release/account/boekingen), je ontvangt direct een inlogcode per mail.`,
       links: [
-        { label: "Log in en bekijk je boeking", href: `${site}/first-release/account/boekingen` },
         { body: "Hulp nodig? Bekijk onze FAQ of neem contact op, onze klantenservice helpt je graag.", label: "Naar de FAQ", href: `${site}/first-release/faq` },
       ],
     },
