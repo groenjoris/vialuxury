@@ -346,7 +346,9 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
                   <Row>
                     <Column className="stack" style={{ verticalAlign: "middle", paddingRight: "20px" }}>{inhoud}</Column>
                     <Column className="stack" style={{ width: "266px", verticalAlign: "middle" }}>
-                      <Img src={b.beeld} alt="" width="266" style={{ display: "block", width: "100%", maxWidth: "266px", height: "auto" }} />
+                      {/* margin: 0 auto houdt het beeld in het midden zodra de kolom breder wordt
+                          dan de 266 px van het beeld, bijvoorbeeld op een telefoon. */}
+                      <Img src={b.beeld} alt="" width="266" style={{ display: "block", width: "100%", maxWidth: "266px", height: "auto", margin: "0 auto" }} />
                     </Column>
                   </Row>
                 ) : inhoud}
