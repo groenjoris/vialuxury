@@ -44,7 +44,7 @@ type Props = {
   intro: string;
   stappen?: Stappen;
   blokken?: TextBlok[];
-  themeSection?: { title: string; note: string; items: ThemeTile[]; cta?: { label: string; href: string } };
+  themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
   cta?: { label: string; href: string };
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
@@ -174,7 +174,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             {themeSection.items.map((item, i) => (
               <ThemeRow key={item.href} item={item} top={i ? "16px" : "0"} />
             ))}
-            <Text className="d-muted" style={{ ...s.muted, margin: "16px 0 0" }}>{themeSection.note}</Text>
+            {themeSection.note && <Text className="d-muted" style={{ ...s.muted, margin: "16px 0 0" }}>{themeSection.note}</Text>}
             {themeSection.cta && (
               <Section style={{ marginTop: "20px" }}>
                 <PrimaryButton href={themeSection.cta.href}>{themeSection.cta.label}</PrimaryButton>
@@ -254,7 +254,6 @@ export const n1Props = {
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
   themeSection: {
     title: "Waar heb jij zin in?",
-    note: "Bij elk arrangement zie je direct wat je betaalt met je korting erbij.",
     items: themes,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
