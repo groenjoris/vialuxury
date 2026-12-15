@@ -34,7 +34,8 @@ const c = newsletter.light;
 /** Een tekstblok onder een eigen kop, bijvoorbeeld "Waar vind je je code?". Een blok kan ook
  *  tekstlinks onder zich hebben, en een kortingscode in het gestippelde kader. */
 type TextBlok = {
-  title: string;
+  /** Kop boven het blok. Mag weg als het blok direct op het blok erboven doorgaat. */
+  title?: string;
   body: string;
   links?: { label: string; href: string; body?: string }[];
   /** Tweede alinea onder de body, voor een zin die zelf al een link in de tekst heeft. */
@@ -317,11 +318,11 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           )}
 
           {/* Tekstblokken, bijvoorbeeld waar je je code terugvindt */}
-          {blokken?.map((b) => {
+          {blokken?.map((b, bi) => {
             const inhoud = (
               <>
-                <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>
-                <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{accent(b.body, accentKleur)}</Text>
+                {b.title && <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>}
+                <Text className="d-text" style={{ ...s.body, margin: b.title ? "8px 0 0" : 0 }}>{accent(b.body, accentKleur)}</Text>
                 {b.extra && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.extra, accentKleur)}</Text>}
                 {b.code && (
                   <Section style={{ marginTop: "16px" }}>
@@ -338,7 +339,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
               </>
             );
             return (
-              <Section key={b.title} className="m-pad" style={{ padding: "32px 20px 0", ...midden }}>
+              <Section key={bi} className="m-pad" style={{ padding: "32px 20px 0", ...midden }}>
                 {/* Met een beeld erbij staat de tekst links en het beeld rechts; op een telefoon
                     schuift het beeld onder de tekst (class "stack"). */}
                 {b.beeld ? (
@@ -524,7 +525,6 @@ export const b1Props = {
       beeld: `${baseUrl}/images/mail/kpn/b1-account.png`,
     },
     {
-      title: "Nog een uitje in het vooruitzicht",
       body: "Met zo'n hotelbeleving in het vooruitzicht kunnen we ons voorstellen dat je er niet één, maar twee wilt hebben. Daarom krijg je van ons een extra €40 kortingscode voor een boeking later in 2027. Zulke hoge kortingen geven we in 2027 maar zelden, dit is een uitzondering voor jou als nieuwe klant.",
       code: { title: "€40 cadeau", code: "VIA-40-2027", label: "Jouw unieke code", deadline: "17 januari 2027" },
       naCode: "Per boeking gebruik je 1 code. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
