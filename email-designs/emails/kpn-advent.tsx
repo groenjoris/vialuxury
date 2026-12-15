@@ -73,6 +73,9 @@ type Props = {
   knoppen?: "boven" | "onder";
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
+  /** De code in deze mail komt van ons en niet uit de Attentkalender (B1). De bedragen in de tekst
+   *  staan dan in het oranje van ViaLuxury in plaats van het groen van KPN. */
+  eigenCode?: boolean;
 };
 
 /** De dagen als kaartjes onder elkaar: de dag in de kop, daaronder wat je die dag doet met een
@@ -168,12 +171,13 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
 /** Het groen uit het KPN-logo, voor het bedrag dat de code eraf haalt. */
 const kpnGroen = "#00C400";
 
-/** Zet "€40" in de tekst vet en in het groen van het KPN-logo, met het woord "korting" erbij als
- *  dat er direct achter staat, zodat de korting in de hele mail hetzelfde oogt. */
-function accent(tekst: string) {
+/** Zet "€40" in de tekst vet en in een accentkleur, met het woord "korting" erbij als dat er
+ *  direct achter staat, zodat de korting in de hele mail hetzelfde oogt. Standaard het groen van
+ *  het KPN-logo; gaat de mail over een code van onszelf (B1), dan het oranje van ViaLuxury. */
+function accent(tekst: string, kleur: string = kpnGroen) {
   return tekst.split(/((?:extra )?€40(?: kortingscode| korting\b)?|\n)/).map((deel, i) => {
     if (deel === "\n") return <br key={i} />;
-    return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel;
+    return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={i} style={{ color: kleur, fontWeight: 700 }}>{deel}</span> : deel;
   });
 }
 
@@ -231,7 +235,8 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode }: Props) {
+  const accentKleur = eigenCode ? c.cta : kpnGroen;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
      `knoppen` direct onder de intro (N1, N2) of na de tekstblokken (B1). */
   const knoppenBlok = cta ? (
@@ -278,7 +283,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
               samenwerkingslogo erboven, dan hoort de kop daar dicht tegenaan. */}
           <Section className="m-pad" style={{ padding: lockup ? "20px 20px 0" : "32px 20px 0" }}>
             <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>
-            <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{accent(intro)}</Text>
+            <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{accent(intro, accentKleur)}</Text>
           </Section>
 
           {knoppen === "boven" && knoppenBlok}
@@ -301,16 +306,16 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {blokken?.map((b) => (
             <Section key={b.title} className="m-pad" style={{ padding: "32px 20px 0" }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>
-              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{accent(b.body)}</Text>
+              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{accent(b.body, accentKleur)}</Text>
               {b.code && (
                 <Section style={{ marginTop: "16px" }}>
                   <AutomationCodeBlock title={b.code.title} code={b.code.code} label={b.code.label} deadline={b.code.deadline} />
                 </Section>
               )}
-              {b.naCode && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.naCode)}</Text>}
+              {b.naCode && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.naCode, accentKleur)}</Text>}
               {b.links?.map((l) => (
                 <React.Fragment key={l.href}>
-                  {l.body && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(l.body)}</Text>}
+                  {l.body && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(l.body, accentKleur)}</Text>}
                   <Text style={{ margin: 0 }}><TextLink href={l.href}>{l.label}</TextLink></Text>
                 </React.Fragment>
               ))}
@@ -356,7 +361,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {/* Vaste servicestrook: geldigheid van de code en waar je hem terugvindt */}
           {service && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-              <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>{accent(service)}</Text>
+              <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>{accent(service, accentKleur)}</Text>
             </Section>
           )}
           {/* Witruimte tussen de inhoud en de footer. Eindigt de mail op de beige band, dan
@@ -498,7 +503,8 @@ export const b1Props = {
   // Eén actie onderaan. "Naar mijn account" staat al als link in "Alles bij de hand" en
   // "Bekijk alle arrangementen" wees naar dezelfde pagina als de knop zelf.
   cta: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
-  service: "Je extra code van €40 is geldig t/m 17 januari 2027 en geldt voor een verblijf later in 2027.",
+  service: "Je extra code van €40 is geldig t/m 17 januari 2027 en geldt voor een verblijf in heel 2027.",
+  eigenCode: true,
 } satisfies Props;
 
 KpnAdvent.PreviewProps = n1Props;
