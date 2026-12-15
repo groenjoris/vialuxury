@@ -91,7 +91,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
               merkafspraak gaat over de onderwerpregel en de preheader. */}
           {lockup && (
             <Section className="m-pad" style={{ padding: "28px 20px 0", textAlign: "center" }}>
-              <Img src={`${baseUrl}/images/mail/kpn/vialuxury-x-kpn.png`} alt="ViaLuxury × kpn" width="260" height="61" style={{ display: "inline-block", width: "260px", maxWidth: "100%", height: "auto" }} />
+              <Img src={`${baseUrl}/images/mail/kpn/vialuxury-x-kpn.png`} alt="ViaLuxury × kpn" width="320" height="35" style={{ display: "inline-block", width: "320px", maxWidth: "100%", height: "auto" }} />
             </Section>
           )}
 
