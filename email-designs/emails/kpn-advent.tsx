@@ -69,7 +69,7 @@ function StappenBlok({ title, steps }: Stappen) {
             </Section>
           </Column>
           <Column style={{ verticalAlign: "top" }}>
-            <Text className="d-text" style={{ ...s.body, margin: 0 }}>{step}</Text>
+            <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(step)}</Text>
           </Column>
         </Row>
       ))}
@@ -120,6 +120,14 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
  *  inclusies, en die mails mogen hier niet door veranderen. */
 /** Het groen uit het KPN-logo, voor het bedrag dat de code eraf haalt. */
 const kpnGroen = "#00C400";
+
+/** Zet elk bedrag van €40 in de tekst vet en in het groen van het KPN-logo, zodat de korting in
+ *  de hele mail hetzelfde oogt. */
+function accent(tekst: string) {
+  return tekst.split(/(€40)/).map((deel, i) =>
+    deel === "€40" ? <span key={i} style={{ color: kpnGroen, fontWeight: 700 }}>{deel}</span> : deel,
+  );
+}
 
 /** De prijs met de €40 van de code eraf, uit de vanafprijs van het arrangement. */
 function metCode(prijs?: string) {
@@ -205,7 +213,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
               samenwerkingslogo erboven, dan hoort de kop daar dicht tegenaan. */}
           <Section className="m-pad" style={{ padding: lockup ? "20px 20px 0" : "32px 20px 0" }}>
             <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>
-            <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{intro}</Text>
+            <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{accent(intro)}</Text>
           </Section>
 
           {/* De hoofdknop staat direct onder de intro, boven de uitleg */}
@@ -226,7 +234,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {blokken?.map((b) => (
             <Section key={b.title} className="m-pad" style={{ padding: "32px 20px 0" }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>
-              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{b.body}</Text>
+              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>{accent(b.body)}</Text>
             </Section>
           ))}
 
@@ -267,7 +275,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
           {/* Vaste servicestrook: geldigheid van de code en waar je hem terugvindt */}
           {service && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-              <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>{service}</Text>
+              <Text className="d-muted" style={{ ...s.muted, margin: 0 }}>{accent(service)}</Text>
             </Section>
           )}
           {/* Witruimte tussen de inhoud en de footer. Eindigt de mail op de beige band, dan
