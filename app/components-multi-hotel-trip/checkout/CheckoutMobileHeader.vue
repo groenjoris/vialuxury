@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Multi Hotel Trip checkout — mobiele site: donkere balk (horizontaal logo, "Veilig uitchecken"; geen hamburger)
 // met daaronder de voortgangsbalkjes (terug-pijl, 3 segmenten, koffertje).
-withDefaults(defineProps<{ step?: number }>(), { step: 1 })
+// `progress` uit: alleen de donkere balk, zonder de voortgangsrij (bevestigingspagina: de checkout is klaar).
+withDefaults(defineProps<{ step?: number; progress?: boolean }>(), { step: 1, progress: true })
 
 function goBack() {
   if (import.meta.client) window.history.back()
@@ -26,7 +27,7 @@ function goBack() {
       </div>
     </header>
 
-    <div class="mprogress">
+    <div v-if="progress" class="mprogress">
       <button class="mprogress__back" type="button" aria-label="Terug" @click="goBack">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>

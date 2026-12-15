@@ -185,7 +185,7 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
 
 <template>
   <div class="mht-checkout page page--white cf" :class="{ 'page--m': isMobileUa }">
-    <MultiHotelTripCheckoutMobileHeader v-if="isMobileUa" :step="3" />
+    <MultiHotelTripCheckoutMobileHeader v-if="isMobileUa" :step="3" :progress="false" />
     <!-- Desktop: checkoutbalk met de prototype-schakelaars onder het logo (Auto | Fiets en Flex | Non-flex, zelfde stand als op de flow). -->
     <MultiHotelTripCheckoutTopNav v-else>
       <template #proto><MultiHotelTripDemoSwitches :variant="demoVariant" :rate="rate" /></template>
@@ -261,7 +261,7 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
           <section class="cf__receipt-wrap" aria-label="Jouw boeking">
             <div class="cf__receipt-titlerow">
               <h2 class="cf__h2 cf__h2--lg cf__receipt-title">Jouw boeking</h2>
-              <MultiHotelTripBookingRef :value="bookingRef" />
+              <MultiHotelTripBookingRef class="cf__receipt-ref" :value="bookingRef" />
             </div>
             <div class="cf__receipt">
               <p class="cf__eyebrow">{{ trip.typeLabel }} met {{ trip.hotels.length }} hotels</p>
@@ -540,8 +540,10 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
 .cf__faq-a { margin: 0 0 16px; max-width: 680px; }
 .cf__faq-link { display: inline-block; margin: -6px 0 16px; font-size: var(--t-body); }
 
-/* Mobiel: één kolom, route boven de kop op de foto */
+/* Mobiel: één kolom, route boven de kop op de foto. Alle lopende tekst in het bodyfont van de site (16 px): 14 en
+   12 px zijn op een telefoon te klein; de titels in de blokken (body-lg) gaan één stap mee omhoog naar 18. */
 @media (max-width: 800px) {
+  .cf { --t-body: 16px; --lh-body: 24px; --t-body-lg: 18px; --lh-body-lg: 26px; }
   .cf__body { padding-top: 20px; gap: 24px; }
   .card { padding: 16px; }
   .cf__hero { min-height: 440px; }
@@ -551,14 +553,29 @@ useHead({ title: 'Je vakantie is geboekt — ViaLuxury' })
   .cf__cols { grid-template-columns: 1fr; gap: 20px; }
   .cf__now, .cf__receipt-wrap, .cf__side { grid-column: auto; grid-row: auto; }
   .cf__now { padding: 20px 16px; }
-  .cf__receipt-wrap { padding: 10px; }
-  .cf__receipt-titlerow { flex-wrap: wrap; gap: 8px 16px; margin: 4px 6px 12px; }
+  /* Kassabon: het grijze vlak loopt van schermrand tot schermrand (buiten de container van 24 px), het witte vlak
+     is even breed als het blok erboven. */
+  .cf__receipt-wrap { margin: 0 -24px; padding: 20px 24px 24px; border-radius: 0; }
+  /* Titel en ViaLuxury Ordernummer onder elkaar; de beige vlakjes (ook het hotelboekingsnummer) over de hele
+     breedte, label links en nummer rechts. */
+  .cf__receipt-titlerow { flex-direction: column; align-items: stretch; gap: 12px; margin: 0 0 16px; }
+  .cf .cf__receipt-ref, .cf .cf__stay-ref { display: flex; justify-content: space-between; width: 100%; white-space: normal; }
   .cf__receipt { padding: 20px 16px; }
-  .cf__stay { grid-template-columns: 28px 96px minmax(0, 1fr); column-gap: 12px; }
-  .cf__stay:not(:last-child)::before { left: 12px; top: 35px; bottom: -53px; }
-  .cf__stay-dot { height: 70px; }
-  .cf__stay-img { width: 96px; height: 70px; }
+  /* Per hotel: de foto over de hele breedte naast de nummerbol; daaronder de naam, de sterren op een eigen regel,
+     plaats · nachten · datums, de inclusies en het hotelboekingsnummer, alles links gelijk met de foto. */
+  .cf__stay { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; row-gap: 10px; }
+  .cf__stay:not(:last-child)::before { left: 12px; top: 36px; bottom: -23px; }
+  .cf__stay-dot { grid-row: 1 / span 2; height: 36px; }
+  .cf__stay-img { grid-column: 2; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .cf__stay-body { grid-column: 2; }
+  .cf__stars { display: block; margin: 2px 0 0; }
+  .cf__stay-meta { margin: 4px 0 8px; }
+  .cf__stay-items { gap: 4px; }
+  .cf__stay-check { font-size: 16px; margin-top: 4px; }
+  .cf__stay-ref { margin-top: 12px; }
+  .cf .cf__stay-meta, .cf .cf__stay-items li, .cf .cf__extra .t-caption, .cf .cf__price-note { font-size: var(--t-body); line-height: var(--lh-body); }
   .cf__extras { padding-left: 0; }
+  .cf__extra { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
   .cf__gift-img { max-width: 300px; margin: 0 auto; }
 }
 </style>
