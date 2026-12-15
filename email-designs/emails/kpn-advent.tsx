@@ -3,13 +3,17 @@ import * as React from "react";
 import { PrimaryButton, s, site } from "../components/crm";
 import {
   AutomationBand,
+  AutomationDealRow,
   AutomationFooter,
   AutomationHeader,
   automationCss,
+  cardGap,
   cardStyle,
   h2Style,
   type ThemeTile,
 } from "../components/automation";
+import { type AutomationDeal } from "../lib/automationDeals";
+import { carltonBeach, lauswolt, steenenburg } from "../lib/automationDeals";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Opvolgflow na de KPN Attentkalender (briefing Anoeska 14-12-2026). De ontvanger haalde op dag 2
@@ -45,6 +49,8 @@ type Props = {
   stappen?: Stappen;
   blokken?: TextBlok[];
   themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
+  /** S4 Hoteldeals: de arrangementen als dealrij, met een knop eronder. */
+  dealSection?: { title: string; deals: AutomationDeal[]; cta?: { label: string; href: string } };
   cta?: { label: string; href: string };
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
@@ -108,7 +114,7 @@ function ThemeRow({ item, top }: { item: ThemeTile; top: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, blokken, themeSection, cta, service }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, heading, intro, stappen, blokken, themeSection, dealSection, cta, service }: Props) {
   return (
     <Html lang="nl">
       <Head>
@@ -166,6 +172,21 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             </Section>
           ))}
 
+          {/* S4 Hoteldeals: de arrangementen als dealrij, zoals op de site en in de andere mails */}
+          {dealSection && (
+            <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
+              <Heading as="h2" className="m-h2 d-head" style={h2Style}>{dealSection.title}</Heading>
+              {dealSection.deals.map((d, i) => (
+                <AutomationDealRow key={d.url} deal={d} top={i ? cardGap : undefined} />
+              ))}
+              {dealSection.cta && (
+                <Section style={{ marginTop: "24px" }}>
+                  <PrimaryButton href={dealSection.cta.href}>{dealSection.cta.label}</PrimaryButton>
+                </Section>
+              )}
+            </Section>
+          )}
+
         </Container>
 
         {/* S7 Themasectie: de thema's als tegels op de beige band */}
@@ -206,34 +227,23 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
 
 // ── Voorbeelddata ──────────────────────────────────────────────────────────────────────────
 const theme = (path: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${path}`;
-const img = (id: string) => `https://asset.vialuxury.com/assets/${id}?key=card`;
 
 /** De servicestrook uit de briefing. Staat bewust niet in N1 (15-12-2026): daar legt het blok
  *  "Waar vind je je code?" hetzelfde al uit. Blijft klaarstaan voor de volgende mails. */
 export const SERVICE = "Je €40 code is geldig t/m 10 januari. Code kwijt? Kijk in de MijnKPN app bij de Attentkalender, dag 2, of in je mailbox.";
 
-/** De drie thema's uit de briefing, met bij elk arrangement de prijs inclusief de korting, zodat
- *  €40 tastbaar wordt. De foto's komen uit het bestaande aanbod; de echte hotels van de actie
- *  (onder andere Ter Zand bij "Kust en uitwaaien") volgen. */
-const themes: ThemeTile[] = [
-  {
-    label: "Wellness en tot rust komen",
-    note: "Vanaf €429 voor 2 personen, met je code €389",
-    href: theme("arrangementen-wellness-overnachting"),
-    image: img("35c7b0d9-e6ec-4ea5-9e48-8e145eae56e8"),
-  },
-  {
-    label: "Kust en uitwaaien",
-    note: "Vanaf €229 voor 2 personen, met je code €189",
-    href: theme("aan-zee"),
-    image: img("4556da77-0dd5-48b3-895c-b24662691264"),
-  },
-  {
-    label: "Bourgondisch genieten",
-    note: "Vanaf €249 voor 2 personen, met je code €209",
-    href: theme("arrangementen-culinair-genieten"),
-    image: img("da12201c-0b8f-47d6-8298-29931cc91d37"),
-  },
+/** De drie thema's uit de briefing, nu als arrangement: wellness, kust en bourgondisch. In de
+ *  kaart staat boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. De
+ *  hotels van de actie (onder andere Ter Zand bij de kust) volgen nog. */
+const metCode = (deal: AutomationDeal, thema: string, metKorting: string): AutomationDeal => ({
+  ...deal,
+  lines: [thema, `Met je code van €40: ${metKorting}`],
+});
+
+const arrangementen: AutomationDeal[] = [
+  metCode(lauswolt, "Wellness en tot rust komen", "€389"),
+  metCode(carltonBeach, "Kust en uitwaaien", "€189"),
+  metCode(steenenburg, "Bourgondisch genieten", "€209"),
 ];
 
 export const n1Props = {
@@ -259,9 +269,9 @@ export const n1Props = {
     },
   ],
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
-  themeSection: {
+  dealSection: {
     title: "Waar heb jij zin in?",
-    items: themes,
+    deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
 } satisfies Props;

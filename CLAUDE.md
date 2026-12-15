@@ -838,15 +838,16 @@ Eigen omgeving, los van de automationpreview: registry-sectie `"kpn"`, lijst
 `app/data/kpn-emails.json`, preview `/kpn-adventkalender/<slug>` (paneel links per spoor) en een
 eigen knop "KPN adventkalender opvolgflow" op het startscherm. Eén component
 `email-designs/emails/kpn-advent.tsx`, met per mail de secties aan of uit: sfeerbeeld → kop →
-intro → stappenblok → tekstblokken → hoofdknop → themasectie op de beige band → servicestrook.
+intro → hoofdknop → stappenblok → tekstblokken → hoteldeals met knop.
 Bouwstenen komen uit `components/automation.tsx`, dus de CRM-mails blijven onaangeroerd.
 
 Afspraken uit de briefing die in elke mail gelden:
 
 - Geen KPN in de onderwerpregel of de preheader, en nooit een link naar de MijnKPN app; in de
   tekst mag je er wel naar verwijzen. De herkenning zit in de eerste zin van de mail.
-- Bij elk arrangement de prijs inclusief de korting ("Vanaf €249, met je code €209"), zodat €40
-  tastbaar wordt.
+- Bij elk arrangement de prijs inclusief de korting. Die staat als regel in de dealkaart zelf
+  ("Met je code van €40: €209"), zodat er geen nieuw blok in Klaviyo voor nodig is. De thema's
+  zijn geen losse tegels meer (15-12-2026): we tonen per thema een arrangement.
 - De vaste servicestrook (geldigheid van de code en waar je hem terugvindt) staat klaar in
   `SERVICE`, maar niet in N1: daar zegt het blok "Waar vind je je code?" hetzelfde al.
 - Geen aanhef: van deze ontvangers kennen we de naam niet.
