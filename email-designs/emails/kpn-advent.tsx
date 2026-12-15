@@ -36,13 +36,13 @@ const c = newsletter.light;
 type TextBlok = {
   /** Kop boven het blok. Mag weg als het blok direct op het blok erboven doorgaat. */
   title?: string;
-  body: string;
+  body?: string;
   links?: { label: string; href: string; body?: string }[];
   /** Tweede alinea onder de body, voor een zin die zelf al een link in de tekst heeft. */
   extra?: string;
   /** Beeld naast de tekst, rechts van het blok. Op een telefoon schuift het onder de tekst. */
   beeld?: string;
-  code?: { title?: string; code: string; label?: string; deadline: string };
+  code?: { title?: string; code: string; label?: string; deadline?: string };
   /** Zin onder de code, bijvoorbeeld de tip over flexibel boeken. */
   naCode?: string;
 };
@@ -75,7 +75,7 @@ type Props = {
   tekstlink?: { label: string; href: string };
   /** Waar de knoppen staan. "boven" (standaard) is direct onder de intro, zoals in N1. "onder"
    *  zet ze na de tekstblokken, voor mails waar de knop pas slaat op wat je net gelezen hebt. */
-  knoppen?: "boven" | "onder";
+  knoppen?: "boven" | "onder" | "tussen";
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
   /** De code in deze mail komt van ons en niet uit de Attentkalender (B1). De bedragen in de tekst
@@ -322,10 +322,10 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
             const inhoud = (
               <>
                 {b.title && <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>}
-                <Text className="d-text" style={{ ...s.body, margin: b.title ? "8px 0 0" : 0 }}>{accent(b.body, accentKleur)}</Text>
+                {b.body && <Text className="d-text" style={{ ...s.body, margin: b.title ? "8px 0 0" : 0 }}>{accent(b.body, accentKleur)}</Text>}
                 {b.extra && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.extra, accentKleur)}</Text>}
                 {b.code && (
-                  <Section style={{ marginTop: "16px" }}>
+                  <Section style={{ marginTop: b.body || b.title ? "16px" : 0 }}>
                     <AutomationCodeBlock title={b.code.title} code={b.code.code} label={b.code.label} deadline={b.code.deadline} />
                   </Section>
                 )}
@@ -352,7 +352,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, lockup, hea
                 ) : inhoud}
               </Section>
             );
-          })}
+          })?.flatMap((blok, i) => (knoppen === "tussen" && i === 0 ? [blok, <React.Fragment key="knoppen">{knoppenBlok}</React.Fragment>] : [blok]))}
 
           {knoppen === "onder" && knoppenBlok}
 
@@ -516,25 +516,27 @@ export const b1Props = {
   hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
   lockup: true,
   heading: "Welkom bij ViaLuxury",
-  intro: "Bedankt voor je boeking. Wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Net als KPN houden wij van trouwe klanten. Daarom maken we het je graag zo makkelijk mogelijk, met goed advies en hulp waar je die nodig hebt.",
+  // Opzet 15-12-2026: de intro vertelt het cadeau meteen, daaronder de code met de knop en pas
+  // daarna het account. De geldigheid staat onder het kader en niet erin, anders staat hij er
+  // twee keer vlak onder elkaar.
+  intro: "Bedankt voor je boeking, wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Met zo'n uitje in het vooruitzicht kunnen we ons voorstellen dat je er niet één, maar twee wilt. Daarom krijg je van ons een extra €40 korting voor een boeking later in 2027. Zo'n korting geven we zelden: dit is ons welkomstcadeau voor jou als nieuwe klant.",
   blokken: [
     {
-      title: "Alles bij de hand",
-      body: `In je account vind je alle informatie over je boeking. [Log in met je e-mailadres](${site}/first-release/account/boekingen), je ontvangt direct een inlogcode per mail.`,
-      extra: `Hulp nodig? [Bekijk onze FAQ](${site}/first-release/faq) of neem contact op, onze klantenservice helpt je graag.`,
-      beeld: `${baseUrl}/images/mail/kpn/b1-account.png`,
+      title: "Jouw extra code",
+      code: { code: "VIA-40-2027", label: "Jouw unieke code" },
+      naCode: "Geldig t/m 17 januari 2027, 1 code per boeking. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
     },
     {
-      body: "Met zo'n hotelbeleving in het vooruitzicht kunnen we ons voorstellen dat je er niet één, maar twee wilt hebben. Daarom krijg je van ons een extra €40 kortingscode voor een boeking later in 2027. Zulke hoge kortingen geven we in 2027 maar zelden, dit is een uitzondering voor jou als nieuwe klant.",
-      code: { title: "€40 cadeau", code: "VIA-40-2027", label: "Jouw unieke code", deadline: "17 januari 2027" },
-      naCode: "Per boeking gebruik je 1 code. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
+      title: "Alles bij de hand",
+      body: "In je account vind je alle informatie over je boeking. [Log in met je e-mailadres](https://vialuxury.com/nl-nl/inloggen), je ontvangt direct per e-mail een inlogcode.",
+      extra: "Hulp nodig? [Bekijk onze FAQ](https://vialuxury.com/nl-NL/service-center/faqs) of neem contact op. Onze klantenservice helpt je graag.",
+      beeld: `${baseUrl}/images/mail/kpn/b1-account.png`,
     },
   ],
-  knoppen: "onder",
-  // Eén actie onderaan. "Naar mijn account" staat al als link in "Alles bij de hand" en
-  // "Bekijk alle arrangementen" wees naar dezelfde pagina als de knop zelf.
+  // De knop en de tekstlink staan tussen de code en het accountblok.
+  knoppen: "tussen",
   cta: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
-  service: "Je extra code van €40 is geldig t/m 17 januari 2027 en geldt voor een verblijf in heel 2027.",
+  tekstlink: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   eigenCode: true,
   // Feedback 15-12-2026: in deze welkomstmail staat de tekst gecentreerd, zoals het codeblok.
   gecentreerd: true,
