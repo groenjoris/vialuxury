@@ -747,8 +747,9 @@ const ardennenRoute: AutomationDeal = {
 export const n3Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Begin het nieuwe jaar met iets om naar uit te kijken. Met €40 korting.",
-  // TIJDELIJK sfeerbeeld uit het aanbod (Kasteel Steenenburg); het experience-beeld volgt.
-  hero: "https://asset.vialuxury.com/assets/67fadf3c-0b73-4afa-9c44-9eebbf26ad8f?key=card",
+  // Het concert van André Rieu op het Vrijthof (beeld van Jesse, 16-12-2026), passend bij de
+  // cadeautip in het eerste blok.
+  hero: `${baseUrl}/images/mail/kpn/n3-hero-andre-rieu.jpg`,
   lockup: true,
   heading: "Iets om naar uit te kijken",
   intro: "Na de drukte van de feestdagen is het fijn om iets te hebben om naar uit te kijken. Een paar dagen weg in januari of februari, of alvast een uitje in het voorjaar. Zonder kookbeurten of afwas, alles voor je geregeld. Boek jouw verblijf, met datum naar keuze, met je code uit de KPN Attentkalender. Dat kan tot uiterlijk 10 januari.",
