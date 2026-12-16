@@ -252,11 +252,12 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   return (
     <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden", textAlign: "left" }}>
       <Row>
-        {/* De foto is 272 px breed, niet de halve kaart: samen met de prijsrij, die op één regel
-            blijft staan, past de kaart dan precies binnen de 586 px van de mail. Bij een bredere
-            foto rekt de hele mail op en steekt hij onder de zwarte kopbalk uit. */}
-        <Column className="stack m-rowphoto-cell" style={{ width: "272px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-          <Link href={d.url} aria-label={d.hotelName ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "272px", minHeight: "165px" }} />
+        {/* De foto is 250 px breed, niet de halve kaart: samen met de prijsrij, die op één regel
+            blijft staan, past de kaart dan precies binnen de 586 px van de mail, ook bij een prijs
+            van vier cijfers. Bij een bredere foto rekt de hele mail op en steekt hij onder de
+            zwarte kopbalk uit. */}
+        <Column className="stack m-rowphoto-cell" style={{ width: "250px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+          <Link href={d.url} aria-label={d.hotelName ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "250px", minHeight: "165px" }} />
         </Column>
         <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "20px" }}>
           <Link href={d.url} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
