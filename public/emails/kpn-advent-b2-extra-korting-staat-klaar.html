@@ -1,0 +1,1329 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir="ltr" lang="nl">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/logo-vialuxury-horizontal.png" />
+    <link rel="preload" as="image" href="/images/mail/trustpilot-16000.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/mail/kpn/vialuxury-x-kpn.png" />
+    <link rel="preload" as="image" href="/images/mail/crm/clock-donker.png" />
+    <link rel="preload" as="image" href="/images/mail/check.png" />
+    <link rel="preload" as="image" href="/images/mail/icon-instagram.png" />
+    <link rel="preload" as="image" href="/images/mail/icon-facebook.png" />
+    <link rel="preload" as="image" href="/images/mail/icon-phone.png" />
+    <link rel="preload" as="image" href="/images/mail/icon-whatsapp.png" />
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <style>
+      body { margin: 0 !important; padding: 0 !important; }
+      @media only screen and (max-width: 600px) {
+        .stack { display: block !important; width: 100% !important; padding: 0 0 12px !important; }
+        /* De tekst van een dealrij houdt zijn ruimte tot de rand. box-sizing is nodig omdat stack
+           width:100% zet: zonder dat telt de padding er nog bij op en steekt de cel buiten de kaart. */
+        .m-cardtext { padding: 16px 18px 18px !important; box-sizing: border-box !important; }
+        /* De foto van een dealrij staat boven de tekst over de volle breedte; padding-top van 56,25 %
+           maakt dat vlak 16:9, want een achtergrondfoto heeft zelf geen hoogte. */
+        .m-rowphoto { width: 100% !important; height: 0 !important; min-height: 0 !important; padding-top: 56.25% !important; }
+        .m-rowphoto-cell { padding: 0 !important; }
+        /* Twee foto's onder elkaar: de halve hoogte vervalt en de tweede foto valt weg, zodat de kaart
+           er op een telefoon hetzelfde uitziet als elke andere dealrij. */
+        .m-halfphoto { height: auto !important; }
+        .m-hide { display: none !important; }
+        /* De vaste kaarthoogte vervalt: de foto staat hier boven de tekst, dus de kaart is hoger. */
+        .m-auto-h { height: auto !important; }
+        .m-pad { padding-left: 16px !important; padding-right: 16px !important; }
+        .m-h1 { font-size: 28px !important; }
+        .m-h2 { font-size: 22px !important; }
+        /* Op een heel smal scherm (oude iPhone SE, 320 px) is de kopbalk de beperking: logo 201 plus
+           Trustpilot 106 plus de marges is 347. Daar worden beide kleiner. */
+        .m-logo { width: 160px !important; height: auto !important; }
+        .m-trustpilot { width: 85px !important; height: auto !important; }
+        /* Gestapelde footer: de 54 px die op desktop onder de quote staat (om de kleine letters op
+           gelijke hoogte met de afzenderzin te zetten) is hier een gat. */
+        .m-legal { margin-top: 18px !important; }
+        /* Keuzeknoppen onder elkaar: overal evenveel ruimte ertussen, en onder de laatste niets. */
+        .m-flatrow { margin-top: 0 !important; }
+        .m-pill-last { padding-bottom: 0 !important; }
+        /* De sterknoppen blijven op een telefoon naast elkaar, met 6 px ertussen. */
+        .m-stars { padding-right: 6px !important; }
+        .m-stars-last { padding-right: 0 !important; }
+        .m-cta-block a { display: block !important; text-align: center !important; }
+      }
+      /* De prijsrij houdt op elke telefoonmaat zijn eigen groottes (16 px, prijs 20 px): kleinere letters
+         lazen als een andere kaart. De knop staat ook op een telefoon naast de prijs op één rij
+         (8-12-2026); hij paste daar eerst niet omdat de prijs en een lange knoptekst ("Check
+         beschikbaarheid") niet mochten afbreken. Nu mogen ze dat allebei wel, en zijn de ruimte ernaast
+         en de knop zelf iets smaller. */
+      @media only screen and (max-width: 600px) {
+        .m-pricecell { padding-right: 8px !important; }
+        .m-badge-cell { display: block !important; padding: 0 0 6px !important; }
+        .m-pricetext-cell { display: block !important; }
+        .m-badge { font-size: 14px !important; padding: 9px 10px !important; }
+        .m-price { white-space: normal !important; }
+        .m-cta { white-space: normal !important; text-align: center !important; font-size: 14px !important; padding: 10px 12px !important; }
+        /* Een knop van meer dan één woord ("Rond je boeking af") werd anders over drie regels
+           afgebroken in een knopje zo breed als het langste woord. Onder 340 px (iPhone SE) gaat de
+           minimumbreedte er weer af, want daar moet de prijs ernaast nog op één regel passen. */
+        .m-cta-wide { min-width: 104px !important; }
+      }
+      @media only screen and (max-width: 339px) {
+        .m-cta-wide { min-width: 0 !important; }
+      }
+    </style>
+    <style>
+      @media only screen and (max-width: 600px) {
+        .m-hero { height: auto !important; }
+        /* De tweede dag staat onder de eerste: het lijntje gaat van links naar boven. De kolommen
+           houden hun ruimte tot de rand, want de regel voor stack haalt de padding weg. */
+        .m-dagkolom { border-left: 0 !important; border-top: 1px solid #F0F0F0 !important; }
+        .m-dagpad { padding: 18px 20px !important; box-sizing: border-box !important; }
+        .m-dealfoto { height: auto !important; }
+        .m-dealfoto td { height: 0 !important; line-height: 0 !important; padding-top: 54.6% !important; }
+        .m-dealpad { padding: 18px 18px 20px !important; box-sizing: border-box !important; }
+        .m-weg { display: none !important; }
+        .m-footgap { padding-top: 24px !important; }
+        .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 44.7% !important; }
+      }
+    </style>
+  </head>
+  <body class="d-bg" style="background-color:#FFFFFF">
+    <!--$--><!--html--><!--head-->
+    <div
+      style="display:none;overflow:hidden;line-height:1px;opacity:0;max-height:0;max-width:0"
+      data-skip-in-text="true">
+      Gebruik je code voor een uitje later in 2027. Geldig t/m 17 januari.
+      <div>
+         ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿ ‌​‍‎‏﻿
+      </div>
+    </div>
+    <!--body-->
+    <table
+      border="0"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      role="presentation"
+      align="center">
+      <tbody>
+        <tr>
+          <td
+            style="background-color:#FFFFFF;margin:0;padding:0;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif">
+            <table
+              align="center"
+              width="100%"
+              border="0"
+              cellpadding="0"
+              cellspacing="0"
+              role="presentation"
+              style="max-width:626px;width:100%">
+              <tbody>
+                <tr style="width:100%">
+                  <td>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      style="background-color:#141414;padding:20px">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <table
+                              align="center"
+                              width="100%"
+                              border="0"
+                              cellpadding="0"
+                              cellspacing="0"
+                              role="presentation">
+                              <tbody style="width:100%">
+                                <tr style="width:100%">
+                                  <td
+                                    data-id="__react-email-column"
+                                    style="vertical-align:middle">
+                                    <img
+                                      class="m-logo"
+                                      alt="ViaLuxury"
+                                      src="/images/logo-vialuxury-horizontal.png"
+                                      style="display:block;outline:none;border:none;text-decoration:none;height:auto"
+                                      width="201" />
+                                  </td>
+                                  <td
+                                    align="right"
+                                    data-id="__react-email-column"
+                                    style="vertical-align:middle">
+                                    <img
+                                      class="m-trustpilot"
+                                      alt="Trustpilot 4,5/5, 16.000+ reviews"
+                                      height="50"
+                                      src="/images/mail/trustpilot-16000.png"
+                                      style="display:block;outline:none;border:none;text-decoration:none"
+                                      width="106" />
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <table
+              align="center"
+              width="100%"
+              border="0"
+              cellpadding="0"
+              cellspacing="0"
+              role="presentation"
+              style="max-width:626px;width:100%">
+              <tbody>
+                <tr style="width:100%">
+                  <td>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      class="m-hero"
+                      style="height:280px;background-image:url(https://asset.vialuxury.com/assets/8e9e4c45-ae41-49a5-be41-3ec8d6fc915c?key=card);background-size:cover;background-position:center bottom;font-size:0;line-height:280px">
+                      <tbody>
+                        <tr>
+                          <td> </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      class="m-pad"
+                      style="padding:24px 20px 0;text-align:center">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <img
+                              alt="ViaLuxury × kpn"
+                              height="32"
+                              src="/images/mail/kpn/vialuxury-x-kpn.png"
+                              style="display:inline-block;outline:none;border:none;text-decoration:none;width:300px;max-width:100%;height:auto"
+                              width="300" />
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      class="m-pad"
+                      style="padding:20px 20px 0;text-align:center">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <h1
+                              class="m-h1 d-head"
+                              style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:32px;line-height:1.2;color:#141414;margin:0">
+                              Al een tweede uitje gekozen?
+                            </h1>
+                            <p
+                              class="d-text"
+                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:16px 0 0;margin-top:16px;margin-right:0;margin-bottom:0;margin-left:0">
+                              Je hebt nog een
+                              <span style="color:#FB862C;font-weight:700"
+                                >extra €40 kortingscode</span
+                              >
+                              van ons. Boek uiterlijk 17 januari en kies zelf
+                              wanneer je gaat in 2027. Met flexibel boeken
+                              wijzig of annuleer je gratis, dus vooruit boeken
+                              is zonder risico.
+                            </p>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      class="m-pad"
+                      style="padding:32px 20px 0;text-align:center">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <h2
+                              class="m-h2 d-head"
+                              style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:24px;line-height:1.2;color:#141414;margin:0">
+                              Jouw extra code
+                            </h2>
+                            <table
+                              align="center"
+                              width="100%"
+                              border="0"
+                              cellpadding="0"
+                              cellspacing="0"
+                              role="presentation"
+                              style="margin-top:16px">
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <table
+                                      align="center"
+                                      width="100%"
+                                      border="0"
+                                      cellpadding="0"
+                                      cellspacing="0"
+                                      role="presentation"
+                                      class="d-inv"
+                                      style="width:100%;border:2px dashed #FB862C;border-radius:8px;padding:22px 22px 24px;text-align:center">
+                                      <tbody>
+                                        <tr>
+                                          <td>
+                                            <h3
+                                              style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:700;font-size:32px;line-height:1.2;color:#FB862C;margin:0 0 12px;text-align:center">
+                                              €40 cadeau
+                                            </h3>
+                                            <p
+                                              class="d-text"
+                                              style="font-size:16px;line-height:1.4;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;text-align:center;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
+                                              Jouw unieke code
+                                            </p>
+                                            <p
+                                              class="d-head"
+                                              style="font-size:20px;line-height:1.3;font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:700;letter-spacing:0.02em;color:#141414;margin:4px 0 0;text-align:center;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              KPNVL-#####
+                                            </p>
+                                            <p
+                                              class="d-text"
+                                              style="font-size:16px;line-height:1.4;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-weight:700;color:#141414;margin:14px 0 0;text-align:center;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              <img
+                                                alt=""
+                                                height="18"
+                                                src="/images/mail/crm/clock-donker.png"
+                                                style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:8px"
+                                                width="18" />Geldig tot en met
+                                              <!-- -->17 januari 2027
+                                            </p>
+                                            <p
+                                              class="d-muted"
+                                              style="font-size:16px;line-height:1.4;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#6B6B6B;margin:2px 0 0;text-align:center;margin-top:2px;margin-right:0;margin-bottom:0;margin-left:0">
+                                              Vul de code in bij het boeken.
+                                            </p>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <p
+                              class="d-text"
+                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:14px 0 0;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
+                              1 code per boeking.
+                            </p>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      class="m-pad"
+                      style="padding:32px 20px 0;text-align:center">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <h2
+                              class="m-h2 d-head"
+                              style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:24px;line-height:1.2;color:#141414;margin:0">
+                              Dubbel voordeel bij Hotel Ter Zand
+                            </h2>
+                            <p
+                              class="d-text"
+                              style="font-size:13px;line-height:18px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#767676;margin:6px 0 0;margin-top:6px;margin-right:0;margin-bottom:0;margin-left:0">
+                              [Vast blok: deze deal bij Ter Zand, met de €40
+                              verrekend. Gaat als beeld naar de mail-expert.]
+                            </p>
+                            <p
+                              class="d-text"
+                              style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:8px 0 0;margin-top:8px;margin-right:0;margin-bottom:0;margin-left:0">
+                              Gebruik je
+                              <span style="color:#FB862C;font-weight:700"
+                                >€40 korting</span
+                              >
+                              bij onze exclusieve deal bij Hotel Ter Zand voor
+                              een extra scherpe prijs.
+                            </p>
+                            <table
+                              align="center"
+                              width="100%"
+                              border="0"
+                              cellpadding="0"
+                              cellspacing="0"
+                              role="presentation"
+                              class="d-card"
+                              style="background-color:#FFFFFF;border:1px solid #F0F0F0;border-radius:6px;box-shadow:0 2px 8px 0 rgba(0, 0, 0, 0.08);margin-top:12px;overflow:hidden;text-align:left">
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <table
+                                      align="center"
+                                      width="100%"
+                                      border="0"
+                                      cellpadding="0"
+                                      cellspacing="0"
+                                      role="presentation">
+                                      <tbody style="width:100%">
+                                        <tr style="width:100%">
+                                          <td
+                                            class="stack m-rowphoto-cell"
+                                            data-id="__react-email-column"
+                                            style="width:250px;vertical-align:top;background-image:url(https://asset.vialuxury.com/assets/5b843ba1-e0b1-4faa-9f33-f53d60e4810e?key=card);background-size:cover;background-position:center">
+                                            <a
+                                              href="https://vialuxury.com/nl-NL/hotelarrangementen/hotel-ter-zand-handwritten-collection-exclusieve-deal-2-nachten-incl-diner?nights=2&amp;rooms=1"
+                                              aria-label="Hotel Ter Zand"
+                                              class="m-rowphoto"
+                                              style="color:#067df7;text-decoration-line:none;display:block;width:250px;min-height:165px"
+                                              target="_blank"></a>
+                                          </td>
+                                          <td
+                                            class="stack m-cardtext"
+                                            data-id="__react-email-column"
+                                            style="vertical-align:top;padding:20px">
+                                            <a
+                                              href="https://vialuxury.com/nl-NL/hotelarrangementen/hotel-ter-zand-handwritten-collection-exclusieve-deal-2-nachten-incl-diner?nights=2&amp;rooms=1"
+                                              style="color:inherit;text-decoration-line:none;display:block;text-decoration:none"
+                                              target="_blank"
+                                              ><h3
+                                                class="d-head"
+                                                style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:18px;line-height:1.3;color:#141414;margin:0">
+                                                Exclusieve deal: ontdek het
+                                                mooiste van Zeeland in 3 dagen,
+                                                incl. 3-gangendiner
+                                              </h3>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:6px 0 0;margin-top:6px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                Hotel Ter Zand<span
+                                                  style="letter-spacing:1px;margin-left:8px"
+                                                  >★★★★</span
+                                                >
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:14px 0 0;padding-left:22px;text-indent:-22px;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />2x overnachting
+                                                met kamerupgrade
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Dagelijks
+                                                ontbijtbuffet
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Culinair
+                                                3-gangendiner
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Gebruik van
+                                                zwembad en wellness
+                                              </p>
+                                              <table
+                                                align="center"
+                                                width="100%"
+                                                border="0"
+                                                cellpadding="0"
+                                                cellspacing="0"
+                                                role="presentation"
+                                                style="margin-top:20px">
+                                                <tbody style="width:100%">
+                                                  <tr style="width:100%">
+                                                    <td
+                                                      class="m-pricecell"
+                                                      data-id="__react-email-column"
+                                                      style="vertical-align:middle;padding-right:12px">
+                                                      <p
+                                                        class="d-text"
+                                                        style="font-size:16px;line-height:28px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;white-space:nowrap;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
+                                                        <span
+                                                          class="d-muted"
+                                                          style="color:#6B6B6B;font-size:15px;text-decoration:line-through"
+                                                          >€289</span
+                                                        ><span
+                                                          style="color:#00C400;font-weight:700;margin:0 10px"
+                                                          >−€40</span
+                                                        ><span
+                                                          class="m-price-big"
+                                                          style="font-size:22px;font-weight:700"
+                                                          >€249</span
+                                                        >
+                                                      </p>
+                                                    </td>
+                                                    <td
+                                                      class="m-cta-cell"
+                                                      data-id="__react-email-column"
+                                                      style="vertical-align:middle;text-align:right;width:1%">
+                                                      <span
+                                                        class="m-cta"
+                                                        style="display:inline-block;background-color:#FB862C;color:#FFFFFF;border-radius:6px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;line-height:20px;padding:11px 20px;white-space:nowrap"
+                                                        >Bekijk ›</span
+                                                      >
+                                                    </td>
+                                                  </tr>
+                                                </tbody>
+                                              </table></a
+                                            >
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <table
+                              align="center"
+                              width="100%"
+                              border="0"
+                              cellpadding="0"
+                              cellspacing="0"
+                              role="presentation"
+                              style="margin-top:24px;text-align:center">
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <a
+                                      href="https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&amp;rooms=1"
+                                      style="line-height:100%;text-decoration:none;display:inline-block;max-width:100%;mso-padding-alt:0px;background-color:#FB862C;color:#FFFFFF;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;border-radius:6px;padding:14px 28px;padding-top:14px;padding-right:28px;padding-bottom:14px;padding-left:28px"
+                                      target="_blank"
+                                      ><span
+                                        ><!--[if mso
+                                          ]><i
+                                            style="mso-font-width:466.6666666666667%;mso-text-raise:21"
+                                            hidden
+                                            >&#8202;&#8202;&#8202;</i
+                                          ><!
+                                        [endif]--></span
+                                      ><span
+                                        style="max-width:100%;display:inline-block;line-height:120%;mso-padding-alt:0px;mso-text-raise:10.5px"
+                                        >Bekijk de deals bij Ter Zand</span
+                                      ><span
+                                        ><!--[if mso
+                                          ]><i
+                                            style="mso-font-width:466.6666666666667%"
+                                            hidden
+                                            >&#8202;&#8202;&#8202;&#8203;</i
+                                          ><!
+                                        [endif]--></span
+                                      ></a
+                                    >
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      class="m-pad"
+                      style="padding:32px 20px 0;text-align:center">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <p
+                              class="d-text"
+                              style="font-size:13px;line-height:18px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#767676;margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
+                              [Dynamisch blok: 3 arrangementen uit de
+                              themapagina Best geboekte hotels, uit de feed.]
+                            </p>
+                            <table
+                              align="center"
+                              width="100%"
+                              border="0"
+                              cellpadding="0"
+                              cellspacing="0"
+                              role="presentation"
+                              class="d-card"
+                              style="background-color:#FFFFFF;border:1px solid #F0F0F0;border-radius:6px;box-shadow:0 2px 8px 0 rgba(0, 0, 0, 0.08);margin-top:12px;overflow:hidden;text-align:left">
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <table
+                                      align="center"
+                                      width="100%"
+                                      border="0"
+                                      cellpadding="0"
+                                      cellspacing="0"
+                                      role="presentation"
+                                      class="m-dealfoto"
+                                      style="height:320px;background-image:url(https://asset.vialuxury.com/assets/4556da77-0dd5-48b3-895c-b24662691264?key=card);background-size:cover;background-position:center;font-size:0;line-height:320px">
+                                      <tbody>
+                                        <tr>
+                                          <td> </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                    <table
+                                      align="center"
+                                      width="100%"
+                                      border="0"
+                                      cellpadding="0"
+                                      cellspacing="0"
+                                      role="presentation"
+                                      class="m-dealpad"
+                                      style="padding:20px 24px 24px">
+                                      <tbody>
+                                        <tr>
+                                          <td>
+                                            <a
+                                              href="https://vialuxury.com/nl-NL/hotelarrangementen/carlton-beach-uitwaaien-aan-de-kust-vanuit-een-sfeervol-4-hotel?nights=2&amp;rooms=1"
+                                              style="color:inherit;text-decoration-line:none;display:block;text-decoration:none"
+                                              target="_blank"
+                                              ><h3
+                                                class="d-head"
+                                                style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:20px;line-height:28px;color:#141414;margin:0">
+                                                Ervaar het ultieme kustgevoel in
+                                                Scheveningen
+                                              </h3>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:8px 0 0;margin-top:8px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                Carlton Beach<span
+                                                  style="letter-spacing:1px;margin-left:8px"
+                                                  >★★★★</span
+                                                >
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:14px 0 0;padding-left:22px;text-indent:-22px;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Dagelijks
+                                                ontbijtbuffet
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Welkomstdrankje
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Gebruik zwembad
+                                                en wellness
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Direct aan zee
+                                              </p>
+                                              <table
+                                                align="center"
+                                                width="100%"
+                                                border="0"
+                                                cellpadding="0"
+                                                cellspacing="0"
+                                                role="presentation"
+                                                style="margin-top:20px">
+                                                <tbody style="width:100%">
+                                                  <tr style="width:100%">
+                                                    <td
+                                                      class="m-pricecell"
+                                                      data-id="__react-email-column"
+                                                      style="vertical-align:middle;padding-right:12px">
+                                                      <p
+                                                        class="d-text"
+                                                        style="font-size:16px;line-height:30px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;white-space:nowrap;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
+                                                        <span
+                                                          style="display:inline-block;background-color:#141414;color:#FFFFFF;border-radius:6px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:15px;font-weight:700;line-height:20px;padding:5px 10px;margin-right:12px"
+                                                          >-48%</span
+                                                        ><span class="m-weg"
+                                                          >Van </span
+                                                        ><span
+                                                          style="color:#D32F2F;text-decoration:line-through"
+                                                          >€441</span
+                                                        ><span class="m-weg">
+                                                          vanaf</span
+                                                        >
+                                                        <span
+                                                          class="m-price-big"
+                                                          style="font-size:22px;font-weight:700"
+                                                          >€229</span
+                                                        >
+                                                      </p>
+                                                    </td>
+                                                    <td
+                                                      class="m-cta-cell"
+                                                      data-id="__react-email-column"
+                                                      style="vertical-align:middle;text-align:right;width:1%">
+                                                      <span
+                                                        class="m-cta"
+                                                        style="display:inline-block;background-color:#FB862C;color:#FFFFFF;border-radius:6px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;line-height:20px;padding:11px 20px;white-space:nowrap"
+                                                        >Bekijk ›</span
+                                                      >
+                                                    </td>
+                                                  </tr>
+                                                </tbody>
+                                              </table></a
+                                            >
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <table
+                              align="center"
+                              width="100%"
+                              border="0"
+                              cellpadding="0"
+                              cellspacing="0"
+                              role="presentation"
+                              class="d-card"
+                              style="background-color:#FFFFFF;border:1px solid #F0F0F0;border-radius:6px;box-shadow:0 2px 8px 0 rgba(0, 0, 0, 0.08);margin-top:24px;overflow:hidden;text-align:left">
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <table
+                                      align="center"
+                                      width="100%"
+                                      border="0"
+                                      cellpadding="0"
+                                      cellspacing="0"
+                                      role="presentation"
+                                      class="m-dealfoto"
+                                      style="height:320px;background-image:url(https://asset.vialuxury.com/assets/0b2ac1da-ba80-44ca-a67b-a34231c989a6?key=card);background-size:cover;background-position:center;font-size:0;line-height:320px">
+                                      <tbody>
+                                        <tr>
+                                          <td> </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                    <table
+                                      align="center"
+                                      width="100%"
+                                      border="0"
+                                      cellpadding="0"
+                                      cellspacing="0"
+                                      role="presentation"
+                                      class="m-dealpad"
+                                      style="padding:20px 24px 24px">
+                                      <tbody>
+                                        <tr>
+                                          <td>
+                                            <a
+                                              href="https://vialuxury.com/nl-NL/hotelarrangementen/chateau-st-gerlach-bijzonder-culinair-verblijf-in-12e-eeuws-landhuis-in-zuid-limburg-incl-4-gangendiner?nights=2&amp;rooms=1"
+                                              style="color:inherit;text-decoration-line:none;display:block;text-decoration:none"
+                                              target="_blank"
+                                              ><h3
+                                                class="d-head"
+                                                style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:20px;line-height:28px;color:#141414;margin:0">
+                                                Luxueus genieten in een
+                                                5-sterren superior hotel in
+                                                Limburg
+                                              </h3>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:8px 0 0;margin-top:8px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                Château St. Gerlach<span
+                                                  style="letter-spacing:1px;margin-left:8px"
+                                                  >★★★★★</span
+                                                >
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:14px 0 0;padding-left:22px;text-indent:-22px;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Dagelijks
+                                                ontbijtbuffet
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />4-Gangendiner in
+                                                Les Salons (MICHELIN Gids)
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Gebruik van
+                                                wellness
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Nabij Maastricht
+                                              </p>
+                                              <table
+                                                align="center"
+                                                width="100%"
+                                                border="0"
+                                                cellpadding="0"
+                                                cellspacing="0"
+                                                role="presentation"
+                                                style="margin-top:20px">
+                                                <tbody style="width:100%">
+                                                  <tr style="width:100%">
+                                                    <td
+                                                      class="m-pricecell"
+                                                      data-id="__react-email-column"
+                                                      style="vertical-align:middle;padding-right:12px">
+                                                      <p
+                                                        class="d-text"
+                                                        style="font-size:16px;line-height:30px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;white-space:nowrap;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
+                                                        <span
+                                                          style="display:inline-block;background-color:#141414;color:#FFFFFF;border-radius:6px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:15px;font-weight:700;line-height:20px;padding:5px 10px;margin-right:12px"
+                                                          >-39%</span
+                                                        ><span class="m-weg"
+                                                          >Van </span
+                                                        ><span
+                                                          style="color:#D32F2F;text-decoration:line-through"
+                                                          >€1.063</span
+                                                        ><span class="m-weg">
+                                                          vanaf</span
+                                                        >
+                                                        <span
+                                                          class="m-price-big"
+                                                          style="font-size:22px;font-weight:700"
+                                                          >€649</span
+                                                        >
+                                                      </p>
+                                                    </td>
+                                                    <td
+                                                      class="m-cta-cell"
+                                                      data-id="__react-email-column"
+                                                      style="vertical-align:middle;text-align:right;width:1%">
+                                                      <span
+                                                        class="m-cta"
+                                                        style="display:inline-block;background-color:#FB862C;color:#FFFFFF;border-radius:6px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;line-height:20px;padding:11px 20px;white-space:nowrap"
+                                                        >Bekijk ›</span
+                                                      >
+                                                    </td>
+                                                  </tr>
+                                                </tbody>
+                                              </table></a
+                                            >
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <table
+                              align="center"
+                              width="100%"
+                              border="0"
+                              cellpadding="0"
+                              cellspacing="0"
+                              role="presentation"
+                              class="d-card"
+                              style="background-color:#FFFFFF;border:1px solid #F0F0F0;border-radius:6px;box-shadow:0 2px 8px 0 rgba(0, 0, 0, 0.08);margin-top:24px;overflow:hidden;text-align:left">
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <table
+                                      align="center"
+                                      width="100%"
+                                      border="0"
+                                      cellpadding="0"
+                                      cellspacing="0"
+                                      role="presentation"
+                                      class="m-dealfoto"
+                                      style="height:320px;background-image:url(https://asset.vialuxury.com/assets/ab212e0e-1a2a-4c92-9890-a4b2ca09b3d5?key=card);background-size:cover;background-position:center;font-size:0;line-height:320px">
+                                      <tbody>
+                                        <tr>
+                                          <td> </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                    <table
+                                      align="center"
+                                      width="100%"
+                                      border="0"
+                                      cellpadding="0"
+                                      cellspacing="0"
+                                      role="presentation"
+                                      class="m-dealpad"
+                                      style="padding:20px 24px 24px">
+                                      <tbody>
+                                        <tr>
+                                          <td>
+                                            <a
+                                              href="https://vialuxury.com/nl-NL/hotelarrangementen/grand-hotel-amrath-kurhaus-luxe-overnachting-aan-het-strand-van-scheveningen?nights=2&amp;rooms=1"
+                                              style="color:inherit;text-decoration-line:none;display:block;text-decoration:none"
+                                              target="_blank"
+                                              ><h3
+                                                class="d-head"
+                                                style="font-family:&#x27;Recoleta&#x27;, Georgia, &#x27;Times New Roman&#x27;, serif;font-weight:600;font-size:20px;line-height:28px;color:#141414;margin:0">
+                                                Luxe overnachten aan het strand
+                                                van Scheveningen
+                                              </h3>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:8px 0 0;margin-top:8px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                Grand Hotel Amrâth Kurhaus<span
+                                                  style="letter-spacing:1px;margin-left:8px"
+                                                  >★★★★★</span
+                                                >
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:14px 0 0;padding-left:22px;text-indent:-22px;margin-top:14px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Dagelijks
+                                                ontbijtbuffet
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />3-Gangen
+                                                Chef&#x27;s menu
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Aan het strand
+                                              </p>
+                                              <p
+                                                class="d-text"
+                                                style="font-size:16px;line-height:1.5;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:4px 0 0;padding-left:22px;text-indent:-22px;margin-top:4px;margin-right:0;margin-bottom:0;margin-left:0">
+                                                <img
+                                                  alt=""
+                                                  height="14"
+                                                  src="/images/mail/check.png"
+                                                  style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-1px;margin-right:8px"
+                                                  width="14" />Late check-out
+                                              </p>
+                                              <table
+                                                align="center"
+                                                width="100%"
+                                                border="0"
+                                                cellpadding="0"
+                                                cellspacing="0"
+                                                role="presentation"
+                                                style="margin-top:20px">
+                                                <tbody style="width:100%">
+                                                  <tr style="width:100%">
+                                                    <td
+                                                      class="m-pricecell"
+                                                      data-id="__react-email-column"
+                                                      style="vertical-align:middle;padding-right:12px">
+                                                      <p
+                                                        class="d-text"
+                                                        style="font-size:16px;line-height:30px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#141414;margin:0;white-space:nowrap;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
+                                                        <span
+                                                          style="display:inline-block;background-color:#141414;color:#FFFFFF;border-radius:6px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:15px;font-weight:700;line-height:20px;padding:5px 10px;margin-right:12px"
+                                                          >-53%</span
+                                                        ><span class="m-weg"
+                                                          >Van </span
+                                                        ><span
+                                                          style="color:#D32F2F;text-decoration:line-through"
+                                                          >€635</span
+                                                        ><span class="m-weg">
+                                                          vanaf</span
+                                                        >
+                                                        <span
+                                                          class="m-price-big"
+                                                          style="font-size:22px;font-weight:700"
+                                                          >€299</span
+                                                        >
+                                                      </p>
+                                                    </td>
+                                                    <td
+                                                      class="m-cta-cell"
+                                                      data-id="__react-email-column"
+                                                      style="vertical-align:middle;text-align:right;width:1%">
+                                                      <span
+                                                        class="m-cta"
+                                                        style="display:inline-block;background-color:#FB862C;color:#FFFFFF;border-radius:6px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;line-height:20px;padding:11px 20px;white-space:nowrap"
+                                                        >Bekijk ›</span
+                                                      >
+                                                    </td>
+                                                  </tr>
+                                                </tbody>
+                                              </table></a
+                                            >
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      class="m-pad"
+                      style="padding:24px 20px 0;text-align:center">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <a
+                              href="https://vialuxury.com/nl-NL/zoeken"
+                              style="line-height:100%;text-decoration:none;display:inline-block;max-width:100%;mso-padding-alt:0px;background-color:#FB862C;color:#FFFFFF;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;font-size:16px;font-weight:700;border-radius:6px;padding:14px 28px;padding-top:14px;padding-right:28px;padding-bottom:14px;padding-left:28px"
+                              target="_blank"
+                              ><span
+                                ><!--[if mso
+                                  ]><i
+                                    style="mso-font-width:466.6666666666667%;mso-text-raise:21"
+                                    hidden
+                                    >&#8202;&#8202;&#8202;</i
+                                  ><!
+                                [endif]--></span
+                              ><span
+                                style="max-width:100%;display:inline-block;line-height:120%;mso-padding-alt:0px;mso-text-raise:10.5px"
+                                >Boek je tweede uitje</span
+                              ><span
+                                ><!--[if mso
+                                  ]><i
+                                    style="mso-font-width:466.6666666666667%"
+                                    hidden
+                                    >&#8202;&#8202;&#8202;&#8203;</i
+                                  ><!
+                                [endif]--></span
+                              ></a
+                            >
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <table
+              align="center"
+              width="100%"
+              border="0"
+              cellpadding="0"
+              cellspacing="0"
+              role="presentation"
+              style="max-width:626px;width:100%">
+              <tbody>
+                <tr style="width:100%">
+                  <td>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      style="height:44px;line-height:44px;font-size:0">
+                      <tbody>
+                        <tr>
+                          <td> </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <table
+              align="center"
+              width="100%"
+              border="0"
+              cellpadding="0"
+              cellspacing="0"
+              role="presentation"
+              style="max-width:626px;width:100%">
+              <tbody>
+                <tr style="width:100%">
+                  <td>
+                    <table
+                      align="center"
+                      width="100%"
+                      border="0"
+                      cellpadding="0"
+                      cellspacing="0"
+                      role="presentation"
+                      class="m-pad"
+                      style="background-color:#141414;padding:32px 20px">
+                      <tbody>
+                        <tr>
+                          <td>
+                            <table
+                              align="center"
+                              width="100%"
+                              border="0"
+                              cellpadding="0"
+                              cellspacing="0"
+                              role="presentation">
+                              <tbody style="width:100%">
+                                <tr style="width:100%">
+                                  <td
+                                    class="stack m-center"
+                                    data-id="__react-email-column"
+                                    style="width:50%;vertical-align:top;padding-right:24px">
+                                    <img
+                                      class="m-mx-auto"
+                                      alt="ViaLuxury"
+                                      src="/images/logo-vialuxury-horizontal.png"
+                                      style="display:block;outline:none;border:none;text-decoration:none;height:auto"
+                                      width="201" />
+                                    <p
+                                      class="m-center"
+                                      style="font-size:13px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:22px 0 10px;font-weight:700;margin-top:22px;margin-right:0;margin-bottom:10px;margin-left:0">
+                                      Volg ons op
+                                    </p>
+                                    <a
+                                      href="https://www.instagram.com/vialuxury"
+                                      style="color:#067df7;text-decoration-line:none"
+                                      target="_blank"
+                                      ><img
+                                        alt="Instagram"
+                                        height="19"
+                                        src="/images/mail/icon-instagram.png"
+                                        style="display:inline;outline:none;border:none;text-decoration:none;margin-right:12px"
+                                        width="19" /></a
+                                    ><a
+                                      href="https://www.facebook.com/vialuxury"
+                                      style="color:#067df7;text-decoration-line:none"
+                                      target="_blank"
+                                      ><img
+                                        alt="Facebook"
+                                        height="19"
+                                        src="/images/mail/icon-facebook.png"
+                                        style="display:inline;outline:none;border:none;text-decoration:none"
+                                        width="19"
+                                    /></a>
+                                    <p
+                                      class="m-center m-small"
+                                      style="font-size:12px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:26px 0 0;margin-top:26px;margin-right:0;margin-bottom:0;margin-left:0">
+                                      Je ontvangt deze e-mail op
+                                      <strong>sanne.dejong@gmail.com</strong>.
+                                    </p>
+                                    <p
+                                      class="m-center m-small"
+                                      style="font-size:12px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:18px 0 0;margin-top:18px;margin-right:0;margin-bottom:0;margin-left:0">
+                                      Spelregels: Vol = vol, genoemde tarieven
+                                      zijn vanaf prijzen op basis van
+                                      beschikbaarheid en exclusief lokale
+                                      belastingen en boekingskosten
+                                    </p>
+                                  </td>
+                                  <td
+                                    class="stack m-center m-mt m-footgap"
+                                    data-id="__react-email-column"
+                                    style="width:50%;vertical-align:top">
+                                    <p
+                                      class="m-center"
+                                      style="font-size:13px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:0 0 12px;font-weight:700;margin-top:0;margin-right:0;margin-bottom:12px;margin-left:0">
+                                      Hulp nodig?
+                                    </p>
+                                    <p
+                                      class="m-center"
+                                      style="font-size:14px;line-height:20px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:0 0 6px;margin-top:0;margin-right:0;margin-bottom:6px;margin-left:0">
+                                      <img
+                                        alt=""
+                                        height="16"
+                                        src="/images/mail/icon-phone.png"
+                                        style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:10px"
+                                        width="16" /><a
+                                        href="tel:+31207052222"
+                                        style="color:#FFFFFF;text-decoration-line:none;text-decoration:none"
+                                        target="_blank"
+                                        >+31 20 705 2222</a
+                                      >
+                                    </p>
+                                    <p
+                                      class="m-center"
+                                      style="font-size:14px;line-height:20px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:0 0 6px;margin-top:0;margin-right:0;margin-bottom:6px;margin-left:0">
+                                      <img
+                                        alt=""
+                                        height="16"
+                                        src="/images/mail/icon-whatsapp.png"
+                                        style="display:inline-block;outline:none;border:none;text-decoration:none;vertical-align:-3px;margin-right:10px"
+                                        width="16" /><a
+                                        href="https://wa.me/31208088809"
+                                        style="color:#FFFFFF;text-decoration-line:none;text-decoration:none"
+                                        target="_blank"
+                                        >+31 20 808 8809</a
+                                      >
+                                    </p>
+                                    <p
+                                      class="m-center m-small"
+                                      style="font-size:12px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:16px 0 18px;margin-top:16px;margin-right:0;margin-bottom:18px;margin-left:0">
+                                      Ma t/m Vr: 08:00 - 18:00
+                                    </p>
+                                    <p
+                                      class="m-center m-small m-legal"
+                                      style="font-size:12px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:0 0 8px;margin-top:0;margin-right:0;margin-bottom:8px;margin-left:0">
+                                      Prijswijzigingen en/of zetfouten
+                                      voorbehouden.
+                                    </p>
+                                    <p
+                                      class="m-center m-small"
+                                      style="font-size:12px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:0 0 8px;margin-top:0;margin-right:0;margin-bottom:8px;margin-left:0">
+                                      Copyright © ViaLuxury, All Rights Reserved
+                                    </p>
+                                    <p
+                                      class="m-center m-small"
+                                      style="font-size:12px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:0 0 8px;margin-top:0;margin-right:0;margin-bottom:8px;margin-left:0">
+                                      Te veel mail? Ontvang voortaan minder
+                                      vaak, of helemaal niet meer.
+                                    </p>
+                                    <p
+                                      class="m-center m-small"
+                                      style="font-size:12px;line-height:16px;font-family:&#x27;Basis Grotesque Pro&#x27;, Helvetica, Arial, sans-serif;color:#FFFFFF;margin:0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0">
+                                      <a
+                                        href="https://vialuxury.nl"
+                                        style="color:#FFFFFF;text-decoration-line:none;text-decoration:underline"
+                                        target="_blank"
+                                        >Wijzig e-mailvoorkeuren</a
+                                      >
+                                      |<!-- -->
+                                      <a
+                                        href="https://vialuxury.nl"
+                                        style="color:#FFFFFF;text-decoration-line:none;text-decoration:underline"
+                                        target="_blank"
+                                        >Uitschrijven</a
+                                      >
+                                      |<!-- -->
+                                      <a
+                                        href="https://vialuxury.nl"
+                                        style="color:#FFFFFF;text-decoration-line:none;text-decoration:underline"
+                                        target="_blank"
+                                        >Webversie</a
+                                      >
+                                    </p>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <!--/$-->
+  </body>
+</html>

@@ -68,5 +68,26 @@
     "description": "Eerste mail voor boekers: welkom, je account en klantenservice, en een extra code van €40 voor een tweede uitje in 2027.",
     "subject": "Welkom bij ViaLuxury, we hebben nog iets voor je",
     "preheader": "Een extra €40 kortingscode voor je volgende uitje in 2027."
+  },
+  {
+    "slug": "kpn-advent-b2-extra-korting-staat-klaar",
+    "title": "B2 Je extra €40 korting staat nog klaar (na B1)",
+    "description": "Herinnering voor boekers zonder tweede boeking: de extra code, de deal bij Ter Zand en drie best geboekte arrangementen.",
+    "subject": "Je extra €40 korting staat nog klaar",
+    "preheader": "Gebruik je code voor een uitje later in 2027. Geldig t/m 17 januari."
+  },
+  {
+    "slug": "kpn-advent-b3-morgen-vervalt-je-korting",
+    "title": "B3 Morgen vervalt je extra korting (za 16 jan)",
+    "description": "Laatste kans voor boekers: de aftelklok tot 17 januari, drie arrangementen en flexibel boeken.",
+    "subject": "Morgen vervalt je extra €40 korting",
+    "preheader": "Laatste kans om je code te gebruiken voor een uitje in 2027."
+  },
+  {
+    "slug": "kpn-advent-c1-je-nieuwe-kortingscode",
+    "title": "C1 Je nieuwe kortingscode (losse trigger)",
+    "description": "Servicemail na een klik op \"Code kwijt?\": de nieuwe code groot in beeld, met de voorwaarden eronder.",
+    "subject": "Hier is je nieuwe kortingscode",
+    "preheader": "€40 korting op je arrangement, geldig t/m 10 januari."
   }
 ]

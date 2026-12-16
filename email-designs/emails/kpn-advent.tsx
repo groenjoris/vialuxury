@@ -1184,4 +1184,95 @@ export const n8Props = {
   gecentreerd: true,
 } satisfies Props;
 
+// ── Servicemail C1 en de vervolgmails voor boekers (briefing Anoeska 16-12-2026) ───────────
+
+/** C1, losse trigger: wie op "Code kwijt?" klikt, krijgt meteen een nieuwe code. Een servicemail
+ *  doet één ding, dus geen beeld en geen ander aanbod: de code staat bovenaan. */
+export const c1Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "€40 korting op je arrangement, geldig t/m 10 januari.",
+  lockup: true,
+  heading: "Je code voor €40 korting",
+  intro: "Je vroeg een nieuwe code aan voor de actie uit de KPN Attentkalender. Hier is hij. Vul hem in bij het boeken van je arrangement, dan gaat er direct €40 af.",
+  blokken: [
+    {
+      // De echte code volgt; KPNVL-##### is voorlopig de opzet ervan. De geldigheid staat in het
+      // blok eronder, dus niet nog eens in het kader.
+      code: { title: "€40 korting", code: "KPNVL-#####", label: "Jouw nieuwe code" },
+    },
+    {
+      title: "Goed om te weten",
+      body: "De code is geldig t/m 10 januari 2027. Per boeking gebruik je 1 code. Je verblijf mag later in 2027 zijn.",
+    },
+  ],
+  // De knop staat tussen de code en de voorwaarden, zoals in B1.
+  knoppen: "tussen",
+  cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
+  gecentreerd: true,
+} satisfies Props;
+
+/** B2, een paar dagen na B1: de extra code van ViaLuxury ligt er nog. De code is van ons, dus de
+ *  accentkleur is oranje in plaats van KPN-groen. */
+export const b2Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Gebruik je code voor een uitje later in 2027. Geldig t/m 17 januari.",
+  // TIJDELIJK: een terras uit het aanbod, tot het voorjaarsbeeld er is.
+  hero: "https://asset.vialuxury.com/assets/8e9e4c45-ae41-49a5-be41-3ec8d6fc915c?key=card",
+  lockup: true,
+  heading: "Al een tweede uitje gekozen?",
+  intro: "Je hebt nog een extra €40 kortingscode van ons. Boek uiterlijk 17 januari en kies zelf wanneer je gaat in 2027. Met flexibel boeken wijzig of annuleer je gratis, dus vooruit boeken is zonder risico.",
+  blokken: [
+    {
+      title: "Jouw extra code",
+      code: { title: "€40 cadeau", code: "KPNVL-#####", label: "Jouw unieke code", deadline: "17 januari 2027" },
+      naCode: "1 code per boeking.",
+    },
+    {
+      title: "Dubbel voordeel bij Hotel Ter Zand",
+      vast: true,
+      bron: "[Vast blok: deze deal bij Ter Zand, met de €40 verrekend. Gaat als beeld naar de mail-expert.]",
+      body: "Gebruik je €40 korting bij onze exclusieve deal bij Hotel Ter Zand voor een extra scherpe prijs.",
+      deals: [terZand],
+      dealCta: { label: "Bekijk de deals bij Ter Zand", href: "https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&rooms=1" },
+    },
+    {
+      bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]",
+      deals: bestGeboekt.slice(0, 3),
+    },
+  ],
+  knoppen: "onder",
+  cta: { label: "Boek je tweede uitje", href: "https://vialuxury.com/nl-NL/zoeken" },
+  eigenCode: true,
+  gecentreerd: true,
+} satisfies Props;
+
+/** B3, zaterdag 16 januari: morgen vervalt de extra code. De aftelklok wordt een dynamische
+ *  afbeelding, net als in N7; hier staat voorlopig de plek ervoor. */
+export const b3Props = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Laatste kans om je code te gebruiken voor een uitje in 2027.",
+  lockup: true,
+  heading: "Nog 1 dag",
+  onderTitel: "[Hier komt de aftelklok tot zondag 17 januari 23:59.]",
+  intro: "Morgen, 17 januari, vervalt je extra €40 kortingscode. Zo'n korting komt dit jaar niet snel terug. Boek vandaag of morgen en kies zelf je datum in 2027.",
+  blokken: [
+    {
+      title: "Jouw extra code",
+      code: { title: "€40 cadeau", code: "KPNVL-#####", label: "Jouw unieke code", deadline: "17 januari 2027" },
+    },
+    {
+      bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]",
+      deals: bestGeboekt.slice(0, 3),
+    },
+    {
+      title: "Zonder risico vooruit boeken",
+      body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
+    },
+  ],
+  knoppen: "onder",
+  cta: { label: "Gebruik mijn korting", href: "https://vialuxury.com/nl-NL/zoeken" },
+  eigenCode: true,
+  gecentreerd: true,
+} satisfies Props;
+
 KpnAdvent.PreviewProps = n1Props;
