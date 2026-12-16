@@ -1155,9 +1155,9 @@ export const c1Props = {
   intro: "Je vroeg een nieuwe code aan voor de actie uit de KPN Attentkalender. Hier is hij. Vul hem in bij het boeken van je arrangement, dan gaat er direct €40 af.",
   blokken: [
     {
-      // De echte code volgt; KPNVL-##### is voorlopig de opzet ervan. De geldigheid staat in het
-      // blok eronder, dus niet nog eens bij de code.
-      code: { code: "KPNVL-#####" },
+      // De echte code volgt; KPN2VL-##### is voorlopig de opzet ervan (Jesse, 16-12-2026). De
+      // geldigheid staat in het blok eronder, dus niet nog eens bij de code.
+      code: { code: "KPN2VL-#####" },
     },
     {
       title: "Goed om te weten",
