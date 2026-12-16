@@ -32,8 +32,8 @@ import { baseUrl, font, newsletter } from "../components/theme";
 const c = newsletter.light;
 
 /** Eigen regels van deze flow, naast die van de automationmails: het sfeerbeeld bovenaan houdt op
- *  een telefoon zijn verhouding van 16:9. Een vaste hoogte kan niet, want de breedte verschilt per
- *  toestel; padding van 56,25 % van de breedte maakt het vlak even hoog als het hoort. */
+ *  een telefoon dezelfde verhouding als op een computer (626 bij 280). Een vaste hoogte kan niet,
+ *  want de breedte verschilt per toestel; padding van 44,7 % van de breedte doet hetzelfde. */
 const kpnCss = `
 @media only screen and (max-width: 600px) {
   .m-hero { height: auto !important; }
@@ -41,7 +41,7 @@ const kpnCss = `
      houden hun ruimte tot de rand, want de regel voor stack haalt de padding weg. */
   .m-dagkolom { border-left: 0 !important; border-top: 1px solid #F0F0F0 !important; }
   .m-dagpad { padding: 18px 20px !important; box-sizing: border-box !important; }
-  .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 56.25% !important; }
+  .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 44.7% !important; }
 }
 `;
 
@@ -339,17 +339,17 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
               verhouding van het beeld zelf (1252 bij 414), dus zonder bijsnijden. */}
           {hero && (
             <>
-              {/* Het beeld sluit aan op de zwarte kopbalk en staat in 16:9 (626 bij 352). Een foto
-                  uit het aanbod vult dat vlak als achtergrond, zodat een staande of vierkante foto
-                  niet het halve scherm vult. Een beeld dat al op maat gemaakt is (heroVolledig)
-                  staat er in zijn geheel in, zonder bijsnijden. */}
+              {/* Het beeld sluit aan op de zwarte kopbalk. De foto's zelf zijn 16:9; in de mail staan
+                  ze in een vlak van 626 bij 280, bijgesneden vanaf de bovenkant, zodat de titel
+                  meteen in beeld staat als je de mail opent. Een beeld dat al op maat gemaakt is
+                  (heroVolledig) staat er in zijn geheel in, zonder bijsnijden. */}
               {heroVolledig ? (
                 <>
                   {heroLucht && <Section style={{ height: "24px", lineHeight: "24px", fontSize: 0 }}>&nbsp;</Section>}
                   <Img src={hero} alt="" width="626" style={{ display: "block", width: "100%", height: "auto" }} />
                 </>
               ) : (
-                <Section className="m-hero" style={{ height: "352px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: "center", fontSize: 0, lineHeight: "352px" }}>&nbsp;</Section>
+                <Section className="m-hero" style={{ height: "280px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: "center bottom", fontSize: 0, lineHeight: "280px" }}>&nbsp;</Section>
               )}
             </>
           )}
@@ -630,7 +630,6 @@ export const n2Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Dit zit er allemaal in een ViaLuxury arrangement. Plus 4 hotels die we je aanraden.",
   hero: `${baseUrl}/images/mail/kpn/n2-hero-16x9.jpg`,
-  heroVolledig: true,
   lockup: true,
   heading: "Alles geregeld, jij hoeft alleen te genieten",
   intro: "Een arrangement is alles wat een paar dagen weg fijn maakt, al voor je geregeld. Je checkt in, geniet van de wellness of maakt een frisse wandeling, schuift aan voor het diner en wordt de volgende ochtend wakker zonder wekker. Wat er precies bij zit, hangt af van het arrangement dat je kiest.",
