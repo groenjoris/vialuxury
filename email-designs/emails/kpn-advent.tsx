@@ -456,13 +456,13 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
         {/* S7 Themasectie: de thema's als tegels op de beige band */}
         {themeSection && (
           <AutomationBand top="48px">
-            <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, marginBottom: "16px" }}>{themeSection.title}</Heading>
+            <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, marginBottom: "16px", ...midden }}>{themeSection.title}</Heading>
             {themeSection.items.map((item, i) => (
               <ThemeRow key={item.href} item={item} top={i ? "16px" : "0"} />
             ))}
-            {themeSection.note && <Text className="d-muted" style={{ ...s.muted, margin: "16px 0 0" }}>{themeSection.note}</Text>}
+            {themeSection.note && <Text className="d-muted" style={{ ...s.muted, margin: "16px 0 0", ...midden }}>{themeSection.note}</Text>}
             {themeSection.cta && (
-              <Section style={{ marginTop: "20px" }}>
+              <Section style={{ marginTop: "20px", ...midden }}>
                 <PrimaryButton href={themeSection.cta.href}>{themeSection.cta.label}</PrimaryButton>
               </Section>
             )}
