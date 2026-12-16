@@ -4,7 +4,6 @@ import { PrimaryButton, TextLink, s, site } from "../components/crm";
 import {
   AutomationBand,
   AutomationCodeBlock,
-  AutomationFooter,
   AutomationHeader,
   automationCss,
   cardGap,
@@ -44,6 +43,7 @@ const kpnCss = `
   .m-dealfoto td { height: 0 !important; line-height: 0 !important; padding-top: 54.6% !important; }
   .m-dealpad { padding: 18px 18px 20px !important; box-sizing: border-box !important; }
   .m-weg { display: none !important; }
+  .m-footgap { padding-top: 24px !important; }
   .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 44.7% !important; }
 }
 `;
@@ -305,6 +305,64 @@ function KpnDealRow({ deal: d, top }: { deal: KpnDeal; top?: string }) {
   );
 }
 
+/** De footer van deze flow (Jesse, 16-12-2026): één zwart vlak met links het logo, de social en
+ *  de spelregels, rechts de klantenservice en de kleine letters. Het losse "Hulp nodig?"-blok
+ *  boven de footer vervalt. Staat hier en niet in `automation.tsx`, zodat de andere
+ *  automationmails hun eigen footer houden. */
+function KpnFooter({ recipientEmail }: { recipientEmail: string }) {
+  const klein = { fontFamily: font.body, color: "#FFFFFF", fontSize: "12px", lineHeight: "16px", margin: "0 0 8px" };
+  const vet = { ...klein, fontWeight: 700, fontSize: "13px" };
+  const regel = { fontFamily: font.body, color: "#FFFFFF", fontSize: "14px", lineHeight: "20px", margin: "0 0 6px" };
+  const link = { color: "#FFFFFF", textDecoration: "underline" };
+  const nummer = { color: "#FFFFFF", textDecoration: "none" };
+  const icoon = { display: "inline-block", verticalAlign: "-3px", marginRight: "10px" };
+
+  return (
+    <Container style={{ width: "100%", maxWidth: "626px" }}>
+      <Section className="m-pad" style={{ backgroundColor: c.frame, padding: "32px 20px" }}>
+        <Row>
+          <Column className="stack m-center" style={{ width: "50%", verticalAlign: "top", paddingRight: "24px" }}>
+            <Img src={`${baseUrl}/images/logo-vialuxury-horizontal.png`} alt="ViaLuxury" width="201" className="m-mx-auto" style={{ height: "auto" }} />
+            <Text className="m-center" style={{ ...vet, margin: "22px 0 10px" }}>Volg ons op</Text>
+            <Link href="https://www.instagram.com/vialuxury">
+              <Img src={`${baseUrl}/images/mail/icon-instagram.png`} alt="Instagram" width="19" height="19" style={{ display: "inline", marginRight: "12px" }} />
+            </Link>
+            <Link href="https://www.facebook.com/vialuxury">
+              <Img src={`${baseUrl}/images/mail/icon-facebook.png`} alt="Facebook" width="19" height="19" style={{ display: "inline" }} />
+            </Link>
+            <Text className="m-center m-small" style={{ ...klein, margin: "26px 0 0" }}>
+              Je ontvangt deze e-mail op <strong>{recipientEmail}</strong>.
+            </Text>
+            <Text className="m-center m-small" style={{ ...klein, margin: "18px 0 0" }}>
+              Spelregels: Vol = vol, genoemde tarieven zijn vanaf prijzen op basis van beschikbaarheid en exclusief lokale belastingen en boekingskosten
+            </Text>
+          </Column>
+          <Column className="stack m-center m-mt m-footgap" style={{ width: "50%", verticalAlign: "top" }}>
+            <Text className="m-center" style={{ ...vet, margin: "0 0 12px" }}>Hulp nodig?</Text>
+            <Text className="m-center" style={regel}>
+              <Img src={`${baseUrl}/images/mail/icon-phone.png`} alt="" width="16" height="16" style={icoon} />
+              <Link href="tel:+31207052222" style={nummer}>+31 20 705 2222</Link>
+            </Text>
+            <Text className="m-center" style={regel}>
+              <Img src={`${baseUrl}/images/mail/icon-whatsapp.png`} alt="" width="16" height="16" style={icoon} />
+              <Link href="https://wa.me/31208088809" style={nummer}>+31 20 808 8809</Link>
+            </Text>
+            <Text className="m-center m-small" style={{ ...klein, margin: "16px 0 18px" }}>Ma t/m Vr: 08:00 - 18:00</Text>
+            <Text className="m-center m-small m-legal" style={klein}>Prijswijzigingen en/of zetfouten voorbehouden.</Text>
+            <Text className="m-center m-small" style={klein}>Copyright © ViaLuxury, All Rights Reserved</Text>
+            <Text className="m-center m-small" style={klein}>Te veel mail? Ontvang voortaan minder vaak, of helemaal niet meer.</Text>
+            <Text className="m-center m-small" style={{ ...klein, margin: 0 }}>
+              <Link href="https://vialuxury.nl" style={link}>Wijzig e-mailvoorkeuren</Link> |{" "}
+              <Link href="https://vialuxury.nl" style={link}>Uitschrijven</Link> |{" "}
+              <Link href="https://vialuxury.nl" style={link}>Webversie</Link>
+            </Text>
+          </Column>
+        </Row>
+      </Section>
+    </Container>
+  );
+}
+
 export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
@@ -495,7 +553,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
             <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>
           )}
         </Container>
-        <AutomationFooter recipientEmail={recipientEmail} reason="omdat je je via de actie van KPN hebt aangemeld voor de nieuwsbrief van ViaLuxury" />
+        <KpnFooter recipientEmail={recipientEmail} />
       </Body>
     </Html>
   );
