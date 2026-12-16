@@ -834,7 +834,7 @@ export const n2Props = {
         items: [
           { icon: "wine", text: "Inchecken met een welkomstdrankje" },
           { icon: "bath", text: "In de middag genieten in de wellness" },
-          { icon: "utensils", text: "3-gangendiner" },
+          { icon: "utensils", text: "Aanschuiven bij een 3\u2011gangendiner" },
         ],
       },
       {
