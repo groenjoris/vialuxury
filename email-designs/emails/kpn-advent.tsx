@@ -114,11 +114,12 @@ type Props = {
 /** De dagen als kaartjes onder elkaar: de dag in de kop, daaronder wat je die dag doet met een
  *  oranje stip ervoor. Twee kolommen naast elkaar wordt in een mailclient te smal, dus ze staan
  *  onder elkaar, net als de dealrijen. */
-function DagenBlok({ title, note, days }: Dagen) {
+function DagenBlok({ title, note, days, midden }: Dagen & { midden?: boolean }) {
+  const center = midden ? { textAlign: "center" as const } : null;
   return (
     <>
-      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{title}</Heading>
-      {note && <Text className="d-muted" style={{ ...s.muted, margin: "6px 0 0" }}>{note}</Text>}
+      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0, ...center }}>{title}</Heading>
+      {note && <Text className="d-muted" style={{ ...s.muted, margin: "6px 0 0", ...center }}>{note}</Text>}
       {/* De twee dagen staan naast elkaar in één kaart, met een dun lijntje ertussen; op een
           telefoon komen ze onder elkaar te staan en wordt dat lijntje een scheiding bovenin. */}
       <Section className="d-card" style={{ ...cardStyle, marginTop: "16px", textAlign: "left" }}>
@@ -365,7 +366,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
           {/* Zo kan jouw verblijf eruitzien: de voorbeelddagindeling */}
           {dagen && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-              <DagenBlok {...dagen} />
+              <DagenBlok {...dagen} midden={gecentreerd} />
             </Section>
           )}
 
