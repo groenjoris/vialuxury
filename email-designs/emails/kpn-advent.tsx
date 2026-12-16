@@ -886,6 +886,63 @@ export const n6Props = {
   gecentreerd: true,
 } satisfies Props;
 
+/** De vier best geboekte arrangementen van de themapagina "best geboekte hotels" (16-12-2026).
+ *  Zodra de boekingsdata van deze actie er zijn, komen daar de echte toppers van KPN-klanten. */
+const bestGeboekt: AutomationDeal[] = [
+  {
+    hotelName: "Carlton Beach",
+    stars: 4,
+    place: "Scheveningen",
+    packageTitle: "Ervaar het ultieme kustgevoel in Scheveningen",
+    url: "https://vialuxury.com/nl-NL/hotelarrangementen/carlton-beach-uitwaaien-aan-de-kust-vanuit-een-sfeervol-4-hotel?nights=2&rooms=1",
+    image: "https://asset.vialuxury.com/assets/4556da77-0dd5-48b3-895c-b24662691264?key=card",
+    includes: ["Dagelijks ontbijtbuffet", "Welkomstdrankje", "Gebruik zwembad en wellness", "Direct aan zee"],
+    discount: "-48%",
+    price: "€229",
+    original: "€441",
+    priceFor: "2 personen, 2 nachten",
+  },
+  {
+    hotelName: "Château St. Gerlach",
+    stars: 5,
+    place: "Valkenburg",
+    packageTitle: "Luxueus genieten in een 5-sterren superior hotel in Limburg",
+    url: "https://vialuxury.com/nl-NL/hotelarrangementen/chateau-st-gerlach-bijzonder-culinair-verblijf-in-12e-eeuws-landhuis-in-zuid-limburg-incl-4-gangendiner?nights=2&rooms=1",
+    image: "https://asset.vialuxury.com/assets/0b2ac1da-ba80-44ca-a67b-a34231c989a6?key=card",
+    includes: ["Dagelijks ontbijtbuffet", "4-Gangendiner in Les Salons (MICHELIN Gids)", "Gebruik van wellness", "Nabij Maastricht"],
+    discount: "-39%",
+    price: "€649",
+    original: "€1.063",
+    priceFor: "2 personen, 2 nachten",
+  },
+  {
+    hotelName: "Grand Hotel Amrâth Kurhaus",
+    stars: 5,
+    place: "Scheveningen",
+    packageTitle: "Luxe overnachten aan het strand van Scheveningen",
+    url: "https://vialuxury.com/nl-NL/hotelarrangementen/grand-hotel-amrath-kurhaus-luxe-overnachting-aan-het-strand-van-scheveningen?nights=2&rooms=1",
+    image: "https://asset.vialuxury.com/assets/ab212e0e-1a2a-4c92-9890-a4b2ca09b3d5?key=card",
+    includes: ["Dagelijks ontbijtbuffet", "3-Gangen Chef's menu", "Aan het strand", "Late check-out"],
+    discount: "-53%",
+    price: "€299",
+    original: "€635",
+    priceFor: "2 personen, 2 nachten",
+  },
+  {
+    hotelName: "WestCord Hotel Eindhoven",
+    stars: 4,
+    place: "Eindhoven",
+    packageTitle: "Overnachting in een kamer met XL bubbelbad",
+    url: "https://vialuxury.com/nl-NL/hotelarrangementen/west-cord-hotel-eindhoven-overnachting-in-een-kamer-met-xl-bubbelbad?nights=1&rooms=1",
+    image: "https://asset.vialuxury.com/assets/a659bbf7-bbce-4f23-9357-9cd5fcbc0809?key=card",
+    includes: ["Uitgebreid ontbijtbuffet", "XL bubbelbad op de kamer", "3-Gangen verrassingsdiner", "Gebruik wellness"],
+    discount: "-36%",
+    price: "€229",
+    original: "€356",
+    priceFor: "2 personen, 1 nacht",
+  },
+];
+
 /** N7, donderdag 7 januari: zondag verloopt de korting. Wat andere KPN-klanten boekten doet hier
  *  het werk, want het merk is nog nieuw voor deze ontvanger. */
 export const n7Props = {
@@ -894,13 +951,13 @@ export const n7Props = {
   // TIJDELIJK: de hotelfoto met de hoogste klikratio komt hier zodra die bekend is.
   hero: "https://asset.vialuxury.com/assets/57455675-0f6e-4334-aaa2-bc3d1747f31f?key=card",
   lockup: true,
-  heading: "Nog 3 dagen te gaan",
+  heading: "Nog even, dan is je korting weg",
   // TIJDELIJK: hier komt de aftelklok tot 10 januari als dynamische afbeelding.
   onderTitel: "[Hier komt de aftelklok tot 10 januari.]",
   intro: "Op zondag 10 januari vervalt je code. Zonde van €40. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
   blokken: [
     // De vier hotels komen later uit de echte boekingsdata van deze actie.
-    { title: "Meest geboekt door KPN-klanten", deals: [villaRuimzichtKpn, inntelMarinaBeach, terZand, carltonBeach] },
+    { title: "Meest geboekt door KPN-klanten", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
