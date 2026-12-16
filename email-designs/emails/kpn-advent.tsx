@@ -109,9 +109,12 @@ type Props = {
   ctaTweede?: { label: string; href: string };
   /** Tekstlink onder de knoppen, bijvoorbeeld "Bekijk alle arrangementen". */
   tekstlink?: { label: string; href: string };
+  /** Losse knop direct onder de intro, terwijl het knoppenblok met de tekstlink onderaan blijft
+   *  staan (N6 en N8). */
+  ctaBoven?: { label: string; href: string };
   /** Waar de knoppen staan. "boven" (standaard) is direct onder de intro, zoals in N1. "onder"
    *  zet ze na de tekstblokken, voor mails waar de knop pas slaat op wat je net gelezen hebt. */
-  knoppen?: "boven" | "onder" | "tussen";
+  knoppen?: "boven" | "onder" | "tussen" | "naService";
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
   /** De code in deze mail komt van ons en niet uit de Attentkalender (B1). De bedragen in de tekst
@@ -152,11 +155,12 @@ function DagenBlok({ title, note, days, midden }: Dagen & { midden?: boolean }) 
   );
 }
 
-/** De stappen als genummerde regels: het cijfer in een oranje rondje, de tekst ernaast. Een echte
- *  <ol> is in een mailclient niet te sturen, dus elke stap is een rij van twee kolommen. */
+/** De stappen als genummerde regels: het cijfer gewoon vóór de tekst (feedback 16-12-2026, geen
+ *  oranje rondjes). Een echte <ol> is in een mailclient niet te sturen, dus elke stap is een rij
+ *  van twee kolommen. */
 function StappenBlok({ title, steps, midden }: Stappen & { midden?: boolean }) {
   const bolletje = (n: number) => (
-    <span style={{ display: "inline-block", width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", textAlign: "center", verticalAlign: "middle" }}>{n}</span>
+    <span style={{ fontFamily: font.body, fontSize: "16px", fontWeight: 700, color: c.text }}>{n}.</span>
   );
   return (
     <>
@@ -165,18 +169,16 @@ function StappenBlok({ title, steps, midden }: Stappen & { midden?: boolean }) {
           de stap als geheel in het midden staat. */}
       {midden
         ? steps.map((step, i) => (
-            <Text key={i} className="d-text" style={{ ...s.body, lineHeight: "30px", margin: `${i ? 18 : 16}px 0 0`, textAlign: "center" }}>
+            <Text key={i} className="d-text" style={{ ...s.body, lineHeight: "26px", margin: `${i ? 10 : 16}px 0 0`, textAlign: "center" }}>
               {bolletje(i + 1)}
-              <span style={{ display: "inline-block", width: "10px" }} />
+              <span style={{ display: "inline-block", width: "8px" }} />
               {accent(step)}
             </Text>
           ))
         : steps.map((step, i) => (
-            <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
-              <Column style={{ width: "42px", verticalAlign: "top" }}>
-                <Section style={{ width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", textAlign: "center" }}>
-                  <Text style={{ fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", margin: 0 }}>{i + 1}</Text>
-                </Section>
+            <Row key={i} style={{ marginTop: i ? "12px" : "16px" }}>
+              <Column style={{ width: "28px", verticalAlign: "top" }}>
+                <Text style={{ fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "24px", color: c.text, margin: 0 }}>{i + 1}.</Text>
               </Column>
               <Column style={{ verticalAlign: "top" }}>
                 <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(step)}</Text>
@@ -240,8 +242,10 @@ function accent(tekst: string, kleur: string = kpnGroen) {
   return tekst.split(/(\[[^\]]+\]\([^)]+\))/).flatMap((stuk, j) => {
     const link = stuk.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) return [<Link key={`l${j}`} href={link[2]} style={{ color: c.link, textDecoration: "underline" }}>{link[1]}</Link>];
-    return stuk.split(/((?:extra )?€40(?: kortingscode| korting\b| code\b)?|\n)/).map((deel, i) => {
+    return stuk.split(/(\*\*[^*]+\*\*|(?:extra )?€40(?: kortingscode| korting\b| code\b)?|\n)/).map((deel, i) => {
       if (deel === "\n") return <br key={`b${j}-${i}`} />;
+      // **zo** zet een stuk tekst vet, bijvoorbeeld "laatste dag" in N8.
+      if (deel.startsWith("**") && deel.endsWith("**")) return <strong key={`v${j}-${i}`}>{deel.slice(2, -2)}</strong>;
       return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={`a${j}-${i}`} style={{ color: kleur, fontWeight: 700 }}>{deel}</span> : deel;
     });
   });
@@ -363,7 +367,7 @@ function KpnFooter({ recipientEmail }: { recipientEmail: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaBoven, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
@@ -439,6 +443,11 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
           </Section>
 
           {knoppen === "boven" && knoppenBlok}
+          {ctaBoven && (
+            <Section className="m-pad" style={{ padding: "24px 20px 0", ...midden }}>
+              <PrimaryButton href={ctaBoven.href}>{ctaBoven.label}</PrimaryButton>
+            </Section>
+          )}
 
           {/* Zo gebruik je je code: de drie stappen van kiezen tot boeken */}
           {stappen && (
@@ -546,6 +555,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
               <Text className="d-muted" style={{ ...s.muted, margin: 0, ...midden }}>{accent(service, accentKleur)}</Text>
             </Section>
           )}
+          {knoppen === "naService" && knoppenBlok}
           {/* Witruimte tussen de inhoud en het klantenserviceblok: in elke mail even veel, ook
               onder de servicestrook. Eindigt de mail op de beige band, dan vervalt hij en sluit
               die band aan op het blok, net als in de andere mails. */}
@@ -661,7 +671,7 @@ export const n1Props = {
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
   dealSection: {
     title: "Waar heb jij zin in?",
-    bron: "[Vast blok: één vast arrangement per thema.]",
+    bron: "[Dynamisch blok met een vaste selectie: één arrangement per thema.]",
     deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
@@ -794,16 +804,16 @@ export const n2Props = {
         label: "Dag 1",
         items: [
           { icon: "wine", text: "Inchecken met een welkomstdrankje" },
-          { icon: "bath", text: "De middag vrij: wellness, wandelen of niets" },
-          { icon: "utensils", text: "Aanschuiven voor een driegangendiner" },
+          { icon: "bath", text: "In de middag genieten in de wellness" },
+          { icon: "utensils", text: "3-gangendiner" },
         ],
       },
       {
         label: "Dag 2",
         items: [
-          { icon: "utensils", text: "Uitgebreid ontbijten" },
-          { icon: "leaf", text: "Wellness of een frisse wandeling" },
+          { icon: "utensils", text: "Heerlijk uitslapen en uitgebreid ontbijten" },
           { icon: "building", text: "Rustig uitchecken" },
+          { icon: "bike", text: "De omgeving verkennen met een wandeling of op de fiets" },
         ],
       },
     ],
@@ -958,17 +968,17 @@ export const n3Props = {
   hero: `${baseUrl}/images/mail/kpn/n3-hero-andre-rieu.jpg`,
   lockup: true,
   heading: "Begin het nieuwe jaar goed",
-  intro: "Nog op zoek naar een kerstcadeau? Wat is er mooier dan een hotelbeleving geven: iets moois in het vooruitzicht voor het nieuwe jaar. Een André Rieu-arrangement is daarvoor de perfecte cadeautip. Met je code krijg je €40 korting, boeken kan tot en met 10 januari.",
+  intro: "Nog op zoek naar een kerstcadeau? Wat is er mooier dan een hotelbeleving geven: iets moois in het vooruitzicht voor het nieuwe jaar. Een André Rieu-arrangement is daarvoor de perfecte cadeautip. Met je code krijg je €40 korting, geldig tot en met 10 januari.",
   blokken: [
     {
       title: "Cadeautip: André Rieu",
-      bron: "[Vast blok: deze twee arrangementen staan vast.]",
+      bron: "[Dynamisch blok met een vaste selectie: deze twee arrangementen.]",
       deals: [rieuKommel, rieuMaison],
       dealCta: { label: "Verras met André Rieu", href: "https://vialuxury.com/nl-NL/zoeken?theme=andre-rieu&rooms=1" },
     },
   ],
-  knoppen: "onder",
-  // De knop in het blok is de hoofdknop; deze staat als tweede keuze eronder.
+  // De knop in het blok is de hoofdknop; deze staat als tweede keuze onder de servicetekst.
+  knoppen: "naService",
   ctaTweede: { label: "Bekijk al onze arrangementen", href: "https://vialuxury.com/nl-NL/zoeken" },
   service: SERVICE,
   gecentreerd: true,
@@ -983,14 +993,14 @@ export const n3bProps = {
   hero: `${baseUrl}/images/mail/kpn/n3b-hero-kust.jpg`,
   lockup: true,
   heading: "Samen op route",
-  intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de datum kies je zelf.",
+  intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de verblijfsdatum kies je zelf.",
   blokken: [
     // Auto en fiets door elkaar, zoals op de pagina auto- en fietsvakanties zelf.
-    { title: "Van hotel naar hotel", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Auto- en fietsvakanties, dynamisch ingeladen.]", deals: autoEnFiets },
+    { title: "Van hotel naar hotel, een selectie van onze routes", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Auto- en fietsvakanties, dynamisch ingeladen.]", deals: autoEnFiets },
   ],
   knoppen: "onder",
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
-  tekstlink: { label: "Liever een weekendje weg? [Bekijk het overige aanbod]", href: "https://vialuxury.com/nl-NL/zoeken?theme=weekendje-weg" },
+  tekstlink: { label: "Liever een weekendje weg? [Bekijk hier ons aanbod]", href: "https://vialuxury.com/nl-NL/zoeken?theme=weekendje-weg" },
   service: SERVICE,
   gecentreerd: true,
 } satisfies Props;
@@ -1008,8 +1018,8 @@ export const n4Props = {
   blokken: [
     {
       title: "Dubbel voordeel bij Hotel Ter Zand",
-      bron: "[Vast blok: deze deal bij Ter Zand.]",
-      body: "Geniet nog van onze exclusieve deal bij Hotel Ter Zand: een scherpe prijs én je €40 korting. 2 nachten voor 2 personen, inclusief diner en wellness, vanaf €289. Met jouw code betaal je vanaf €249. Geldig voor een verblijf in januari en februari.",
+      bron: "[Dynamisch blok met een vaste selectie: deze deal bij Ter Zand.]",
+      body: "Gebruik je €40 korting bij onze exclusieve deal bij Hotel Ter Zand voor een extra scherpe prijs.",
       deals: [terZand],
       dealCta: { label: "Bekijk de deals bij Ter Zand", href: "https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&rooms=1" },
     },
@@ -1027,7 +1037,7 @@ export const n5Props = {
   preheader: "Tot en met morgen zie je hem nog in de MijnKPN app. Nog 11 dagen geldig.",
   lockup: true,
   heading: "Je code staat nog even in de app",
-  intro: "Tot en met morgen vind je je €40 code in de MijnKPN app: open de Attentkalender en tik op dag 2. Daarna staat hij alleen nog in de mail die je kreeg toen je hem ophaalde. Boeken kan tot en met 10 januari, je verblijf mag later in 2027. Alvast een fijne jaarwisseling.",
+  intro: "Tot en met morgen vind je je €40 code in de MijnKPN app: open de Attentkalender en tik op dag 2. Daarna staat hij alleen nog in de mail die je kreeg toen je hem ophaalde. Boeken met de code kan tot en met 10 januari, je verblijf mag later in 2027 zijn. Alvast een fijne jaarwisseling.",
   blokken: [
     { title: "Onze tips voor je volgende uitje", bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, dynamisch ingeladen.]", deals: bestGeboekt.slice(0, 3) },
   ],
@@ -1053,7 +1063,8 @@ export const n6Props = {
     },
   ],
   knoppen: "onder",
-  cta: { label: "Plan je uitje van 2027", href: `${site}/first-release/search` },
+  ctaBoven: { label: "Plan je uitje van 2027", href: `${site}/first-release/search` },
+  cta: { label: "Bekijk volledige aanbod", href: `${site}/first-release/search` },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
@@ -1070,14 +1081,13 @@ export const n7Props = {
   heading: "Nog even, dan is je korting weg",
   // TIJDELIJK: hier komt de aftelklok tot 10 januari als dynamische afbeelding.
   onderTitel: "[Hier komt de aftelklok tot 10 januari.]",
-  intro: "Op zondag 10 januari vervalt je code. Zonde van €40. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
+  intro: "Op zondag 10 januari vervalt je code. Zonde van jouw €40 voordeel. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
   blokken: [
     // De vier hotels komen later uit de echte boekingsdata van deze actie.
     { title: "Meest geboekt door KPN-klanten", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, later op basis van wat KPN-klanten boekten.]", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
-  ctaTweede: { label: "Vragen? Onze klantenservice helpt je graag", href: "https://vialuxury.com/nl-NL/service-center/faqs" },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
@@ -1088,7 +1098,7 @@ export const n8Props = {
   preheader: "Om middernacht vervalt je €40 korting.",
   lockup: true,
   heading: "Je favoriet, nu nog met korting",
-  intro: "Je keek al rond, dus misschien heb je al een favoriet. Vandaag is de laatste dag om je code te gebruiken.",
+  intro: "Je keek al rond, dus misschien heb je al een favoriet. Vandaag is de **laatste dag** om je code te gebruiken.",
   blokken: [
     // Staat het laatst bekeken arrangement klaar, dan komt dat hier; anders deze drie uit N7.
     { bron: "[Dynamisch blok: de arrangementen die deze ontvanger bekeek, anders de 3 best geboekte.]", deals: bestGeboekt.slice(0, 3) },
@@ -1098,7 +1108,8 @@ export const n8Props = {
     },
   ],
   knoppen: "onder",
-  cta: { label: "Boek vandaag met korting", href: `${site}/first-release/search` },
+  ctaBoven: { label: "Boek vandaag met korting", href: `${site}/first-release/search` },
+  cta: { label: "Bekijk volledige aanbod", href: `${site}/first-release/search` },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
