@@ -145,19 +145,20 @@ function DagenBlok({ title, note, days, midden }: Dagen & { midden?: boolean }) 
  *  <ol> is in een mailclient niet te sturen, dus elke stap is een rij van twee kolommen. */
 function StappenBlok({ title, steps, midden }: Stappen & { midden?: boolean }) {
   const bolletje = (n: number) => (
-    <span style={{ display: "inline-block", width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", textAlign: "center" }}>{n}</span>
+    <span style={{ display: "inline-block", width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", textAlign: "center", verticalAlign: "middle" }}>{n}</span>
   );
   return (
     <>
       <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0, textAlign: midden ? "center" : undefined }}>{title}</Heading>
-      {/* In een mail met gecentreerde tekst staat het nummer boven de stap in plaats van ernaast:
-          naast elkaar zou de tekst om het nummer heen uit het midden lopen. */}
+      {/* In een mail met gecentreerde tekst staat het nummer vóór de stap in dezelfde regel, zodat
+          de stap als geheel in het midden staat. */}
       {midden
         ? steps.map((step, i) => (
-            <Section key={i} style={{ marginTop: i ? "22px" : "18px", textAlign: "center" }}>
-              <Text style={{ margin: 0, lineHeight: "26px" }}>{bolletje(i + 1)}</Text>
-              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0", textAlign: "center" }}>{accent(step)}</Text>
-            </Section>
+            <Text key={i} className="d-text" style={{ ...s.body, lineHeight: "30px", margin: `${i ? 18 : 16}px 0 0`, textAlign: "center" }}>
+              {bolletje(i + 1)}
+              <span style={{ display: "inline-block", width: "10px" }} />
+              {accent(step)}
+            </Text>
           ))
         : steps.map((step, i) => (
             <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
