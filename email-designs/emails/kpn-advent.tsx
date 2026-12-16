@@ -86,6 +86,8 @@ type Props = {
   /** Het samenwerkingslogo ViaLuxury × kpn, direct onder het sfeerbeeld. */
   lockup?: boolean;
   heading: string;
+  /** Staat direct onder de kop, boven de intro: in N7 de aftelklok. */
+  onderTitel?: string;
   intro: string;
   stappen?: Stappen;
   dagen?: Dagen;
@@ -293,7 +295,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledig, heroLucht, lockup, heading, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
@@ -352,6 +354,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
               samenwerkingslogo erboven, dan hoort de kop daar dicht tegenaan. */}
           <Section className="m-pad" style={{ padding: lockup ? "20px 20px 0" : "32px 20px 0", ...midden }}>
             <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>
+            {onderTitel && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{onderTitel}</Text>}
             <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{accent(intro, accentKleur)}</Text>
           </Section>
 
@@ -861,16 +864,13 @@ export const n7Props = {
   // TIJDELIJK: de hotelfoto met de hoogste klikratio komt hier zodra die bekend is.
   hero: "https://asset.vialuxury.com/assets/57455675-0f6e-4334-aaa2-bc3d1747f31f?key=card",
   lockup: true,
-  heading: "Nog even, dan is je korting weg",
+  heading: "Nog 3 dagen te gaan",
+  // TIJDELIJK: hier komt de aftelklok tot 10 januari als dynamische afbeelding.
+  onderTitel: "[Hier komt de aftelklok tot 10 januari.]",
   intro: "Op zondag 10 januari vervalt je code. Zonde van €40. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
   blokken: [
     // De vier hotels komen later uit de echte boekingsdata van deze actie.
     { title: "Meest geboekt door KPN-klanten", deals: [villaRuimzichtKpn, inntelMarinaBeach, terZand, carltonBeach] },
-    {
-      title: "Nog 3 dagen te gaan",
-      // TIJDELIJK: hier komt de aftelklok tot 10 januari als dynamische afbeelding.
-      body: "[Hier komt de aftelklok tot 10 januari.]",
-    },
   ],
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
