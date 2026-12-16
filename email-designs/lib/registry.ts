@@ -24,7 +24,7 @@ import AutomationRepeat, { repeat1Props, repeat2Props, repeat3Props, repeat4Prop
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
 import AutomationBrowse, { browse1Props, browse1ZonderNaamProps, browse2Props, browse3Props, browse3ZonderNaamProps } from "../emails/automation-browse";
 import AutomationSearch, { search1Props, search2Props, search2ZonderNaamProps, search3Props, search4Props } from "../emails/automation-search";
-import KpnAdvent, { b1Props, n1Props, n2Props, n3Props, n3bProps, n4Props, n5Props, n6Props, n7Props, n8Props } from "../emails/kpn-advent";
+import KpnAdvent, { b1Props, b2Props, b3Props, c1Props, n1Props, n2Props, n3Props, n3bProps, n4Props, n5Props, n6Props, n7Props, n8Props } from "../emails/kpn-advent";
 
 /** MVP: geen accountdetailpagina, boekingslinks gaan naar het boekingenoverzicht. */
 const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
@@ -877,6 +877,36 @@ export const emails: EmailEntry[] = [
     preheader: "Een extra €40 kortingscode voor je volgende uitje in 2027.",
     Component: KpnAdvent,
     props: b1Props,
+  },
+  {
+    slug: "kpn-advent-b2-extra-korting-staat-klaar",
+    title: "B2 Je extra €40 korting staat nog klaar (na B1)",
+    description: "Herinnering voor boekers zonder tweede boeking: de extra code, de deal bij Ter Zand en drie best geboekte arrangementen.",
+    section: "kpn",
+    subject: "Je extra €40 korting staat nog klaar",
+    preheader: "Gebruik je code voor een uitje later in 2027. Geldig t/m 17 januari.",
+    Component: KpnAdvent,
+    props: b2Props,
+  },
+  {
+    slug: "kpn-advent-b3-morgen-vervalt-je-korting",
+    title: "B3 Morgen vervalt je extra korting (za 16 jan)",
+    description: "Laatste kans voor boekers: de aftelklok tot 17 januari, drie arrangementen en flexibel boeken.",
+    section: "kpn",
+    subject: "Morgen vervalt je extra €40 korting",
+    preheader: "Laatste kans om je code te gebruiken voor een uitje in 2027.",
+    Component: KpnAdvent,
+    props: b3Props,
+  },
+  {
+    slug: "kpn-advent-c1-je-nieuwe-kortingscode",
+    title: "C1 Je nieuwe kortingscode (losse trigger)",
+    description: "Servicemail na een klik op \"Code kwijt?\": de nieuwe code groot in beeld, met de voorwaarden eronder.",
+    section: "kpn",
+    subject: "Hier is je nieuwe kortingscode",
+    preheader: "€40 korting op je arrangement, geldig t/m 10 januari.",
+    Component: KpnAdvent,
+    props: c1Props,
   },
 ];
 
