@@ -231,7 +231,7 @@ function accent(tekst: string, kleur: string = kpnGroen) {
   return tekst.split(/(\[[^\]]+\]\([^)]+\))/).flatMap((stuk, j) => {
     const link = stuk.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) return [<Link key={`l${j}`} href={link[2]} style={{ color: c.link, textDecoration: "underline" }}>{link[1]}</Link>];
-    return stuk.split(/((?:extra )?€40(?: kortingscode| korting\b)?|\n)/).map((deel, i) => {
+    return stuk.split(/((?:extra )?€40(?: kortingscode| korting\b| code\b)?|\n)/).map((deel, i) => {
       if (deel === "\n") return <br key={`b${j}-${i}`} />;
       return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={`a${j}-${i}`} style={{ color: kleur, fontWeight: 700 }}>{deel}</span> : deel;
     });
