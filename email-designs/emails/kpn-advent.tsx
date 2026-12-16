@@ -66,6 +66,9 @@ type TextBlok = {
   deals?: KpnDeal[];
   /** Knop onder de dealrijen van dit blok. */
   dealCta?: { label: string; href: string };
+  /** De arrangementen staan vast: de kaart met de €40 voorgerekend, die als beeld naar de
+   *  mail-expert gaat. Zonder deze vlag komt het blok uit de feed. */
+  vast?: boolean;
   /** Regel onder de kop die zegt of dit blok vast is of uit de feed komt. Staat alleen
    *  in het prototype: de mail-expert leest eraan af welke arrangementen vaststaan en welke uit de feed komen. */
   bron?: string;
@@ -103,7 +106,7 @@ type Props = {
   blokken?: TextBlok[];
   themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
   /** S4 Hoteldeals: de arrangementen als dealrij, met een knop eronder. */
-  dealSection?: { title: string; bron?: string; deals: AutomationDeal[]; cta?: { label: string; href: string } };
+  dealSection?: { title: string; bron?: string; vast?: boolean; deals: AutomationDeal[]; cta?: { label: string; href: string } };
   cta?: { label: string; href: string };
   /** Tweede, lichtere knop onder de hoofdknop, bijvoorbeeld "Naar mijn account". */
   ctaTweede?: { label: string; href: string };
@@ -255,6 +258,68 @@ function accent(tekst: string, kleur: string = kpnGroen) {
 /** Een deal van deze flow: naast de velden van een gewone deal kan de foto rechts uitgelijnd
  *  staan, zodat bij de André Rieu-arrangementen de violist in beeld blijft. */
 type KpnDeal = AutomationDeal & { beeldRechts?: boolean };
+
+/** Rekent de prijs met de code erin uit, voor de vaste blokken. */
+function metCode(prijs?: string) {
+  const bedrag = Number((prijs ?? "").replace(/[^0-9]/g, ""));
+  // Duizendtallen houden hun punt, zoals de prijzen op de site: €1.044 wordt €1.004.
+  return bedrag ? `€${(bedrag - 40).toLocaleString("nl-NL")}` : prijs;
+}
+
+/** De kaart van de vaste blokken (N1, N3 en N4): foto links, tekst rechts, en in de prijsrij de
+ *  €40 van de code voorgerekend. Deze blokken staan vast, dus ze gaan als beeld naar de
+ *  mail-expert; de dynamische blokken gebruiken {@link KpnDealRow}. */
+function KpnVasteKaart({ deal: d, top }: { deal: KpnDeal; top?: string }) {
+  const check = `${baseUrl}/images/mail/check.png`;
+  // De kaart lijnt altijd links uit, ook in een mail waarin de tekst gecentreerd staat: anders
+  // zweven de inclusies en de hotelnaam midden in de kolom.
+  return (
+    <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden", textAlign: "left" }}>
+      <Row>
+        {/* De foto is 250 px breed, niet de halve kaart: samen met de prijsrij, die op één regel
+            blijft staan, past de kaart dan precies binnen de 586 px van de mail, ook bij een prijs
+            van vier cijfers. Bij een bredere foto rekt de hele mail op en steekt hij onder de
+            zwarte kopbalk uit. */}
+        <Column className="stack m-rowphoto-cell" style={{ width: "250px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: d.beeldRechts ? "right center" : "center" }}>
+          <Link href={d.url} aria-label={d.hotelName ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "250px", minHeight: "165px" }} />
+        </Column>
+        <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "20px" }}>
+          <Link href={d.url} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+            <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "18px", margin: 0 }}>{d.packageTitle}</Heading>
+            {d.hotelName && (
+              <Text className="d-text" style={{ ...s.body, margin: "6px 0 0" }}>
+                {d.hotelName}
+                {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
+              </Text>
+            )}
+            {d.includes?.slice(0, 4).map((inc, i) => (
+              <Text key={inc} className="d-text" style={{ ...s.body, margin: `${i ? 4 : 14}px 0 0`, paddingLeft: "22px", textIndent: "-22px" }}>
+                <Img src={check} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
+                {inc}
+              </Text>
+            ))}
+            {/* Prijsrij: één prijs is de hoofdrol. De normale prijs staat klein en doorgestreept,
+                het groene blokje zegt in twee tekens waar de €40 vandaan komt, en de prijs met de
+                code erin is de grote. Zo is het geen sommetje maar een prijs met een reden. */}
+            <Row style={{ marginTop: "20px" }}>
+              <Column className="m-pricecell" style={{ verticalAlign: "middle", paddingRight: "12px" }}>
+                <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "28px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
+                  <span className="d-muted" style={{ color: c.muted, fontSize: "15px", textDecoration: "line-through" }}>{d.price}</span>
+                  <span style={{ color: kpnGroen, fontWeight: 700, margin: "0 10px" }}>&minus;€40</span>
+                  <span className="m-price-big" style={{ fontSize: "22px", fontWeight: 700 }}>{metCode(d.price)}</span>
+                </Text>
+              </Column>
+              <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
+                <span className="m-cta" style={{ display: "inline-block", backgroundColor: c.cta, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 20px", whiteSpace: "nowrap" }}>{/* Vaste spatie: op een telefoon mag de knop
+                  van de regel af breken, maar het chevronnetje hoort bij "Bekijk". */}Bekijk&#160;&#8250;</span>
+              </Column>
+            </Row>
+          </Link>
+        </Column>
+      </Row>
+    </Section>
+  );
+}
 
 function KpnDealRow({ deal: d, top }: { deal: KpnDeal; top?: string }) {
   const check = `${baseUrl}/images/mail/check.png`;
@@ -484,9 +549,10 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
                   </React.Fragment>
                 ))}
                 {b.beeldBreed && <Img src={b.beeldBreed} alt="" width="586" style={{ display: "block", width: "100%", height: "auto", margin: "16px 0 0" }} />}
-                {b.deals?.map((d, i) => (
-                  <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
-                ))}
+                {b.deals?.map((d, i) => {
+                  const Kaart = b.vast ? KpnVasteKaart : KpnDealRow;
+                  return <Kaart key={d.url} deal={d} top={i ? cardGap : "12px"} />;
+                })}
                 {b.dealCta && (
                   <Section style={{ marginTop: "24px", ...midden }}>
                     <PrimaryButton href={b.dealCta.href}>{b.dealCta.label}</PrimaryButton>
@@ -519,9 +585,10 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
             <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, ...midden }}>{dealSection.title}</Heading>
               {dealSection.bron && <Text className="d-text" style={{ ...s.body, fontSize: "13px", lineHeight: "18px", color: "#767676", margin: "6px 0 0", ...midden }}>{dealSection.bron}</Text>}
-              {dealSection.deals.map((d, i) => (
-                <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
-              ))}
+              {dealSection.deals.map((d, i) => {
+                const Kaart = dealSection.vast ? KpnVasteKaart : KpnDealRow;
+                return <Kaart key={d.url} deal={d} top={i ? cardGap : "12px"} />;
+              })}
               {dealSection.cta && (
                 <Section style={{ marginTop: "24px", ...midden }}>
                   <PrimaryButton href={dealSection.cta.href}>{dealSection.cta.label}</PrimaryButton>
@@ -671,7 +738,8 @@ export const n1Props = {
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
   dealSection: {
     title: "Waar heb jij zin in?",
-    bron: "[Dynamisch blok met een vaste selectie: één arrangement per thema.]",
+    vast: true,
+    bron: "[Vast blok: één arrangement per thema, met de €40 verrekend. Gaat als beeld naar de mail-expert.]",
     deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
@@ -820,7 +888,7 @@ export const n2Props = {
   },
   dealSection: {
     title: "Onze tips voor deze winter",
-    bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Warme winteracties, dynamisch ingeladen.]",
+    bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Warme winteracties, uit de feed.]",
     deals: winterTips,
   },
   service: SERVICE,
@@ -972,7 +1040,8 @@ export const n3Props = {
   blokken: [
     {
       title: "Cadeautip: André Rieu",
-      bron: "[Dynamisch blok met een vaste selectie: deze twee arrangementen.]",
+      vast: true,
+      bron: "[Vast blok: deze twee arrangementen, met de €40 verrekend. Gaat als beeld naar de mail-expert.]",
       deals: [rieuKommel, rieuMaison],
       dealCta: { label: "Verras met André Rieu", href: "https://vialuxury.com/nl-NL/zoeken?theme=andre-rieu&rooms=1" },
     },
@@ -996,7 +1065,7 @@ export const n3bProps = {
   intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de verblijfsdatum kies je zelf.",
   blokken: [
     // Auto en fiets door elkaar, zoals op de pagina auto- en fietsvakanties zelf.
-    { title: "Van hotel naar hotel, een selectie van onze routes", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Auto- en fietsvakanties, dynamisch ingeladen.]", deals: autoEnFiets },
+    { title: "Van hotel naar hotel, een selectie van onze routes", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Auto- en fietsvakanties, uit de feed.]", deals: autoEnFiets },
   ],
   knoppen: "onder",
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
@@ -1018,12 +1087,13 @@ export const n4Props = {
   blokken: [
     {
       title: "Dubbel voordeel bij Hotel Ter Zand",
-      bron: "[Dynamisch blok met een vaste selectie: deze deal bij Ter Zand.]",
+      vast: true,
+      bron: "[Vast blok: deze deal bij Ter Zand, met de €40 verrekend. Gaat als beeld naar de mail-expert.]",
       body: "Gebruik je €40 korting bij onze exclusieve deal bij Hotel Ter Zand voor een extra scherpe prijs.",
       deals: [terZand],
       dealCta: { label: "Bekijk de deals bij Ter Zand", href: "https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&rooms=1" },
     },
-    { title: "Populair deze week", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, dynamisch ingeladen.]", deals: bestGeboekt },
+    { title: "Populair deze week", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
@@ -1039,7 +1109,7 @@ export const n5Props = {
   heading: "Je code staat nog even in de app",
   intro: "Tot en met morgen vind je je €40 code in de MijnKPN app: open de Attentkalender en tik op dag 2. Daarna staat hij alleen nog in de mail die je kreeg toen je hem ophaalde. Boeken met de code kan tot en met 10 januari, je verblijf mag later in 2027 zijn. Alvast een fijne jaarwisseling.",
   blokken: [
-    { title: "Onze tips voor je volgende uitje", bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, dynamisch ingeladen.]", deals: bestGeboekt.slice(0, 3) },
+    { title: "Onze tips voor je volgende uitje", bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt.slice(0, 3) },
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
@@ -1056,7 +1126,7 @@ export const n6Props = {
   heading: "Nieuw jaar, iets om naar uit te kijken",
   intro: "Het nieuwe jaar is begonnen, en wat is er fijner dan iets leuks in het vooruitzicht? Boek nu met je €40 korting en kies zelf wanneer je gaat, ook later in 2027. Alles is voor je geregeld, jij hoeft alleen nog te genieten.",
   blokken: [
-    { title: "Meest geboekt voor 2027", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, dynamisch ingeladen.]", deals: bestGeboekt },
+    { title: "Meest geboekt voor 2027", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt },
     {
       title: "Zonder risico vooruit boeken",
       body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
