@@ -247,7 +247,7 @@ function accent(tekst: string, kleur: string = kpnGroen) {
     return stuk.split(/(\*\*[^*]+\*\*|(?:extra )?€40(?: kortingscode| korting\b| code\b)?|\n)/).map((deel, i) => {
       if (deel === "\n") return <br key={`b${j}-${i}`} />;
       // **zo** zet een stuk tekst vet, bijvoorbeeld "laatste dag" in N8.
-      if (deel.startsWith("**") && deel.endsWith("**")) return <strong key={`v${j}-${i}`}>{deel.slice(2, -2)}</strong>;
+      if (deel.startsWith("**") && deel.endsWith("**")) return <strong key={`v${j}-${i}`}>{accent(deel.slice(2, -2), kleur)}</strong>;
       return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={`a${j}-${i}`} style={{ color: kleur, fontWeight: 700 }}>{deel}</span> : deel;
     });
   });
@@ -1021,10 +1021,10 @@ export const n3bProps = {
   hero: `${baseUrl}/images/mail/kpn/n3b-hero-kust.jpg`,
   lockup: true,
   heading: "Samen op route",
-  intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de verblijfsdatum kies je zelf.",
+  intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek **uiterlijk 10 januari** met je code, de verblijfsdatum kies je zelf.",
   blokken: [
     // Auto en fiets door elkaar, zoals op de pagina auto- en fietsvakanties zelf.
-    { title: "Van hotel naar hotel, een selectie van onze routes", deals: autoEnFiets },
+    { title: "Van hotel naar hotel, een selectie van onze routes:", deals: autoEnFiets },
   ],
   knoppen: "onder",
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
@@ -1108,7 +1108,7 @@ export const n7Props = {
   heading: "Nog even, dan is je korting weg",
   // TIJDELIJK: hier komt de aftelklok tot 10 januari als dynamische afbeelding.
   onderTitel: "[Hier komt de aftelklok tot 10 januari.]",
-  intro: "Op zondag 10 januari vervalt je code. Zonde van jouw €40 voordeel. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
+  intro: "Op zondag 10 januari vervalt je code. Zonde van **jouw €40 voordeel.** We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
   blokken: [
     // De vier hotels komen later uit de echte boekingsdata van deze actie.
     { title: "Meest geboekt door KPN-klanten", deals: bestGeboekt },

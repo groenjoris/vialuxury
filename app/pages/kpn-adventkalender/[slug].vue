@@ -11,10 +11,12 @@ const slug = computed(() => String(route.params.slug))
 const entry = computed(() => emails.find(e => e.slug === slug.value))
 if (!entry.value) throw createError({ statusCode: 404, statusMessage: 'E-mail niet gevonden' })
 
-// Twee sporen: de niet-boekers (N) en de boekers (B). Lege sporen vallen weg.
+// Drie sporen: de niet-boekers (N), de boekers (B) en de losse servicemails (C). Lege sporen
+// vallen weg.
 const groups = [
   { title: 'Niet-boekers (spoor N)', match: (slug: string) => /-n\d/.test(slug) },
   { title: 'Boekers (spoor B)', match: (slug: string) => /-b\d/.test(slug) },
+  { title: 'Service (losse trigger)', match: (slug: string) => /-c\d/.test(slug) },
 ].map(g => ({
   ...g,
   items: emails
