@@ -241,7 +241,8 @@ function accent(tekst: string, kleur: string = kpnGroen) {
 /** De prijs met de €40 van de code eraf, uit de vanafprijs van het arrangement. */
 function metCode(prijs?: string) {
   const bedrag = Number((prijs ?? "").replace(/[^0-9]/g, ""));
-  return bedrag ? `€${bedrag - 40}` : prijs;
+  // Duizendtallen houden hun punt, zoals de prijzen op de site: €1.044 wordt €1.004.
+  return bedrag ? `€${(bedrag - 40).toLocaleString("nl-NL")}` : prijs;
 }
 
 function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
@@ -756,31 +757,49 @@ const ardennenRoute: AutomationDeal = {
   original: "€1.120",
 };
 
+/** De twee André Rieu-arrangementen van juli 2027 (briefing 16-12-2026): het concert op het
+ *  Vrijthof met een overnachting en een diner erbij. */
+const rieuKommel: AutomationDeal = {
+  hotelName: "Hotel De Kommel",
+  place: "Voeren",
+  packageTitle: "Terrasarrangement met overnachting en 3-gangendiner tijdens het André Rieu-concert",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-de-kommel-andre-rieu-terrasarrangement-met-overnachting-3-gangendiner?nights=1&rooms=1",
+  image: "https://asset.vialuxury.com/assets/356efec3-60ad-4d78-8d49-ecacc99d746c?key=card",
+  includes: ["1x overnachting", "Uitgebreid ontbijtbuffet", "3-gangendiner tijdens het concert", "Transfer naar het Vrijthof"],
+  price: "€729",
+};
+
+const rieuMaison: AutomationDeal = {
+  hotelName: "Hotel Maison Maastricht Centrum",
+  stars: 5,
+  place: "Maastricht",
+  packageTitle: "Terrasarrangement met 5*-overnachting en 3-gangendiner tijdens het André Rieu-concert",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-maison-maastricht-andre-rieu-terrasarrangement-met-overnachting-3-gangendiner?nights=1&rooms=1",
+  image: "https://asset.vialuxury.com/assets/5943ea06-ae7b-4342-a548-431d7a65650a?key=card",
+  includes: ["1x overnachting", "Uitgebreid ontbijtbuffet", "3-gangendiner tijdens het concert", "Op 8 minuten van het Vrijthof"],
+  price: "€1.044",
+};
+
 /** N3, dinsdag 22 december: na de feestdagen iets om naar uit te kijken. Kort gehouden, want
  *  vlak voor kerst heeft niemand tijd. */
 export const n3Props = {
   recipientEmail: "sanne.dejong@gmail.com",
-  preheader: "Begin het nieuwe jaar met iets om naar uit te kijken. Met €40 korting.",
+  preheader: "Begin het jaar goed met een experience en €40 korting.",
   // Het concert van André Rieu op het Vrijthof (beeld van Jesse, 16-12-2026), passend bij de
   // cadeautip in het eerste blok.
   hero: `${baseUrl}/images/mail/kpn/n3-hero-andre-rieu.jpg`,
   lockup: true,
-  heading: "Iets om naar uit te kijken",
-  intro: "Na de drukte van de feestdagen is het fijn om iets te hebben om naar uit te kijken. Een paar dagen weg in januari of februari, of alvast een uitje in het voorjaar. Zonder kookbeurten of afwas, alles voor je geregeld. Boek jouw verblijf, met datum naar keuze, met je code uit de KPN Attentkalender. Dat kan tot uiterlijk 10 januari.",
+  heading: "Begin het nieuwe jaar goed",
+  intro: "Nog op zoek naar een kerstcadeau? Wat is er mooier dan een hotelbeleving geven: iets moois in het vooruitzicht voor het nieuwe jaar. Een André Rieu-arrangement is daarvoor de perfecte cadeautip. Met je code krijg je €40 korting, boeken kan tot en met 10 januari.",
   blokken: [
     {
-      title: "Cadeautip voor de kerst",
-      // TIJDELIJK: de André Rieu-arrangementen staan nog niet online, dus hier nog geen kaarten.
-      body: "Nog op zoek naar een cadeau? Verras iemand met een André Rieu-arrangement: het concert op het Vrijthof, een overnachting in Maastricht en een diner erbij. Met je code €40 korting, boeken kan tot en met 10 januari.",
-      dealCta: { label: "Bekijk de André Rieu-arrangementen", href: "https://vialuxury.com/nl-NL/luxe-hotels/stad/maastricht" },
-    },
-    {
-      title: "Het jaar goed beginnen of alvast naar het voorjaar",
-      deals: [lauswolt, carltonBeach],
+      title: "Cadeautip: André Rieu",
+      deals: [rieuKommel, rieuMaison],
+      dealCta: { label: "Verras met André Rieu", href: "https://vialuxury.com/nl-NL/zoeken?theme=andre-rieu&rooms=1" },
     },
   ],
   knoppen: "onder",
-  cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
+  cta: { label: "Bekijk al onze arrangementen", href: "https://vialuxury.com/nl-NL/zoeken" },
   service: SERVICE,
   gecentreerd: true,
 } satisfies Props;
