@@ -24,7 +24,7 @@ import AutomationRepeat, { repeat1Props, repeat2Props, repeat3Props, repeat4Prop
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
 import AutomationBrowse, { browse1Props, browse1ZonderNaamProps, browse2Props, browse3Props, browse3ZonderNaamProps } from "../emails/automation-browse";
 import AutomationSearch, { search1Props, search2Props, search2ZonderNaamProps, search3Props, search4Props } from "../emails/automation-search";
-import KpnAdvent, { b1Props, b2Props, b3Props, c1Props, n1Props, n2Props, n3Props, n3bProps, n4Props, n5Props, n6Props, n7Props, n8Props } from "../emails/kpn-advent";
+import KpnAdvent, { b1Props, b1bProps, b2Props, b3Props, c1Props, n1Props, n2Props, n3Props, n3bProps, n4Props, n5Props, n6Props, n7Props, n8Props } from "../emails/kpn-advent";
 
 /** MVP: geen accountdetailpagina, boekingslinks gaan naar het boekingenoverzicht. */
 const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
@@ -907,6 +907,16 @@ export const emails: EmailEntry[] = [
     preheader: "€40 korting op je arrangement, geldig t/m 10 januari.",
     Component: KpnAdvent,
     props: c1Props,
+  },
+  {
+    slug: "kpn-advent-b1b-welkom-zonder-code",
+    title: "B1b Welkom zonder extra code (2 dagen na een boeking vanaf 11 jan)",
+    description: "Welkomstmail voor wie pas na 10 januari boekt: het account en de klantenservice, zonder extra code.",
+    section: "kpn",
+    subject: "Welkom bij ViaLuxury",
+    preheader: "Bedankt voor je boeking. Zo helpen we je graag verder.",
+    Component: KpnAdvent,
+    props: b1bProps,
   },
 ];
 

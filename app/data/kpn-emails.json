@@ -89,5 +89,12 @@
     "description": "Servicemail na een klik op \"Code kwijt?\": de nieuwe code groot in beeld, met de voorwaarden eronder.",
     "subject": "Hier is je nieuwe kortingscode",
     "preheader": "€40 korting op je arrangement, geldig t/m 10 januari."
+  },
+  {
+    "slug": "kpn-advent-b1b-welkom-zonder-code",
+    "title": "B1b Welkom zonder extra code (2 dagen na een boeking vanaf 11 jan)",
+    "description": "Welkomstmail voor wie pas na 10 januari boekt: het account en de klantenservice, zonder extra code.",
+    "subject": "Welkom bij ViaLuxury",
+    "preheader": "Bedankt voor je boeking. Zo helpen we je graag verder."
   }
 ]
