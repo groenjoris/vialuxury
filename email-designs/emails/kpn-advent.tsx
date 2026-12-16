@@ -84,6 +84,9 @@ type Props = {
   preheader: string;
   /** Sfeerbeeld bovenaan, over de volle breedte. */
   hero?: string;
+  /** Snijdt het beeld van onderen af in plaats van van boven; alleen waar het onderwerp bovenin
+   *  zit, zoals de spa-kamer met uitzicht in N4. */
+  heroOnder?: boolean;
   /** Het beeld is al op maat gemaakt en wordt in zijn geheel getoond, niet bijgesneden. */
   heroVolledig?: boolean;
   /** Lucht tussen de zwarte kopbalk en het beeld. */
@@ -301,7 +304,7 @@ function KpnDealRow({ deal: d, top }: { deal: KpnDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
@@ -355,7 +358,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
                   <Img src={hero} alt="" width="626" style={{ display: "block", width: "100%", height: "auto" }} />
                 </>
               ) : (
-                <Section className="m-hero" style={{ height: "280px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: "center bottom", fontSize: 0, lineHeight: "280px" }}>&nbsp;</Section>
+                <Section className="m-hero" style={{ height: "280px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: heroOnder ? "center top" : "center bottom", fontSize: 0, lineHeight: "280px" }}>&nbsp;</Section>
               )}
             </>
           )}
@@ -939,6 +942,7 @@ export const n4Props = {
   preheader: "Boek vóór 10 januari, verblijf wanneer het jou uitkomt in 2027.",
   // TIJDELIJK: de kamer met uitzicht; het beeld met de Attentkalender op de telefoon volgt.
   hero: "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb?key=card",
+  heroOnder: true,
   lockup: true,
   heading: "Je korting loopt nog 13 dagen",
   intro: "Je €40 code is geldig tot en met 10 januari. Je hoeft niet meteen te gaan: boek nu en kies een datum later in 2027. Zo heb je iets om naar uit te kijken.",
