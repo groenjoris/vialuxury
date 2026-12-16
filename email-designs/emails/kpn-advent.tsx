@@ -114,11 +114,12 @@ type Props = {
 /** De dagen als kaartjes onder elkaar: de dag in de kop, daaronder wat je die dag doet met een
  *  oranje stip ervoor. Twee kolommen naast elkaar wordt in een mailclient te smal, dus ze staan
  *  onder elkaar, net als de dealrijen. */
-function DagenBlok({ title, note, days }: Dagen) {
+function DagenBlok({ title, note, days, midden }: Dagen & { midden?: boolean }) {
+  const center = midden ? { textAlign: "center" as const } : null;
   return (
     <>
-      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{title}</Heading>
-      {note && <Text className="d-muted" style={{ ...s.muted, margin: "6px 0 0" }}>{note}</Text>}
+      <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0, ...center }}>{title}</Heading>
+      {note && <Text className="d-muted" style={{ ...s.muted, margin: "6px 0 0", ...center }}>{note}</Text>}
       {/* De twee dagen staan naast elkaar in één kaart, met een dun lijntje ertussen; op een
           telefoon komen ze onder elkaar te staan en wordt dat lijntje een scheiding bovenin. */}
       <Section className="d-card" style={{ ...cardStyle, marginTop: "16px", textAlign: "left" }}>
@@ -143,21 +144,33 @@ function DagenBlok({ title, note, days }: Dagen) {
 /** De stappen als genummerde regels: het cijfer in een oranje rondje, de tekst ernaast. Een echte
  *  <ol> is in een mailclient niet te sturen, dus elke stap is een rij van twee kolommen. */
 function StappenBlok({ title, steps, midden }: Stappen & { midden?: boolean }) {
+  const bolletje = (n: number) => (
+    <span style={{ display: "inline-block", width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", textAlign: "center" }}>{n}</span>
+  );
   return (
     <>
       <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0, textAlign: midden ? "center" : undefined }}>{title}</Heading>
-      {steps.map((step, i) => (
-        <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
-          <Column style={{ width: "42px", verticalAlign: "top" }}>
-            <Section style={{ width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", textAlign: "center" }}>
-              <Text style={{ fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", margin: 0 }}>{i + 1}</Text>
+      {/* In een mail met gecentreerde tekst staat het nummer boven de stap in plaats van ernaast:
+          naast elkaar zou de tekst om het nummer heen uit het midden lopen. */}
+      {midden
+        ? steps.map((step, i) => (
+            <Section key={i} style={{ marginTop: i ? "22px" : "18px", textAlign: "center" }}>
+              <Text style={{ margin: 0, lineHeight: "26px" }}>{bolletje(i + 1)}</Text>
+              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0", textAlign: "center" }}>{accent(step)}</Text>
             </Section>
-          </Column>
-          <Column style={{ verticalAlign: "top" }}>
-            <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(step)}</Text>
-          </Column>
-        </Row>
-      ))}
+          ))
+        : steps.map((step, i) => (
+            <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
+              <Column style={{ width: "42px", verticalAlign: "top" }}>
+                <Section style={{ width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", textAlign: "center" }}>
+                  <Text style={{ fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", margin: 0 }}>{i + 1}</Text>
+                </Section>
+              </Column>
+              <Column style={{ verticalAlign: "top" }}>
+                <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(step)}</Text>
+              </Column>
+            </Row>
+          ))}
     </>
   );
 }
@@ -353,7 +366,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
           {/* Zo kan jouw verblijf eruitzien: de voorbeelddagindeling */}
           {dagen && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-              <DagenBlok {...dagen} />
+              <DagenBlok {...dagen} midden={gecentreerd} />
             </Section>
           )}
 
