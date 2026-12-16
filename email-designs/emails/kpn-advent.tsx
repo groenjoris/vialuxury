@@ -308,7 +308,19 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
           <Link href={ctaTweede.href} style={{ display: "inline-block", border: `1px solid ${c.cta}`, borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.cta, textDecoration: "none", padding: "11px 20px" }}>{ctaTweede.label}</Link>
         </Section>
       )}
-      {tekstlink && <Text style={{ margin: 0 }}><TextLink href={tekstlink.href}>{tekstlink.label}</TextLink></Text>}
+      {tekstlink && (
+        <Text className="d-text" style={{ ...s.body, margin: "10px 0 0" }}>
+          {/* Alleen het stuk tussen rechte haken is de link; staan er geen haken, dan is de hele
+              regel de link. */}
+          {tekstlink.label.split(/(\[[^\]]+\])/).map((deel, i) =>
+            deel.startsWith("[") && deel.endsWith("]") ? (
+              <Link key={i} href={tekstlink.href} style={{ fontWeight: 700, color: c.link, textDecoration: "underline" }}>{deel.slice(1, -1)}</Link>
+            ) : (
+              <React.Fragment key={i}>{deel}</React.Fragment>
+            ),
+          )}
+        </Text>
+      )}
     </Section>
   ) : null;
 
@@ -688,7 +700,7 @@ export const b1Props = {
   // De knop en de tekstlink staan tussen de code en het accountblok.
   knoppen: "tussen",
   cta: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
-  tekstlink: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
+  tekstlink: { label: "[Bekijk alle arrangementen]", href: `${site}/first-release/search` },
   eigenCode: true,
   // Feedback 15-12-2026: in deze welkomstmail staat de tekst gecentreerd, zoals het codeblok.
   gecentreerd: true,
@@ -790,7 +802,7 @@ export const n3bProps = {
   ],
   knoppen: "onder",
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
-  tekstlink: { label: "Liever een weekendje weg? Bekijk het overige aanbod", href: "https://vialuxury.com/nl-NL/zoeken?theme=weekendje-weg" },
+  tekstlink: { label: "Liever een weekendje weg? [Bekijk het overige aanbod]", href: "https://vialuxury.com/nl-NL/zoeken?theme=weekendje-weg" },
   service: SERVICE,
   gecentreerd: true,
 } satisfies Props;
@@ -852,7 +864,7 @@ export const n6Props = {
   ],
   knoppen: "onder",
   cta: { label: "Plan je uitje van 2027", href: `${site}/first-release/search` },
-  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
+  tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
 
@@ -875,7 +887,7 @@ export const n7Props = {
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
   ctaTweede: { label: "Vragen? Onze klantenservice helpt je graag", href: "https://vialuxury.com/nl-NL/service-center/faqs" },
-  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
+  tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
 
@@ -896,7 +908,7 @@ export const n8Props = {
   ],
   knoppen: "onder",
   cta: { label: "Boek vandaag met korting", href: `${site}/first-release/search` },
-  tekstlink: { label: "Code kwijt? Klik hier en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
+  tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
 
