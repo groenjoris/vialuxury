@@ -42,6 +42,7 @@ const kpnCss = `
   .m-dealfoto td { height: 0 !important; line-height: 0 !important; padding-top: 54.6% !important; }
   .m-dealpad { padding: 18px 18px 20px !important; box-sizing: border-box !important; }
   .m-weg { display: none !important; }
+  .m-toon { display: block !important; }
   .m-pil { padding: 18px 24px !important; }
   .m-tekstlinks { padding-top: 18px !important; }
   .m-footgap { padding-top: 24px !important; }
@@ -102,6 +103,10 @@ type Props = {
   intro: string;
   stappen?: Stappen;
   dagen?: Dagen;
+  /** De dagindeling als beeld in plaats van als tabel (feedback 16-12-2026), met een eigen
+   *  versie voor een telefoon. De tekst blijft in `dagen` staan: zet de vlag uit, exporteer en
+   *  maak de twee beelden opnieuw als de tekst verandert. */
+  dagenAlsBeeld?: boolean;
   blokken?: TextBlok[];
   themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
   /** S4 Hoteldeals: de arrangementen als dealrij, met een knop eronder. */
@@ -396,7 +401,7 @@ function KpnFooter({ recipientEmail }: { recipientEmail: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, aanhef, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaBoven, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, aanhef, onderTitel, intro, stappen, dagen, dagenAlsBeeld, blokken, themeSection, dealSection, cta, ctaBoven, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
@@ -490,7 +495,16 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
           {/* Zo kan jouw verblijf eruitzien: de voorbeelddagindeling */}
           {dagen && (
             <Section className="m-pad" style={{ padding: "32px 20px 0" }}>
-              <DagenBlok {...dagen} midden={gecentreerd} />
+              {dagenAlsBeeld ? (
+                <>
+                  {/* Twee versies van hetzelfde blok: de brede verdwijnt op een telefoon, de
+                      smalle verschijnt daar (`m-toon`). */}
+                  <Img className="m-weg" src={`${baseUrl}/images/mail/kpn/n2-dagindeling.png`} alt="Dag 1: inchecken met een welkomstdrankje, in de middag genieten in de wellness, aanschuiven bij een 3-gangendiner. Dag 2: heerlijk uitslapen en uitgebreid ontbijten, rustig uitchecken, de omgeving verkennen met een wandeling of op de fiets." width="586" style={{ display: "block", width: "100%", maxWidth: "586px", height: "auto", margin: "0 auto" }} />
+                  <Img className="m-toon" src={`${baseUrl}/images/mail/kpn/n2-dagindeling-mobile.png`} alt="" width="358" style={{ display: "none", width: "100%", maxWidth: "358px", height: "auto", margin: "0 auto" }} />
+                </>
+              ) : (
+                <DagenBlok {...dagen} midden={gecentreerd} />
+              )}
             </Section>
           )}
 
@@ -825,6 +839,7 @@ export const n2Props = {
   heading: "Alles geregeld, jij hoeft alleen te genieten",
   intro: "Een arrangement is alles wat een paar dagen weg fijn maakt, al voor je geregeld. Je checkt in, geniet van de wellness of maakt een frisse wandeling, schuift aan voor het diner en wordt de volgende ochtend wakker zonder wekker. Wat er precies bij zit, hangt af van het arrangement dat je kiest.",
   cta: { label: "Ontdek alle arrangementen", href: `${site}/first-release/search` },
+  dagenAlsBeeld: true,
   dagen: {
     title: "Zo kan jouw verblijf eruitzien",
     note: "Ter inspiratie, elk arrangement is net even anders.",
