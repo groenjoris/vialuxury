@@ -401,7 +401,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
      `knoppen` direct onder de intro (N1, N2) of na de tekstblokken (B1). */
-  const knoppenBlok = cta || ctaTweede ? (
+  const knoppenBlok = cta || ctaTweede || tekstlink ? (
     <Section className="m-pad" style={{ padding: "24px 20px 0", ...midden }}>
       {cta && <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>}
       {ctaTweede && (
@@ -890,9 +890,10 @@ export const b1Props = {
     },
   ],
   // De knop en de tekstlink staan tussen de code en het accountblok.
-  // Feedback 16-12-2026: de knop hoort onder de intro, boven de code.
-  knoppen: "boven",
-  cta: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
+  // Feedback 16-12-2026: de knop hoort onder de intro, boven de code; de tekstlink blijft
+  // onderaan staan.
+  ctaBoven: { label: "Plan je tweede uitje", href: `${site}/first-release/search` },
+  knoppen: "onder",
   tekstlink: { label: "[Bekijk alle arrangementen]", href: `${site}/first-release/search` },
   eigenCode: true,
   // Feedback 15-12-2026: in deze welkomstmail staat de tekst gecentreerd, zoals het codeblok.
