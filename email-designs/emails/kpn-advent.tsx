@@ -4,7 +4,6 @@ import { PrimaryButton, TextLink, s, site } from "../components/crm";
 import {
   AutomationBand,
   AutomationCodeBlock,
-  AutomationFooter,
   AutomationHeader,
   automationCss,
   cardGap,
@@ -13,7 +12,6 @@ import {
   type ThemeTile,
 } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
-import { carltonBeach, dePlesman, lauswolt, steenenburg, villaRuimzicht, voco } from "../lib/automationDeals";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Opvolgflow na de KPN Attentkalender (briefing Anoeska 14-12-2026). De ontvanger haalde op dag 2
@@ -41,6 +39,11 @@ const kpnCss = `
      houden hun ruimte tot de rand, want de regel voor stack haalt de padding weg. */
   .m-dagkolom { border-left: 0 !important; border-top: 1px solid #F0F0F0 !important; }
   .m-dagpad { padding: 18px 20px !important; box-sizing: border-box !important; }
+  .m-dealfoto { height: auto !important; }
+  .m-dealfoto td { height: 0 !important; line-height: 0 !important; padding-top: 54.6% !important; }
+  .m-dealpad { padding: 18px 18px 20px !important; box-sizing: border-box !important; }
+  .m-weg { display: none !important; }
+  .m-footgap { padding-top: 24px !important; }
   .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 44.7% !important; }
 }
 `;
@@ -63,6 +66,12 @@ type TextBlok = {
   deals?: KpnDeal[];
   /** Knop onder de dealrijen van dit blok. */
   dealCta?: { label: string; href: string };
+  /** De arrangementen staan vast: de kaart met de €40 voorgerekend, die als beeld naar de
+   *  mail-expert gaat. Zonder deze vlag komt het blok uit de feed. */
+  vast?: boolean;
+  /** Regel onder de kop die zegt of dit blok vast is of uit de feed komt. Staat alleen
+   *  in het prototype: de mail-expert leest eraan af welke arrangementen vaststaan en welke uit de feed komen. */
+  bron?: string;
   /** Beeld over de volle breedte onder de tekst, bijvoorbeeld de aftelklok. */
   beeldBreed?: string;
 };
@@ -79,6 +88,9 @@ type Props = {
   preheader: string;
   /** Sfeerbeeld bovenaan, over de volle breedte. */
   hero?: string;
+  /** Snijdt het beeld van onderen af in plaats van van boven; alleen waar het onderwerp bovenin
+   *  zit, zoals de spa-kamer met uitzicht in N4. */
+  heroOnder?: boolean;
   /** Het beeld is al op maat gemaakt en wordt in zijn geheel getoond, niet bijgesneden. */
   heroVolledig?: boolean;
   /** Lucht tussen de zwarte kopbalk en het beeld. */
@@ -94,15 +106,18 @@ type Props = {
   blokken?: TextBlok[];
   themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
   /** S4 Hoteldeals: de arrangementen als dealrij, met een knop eronder. */
-  dealSection?: { title: string; deals: AutomationDeal[]; cta?: { label: string; href: string } };
+  dealSection?: { title: string; bron?: string; vast?: boolean; deals: AutomationDeal[]; cta?: { label: string; href: string } };
   cta?: { label: string; href: string };
   /** Tweede, lichtere knop onder de hoofdknop, bijvoorbeeld "Naar mijn account". */
   ctaTweede?: { label: string; href: string };
   /** Tekstlink onder de knoppen, bijvoorbeeld "Bekijk alle arrangementen". */
   tekstlink?: { label: string; href: string };
+  /** Losse knop direct onder de intro, terwijl het knoppenblok met de tekstlink onderaan blijft
+   *  staan (N6 en N8). */
+  ctaBoven?: { label: string; href: string };
   /** Waar de knoppen staan. "boven" (standaard) is direct onder de intro, zoals in N1. "onder"
    *  zet ze na de tekstblokken, voor mails waar de knop pas slaat op wat je net gelezen hebt. */
-  knoppen?: "boven" | "onder" | "tussen";
+  knoppen?: "boven" | "onder" | "tussen" | "naService";
   /** Vaste servicestrook onderaan: tot wanneer de code geldig is en waar je hem terugvindt. */
   service?: string;
   /** De code in deze mail komt van ons en niet uit de Attentkalender (B1). De bedragen in de tekst
@@ -143,11 +158,12 @@ function DagenBlok({ title, note, days, midden }: Dagen & { midden?: boolean }) 
   );
 }
 
-/** De stappen als genummerde regels: het cijfer in een oranje rondje, de tekst ernaast. Een echte
- *  <ol> is in een mailclient niet te sturen, dus elke stap is een rij van twee kolommen. */
+/** De stappen als genummerde regels: het cijfer gewoon vóór de tekst (feedback 16-12-2026, geen
+ *  oranje rondjes). Een echte <ol> is in een mailclient niet te sturen, dus elke stap is een rij
+ *  van twee kolommen. */
 function StappenBlok({ title, steps, midden }: Stappen & { midden?: boolean }) {
   const bolletje = (n: number) => (
-    <span style={{ display: "inline-block", width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", textAlign: "center", verticalAlign: "middle" }}>{n}</span>
+    <span style={{ fontFamily: font.body, fontSize: "16px", fontWeight: 700, color: c.text }}>{n}.</span>
   );
   return (
     <>
@@ -156,18 +172,16 @@ function StappenBlok({ title, steps, midden }: Stappen & { midden?: boolean }) {
           de stap als geheel in het midden staat. */}
       {midden
         ? steps.map((step, i) => (
-            <Text key={i} className="d-text" style={{ ...s.body, lineHeight: "30px", margin: `${i ? 18 : 16}px 0 0`, textAlign: "center" }}>
+            <Text key={i} className="d-text" style={{ ...s.body, lineHeight: "26px", margin: `${i ? 10 : 16}px 0 0`, textAlign: "center" }}>
               {bolletje(i + 1)}
-              <span style={{ display: "inline-block", width: "10px" }} />
+              <span style={{ display: "inline-block", width: "8px" }} />
               {accent(step)}
             </Text>
           ))
         : steps.map((step, i) => (
-            <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
-              <Column style={{ width: "42px", verticalAlign: "top" }}>
-                <Section style={{ width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", textAlign: "center" }}>
-                  <Text style={{ fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", margin: 0 }}>{i + 1}</Text>
-                </Section>
+            <Row key={i} style={{ marginTop: i ? "12px" : "16px" }}>
+              <Column style={{ width: "28px", verticalAlign: "top" }}>
+                <Text style={{ fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "24px", color: c.text, margin: 0 }}>{i + 1}.</Text>
               </Column>
               <Column style={{ verticalAlign: "top" }}>
                 <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(step)}</Text>
@@ -231,25 +245,31 @@ function accent(tekst: string, kleur: string = kpnGroen) {
   return tekst.split(/(\[[^\]]+\]\([^)]+\))/).flatMap((stuk, j) => {
     const link = stuk.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) return [<Link key={`l${j}`} href={link[2]} style={{ color: c.link, textDecoration: "underline" }}>{link[1]}</Link>];
-    return stuk.split(/((?:extra )?€40(?: kortingscode| korting\b| code\b)?|\n)/).map((deel, i) => {
+    return stuk.split(/(\*\*[^*]+\*\*|(?:extra )?€40(?: kortingscode| korting\b| code\b)?|\n)/).map((deel, i) => {
       if (deel === "\n") return <br key={`b${j}-${i}`} />;
+      // **zo** zet een stuk tekst vet, bijvoorbeeld "laatste dag" in N8.
+      if (deel.startsWith("**") && deel.endsWith("**")) return <strong key={`v${j}-${i}`}>{deel.slice(2, -2)}</strong>;
       return deel.startsWith("€40") || deel.startsWith("extra €40") ? <span key={`a${j}-${i}`} style={{ color: kleur, fontWeight: 700 }}>{deel}</span> : deel;
     });
   });
 }
 
-/** De prijs met de €40 van de code eraf, uit de vanafprijs van het arrangement. */
+
+/** Een deal van deze flow: naast de velden van een gewone deal kan de foto rechts uitgelijnd
+ *  staan, zodat bij de André Rieu-arrangementen de violist in beeld blijft. */
+type KpnDeal = AutomationDeal & { beeldRechts?: boolean };
+
+/** Rekent de prijs met de code erin uit, voor de vaste blokken. */
 function metCode(prijs?: string) {
   const bedrag = Number((prijs ?? "").replace(/[^0-9]/g, ""));
   // Duizendtallen houden hun punt, zoals de prijzen op de site: €1.044 wordt €1.004.
   return bedrag ? `€${(bedrag - 40).toLocaleString("nl-NL")}` : prijs;
 }
 
-/** Een deal van deze flow: naast de velden van een gewone deal kan de foto rechts uitgelijnd
- *  staan, zodat bij de André Rieu-arrangementen de violist in beeld blijft. */
-type KpnDeal = AutomationDeal & { beeldRechts?: boolean };
-
-function KpnDealRow({ deal: d, top }: { deal: KpnDeal; top?: string }) {
+/** De kaart van de vaste blokken (N1, N3 en N4): foto links, tekst rechts, en in de prijsrij de
+ *  €40 van de code voorgerekend. Deze blokken staan vast, dus ze gaan als beeld naar de
+ *  mail-expert; de dynamische blokken gebruiken {@link KpnDealRow}. */
+function KpnVasteKaart({ deal: d, top }: { deal: KpnDeal; top?: string }) {
   const check = `${baseUrl}/images/mail/check.png`;
   // De kaart lijnt altijd links uit, ook in een mail waarin de tekst gecentreerd staat: anders
   // zweven de inclusies en de hotelnaam midden in de kolom.
@@ -301,7 +321,118 @@ function KpnDealRow({ deal: d, top }: { deal: KpnDeal; top?: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
+function KpnDealRow({ deal: d, top }: { deal: KpnDeal; top?: string }) {
+  const check = `${baseUrl}/images/mail/check.png`;
+  // De kaart volgt het blok dat Jesse in Copernica maakte (16-12-2026): de foto over de volle
+  // breedte, daaronder de tekst, en onderaan het kortingslabel, de prijs en de knop. De kaart
+  // lijnt links uit, ook in een mail waarin de tekst gecentreerd staat.
+  return (
+    <Section className="d-card" style={{ ...cardStyle, marginTop: top, overflow: "hidden", textAlign: "left" }}>
+      <Section className="m-dealfoto" style={{ height: "320px", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: d.beeldRechts ? "right center" : "center", fontSize: 0, lineHeight: "320px" }}>&nbsp;</Section>
+      <Section className="m-dealpad" style={{ padding: "20px 24px 24px" }}>
+        <Link href={d.url} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+          <Heading as="h3" className="d-head" style={{ ...s.kop, fontSize: "20px", lineHeight: "28px", margin: 0 }}>{d.packageTitle}</Heading>
+          {d.hotelName && (
+            <Text className="d-text" style={{ ...s.body, margin: "8px 0 0" }}>
+              {d.hotelName}
+              {d.stars ? <span style={{ letterSpacing: "1px", marginLeft: "8px" }}>{"★".repeat(d.stars)}</span> : null}
+            </Text>
+          )}
+          {d.includes?.slice(0, 4).map((inc, i) => (
+            <Text key={inc} className="d-text" style={{ ...s.body, margin: `${i ? 4 : 14}px 0 0`, paddingLeft: "22px", textIndent: "-22px" }}>
+              <Img src={check} alt="" width="14" height="14" style={{ display: "inline-block", verticalAlign: "-1px", marginRight: "8px" }} />
+              {inc}
+            </Text>
+          ))}
+          {/* Prijsrij: het kortingslabel, de oude prijs doorgestreept en de prijs van nu, met de
+              knop ernaast. Op een telefoon vallen de woorden "Van" en "vanaf" weg (class
+              "m-weg"), zodat de regel niet breekt. */}
+          <Row style={{ marginTop: "20px" }}>
+            <Column className="m-pricecell" style={{ verticalAlign: "middle", paddingRight: "12px" }}>
+              <Text className="d-text" style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "30px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>
+                {d.discount && (
+                  <span style={{ display: "inline-block", backgroundColor: c.text, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "20px", padding: "5px 10px", marginRight: "12px" }}>{d.discount}</span>
+                )}
+                {d.original && (
+                  <>
+                    <span className="m-weg">Van </span>
+                    <span style={{ color: "#D32F2F", textDecoration: "line-through" }}>{d.original}</span>
+                    <span className="m-weg"> vanaf</span>{" "}
+                  </>
+                )}
+                <span className="m-price-big" style={{ fontSize: "22px", fontWeight: 700 }}>{d.price}</span>
+              </Text>
+            </Column>
+            <Column className="m-cta-cell" style={{ verticalAlign: "middle", textAlign: "right", width: "1%" }}>
+              <span className="m-cta" style={{ display: "inline-block", backgroundColor: c.cta, color: "#FFFFFF", borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 20px", whiteSpace: "nowrap" }}>{/* Vaste spatie: op een telefoon mag de knop
+                van de regel af breken, maar het chevronnetje hoort bij "Bekijk". */}Bekijk&#160;&#8250;</span>
+            </Column>
+          </Row>
+        </Link>
+      </Section>
+    </Section>
+  );
+}
+
+/** De footer van deze flow (Jesse, 16-12-2026): één zwart vlak met links het logo, de social en
+ *  de spelregels, rechts de klantenservice en de kleine letters. Het losse "Hulp nodig?"-blok
+ *  boven de footer vervalt. Staat hier en niet in `automation.tsx`, zodat de andere
+ *  automationmails hun eigen footer houden. */
+function KpnFooter({ recipientEmail }: { recipientEmail: string }) {
+  const klein = { fontFamily: font.body, color: "#FFFFFF", fontSize: "12px", lineHeight: "16px", margin: "0 0 8px" };
+  const vet = { ...klein, fontWeight: 700, fontSize: "13px" };
+  const regel = { fontFamily: font.body, color: "#FFFFFF", fontSize: "14px", lineHeight: "20px", margin: "0 0 6px" };
+  const link = { color: "#FFFFFF", textDecoration: "underline" };
+  const nummer = { color: "#FFFFFF", textDecoration: "none" };
+  const icoon = { display: "inline-block", verticalAlign: "-3px", marginRight: "10px" };
+
+  return (
+    <Container style={{ width: "100%", maxWidth: "626px" }}>
+      <Section className="m-pad" style={{ backgroundColor: c.frame, padding: "32px 20px" }}>
+        <Row>
+          <Column className="stack m-center" style={{ width: "50%", verticalAlign: "top", paddingRight: "24px" }}>
+            <Img src={`${baseUrl}/images/logo-vialuxury-horizontal.png`} alt="ViaLuxury" width="201" className="m-mx-auto" style={{ height: "auto" }} />
+            <Text className="m-center" style={{ ...vet, margin: "22px 0 10px" }}>Volg ons op</Text>
+            <Link href="https://www.instagram.com/vialuxury">
+              <Img src={`${baseUrl}/images/mail/icon-instagram.png`} alt="Instagram" width="19" height="19" style={{ display: "inline", marginRight: "12px" }} />
+            </Link>
+            <Link href="https://www.facebook.com/vialuxury">
+              <Img src={`${baseUrl}/images/mail/icon-facebook.png`} alt="Facebook" width="19" height="19" style={{ display: "inline" }} />
+            </Link>
+            <Text className="m-center m-small" style={{ ...klein, margin: "26px 0 0" }}>
+              Je ontvangt deze e-mail op <strong>{recipientEmail}</strong>.
+            </Text>
+            <Text className="m-center m-small" style={{ ...klein, margin: "18px 0 0" }}>
+              Spelregels: Vol = vol, genoemde tarieven zijn vanaf prijzen op basis van beschikbaarheid en exclusief lokale belastingen en boekingskosten
+            </Text>
+          </Column>
+          <Column className="stack m-center m-mt m-footgap" style={{ width: "50%", verticalAlign: "top" }}>
+            <Text className="m-center" style={{ ...vet, margin: "0 0 12px" }}>Hulp nodig?</Text>
+            <Text className="m-center" style={regel}>
+              <Img src={`${baseUrl}/images/mail/icon-phone.png`} alt="" width="16" height="16" style={icoon} />
+              <Link href="tel:+31207052222" style={nummer}>+31 20 705 2222</Link>
+            </Text>
+            <Text className="m-center" style={regel}>
+              <Img src={`${baseUrl}/images/mail/icon-whatsapp.png`} alt="" width="16" height="16" style={icoon} />
+              <Link href="https://wa.me/31208088809" style={nummer}>+31 20 808 8809</Link>
+            </Text>
+            <Text className="m-center m-small" style={{ ...klein, margin: "16px 0 18px" }}>Ma t/m Vr: 08:00 - 18:00</Text>
+            <Text className="m-center m-small m-legal" style={klein}>Prijswijzigingen en/of zetfouten voorbehouden.</Text>
+            <Text className="m-center m-small" style={klein}>Copyright © ViaLuxury, All Rights Reserved</Text>
+            <Text className="m-center m-small" style={klein}>Te veel mail? Ontvang voortaan minder vaak, of helemaal niet meer.</Text>
+            <Text className="m-center m-small" style={{ ...klein, margin: 0 }}>
+              <Link href="https://vialuxury.nl" style={link}>Wijzig e-mailvoorkeuren</Link> |{" "}
+              <Link href="https://vialuxury.nl" style={link}>Uitschrijven</Link> |{" "}
+              <Link href="https://vialuxury.nl" style={link}>Webversie</Link>
+            </Text>
+          </Column>
+        </Row>
+      </Section>
+    </Container>
+  );
+}
+
+export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaBoven, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
@@ -355,7 +486,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
                   <Img src={hero} alt="" width="626" style={{ display: "block", width: "100%", height: "auto" }} />
                 </>
               ) : (
-                <Section className="m-hero" style={{ height: "280px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: "center bottom", fontSize: 0, lineHeight: "280px" }}>&nbsp;</Section>
+                <Section className="m-hero" style={{ height: "280px", backgroundImage: `url(${hero})`, backgroundSize: "cover", backgroundPosition: heroOnder ? "center top" : "center bottom", fontSize: 0, lineHeight: "280px" }}>&nbsp;</Section>
               )}
             </>
           )}
@@ -377,6 +508,11 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
           </Section>
 
           {knoppen === "boven" && knoppenBlok}
+          {ctaBoven && (
+            <Section className="m-pad" style={{ padding: "24px 20px 0", ...midden }}>
+              <PrimaryButton href={ctaBoven.href}>{ctaBoven.label}</PrimaryButton>
+            </Section>
+          )}
 
           {/* Zo gebruik je je code: de drie stappen van kiezen tot boeken */}
           {stappen && (
@@ -397,6 +533,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
             const inhoud = (
               <>
                 {b.title && <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>}
+                {b.bron && <Text className="d-text" style={{ ...s.body, fontSize: "13px", lineHeight: "18px", color: "#767676", margin: b.title ? "6px 0 0" : 0 }}>{b.bron}</Text>}
                 {b.body && <Text className="d-text" style={{ ...s.body, margin: b.title ? "8px 0 0" : 0 }}>{accent(b.body, accentKleur)}</Text>}
                 {b.extra && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.extra, accentKleur)}</Text>}
                 {b.code && (
@@ -412,9 +549,10 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
                   </React.Fragment>
                 ))}
                 {b.beeldBreed && <Img src={b.beeldBreed} alt="" width="586" style={{ display: "block", width: "100%", height: "auto", margin: "16px 0 0" }} />}
-                {b.deals?.map((d, i) => (
-                  <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
-                ))}
+                {b.deals?.map((d, i) => {
+                  const Kaart = b.vast ? KpnVasteKaart : KpnDealRow;
+                  return <Kaart key={d.url} deal={d} top={i ? cardGap : "12px"} />;
+                })}
                 {b.dealCta && (
                   <Section style={{ marginTop: "24px", ...midden }}>
                     <PrimaryButton href={b.dealCta.href}>{b.dealCta.label}</PrimaryButton>
@@ -446,9 +584,11 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
           {dealSection && (
             <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, ...midden }}>{dealSection.title}</Heading>
-              {dealSection.deals.map((d, i) => (
-                <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
-              ))}
+              {dealSection.bron && <Text className="d-text" style={{ ...s.body, fontSize: "13px", lineHeight: "18px", color: "#767676", margin: "6px 0 0", ...midden }}>{dealSection.bron}</Text>}
+              {dealSection.deals.map((d, i) => {
+                const Kaart = dealSection.vast ? KpnVasteKaart : KpnDealRow;
+                return <Kaart key={d.url} deal={d} top={i ? cardGap : "12px"} />;
+              })}
               {dealSection.cta && (
                 <Section style={{ marginTop: "24px", ...midden }}>
                   <PrimaryButton href={dealSection.cta.href}>{dealSection.cta.label}</PrimaryButton>
@@ -482,6 +622,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
               <Text className="d-muted" style={{ ...s.muted, margin: 0, ...midden }}>{accent(service, accentKleur)}</Text>
             </Section>
           )}
+          {knoppen === "naService" && knoppenBlok}
           {/* Witruimte tussen de inhoud en het klantenserviceblok: in elke mail even veel, ook
               onder de servicestrook. Eindigt de mail op de beige band, dan vervalt hij en sluit
               die band aan op het blok, net als in de andere mails. */}
@@ -489,7 +630,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
             <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>
           )}
         </Container>
-        <AutomationFooter recipientEmail={recipientEmail} reason="omdat je je via de actie van KPN hebt aangemeld voor de nieuwsbrief van ViaLuxury" />
+        <KpnFooter recipientEmail={recipientEmail} />
       </Body>
     </Html>
   );
@@ -597,14 +738,120 @@ export const n1Props = {
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
   dealSection: {
     title: "Waar heb jij zin in?",
+    vast: true,
+    bron: "[Vast blok: één arrangement per thema, met de €40 verrekend. Gaat als beeld naar de mail-expert.]",
     deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
 } satisfies Props;
 
-/** De vier tips voor deze winter in N2: wellness, kust, kasteel en stad. Echte hotels van de
- *  actie volgen nog. */
-const winterTips: AutomationDeal[] = [lauswolt, carltonBeach, villaRuimzicht, dePlesman];
+/** De vier best geboekte arrangementen van de themapagina "best geboekte hotels" (16-12-2026).
+ *  In de verzonden mail komen ze uit de feed; zodra de boekingsdata van deze actie er
+ *  zijn, komen daar de echte toppers van KPN-klanten. */
+const carltonBeachKust: AutomationDeal = {
+  hotelName: "Carlton Beach",
+  stars: 4,
+  place: "Scheveningen",
+  packageTitle: "Ervaar het ultieme kustgevoel in Scheveningen",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/carlton-beach-uitwaaien-aan-de-kust-vanuit-een-sfeervol-4-hotel?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/4556da77-0dd5-48b3-895c-b24662691264?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "Welkomstdrankje", "Gebruik zwembad en wellness", "Direct aan zee"],
+  discount: "-48%",
+  price: "€229",
+  original: "€441",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const chateauStGerlach: AutomationDeal = {
+  hotelName: "Château St. Gerlach",
+  stars: 5,
+  place: "Valkenburg",
+  packageTitle: "Luxueus genieten in een 5-sterren superior hotel in Limburg",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/chateau-st-gerlach-bijzonder-culinair-verblijf-in-12e-eeuws-landhuis-in-zuid-limburg-incl-4-gangendiner?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/0b2ac1da-ba80-44ca-a67b-a34231c989a6?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "4-Gangendiner in Les Salons (MICHELIN Gids)", "Gebruik van wellness", "Nabij Maastricht"],
+  discount: "-39%",
+  price: "€649",
+  original: "€1.063",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const kurhausScheveningen: AutomationDeal = {
+  hotelName: "Grand Hotel Amrâth Kurhaus",
+  stars: 5,
+  place: "Scheveningen",
+  packageTitle: "Luxe overnachten aan het strand van Scheveningen",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/grand-hotel-amrath-kurhaus-luxe-overnachting-aan-het-strand-van-scheveningen?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/ab212e0e-1a2a-4c92-9890-a4b2ca09b3d5?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "3-Gangen Chef's menu", "Aan het strand", "Late check-out"],
+  discount: "-53%",
+  price: "€299",
+  original: "€635",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const westcordEindhoven: AutomationDeal = {
+  hotelName: "WestCord Hotel Eindhoven",
+  stars: 4,
+  place: "Eindhoven",
+  packageTitle: "Overnachting in een kamer met XL bubbelbad",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/west-cord-hotel-eindhoven-overnachting-in-een-kamer-met-xl-bubbelbad?nights=1&rooms=1",
+  image: "https://asset.vialuxury.com/assets/a659bbf7-bbce-4f23-9357-9cd5fcbc0809?key=card",
+  includes: ["Uitgebreid ontbijtbuffet", "XL bubbelbad op de kamer", "3-Gangen verrassingsdiner", "Gebruik wellness"],
+  discount: "-36%",
+  price: "€229",
+  original: "€356",
+  priceFor: "2 personen, 1 nacht",
+};
+
+const bestGeboekt: AutomationDeal[] = [carltonBeachKust, chateauStGerlach, kurhausScheveningen, westcordEindhoven];
+
+/** De vier tips voor deze winter in N2: de eerste vier arrangementen van de themapagina
+ *  "warme winteracties" (16-12-2026). In de verzonden mail komen ze uit de feed, dus
+ *  prijzen en volgorde kunnen dan anders zijn. */
+const meinInselglueck: AutomationDeal = {
+  hotelName: "Hotel mein inselglück",
+  stars: 4,
+  place: "Reichenau, Duitsland",
+  packageTitle: "Verken het Reichenau-eiland in de Bodensee",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-mein-inselglueck-ontdek-het-kloostereiland-in-het-bodemmeer?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/8c03f0cc-5d84-4d02-b4ed-4ee327fa82fb?key=card",
+  includes: ["Dagelijks ontbijt", "1x diner op de dag van aankomst", "Welkomstdrankje", "Gebruik van de wellness"],
+  discount: "-36%",
+  price: "€469",
+  original: "€728",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const hotelHaarhuis: AutomationDeal = {
+  hotelName: "Hotel Haarhuis",
+  stars: 5,
+  place: "Arnhem",
+  packageTitle: "Verblijf in een chic 5*-hotel in hartje Arnhem",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-haarhuis-verblijf-in-een-luxe-hotel-in-het-bruisende-centrum-van-arnhem?nights=1&rooms=1",
+  image: "https://asset.vialuxury.com/assets/fd6a9fc2-a0ed-4062-b7ca-a3a56d2481fe?key=card",
+  includes: ["Uitgebreid ontbijt", "4-Gangendiner in LOCALS (MICHELIN gids)", "Toegang tot de City Spa", "Hartje centrum"],
+  discount: "-34%",
+  price: "€279",
+  original: "€420",
+  priceFor: "2 personen, 1 nacht",
+};
+
+const corsendonkKasterlee: AutomationDeal = {
+  hotelName: "Corsendonk Hooge Heyde",
+  stars: 4,
+  place: "Kasterlee, België",
+  packageTitle: "Fietsarrangement: 3 dagen vlakbij de Kempense Heuvelrug",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/corsendonk-hooge-heyde-3-daags-fietsarrangement-in-de-prachtige-bossen-van-kasterlee-1-5u-vanaf-utrecht?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/1122e605-fcb6-4877-9956-bf4510732e98?key=card",
+  includes: ["Ontbijtbuffet", "Wellness en binnenzwembad", "Gebruik van de fietsen", "Late check-out"],
+  discount: "-56%",
+  price: "€335",
+  original: "€764",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const winterTips: AutomationDeal[] = [carltonBeachKust, meinInselglueck, hotelHaarhuis, corsendonkKasterlee];
 
 /** N2, vrijdag 18 december: wat zit er nu eigenlijk in een arrangement? Deze mail verkoopt niet
  *  de korting maar het product, met een voorbeelddag als bewijs. De servicestrook staat hier wel
@@ -625,22 +872,23 @@ export const n2Props = {
         label: "Dag 1",
         items: [
           { icon: "wine", text: "Inchecken met een welkomstdrankje" },
-          { icon: "bath", text: "De middag vrij: wellness, wandelen of niets" },
-          { icon: "utensils", text: "Aanschuiven voor een driegangendiner" },
+          { icon: "bath", text: "In de middag genieten in de wellness" },
+          { icon: "utensils", text: "3-gangendiner" },
         ],
       },
       {
         label: "Dag 2",
         items: [
-          { icon: "utensils", text: "Uitgebreid ontbijten" },
-          { icon: "leaf", text: "Wellness of een frisse wandeling" },
+          { icon: "utensils", text: "Heerlijk uitslapen en uitgebreid ontbijten" },
           { icon: "building", text: "Rustig uitchecken" },
+          { icon: "bike", text: "De omgeving verkennen met een wandeling of op de fiets" },
         ],
       },
     ],
   },
   dealSection: {
     title: "Onze tips voor deze winter",
+    bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Warme winteracties, uit de feed.]",
     deals: winterTips,
   },
   service: SERVICE,
@@ -693,51 +941,65 @@ export const b1Props = {
 /** Waar je een nieuwe code aanvraagt als je hem kwijt bent. TIJDELIJK: de echte pagina volgt. */
 const CODE_KWIJT = "https://vialuxury.com/nl-NL/service-center/faqs";
 
-/** De auto- en fietsroutes van de site, met de gegevens van het overzicht zelf (15-12-2026). Een
- *  route heeft geen sterren: op de plek van de hotelnaam staan de plaatsen van de route. */
-const parijsRoute: AutomationDeal = {
-  hotelName: "Valenciennes · Parijs",
-  packageTitle: "5-Daagse rondreis door Noord-Frankrijk & Parijs",
-  url: "https://vialuxury.com/nl-NL/vakanties/5-daagse-luxe-rondreis-noord-frankrijk-en-parijs?nights=4",
-  image: "https://asset.vialuxury.com/assets/4c2f2ee1-c963-4d1d-ad11-d4bca7749971?key=card",
-  includes: ["4x overnachting in 2 bijzondere hotels", "Dagelijks ontbijt", "De route ligt klaar", "Met de auto, in je eigen tempo"],
+/** De eerste vier arrangementen van de themapagina "auto- en fietsvakanties" (16-12-2026).
+ *  In de verzonden mail komen ze uit de feed, dus de volgorde en de prijzen kunnen dan
+ *  anders zijn. Een route heeft geen sterren: op de plek van de hotelnaam staan de plaatsen. */
+const sallandTwente7: AutomationDeal = {
+  hotelName: "Salland hotels",
+  place: "Delden · Raalte · Markelo",
+  packageTitle: "7-Daagse fietsvakantie Twente & Salland, vanaf mei 2027",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/7-daagse-fietsvakantie-twente-and-salland-delden-raalte-markelo-incl-dagelijks-3-gangendiner?nights=6&rooms=1",
+  image: "https://asset.vialuxury.com/assets/de37ddd8-3265-455d-b733-b4b123879a08?key=card",
+  includes: ["6x overnachting in Delden, Raalte en Markelo", "Dagelijks ontbijtbuffet", "Dagelijks 3-gangendiner", "Gratis parkeren"],
+  discount: "-33%",
+  price: "€1.099",
+  original: "€1.635",
+  priceFor: "2 personen, 6 nachten",
+};
+
+const churchillZeeland5: AutomationDeal = {
+  hotelName: "Churchill hotel Terneuzen",
+  stars: 4,
+  place: "Terneuzen",
+  packageTitle: "5-Daagse fietsvakantie door Zeeuws-Vlaanderen, ca. 48 km per dag",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/churchill-hotel-terneuzen-exclusieve-5-daagse-fietsvakantie-door-zeeuws-vlaanderen-in-zeeland-incl-3-gangendiner-2-avonden-?nights=4&rooms=1",
+  image: "https://asset.vialuxury.com/assets/99506f9f-b80d-45d5-994f-8170c509c09f?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "3-Gangendiner op de 1e en 3e avond", "Exclusieve fietsroutes", "Gratis parkeren"],
   discount: "-39%",
-  price: "€899",
-  original: "€1.478",
+  price: "€599",
+  original: "€978",
+  priceFor: "2 personen, 4 nachten",
 };
 
-const veluweRoute: AutomationDeal = {
-  hotelName: "Elspeet · Bronkhorst · Enschede",
-  packageTitle: "7-Daagse rondreis door de Veluwe, Achterhoek & Twente",
-  url: "https://vialuxury.com/nl-NL/vakanties/7-daagse-rondreis-door-de-veluwe-achterhoek-en-twente?nights=6",
-  image: "https://asset.vialuxury.com/assets/6ead64f6-6894-4b4f-94c1-45be6efc0354?key=card",
-  includes: ["6x overnachting in 3 hotels", "Dagelijks ontbijt", "Elke avond ergens anders aan tafel", "Dicht bij huis, zonder grens"],
-  discount: "-47%",
-  price: "€799",
-  original: "€1.513",
+const wanderVeluwe4: AutomationDeal = {
+  hotelName: "Hotel Wander",
+  stars: 4,
+  place: "Wageningen",
+  packageTitle: "4-Daagse fietsvakantie van de Veluwse bossen tot de Rijn, ca. 49 km per dag",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-wander-4-daagse-fietsvakantie?nights=3&rooms=1",
+  image: "https://asset.vialuxury.com/assets/0d40afde-c57c-4766-bc2b-2f20dd118733?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "3-Gangendiner op de 1e en 3e avond", "Exclusieve fietsroutes", "Late check-out"],
+  discount: "-38%",
+  price: "€569",
+  original: "€917",
+  priceFor: "2 personen, 3 nachten",
 };
 
-const brabantFietsroute: AutomationDeal = {
-  hotelName: "Asten · Nederweert · Helmond",
-  packageTitle: "7-Daagse fietsvakantie door Brabant & Limburg, ca. 56 km per dag",
-  url: "https://vialuxury.com/nl-NL/vakanties/7-daagse-fietsvakantie-door-brabant-en-limburg?nights=6",
-  image: "https://asset.vialuxury.com/assets/7a41bef7-2e3f-41c0-89a3-3ee1da35527f?key=card",
-  includes: ["6x overnachting in 3 hotels", "Dagelijks ontbijt", "Uitgestippelde fietsroutes", "Bagage gaat met je mee"],
-  discount: "-36%",
-  price: "€1.199",
-  original: "€1.870",
-};
-
-const ardennenRoute: AutomationDeal = {
-  hotelName: "Marcourt-en-Ardenne · Ribeauvillé",
-  packageTitle: "Verken de Ardennen & wijnstreek Elzas in 6 dagen",
-  url: "https://vialuxury.com/nl-NL/vakanties/6-daagse-rondreis-ardennen-elzas?nights=5",
-  image: "https://asset.vialuxury.com/assets/3cbd06ba-051b-48fe-b2ad-460df5569671?key=card",
-  includes: ["5x overnachting in 2 hotels", "Dagelijks ontbijt", "Door de Ardennen en de Elzas", "De route ligt klaar"],
-  discount: "-40%",
+const wanderVeluwe5: AutomationDeal = {
+  hotelName: "Hotel Wander",
+  stars: 4,
+  place: "Wageningen",
+  packageTitle: "5-Daagse fietsvakantie door de Veluwse bossen, langs de Rijn en het Binnenveld",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-wander-5-daagse-fietsvakantie?nights=4&rooms=1",
+  image: "https://asset.vialuxury.com/assets/54ad264f-2bdd-4e45-96af-3983822ae6cd?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "3-Gangendiner op de 1e en 3e avond", "Exclusieve fietsroutes", "Late check-out"],
+  discount: "-38%",
   price: "€669",
-  original: "€1.120",
+  original: "€1.080",
+  priceFor: "2 personen, 4 nachten",
 };
+
+const autoEnFiets: AutomationDeal[] = [sallandTwente7, churchillZeeland5, wanderVeluwe4, wanderVeluwe5];
 
 /** De twee André Rieu-arrangementen van juli 2027 (briefing 16-12-2026): het concert op het
  *  Vrijthof met een overnachting en een diner erbij. */
@@ -774,16 +1036,18 @@ export const n3Props = {
   hero: `${baseUrl}/images/mail/kpn/n3-hero-andre-rieu.jpg`,
   lockup: true,
   heading: "Begin het nieuwe jaar goed",
-  intro: "Nog op zoek naar een kerstcadeau? Wat is er mooier dan een hotelbeleving geven: iets moois in het vooruitzicht voor het nieuwe jaar. Een André Rieu-arrangement is daarvoor de perfecte cadeautip. Met je code krijg je €40 korting, boeken kan tot en met 10 januari.",
+  intro: "Nog op zoek naar een kerstcadeau? Wat is er mooier dan een hotelbeleving geven: iets moois in het vooruitzicht voor het nieuwe jaar. Een André Rieu-arrangement is daarvoor de perfecte cadeautip. Met je code krijg je €40 korting, geldig tot en met 10 januari.",
   blokken: [
     {
       title: "Cadeautip: André Rieu",
+      vast: true,
+      bron: "[Vast blok: deze twee arrangementen, met de €40 verrekend. Gaat als beeld naar de mail-expert.]",
       deals: [rieuKommel, rieuMaison],
       dealCta: { label: "Verras met André Rieu", href: "https://vialuxury.com/nl-NL/zoeken?theme=andre-rieu&rooms=1" },
     },
   ],
-  knoppen: "onder",
-  // De knop in het blok is de hoofdknop; deze staat als tweede keuze eronder.
+  // De knop in het blok is de hoofdknop; deze staat als tweede keuze onder de servicetekst.
+  knoppen: "naService",
   ctaTweede: { label: "Bekijk al onze arrangementen", href: "https://vialuxury.com/nl-NL/zoeken" },
   service: SERVICE,
   gecentreerd: true,
@@ -798,14 +1062,14 @@ export const n3bProps = {
   hero: `${baseUrl}/images/mail/kpn/n3b-hero-kust.jpg`,
   lockup: true,
   heading: "Samen op route",
-  intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de datum kies je zelf.",
+  intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de verblijfsdatum kies je zelf.",
   blokken: [
     // Auto en fiets door elkaar, zoals op de pagina auto- en fietsvakanties zelf.
-    { title: "Van hotel naar hotel", deals: [parijsRoute, brabantFietsroute, veluweRoute, ardennenRoute] },
+    { title: "Van hotel naar hotel, een selectie van onze routes", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Auto- en fietsvakanties, uit de feed.]", deals: autoEnFiets },
   ],
   knoppen: "onder",
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
-  tekstlink: { label: "Liever een weekendje weg? [Bekijk het overige aanbod]", href: "https://vialuxury.com/nl-NL/zoeken?theme=weekendje-weg" },
+  tekstlink: { label: "Liever een weekendje weg? [Bekijk hier ons aanbod]", href: "https://vialuxury.com/nl-NL/zoeken?theme=weekendje-weg" },
   service: SERVICE,
   gecentreerd: true,
 } satisfies Props;
@@ -816,17 +1080,20 @@ export const n4Props = {
   preheader: "Boek vóór 10 januari, verblijf wanneer het jou uitkomt in 2027.",
   // TIJDELIJK: de kamer met uitzicht; het beeld met de Attentkalender op de telefoon volgt.
   hero: "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb?key=card",
+  heroOnder: true,
   lockup: true,
   heading: "Je korting loopt nog 13 dagen",
   intro: "Je €40 code is geldig tot en met 10 januari. Je hoeft niet meteen te gaan: boek nu en kies een datum later in 2027. Zo heb je iets om naar uit te kijken.",
   blokken: [
     {
       title: "Dubbel voordeel bij Hotel Ter Zand",
-      body: "Geniet nog van onze exclusieve deal bij Hotel Ter Zand: een scherpe prijs én je €40 korting. 2 nachten voor 2 personen, inclusief diner en wellness, vanaf €289. Met jouw code betaal je vanaf €249. Geldig voor een verblijf in januari en februari.",
+      vast: true,
+      bron: "[Vast blok: deze deal bij Ter Zand, met de €40 verrekend. Gaat als beeld naar de mail-expert.]",
+      body: "Gebruik je €40 korting bij onze exclusieve deal bij Hotel Ter Zand voor een extra scherpe prijs.",
       deals: [terZand],
       dealCta: { label: "Bekijk de deals bij Ter Zand", href: "https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&rooms=1" },
     },
-    { title: "Populair deze week", deals: [lauswolt, voco, carltonBeach, steenenburg] },
+    { title: "Populair deze week", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
@@ -840,9 +1107,9 @@ export const n5Props = {
   preheader: "Tot en met morgen zie je hem nog in de MijnKPN app. Nog 11 dagen geldig.",
   lockup: true,
   heading: "Je code staat nog even in de app",
-  intro: "Tot en met morgen vind je je €40 code in de MijnKPN app: open de Attentkalender en tik op dag 2. Daarna staat hij alleen nog in de mail die je kreeg toen je hem ophaalde. Boeken kan tot en met 10 januari, je verblijf mag later in 2027. Alvast een fijne jaarwisseling.",
+  intro: "Tot en met morgen vind je je €40 code in de MijnKPN app: open de Attentkalender en tik op dag 2. Daarna staat hij alleen nog in de mail die je kreeg toen je hem ophaalde. Boeken met de code kan tot en met 10 januari, je verblijf mag later in 2027 zijn. Alvast een fijne jaarwisseling.",
   blokken: [
-    { title: "Onze tips voor je volgende uitje", deals: [villaRuimzichtKpn, carltonBeach, lauswolt] },
+    { title: "Onze tips voor je volgende uitje", bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt.slice(0, 3) },
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
@@ -859,74 +1126,19 @@ export const n6Props = {
   heading: "Nieuw jaar, iets om naar uit te kijken",
   intro: "Het nieuwe jaar is begonnen, en wat is er fijner dan iets leuks in het vooruitzicht? Boek nu met je €40 korting en kies zelf wanneer je gaat, ook later in 2027. Alles is voor je geregeld, jij hoeft alleen nog te genieten.",
   blokken: [
-    { title: "Meest geboekt voor 2027", deals: [lauswolt, steenenburg, voco, carltonBeach] },
+    { title: "Meest geboekt voor 2027", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt },
     {
       title: "Zonder risico vooruit boeken",
       body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
     },
   ],
   knoppen: "onder",
-  cta: { label: "Plan je uitje van 2027", href: `${site}/first-release/search` },
+  ctaBoven: { label: "Plan je uitje van 2027", href: `${site}/first-release/search` },
+  cta: { label: "Bekijk volledige aanbod", href: `${site}/first-release/search` },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
 
-/** De vier best geboekte arrangementen van de themapagina "best geboekte hotels" (16-12-2026).
- *  Zodra de boekingsdata van deze actie er zijn, komen daar de echte toppers van KPN-klanten. */
-const bestGeboekt: AutomationDeal[] = [
-  {
-    hotelName: "Carlton Beach",
-    stars: 4,
-    place: "Scheveningen",
-    packageTitle: "Ervaar het ultieme kustgevoel in Scheveningen",
-    url: "https://vialuxury.com/nl-NL/hotelarrangementen/carlton-beach-uitwaaien-aan-de-kust-vanuit-een-sfeervol-4-hotel?nights=2&rooms=1",
-    image: "https://asset.vialuxury.com/assets/4556da77-0dd5-48b3-895c-b24662691264?key=card",
-    includes: ["Dagelijks ontbijtbuffet", "Welkomstdrankje", "Gebruik zwembad en wellness", "Direct aan zee"],
-    discount: "-48%",
-    price: "€229",
-    original: "€441",
-    priceFor: "2 personen, 2 nachten",
-  },
-  {
-    hotelName: "Château St. Gerlach",
-    stars: 5,
-    place: "Valkenburg",
-    packageTitle: "Luxueus genieten in een 5-sterren superior hotel in Limburg",
-    url: "https://vialuxury.com/nl-NL/hotelarrangementen/chateau-st-gerlach-bijzonder-culinair-verblijf-in-12e-eeuws-landhuis-in-zuid-limburg-incl-4-gangendiner?nights=2&rooms=1",
-    image: "https://asset.vialuxury.com/assets/0b2ac1da-ba80-44ca-a67b-a34231c989a6?key=card",
-    includes: ["Dagelijks ontbijtbuffet", "4-Gangendiner in Les Salons (MICHELIN Gids)", "Gebruik van wellness", "Nabij Maastricht"],
-    discount: "-39%",
-    price: "€649",
-    original: "€1.063",
-    priceFor: "2 personen, 2 nachten",
-  },
-  {
-    hotelName: "Grand Hotel Amrâth Kurhaus",
-    stars: 5,
-    place: "Scheveningen",
-    packageTitle: "Luxe overnachten aan het strand van Scheveningen",
-    url: "https://vialuxury.com/nl-NL/hotelarrangementen/grand-hotel-amrath-kurhaus-luxe-overnachting-aan-het-strand-van-scheveningen?nights=2&rooms=1",
-    image: "https://asset.vialuxury.com/assets/ab212e0e-1a2a-4c92-9890-a4b2ca09b3d5?key=card",
-    includes: ["Dagelijks ontbijtbuffet", "3-Gangen Chef's menu", "Aan het strand", "Late check-out"],
-    discount: "-53%",
-    price: "€299",
-    original: "€635",
-    priceFor: "2 personen, 2 nachten",
-  },
-  {
-    hotelName: "WestCord Hotel Eindhoven",
-    stars: 4,
-    place: "Eindhoven",
-    packageTitle: "Overnachting in een kamer met XL bubbelbad",
-    url: "https://vialuxury.com/nl-NL/hotelarrangementen/west-cord-hotel-eindhoven-overnachting-in-een-kamer-met-xl-bubbelbad?nights=1&rooms=1",
-    image: "https://asset.vialuxury.com/assets/a659bbf7-bbce-4f23-9357-9cd5fcbc0809?key=card",
-    includes: ["Uitgebreid ontbijtbuffet", "XL bubbelbad op de kamer", "3-Gangen verrassingsdiner", "Gebruik wellness"],
-    discount: "-36%",
-    price: "€229",
-    original: "€356",
-    priceFor: "2 personen, 1 nacht",
-  },
-];
 
 /** N7, donderdag 7 januari: zondag verloopt de korting. Wat andere KPN-klanten boekten doet hier
  *  het werk, want het merk is nog nieuw voor deze ontvanger. */
@@ -939,14 +1151,13 @@ export const n7Props = {
   heading: "Nog even, dan is je korting weg",
   // TIJDELIJK: hier komt de aftelklok tot 10 januari als dynamische afbeelding.
   onderTitel: "[Hier komt de aftelklok tot 10 januari.]",
-  intro: "Op zondag 10 januari vervalt je code. Zonde van €40. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
+  intro: "Op zondag 10 januari vervalt je code. Zonde van jouw €40 voordeel. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
   blokken: [
     // De vier hotels komen later uit de echte boekingsdata van deze actie.
-    { title: "Meest geboekt door KPN-klanten", deals: bestGeboekt },
+    { title: "Meest geboekt door KPN-klanten", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, later op basis van wat KPN-klanten boekten.]", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
-  ctaTweede: { label: "Vragen? Onze klantenservice helpt je graag", href: "https://vialuxury.com/nl-NL/service-center/faqs" },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
@@ -957,17 +1168,18 @@ export const n8Props = {
   preheader: "Om middernacht vervalt je €40 korting.",
   lockup: true,
   heading: "Je favoriet, nu nog met korting",
-  intro: "Je keek al rond, dus misschien heb je al een favoriet. Vandaag is de laatste dag om je code te gebruiken.",
+  intro: "Je keek al rond, dus misschien heb je al een favoriet. Vandaag is de **laatste dag** om je code te gebruiken.",
   blokken: [
     // Staat het laatst bekeken arrangement klaar, dan komt dat hier; anders deze drie uit N7.
-    { deals: [villaRuimzichtKpn, inntelMarinaBeach, terZand] },
+    { bron: "[Dynamisch blok: de arrangementen die deze ontvanger bekeek, anders de 3 best geboekte.]", deals: bestGeboekt.slice(0, 3) },
     {
       title: "Zonder risico vooruit boeken",
       body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
     },
   ],
   knoppen: "onder",
-  cta: { label: "Boek vandaag met korting", href: `${site}/first-release/search` },
+  ctaBoven: { label: "Boek vandaag met korting", href: `${site}/first-release/search` },
+  cta: { label: "Bekijk volledige aanbod", href: `${site}/first-release/search` },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
   gecentreerd: true,
 } satisfies Props;
