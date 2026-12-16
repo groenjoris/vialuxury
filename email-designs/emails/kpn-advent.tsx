@@ -60,7 +60,7 @@ type TextBlok = {
   /** Zin onder de code, bijvoorbeeld de tip over flexibel boeken. */
   naCode?: string;
   /** Arrangementen onder het blok, als dealrij. Zo kan een mail meer dan één lijst tonen. */
-  deals?: AutomationDeal[];
+  deals?: KpnDeal[];
   /** Knop onder de dealrijen van dit blok. */
   dealCta?: { label: string; href: string };
   /** Beeld over de volle breedte onder de tekst, bijvoorbeeld de aftelklok. */
@@ -245,7 +245,11 @@ function metCode(prijs?: string) {
   return bedrag ? `€${(bedrag - 40).toLocaleString("nl-NL")}` : prijs;
 }
 
-function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
+/** Een deal van deze flow: naast de velden van een gewone deal kan de foto rechts uitgelijnd
+ *  staan, zodat bij de André Rieu-arrangementen de violist in beeld blijft. */
+type KpnDeal = AutomationDeal & { beeldRechts?: boolean };
+
+function KpnDealRow({ deal: d, top }: { deal: KpnDeal; top?: string }) {
   const check = `${baseUrl}/images/mail/check.png`;
   // De kaart lijnt altijd links uit, ook in een mail waarin de tekst gecentreerd staat: anders
   // zweven de inclusies en de hotelnaam midden in de kolom.
@@ -256,7 +260,7 @@ function KpnDealRow({ deal: d, top }: { deal: AutomationDeal; top?: string }) {
             blijft staan, past de kaart dan precies binnen de 586 px van de mail, ook bij een prijs
             van vier cijfers. Bij een bredere foto rekt de hele mail op en steekt hij onder de
             zwarte kopbalk uit. */}
-        <Column className="stack m-rowphoto-cell" style={{ width: "250px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+        <Column className="stack m-rowphoto-cell" style={{ width: "250px", verticalAlign: "top", backgroundImage: `url(${d.image})`, backgroundSize: "cover", backgroundPosition: d.beeldRechts ? "right center" : "center" }}>
           <Link href={d.url} aria-label={d.hotelName ?? "Bekijk"} className="m-rowphoto" style={{ display: "block", width: "250px", minHeight: "165px" }} />
         </Column>
         <Column className="stack m-cardtext" style={{ verticalAlign: "top", padding: "20px" }}>
@@ -302,11 +306,11 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
      `knoppen` direct onder de intro (N1, N2) of na de tekstblokken (B1). */
-  const knoppenBlok = cta ? (
+  const knoppenBlok = cta || ctaTweede ? (
     <Section className="m-pad" style={{ padding: "24px 20px 0", ...midden }}>
-      <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>
+      {cta && <PrimaryButton href={cta.href}>{cta.label}</PrimaryButton>}
       {ctaTweede && (
-        <Section style={{ marginTop: "12px" }}>
+        <Section style={{ marginTop: cta ? "12px" : "0" }}>
           <Link href={ctaTweede.href} style={{ display: "inline-block", border: `1px solid ${c.cta}`, borderRadius: "6px", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", color: c.cta, textDecoration: "none", padding: "11px 20px" }}>{ctaTweede.label}</Link>
         </Section>
       )}
@@ -760,23 +764,25 @@ const ardennenRoute: AutomationDeal = {
 
 /** De twee André Rieu-arrangementen van juli 2027 (briefing 16-12-2026): het concert op het
  *  Vrijthof met een overnachting en een diner erbij. */
-const rieuKommel: AutomationDeal = {
+const rieuKommel: KpnDeal = {
   hotelName: "Hotel De Kommel",
   place: "Voeren",
   packageTitle: "Terrasarrangement met overnachting en 3-gangendiner tijdens het André Rieu-concert",
   url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-de-kommel-andre-rieu-terrasarrangement-met-overnachting-3-gangendiner?nights=1&rooms=1",
   image: "https://asset.vialuxury.com/assets/356efec3-60ad-4d78-8d49-ecacc99d746c?key=card",
+  beeldRechts: true,
   includes: ["1x overnachting", "Uitgebreid ontbijtbuffet", "3-gangendiner tijdens het concert", "Transfer naar het Vrijthof"],
   price: "€729",
 };
 
-const rieuMaison: AutomationDeal = {
+const rieuMaison: KpnDeal = {
   hotelName: "Hotel Maison Maastricht Centrum",
   stars: 5,
   place: "Maastricht",
   packageTitle: "Terrasarrangement met 5*-overnachting en 3-gangendiner tijdens het André Rieu-concert",
   url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-maison-maastricht-andre-rieu-terrasarrangement-met-overnachting-3-gangendiner?nights=1&rooms=1",
   image: "https://asset.vialuxury.com/assets/5943ea06-ae7b-4342-a548-431d7a65650a?key=card",
+  beeldRechts: true,
   includes: ["1x overnachting", "Uitgebreid ontbijtbuffet", "3-gangendiner tijdens het concert", "Op 8 minuten van het Vrijthof"],
   price: "€1.044",
 };
@@ -800,7 +806,8 @@ export const n3Props = {
     },
   ],
   knoppen: "onder",
-  cta: { label: "Bekijk al onze arrangementen", href: "https://vialuxury.com/nl-NL/zoeken" },
+  // De knop in het blok is de hoofdknop; deze staat als tweede keuze eronder.
+  ctaTweede: { label: "Bekijk al onze arrangementen", href: "https://vialuxury.com/nl-NL/zoeken" },
   service: SERVICE,
   gecentreerd: true,
 } satisfies Props;
