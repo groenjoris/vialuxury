@@ -877,9 +877,8 @@ export const b1Props = {
   intro: "Bedankt voor je boeking, wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Met zo'n uitje in het vooruitzicht kunnen we ons voorstellen dat je er niet één, maar twee wilt. Daarom krijg je van ons een extra €40 korting voor een boeking later in 2027. Zo'n korting geven we zelden: dit is ons welkomstcadeau voor jou als nieuwe klant.",
   blokken: [
     {
-      // De echte code volgt; KPN2VL-##### is voorlopig de opzet ervan. De B-mails hebben een
-      // eigen prefix, de C1-mail houdt KPNVL.
-      code: { code: "KPN2VL-#####", deadline: "17 januari 2027" },
+      // De echte code volgt; KPNVL-##### is voorlopig de opzet ervan.
+      code: { code: "KPNVL-#####", deadline: "17 januari 2027" },
       naCode: "1 code per boeking. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
     },
     {
@@ -1184,7 +1183,7 @@ export const b2Props = {
   intro: "Je hebt nog een extra €40 kortingscode van ons. Boek uiterlijk 17 januari en kies zelf wanneer je gaat in 2027. Met flexibel boeken wijzig of annuleer je gratis, dus vooruit boeken is zonder risico.",
   blokken: [
     {
-      code: { code: "KPN2VL-#####", deadline: "17 januari 2027" },
+      code: { code: "KPNVL-#####", deadline: "17 januari 2027" },
       naCode: "1 code per boeking.",
     },
     {
@@ -1217,7 +1216,7 @@ export const b3Props = {
   intro: "Morgen, 17 januari, vervalt je extra €40 kortingscode. Zo'n korting komt dit jaar niet snel terug. Boek vandaag of morgen en kies zelf je datum in 2027.",
   blokken: [
     {
-      code: { code: "KPN2VL-#####", deadline: "17 januari 2027" },
+      code: { code: "KPNVL-#####", deadline: "17 januari 2027" },
     },
     {
       deals: bestGeboekt.slice(0, 3),
