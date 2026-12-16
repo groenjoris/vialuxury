@@ -3,7 +3,6 @@ import * as React from "react";
 import { PrimaryButton, TextLink, s, site } from "../components/crm";
 import {
   AutomationBand,
-  AutomationCodeBlock,
   AutomationHeader,
   automationCss,
   cardGap,
@@ -43,6 +42,7 @@ const kpnCss = `
   .m-dealfoto td { height: 0 !important; line-height: 0 !important; padding-top: 54.6% !important; }
   .m-dealpad { padding: 18px 18px 20px !important; box-sizing: border-box !important; }
   .m-weg { display: none !important; }
+  .m-pil { padding: 16px 20px !important; }
   .m-footgap { padding-top: 24px !important; }
   .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 44.7% !important; }
 }
@@ -258,6 +258,31 @@ function accent(tekst: string, kleur: string = kpnGroen) {
 /** Een deal van deze flow: naast de velden van een gewone deal kan de foto rechts uitgelijnd
  *  staan, zodat bij de André Rieu-arrangementen de violist in beeld blijft. */
 type KpnDeal = AutomationDeal & { beeldRechts?: boolean };
+
+/** Het codeblok zoals het in Copernica klaarstaat (Jesse, 16-12-2026): een kop, de code in een
+ *  gestippelde pil en daaronder de geldigheid. De pil is altijd oranje, ook bij de KPN-code,
+ *  zoals het blok in Copernica. */
+function KpnCodeBlok({ title = "Dit is jouw code:", code, deadline }: { title?: string; code: string; deadline?: string }) {
+  return (
+    <Section style={{ textAlign: "center" }}>
+      <Text className="d-head" style={{ fontFamily: font.body, fontSize: "20px", fontWeight: 700, lineHeight: "28px", color: c.text, margin: 0 }}>{title}</Text>
+      <Section style={{ marginTop: "14px" }}>
+        <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ margin: "0 auto", borderCollapse: "separate" }}>
+          <tbody>
+            <tr>
+              <td className="m-pil" style={{ border: `2px dashed ${c.cta}`, borderRadius: "48px", padding: "18px 44px", textAlign: "center" }}>
+                <Text className="d-head" style={{ fontFamily: font.body, fontSize: "26px", fontWeight: 700, lineHeight: "32px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>{code}</Text>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Section>
+      {deadline && (
+        <Text className="d-muted" style={{ ...s.muted, margin: "14px 0 0" }}>Geldig tot en met {deadline}</Text>
+      )}
+    </Section>
+  );
+}
 
 /** Rekent de prijs met de code erin uit, voor de vaste blokken. */
 function metCode(prijs?: string) {
@@ -538,7 +563,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
                 {b.extra && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.extra, accentKleur)}</Text>}
                 {b.code && (
                   <Section style={{ marginTop: b.body || b.title ? "16px" : 0 }}>
-                    <AutomationCodeBlock title={b.code.title} code={b.code.code} label={b.code.label} deadline={b.code.deadline} />
+                    <KpnCodeBlok title={b.code.title} code={b.code.code} deadline={b.code.deadline} />
                   </Section>
                 )}
                 {b.naCode && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.naCode, accentKleur)}</Text>}
@@ -915,9 +940,8 @@ export const b1Props = {
   intro: "Bedankt voor je boeking, wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Met zo'n uitje in het vooruitzicht kunnen we ons voorstellen dat je er niet één, maar twee wilt. Daarom krijg je van ons een extra €40 korting voor een boeking later in 2027. Zo'n korting geven we zelden: dit is ons welkomstcadeau voor jou als nieuwe klant.",
   blokken: [
     {
-      title: "Jouw extra code",
       // De echte code volgt; KPNVL-##### is voorlopig de opzet ervan.
-      code: { title: "€40 cadeau", code: "KPNVL-#####", label: "Jouw unieke code", deadline: "17 januari 2027" },
+      code: { code: "KPNVL-#####", deadline: "17 januari 2027" },
       naCode: "1 code per boeking. Tip: kies voor flexibel boeken, dan wijzig of annuleer je gratis.",
     },
     {
@@ -1197,8 +1221,8 @@ export const c1Props = {
   blokken: [
     {
       // De echte code volgt; KPNVL-##### is voorlopig de opzet ervan. De geldigheid staat in het
-      // blok eronder, dus niet nog eens in het kader.
-      code: { title: "€40 korting", code: "KPNVL-#####", label: "Jouw nieuwe code" },
+      // blok eronder, dus niet nog eens bij de code.
+      code: { code: "KPNVL-#####" },
     },
     {
       title: "Goed om te weten",
@@ -1223,8 +1247,7 @@ export const b2Props = {
   intro: "Je hebt nog een extra €40 kortingscode van ons. Boek uiterlijk 17 januari en kies zelf wanneer je gaat in 2027. Met flexibel boeken wijzig of annuleer je gratis, dus vooruit boeken is zonder risico.",
   blokken: [
     {
-      title: "Jouw extra code",
-      code: { title: "€40 cadeau", code: "KPNVL-#####", label: "Jouw unieke code", deadline: "17 januari 2027" },
+      code: { code: "KPNVL-#####", deadline: "17 januari 2027" },
       naCode: "1 code per boeking.",
     },
     {
@@ -1257,8 +1280,7 @@ export const b3Props = {
   intro: "Morgen, 17 januari, vervalt je extra €40 kortingscode. Zo'n korting komt dit jaar niet snel terug. Boek vandaag of morgen en kies zelf je datum in 2027.",
   blokken: [
     {
-      title: "Jouw extra code",
-      code: { title: "€40 cadeau", code: "KPNVL-#####", label: "Jouw unieke code", deadline: "17 januari 2027" },
+      code: { code: "KPNVL-#####", deadline: "17 januari 2027" },
     },
     {
       bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]",
