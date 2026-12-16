@@ -1228,4 +1228,33 @@ export const b3Props = {
   gecentreerd: true,
 } satisfies Props;
 
+/** B1b, twee dagen na een boeking vanaf 11 januari: welkom, maar zonder extra code. Die zou te
+ *  dicht op 17 januari vallen, dus deze boekers krijgen B2 en B3 ook niet. */
+export const b1bProps = {
+  recipientEmail: "sanne.dejong@gmail.com",
+  preheader: "Bedankt voor je boeking. Zo helpen we je graag verder.",
+  // Zelfde drieluik als B1. De foto van het geboekte hotel (dynamisch) komt hier later voor in
+  // de plaats.
+  hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
+  heroVolledig: true,
+  heroLucht: true,
+  lockup: true,
+  heading: "Welkom bij ViaLuxury",
+  intro: "Bedankt voor je boeking. Wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Net als KPN houden wij van trouwe klanten. Daarom maken we het je graag zo makkelijk mogelijk, met goed advies en hulp waar je die nodig hebt.",
+  blokken: [
+    {
+      title: "Alles bij de hand",
+      body: "In je account vind je alle informatie over je boeking. [Log in met je e-mailadres](https://vialuxury.com/nl-nl/inloggen), je ontvangt direct per e-mail een inlogcode.",
+      extra: "Hulp nodig? [Bekijk onze FAQ](https://vialuxury.com/nl-NL/service-center/faqs) of neem contact op. Onze klantenservice helpt je graag.",
+      beeld: `${baseUrl}/images/mail/kpn/b1-account.png`,
+    },
+    { body: "We wensen je alvast een heel fijn verblijf. Tot snel bij ViaLuxury!" },
+  ],
+  // De knop staat tussen het accountblok en de afsluiting.
+  knoppen: "tussen",
+  cta: { label: "Log in en bekijk je boeking", href: "https://vialuxury.com/nl-nl/inloggen" },
+  eigenCode: true,
+  gecentreerd: true,
+} satisfies Props;
+
 KpnAdvent.PreviewProps = n1Props;
