@@ -482,11 +482,11 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
               <Text className="d-muted" style={{ ...s.muted, margin: 0, ...midden }}>{accent(service, accentKleur)}</Text>
             </Section>
           )}
-          {/* Witruimte tussen de inhoud en de footer. Eindigt de mail op de beige band, dan
-              vervalt hij en sluit die band aan op het klantenserviceblok, net als in de andere
-              mails. Met de servicestrook eronder is het 32 px, evenveel als erboven. */}
+          {/* Witruimte tussen de inhoud en het klantenserviceblok: in elke mail even veel, ook
+              onder de servicestrook. Eindigt de mail op de beige band, dan vervalt hij en sluit
+              die band aan op het blok, net als in de andere mails. */}
           {(service || !themeSection) && (
-            <Section style={{ height: service ? "32px" : "44px", lineHeight: service ? "32px" : "44px", fontSize: 0 }}>&nbsp;</Section>
+            <Section style={{ height: "44px", lineHeight: "44px", fontSize: 0 }}>&nbsp;</Section>
           )}
         </Container>
         <AutomationFooter recipientEmail={recipientEmail} reason="omdat je je via de actie van KPN hebt aangemeld voor de nieuwsbrief van ViaLuxury" />
