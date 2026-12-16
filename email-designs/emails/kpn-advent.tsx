@@ -42,7 +42,7 @@ const kpnCss = `
   .m-dealfoto td { height: 0 !important; line-height: 0 !important; padding-top: 54.6% !important; }
   .m-dealpad { padding: 18px 18px 20px !important; box-sizing: border-box !important; }
   .m-weg { display: none !important; }
-  .m-pil { padding: 16px 20px !important; }
+  .m-pil { padding: 18px 24px !important; }
   .m-tekstlinks { padding-top: 18px !important; }
   .m-footgap { padding-top: 24px !important; }
   .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 44.7% !important; }
@@ -95,7 +95,11 @@ type Props = {
   heroLucht?: boolean;
   /** Het samenwerkingslogo ViaLuxury × kpn, direct onder het sfeerbeeld. */
   lockup?: boolean;
-  heading: string;
+  /** Mag weg als de aanhef en de intro het verhaal al vertellen (B1). */
+  heading?: string;
+  /** Aanhef boven de intro, met de naam uit de feed. Alle B-mails gaan naar iemand die net
+   *  geboekt heeft, dus daar kennen we de naam (feedback 16-12-2026). */
+  aanhef?: string;
   /** Staat direct onder de kop, boven de intro: in N7 de aftelklok. */
   onderTitel?: string;
   intro: string;
@@ -268,8 +272,10 @@ function KpnCodeBlok({ title = "Dit is jouw code:", code, deadline }: { title?: 
         <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ margin: "0 auto", borderCollapse: "separate" }}>
           <tbody>
             <tr>
-              <td className="m-pil" style={{ border: `2px dashed ${c.cta}`, borderRadius: "48px", padding: "18px 44px", textAlign: "center" }}>
-                <Text className="d-head" style={{ fontFamily: font.body, fontSize: "26px", fontWeight: 700, lineHeight: "32px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>{code}</Text>
+              {/* Maten van het blok in Copernica: 1 px streeplijn, hoek 50 px, code 20/20 vet met
+                  18 px boven en onder en 60 px links en rechts. */}
+              <td className="m-pil" style={{ border: `1px dashed ${c.cta}`, borderRadius: "50px", padding: "18px 60px", textAlign: "center" }}>
+                <Text className="d-head" style={{ fontFamily: font.body, fontSize: "20px", fontWeight: 700, lineHeight: "20px", color: c.text, margin: 0, whiteSpace: "nowrap" }}>{code}</Text>
               </td>
             </tr>
           </tbody>
@@ -393,7 +399,7 @@ function KpnFooter({ recipientEmail }: { recipientEmail: string }) {
   );
 }
 
-export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaBoven, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
+export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, heroVolledig, heroLucht, lockup, heading, aanhef, onderTitel, intro, stappen, dagen, blokken, themeSection, dealSection, cta, ctaBoven, ctaTweede, tekstlink, knoppen = "boven", service, eigenCode, gecentreerd }: Props) {
   const accentKleur = eigenCode ? c.cta : kpnGroen;
   const midden = gecentreerd ? { textAlign: "center" as const } : null;
   /* De hoofdknop, een tweede knop eronder en daaronder de tekstlink. Staat afhankelijk van
@@ -460,12 +466,14 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
             </Section>
           )}
 
-          {/* Kop en intro. Geen aanhef: we weten de naam van deze ontvanger niet. Staat het
-              samenwerkingslogo erboven, dan hoort de kop daar dicht tegenaan. */}
+          {/* Kop en intro. De N-mails gaan naar een lijst zonder naam, de B-mails naar iemand die
+              net geboekt heeft: daar staat de aanhef erboven. Staat het samenwerkingslogo erboven,
+              dan hoort de kop daar dicht tegenaan. */}
           <Section className="m-pad" style={{ padding: lockup ? "20px 20px 0" : "32px 20px 0", ...midden }}>
-            <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>
+            {heading && <Heading as="h1" className="m-h1 d-head" style={s.h1}>{heading}</Heading>}
             {onderTitel && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{onderTitel}</Text>}
-            <Text className="d-text" style={{ ...s.body, margin: "16px 0 0" }}>{accent(intro, accentKleur)}</Text>
+            {aanhef && <Text className="d-text" style={{ ...s.body, margin: heading || onderTitel ? "16px 0 0" : 0 }}>{aanhef}</Text>}
+            <Text className="d-text" style={{ ...s.body, margin: aanhef ? "10px 0 0" : "16px 0 0" }}>{accent(intro, accentKleur)}</Text>
           </Section>
 
           {knoppen === "boven" && knoppenBlok}
@@ -867,7 +875,9 @@ export const b1Props = {
   heroVolledig: true,
   heroLucht: true,
   lockup: true,
-  heading: "Welkom bij ViaLuxury",
+  // Feedback 16-12-2026: de titel "Welkom bij ViaLuxury" mag weg, de aanhef en de intro vertellen
+  // het al.
+  aanhef: "Beste [Voornaam],",
   // Opzet 15-12-2026: de intro vertelt het cadeau meteen, daaronder de code met de knop en pas
   // daarna het account. Het kader houdt zijn eigen geldigheidsregel, dus die staat niet nog eens
   // in de zin eronder.
@@ -1175,6 +1185,7 @@ export const b2Props = {
   // TIJDELIJK: een terras uit het aanbod, tot het voorjaarsbeeld er is.
   hero: "https://asset.vialuxury.com/assets/8e9e4c45-ae41-49a5-be41-3ec8d6fc915c?key=card",
   lockup: true,
+  aanhef: "Beste [Voornaam],",
   heading: "Al een tweede uitje gekozen?",
   intro: "Je hebt nog een extra €40 kortingscode van ons. Boek uiterlijk 17 januari en kies zelf wanneer je gaat in 2027. Met flexibel boeken wijzig of annuleer je gratis, dus vooruit boeken is zonder risico.",
   blokken: [
@@ -1206,6 +1217,7 @@ export const b3Props = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Laatste kans om je code te gebruiken voor een uitje in 2027.",
   lockup: true,
+  aanhef: "Beste [Voornaam],",
   heading: "Nog 1 dag",
   onderTitel: "[Hier komt de aftelklok tot zondag 17 januari 23:59.]",
   intro: "Morgen, 17 januari, vervalt je extra €40 kortingscode. Zo'n korting komt dit jaar niet snel terug. Boek vandaag of morgen en kies zelf je datum in 2027.",
@@ -1239,6 +1251,7 @@ export const b1bProps = {
   heroVolledig: true,
   heroLucht: true,
   lockup: true,
+  aanhef: "Beste [Voornaam],",
   heading: "Welkom bij ViaLuxury",
   intro: "Bedankt voor je boeking. Wat leuk dat je via de KPN Attentkalender voor ons hebt gekozen. Net als KPN houden wij van trouwe klanten. Daarom maken we het je graag zo makkelijk mogelijk, met goed advies en hulp waar je die nodig hebt.",
   blokken: [
