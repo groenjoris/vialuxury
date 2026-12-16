@@ -143,21 +143,33 @@ function DagenBlok({ title, note, days }: Dagen) {
 /** De stappen als genummerde regels: het cijfer in een oranje rondje, de tekst ernaast. Een echte
  *  <ol> is in een mailclient niet te sturen, dus elke stap is een rij van twee kolommen. */
 function StappenBlok({ title, steps, midden }: Stappen & { midden?: boolean }) {
+  const bolletje = (n: number) => (
+    <span style={{ display: "inline-block", width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", textAlign: "center" }}>{n}</span>
+  );
   return (
     <>
       <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0, textAlign: midden ? "center" : undefined }}>{title}</Heading>
-      {steps.map((step, i) => (
-        <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
-          <Column style={{ width: "42px", verticalAlign: "top" }}>
-            <Section style={{ width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", textAlign: "center" }}>
-              <Text style={{ fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", margin: 0 }}>{i + 1}</Text>
+      {/* In een mail met gecentreerde tekst staat het nummer boven de stap in plaats van ernaast:
+          naast elkaar zou de tekst om het nummer heen uit het midden lopen. */}
+      {midden
+        ? steps.map((step, i) => (
+            <Section key={i} style={{ marginTop: i ? "22px" : "18px", textAlign: "center" }}>
+              <Text style={{ margin: 0, lineHeight: "26px" }}>{bolletje(i + 1)}</Text>
+              <Text className="d-text" style={{ ...s.body, margin: "8px 0 0", textAlign: "center" }}>{accent(step)}</Text>
             </Section>
-          </Column>
-          <Column style={{ verticalAlign: "top" }}>
-            <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(step)}</Text>
-          </Column>
-        </Row>
-      ))}
+          ))
+        : steps.map((step, i) => (
+            <Row key={i} style={{ marginTop: i ? "20px" : "16px" }}>
+              <Column style={{ width: "42px", verticalAlign: "top" }}>
+                <Section style={{ width: "26px", height: "26px", backgroundColor: c.cta, borderRadius: "13px", textAlign: "center" }}>
+                  <Text style={{ fontFamily: font.body, fontSize: "15px", fontWeight: 700, lineHeight: "26px", color: "#FFFFFF", margin: 0 }}>{i + 1}</Text>
+                </Section>
+              </Column>
+              <Column style={{ verticalAlign: "top" }}>
+                <Text className="d-text" style={{ ...s.body, margin: 0 }}>{accent(step)}</Text>
+              </Column>
+            </Row>
+          ))}
     </>
   );
 }
