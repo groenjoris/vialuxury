@@ -67,9 +67,6 @@ type TextBlok = {
   deals?: KpnDeal[];
   /** Knop onder de dealrijen van dit blok. */
   dealCta?: { label: string; href: string };
-  /** Regel onder de kop die zegt of dit blok vast is of uit de feed komt. Staat alleen
-   *  in het prototype: de mail-expert leest eraan af welke arrangementen vaststaan en welke uit de feed komen. */
-  bron?: string;
   /** Beeld over de volle breedte onder de tekst, bijvoorbeeld de aftelklok. */
   beeldBreed?: string;
 };
@@ -108,7 +105,7 @@ type Props = {
   blokken?: TextBlok[];
   themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
   /** S4 Hoteldeals: de arrangementen als dealrij, met een knop eronder. */
-  dealSection?: { title: string; bron?: string; deals: AutomationDeal[]; cta?: { label: string; href: string } };
+  dealSection?: { title: string; deals: AutomationDeal[]; cta?: { label: string; href: string } };
   cta?: { label: string; href: string };
   /** Tweede, lichtere knop onder de hoofdknop, bijvoorbeeld "Naar mijn account". */
   ctaTweede?: { label: string; href: string };
@@ -502,7 +499,6 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
             const inhoud = (
               <>
                 {b.title && <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>}
-                {b.bron && <Text className="d-text" style={{ ...s.body, fontSize: "13px", lineHeight: "18px", color: "#767676", margin: b.title ? "6px 0 0" : 0 }}>{b.bron}</Text>}
                 {b.body && <Text className="d-text" style={{ ...s.body, margin: b.title ? "8px 0 0" : 0 }}>{accent(b.body, accentKleur)}</Text>}
                 {b.extra && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.extra, accentKleur)}</Text>}
                 {b.code && (
@@ -553,7 +549,6 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
           {dealSection && (
             <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, ...midden }}>{dealSection.title}</Heading>
-              {dealSection.bron && <Text className="d-text" style={{ ...s.body, fontSize: "13px", lineHeight: "18px", color: "#767676", margin: "6px 0 0", ...midden }}>{dealSection.bron}</Text>}
               {dealSection.deals.map((d, i) => (
                 <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
               ))}
@@ -706,7 +701,6 @@ export const n1Props = {
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
   dealSection: {
     title: "Waar heb jij zin in?",
-    bron: "[Vast blok: één vast arrangement per thema, zelfde opmaak als de dynamische blokken.]",
     deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
@@ -855,7 +849,6 @@ export const n2Props = {
   },
   dealSection: {
     title: "Onze tips voor deze winter",
-    bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Warme winteracties, uit de feed.]",
     deals: winterTips,
   },
   service: SERVICE,
@@ -1008,7 +1001,6 @@ export const n3Props = {
   blokken: [
     {
       title: "Cadeautip: André Rieu",
-        bron: "[Vast blok: deze twee arrangementen, zelfde opmaak als de dynamische blokken.]",
       deals: [rieuKommel, rieuMaison],
       dealCta: { label: "Verras met André Rieu", href: "https://vialuxury.com/nl-NL/zoeken?theme=andre-rieu&rooms=1" },
     },
@@ -1032,7 +1024,7 @@ export const n3bProps = {
   intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de verblijfsdatum kies je zelf.",
   blokken: [
     // Auto en fiets door elkaar, zoals op de pagina auto- en fietsvakanties zelf.
-    { title: "Van hotel naar hotel, een selectie van onze routes", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Auto- en fietsvakanties, uit de feed.]", deals: autoEnFiets },
+    { title: "Van hotel naar hotel, een selectie van onze routes", deals: autoEnFiets },
   ],
   knoppen: "onder",
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
@@ -1054,12 +1046,11 @@ export const n4Props = {
   blokken: [
     {
       title: "Dubbel voordeel bij Hotel Ter Zand",
-        bron: "[Vast blok: deze deal bij Ter Zand, zelfde opmaak als de dynamische blokken.]",
       body: "Gebruik je €40 korting bij onze exclusieve deal bij Hotel Ter Zand voor een extra scherpe prijs.",
       deals: [terZand],
       dealCta: { label: "Bekijk de deals bij Ter Zand", href: "https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&rooms=1" },
     },
-    { title: "Populair deze week", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt },
+    { title: "Populair deze week", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
@@ -1075,7 +1066,7 @@ export const n5Props = {
   heading: "Je code staat nog even in de app",
   intro: "Tot en met morgen vind je je €40 code in de MijnKPN app: open de Attentkalender en tik op dag 2. Daarna staat hij alleen nog in de mail die je kreeg toen je hem ophaalde. Boeken met de code kan tot en met 10 januari, je verblijf mag later in 2027 zijn. Alvast een fijne jaarwisseling.",
   blokken: [
-    { title: "Onze tips voor je volgende uitje", bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt.slice(0, 3) },
+    { title: "Onze tips voor je volgende uitje", deals: bestGeboekt.slice(0, 3) },
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
@@ -1092,7 +1083,7 @@ export const n6Props = {
   heading: "Nieuw jaar, iets om naar uit te kijken",
   intro: "Het nieuwe jaar is begonnen, en wat is er fijner dan iets leuks in het vooruitzicht? Boek nu met je €40 korting en kies zelf wanneer je gaat, ook later in 2027. Alles is voor je geregeld, jij hoeft alleen nog te genieten.",
   blokken: [
-    { title: "Meest geboekt voor 2027", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]", deals: bestGeboekt },
+    { title: "Meest geboekt voor 2027", deals: bestGeboekt },
     {
       title: "Zonder risico vooruit boeken",
       body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
@@ -1120,7 +1111,7 @@ export const n7Props = {
   intro: "Op zondag 10 januari vervalt je code. Zonde van jouw €40 voordeel. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
   blokken: [
     // De vier hotels komen later uit de echte boekingsdata van deze actie.
-    { title: "Meest geboekt door KPN-klanten", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, later op basis van wat KPN-klanten boekten.]", deals: bestGeboekt },
+    { title: "Meest geboekt door KPN-klanten", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
@@ -1137,7 +1128,7 @@ export const n8Props = {
   intro: "Je keek al rond, dus misschien heb je al een favoriet. Vandaag is de **laatste dag** om je code te gebruiken.",
   blokken: [
     // Staat het laatst bekeken arrangement klaar, dan komt dat hier; anders deze drie uit N7.
-    { bron: "[Dynamisch blok: de arrangementen die deze ontvanger bekeek, anders de 3 best geboekte.]", deals: bestGeboekt.slice(0, 3) },
+    { deals: bestGeboekt.slice(0, 3) },
     {
       title: "Zonder risico vooruit boeken",
       body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
@@ -1195,13 +1186,11 @@ export const b2Props = {
     },
     {
       title: "Dubbel voordeel bij Hotel Ter Zand",
-        bron: "[Vast blok: deze deal bij Ter Zand, zelfde opmaak als de dynamische blokken.]",
       body: "Gebruik je €40 korting bij onze exclusieve deal bij Hotel Ter Zand voor een extra scherpe prijs.",
       deals: [terZand],
       dealCta: { label: "Bekijk de deals bij Ter Zand", href: "https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&rooms=1" },
     },
     {
-      bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]",
       deals: bestGeboekt.slice(0, 3),
     },
   ],
@@ -1226,7 +1215,6 @@ export const b3Props = {
       code: { code: "KPNVL-#####", deadline: "17 januari 2027" },
     },
     {
-      bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, uit de feed.]",
       deals: bestGeboekt.slice(0, 3),
     },
     {
