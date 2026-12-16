@@ -43,6 +43,7 @@ const kpnCss = `
   .m-dealpad { padding: 18px 18px 20px !important; box-sizing: border-box !important; }
   .m-weg { display: none !important; }
   .m-pil { padding: 16px 20px !important; }
+  .m-tekstlinks { padding-top: 18px !important; }
   .m-footgap { padding-top: 24px !important; }
   .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 44.7% !important; }
 }
@@ -587,16 +588,17 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroOnder, 
             );
             return (
               <Section key={bi} className="m-pad" style={{ padding: "32px 20px 0", ...midden }}>
-                {/* Met een beeld erbij staat de tekst links en het beeld rechts; op een telefoon
-                    schuift het beeld onder de tekst (class "stack"). */}
+                {/* Met een beeld erbij staat het beeld links en de tekst rechts, links uitgelijnd
+                    (feedback 16-12-2026); op een telefoon komt de tekst onder het beeld (class
+                    "stack"). */}
                 {b.beeld ? (
                   <Row>
-                    <Column className="stack" style={{ verticalAlign: "middle", paddingRight: "20px" }}>{inhoud}</Column>
-                    <Column className="stack" style={{ width: "266px", verticalAlign: "middle" }}>
+                    <Column className="stack" style={{ width: "266px", verticalAlign: "middle", paddingRight: "20px" }}>
                       {/* margin: 0 auto houdt het beeld in het midden zodra de kolom breder wordt
                           dan de 266 px van het beeld, bijvoorbeeld op een telefoon. */}
                       <Img src={b.beeld} alt="" width="266" style={{ display: "block", width: "100%", maxWidth: "266px", height: "auto", margin: "0 auto" }} />
                     </Column>
+                    <Column className="stack m-tekstlinks" style={{ verticalAlign: "middle", textAlign: "left" }}>{inhoud}</Column>
                   </Row>
                 ) : inhoud}
               </Section>
