@@ -567,29 +567,6 @@ const inntelMarinaBeach: AutomationDeal = {
  *  staat boven de prijsregel wat je met je code betaalt, zodat €40 tastbaar wordt. */
 const arrangementen: AutomationDeal[] = [villaRuimzichtKpn, inntelMarinaBeach, terZand];
 
-/** De drie thema's van N1 (briefing 15-12-2026), elk met het arrangement van de actie erachter.
- *  De prijs staat per persoon: de helft van de prijs voor twee, naar boven afgerond, en daarnaast
- *  wat je met de code betaalt. */
-const themategels: ThemeTile[] = [
-  {
-    label: "Wellness en tot rust komen",
-    note: "vanaf €115 p.p., met jouw code €95 p.p.",
-    href: inntelMarinaBeach.url,
-    image: inntelMarinaBeach.image,
-  },
-  {
-    label: "Kust en uitwaaien",
-    note: "vanaf €145 p.p., met jouw code €125 p.p.",
-    href: terZand.url,
-    image: terZand.image,
-  },
-  {
-    label: "Bourgondisch genieten",
-    note: "vanaf €125 p.p., met jouw code €105 p.p.",
-    href: villaRuimzichtKpn.url,
-    image: villaRuimzichtKpn.image,
-  },
-];
 
 export const n1Props = {
   // Feedback 15-12-2026: de tekst staat gecentreerd, net als in B1.
@@ -618,9 +595,9 @@ export const n1Props = {
     },
   ],
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
-  themeSection: {
+  dealSection: {
     title: "Waar heb jij zin in?",
-    items: themategels,
+    deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
 } satisfies Props;
