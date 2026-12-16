@@ -775,7 +775,9 @@ export const n3Props = {
 export const n3bProps = {
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Elke dag een ander hotel, de route ligt al klaar. Met €40 korting.",
-  hero: "https://asset.vialuxury.com/assets/6ead64f6-6894-4b4f-94c1-45be6efc0354?key=card",
+  // De krijtrotsen van de Opaalkust (beeld van Jesse, 16-12-2026): het landschap van de auto- en
+  // fietsvakanties.
+  hero: `${baseUrl}/images/mail/kpn/n3b-hero-kust.jpg`,
   lockup: true,
   heading: "Samen op route",
   intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de datum kies je zelf.",
