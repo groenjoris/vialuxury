@@ -13,7 +13,6 @@ import {
   type ThemeTile,
 } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
-import { carltonBeach, dePlesman, lauswolt, steenenburg, villaRuimzicht, voco } from "../lib/automationDeals";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Opvolgflow na de KPN Attentkalender (briefing Anoeska 14-12-2026). De ontvanger haalde op dag 2
@@ -63,6 +62,9 @@ type TextBlok = {
   deals?: KpnDeal[];
   /** Knop onder de dealrijen van dit blok. */
   dealCta?: { label: string; href: string };
+  /** Regel onder de kop die zegt of dit blok vast is of door Klaviyo wordt gevuld. Staat alleen
+   *  in het prototype: de mail-expert leest eraan af wat een vast beeld wordt en wat een feed. */
+  bron?: string;
   /** Beeld over de volle breedte onder de tekst, bijvoorbeeld de aftelklok. */
   beeldBreed?: string;
 };
@@ -94,7 +96,7 @@ type Props = {
   blokken?: TextBlok[];
   themeSection?: { title: string; note?: string; items: ThemeTile[]; cta?: { label: string; href: string } };
   /** S4 Hoteldeals: de arrangementen als dealrij, met een knop eronder. */
-  dealSection?: { title: string; deals: AutomationDeal[]; cta?: { label: string; href: string } };
+  dealSection?: { title: string; bron?: string; deals: AutomationDeal[]; cta?: { label: string; href: string } };
   cta?: { label: string; href: string };
   /** Tweede, lichtere knop onder de hoofdknop, bijvoorbeeld "Naar mijn account". */
   ctaTweede?: { label: string; href: string };
@@ -397,6 +399,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
             const inhoud = (
               <>
                 {b.title && <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, margin: 0 }}>{b.title}</Heading>}
+                {b.bron && <Text className="d-text" style={{ ...s.body, fontSize: "13px", lineHeight: "18px", color: "#767676", margin: b.title ? "6px 0 0" : 0 }}>{b.bron}</Text>}
                 {b.body && <Text className="d-text" style={{ ...s.body, margin: b.title ? "8px 0 0" : 0 }}>{accent(b.body, accentKleur)}</Text>}
                 {b.extra && <Text className="d-text" style={{ ...s.body, margin: "14px 0 0" }}>{accent(b.extra, accentKleur)}</Text>}
                 {b.code && (
@@ -446,6 +449,7 @@ export default function KpnAdvent({ recipientEmail, preheader, hero, heroVolledi
           {dealSection && (
             <Section className="m-pad" style={{ padding: "48px 20px 0" }}>
               <Heading as="h2" className="m-h2 d-head" style={{ ...h2Style, ...midden }}>{dealSection.title}</Heading>
+              {dealSection.bron && <Text className="d-text" style={{ ...s.body, fontSize: "13px", lineHeight: "18px", color: "#767676", margin: "6px 0 0", ...midden }}>{dealSection.bron}</Text>}
               {dealSection.deals.map((d, i) => (
                 <KpnDealRow key={d.url} deal={d} top={i ? cardGap : "12px"} />
               ))}
@@ -597,14 +601,119 @@ export const n1Props = {
   cta: { label: "Bekijk de arrangementen", href: `${site}/first-release/search` },
   dealSection: {
     title: "Waar heb jij zin in?",
+    bron: "[Vast blok: één vast arrangement per thema, wordt als beeld aangeleverd.]",
     deals: arrangementen,
     cta: { label: "Bekijk alle arrangementen", href: `${site}/first-release/search` },
   },
 } satisfies Props;
 
-/** De vier tips voor deze winter in N2: wellness, kust, kasteel en stad. Echte hotels van de
- *  actie volgen nog. */
-const winterTips: AutomationDeal[] = [lauswolt, carltonBeach, villaRuimzicht, dePlesman];
+/** De vier best geboekte arrangementen van de themapagina "best geboekte hotels" (16-12-2026).
+ *  Klaviyo laadt ze in de verzonden mail uit de feed; zodra de boekingsdata van deze actie er
+ *  zijn, komen daar de echte toppers van KPN-klanten. */
+const carltonBeachKust: AutomationDeal = {
+  hotelName: "Carlton Beach",
+  stars: 4,
+  place: "Scheveningen",
+  packageTitle: "Ervaar het ultieme kustgevoel in Scheveningen",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/carlton-beach-uitwaaien-aan-de-kust-vanuit-een-sfeervol-4-hotel?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/4556da77-0dd5-48b3-895c-b24662691264?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "Welkomstdrankje", "Gebruik zwembad en wellness", "Direct aan zee"],
+  discount: "-48%",
+  price: "€229",
+  original: "€441",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const chateauStGerlach: AutomationDeal = {
+  hotelName: "Château St. Gerlach",
+  stars: 5,
+  place: "Valkenburg",
+  packageTitle: "Luxueus genieten in een 5-sterren superior hotel in Limburg",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/chateau-st-gerlach-bijzonder-culinair-verblijf-in-12e-eeuws-landhuis-in-zuid-limburg-incl-4-gangendiner?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/0b2ac1da-ba80-44ca-a67b-a34231c989a6?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "4-Gangendiner in Les Salons (MICHELIN Gids)", "Gebruik van wellness", "Nabij Maastricht"],
+  discount: "-39%",
+  price: "€649",
+  original: "€1.063",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const kurhausScheveningen: AutomationDeal = {
+  hotelName: "Grand Hotel Amrâth Kurhaus",
+  stars: 5,
+  place: "Scheveningen",
+  packageTitle: "Luxe overnachten aan het strand van Scheveningen",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/grand-hotel-amrath-kurhaus-luxe-overnachting-aan-het-strand-van-scheveningen?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/ab212e0e-1a2a-4c92-9890-a4b2ca09b3d5?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "3-Gangen Chef's menu", "Aan het strand", "Late check-out"],
+  discount: "-53%",
+  price: "€299",
+  original: "€635",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const westcordEindhoven: AutomationDeal = {
+  hotelName: "WestCord Hotel Eindhoven",
+  stars: 4,
+  place: "Eindhoven",
+  packageTitle: "Overnachting in een kamer met XL bubbelbad",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/west-cord-hotel-eindhoven-overnachting-in-een-kamer-met-xl-bubbelbad?nights=1&rooms=1",
+  image: "https://asset.vialuxury.com/assets/a659bbf7-bbce-4f23-9357-9cd5fcbc0809?key=card",
+  includes: ["Uitgebreid ontbijtbuffet", "XL bubbelbad op de kamer", "3-Gangen verrassingsdiner", "Gebruik wellness"],
+  discount: "-36%",
+  price: "€229",
+  original: "€356",
+  priceFor: "2 personen, 1 nacht",
+};
+
+const bestGeboekt: AutomationDeal[] = [carltonBeachKust, chateauStGerlach, kurhausScheveningen, westcordEindhoven];
+
+/** De vier tips voor deze winter in N2: de eerste vier arrangementen van de themapagina
+ *  "warme winteracties" (16-12-2026). In de verzonden mail laadt Klaviyo ze uit de feed, dus
+ *  prijzen en volgorde kunnen dan anders zijn. */
+const meinInselglueck: AutomationDeal = {
+  hotelName: "Hotel mein inselglück",
+  stars: 4,
+  place: "Reichenau, Duitsland",
+  packageTitle: "Verken het Reichenau-eiland in de Bodensee",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-mein-inselglueck-ontdek-het-kloostereiland-in-het-bodemmeer?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/8c03f0cc-5d84-4d02-b4ed-4ee327fa82fb?key=card",
+  includes: ["Dagelijks ontbijt", "1x diner op de dag van aankomst", "Welkomstdrankje", "Gebruik van de wellness"],
+  discount: "-36%",
+  price: "€469",
+  original: "€728",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const hotelHaarhuis: AutomationDeal = {
+  hotelName: "Hotel Haarhuis",
+  stars: 5,
+  place: "Arnhem",
+  packageTitle: "Verblijf in een chic 5*-hotel in hartje Arnhem",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-haarhuis-verblijf-in-een-luxe-hotel-in-het-bruisende-centrum-van-arnhem?nights=1&rooms=1",
+  image: "https://asset.vialuxury.com/assets/fd6a9fc2-a0ed-4062-b7ca-a3a56d2481fe?key=card",
+  includes: ["Uitgebreid ontbijt", "4-Gangendiner in LOCALS (MICHELIN gids)", "Toegang tot de City Spa", "Hartje centrum"],
+  discount: "-34%",
+  price: "€279",
+  original: "€420",
+  priceFor: "2 personen, 1 nacht",
+};
+
+const corsendonkKasterlee: AutomationDeal = {
+  hotelName: "Corsendonk Hooge Heyde",
+  stars: 4,
+  place: "Kasterlee, België",
+  packageTitle: "Fietsarrangement: 3 dagen vlakbij de Kempense Heuvelrug",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/corsendonk-hooge-heyde-3-daags-fietsarrangement-in-de-prachtige-bossen-van-kasterlee-1-5u-vanaf-utrecht?nights=2&rooms=1",
+  image: "https://asset.vialuxury.com/assets/1122e605-fcb6-4877-9956-bf4510732e98?key=card",
+  includes: ["Ontbijtbuffet", "Wellness en binnenzwembad", "Gebruik van de fietsen", "Late check-out"],
+  discount: "-56%",
+  price: "€335",
+  original: "€764",
+  priceFor: "2 personen, 2 nachten",
+};
+
+const winterTips: AutomationDeal[] = [carltonBeachKust, meinInselglueck, hotelHaarhuis, corsendonkKasterlee];
 
 /** N2, vrijdag 18 december: wat zit er nu eigenlijk in een arrangement? Deze mail verkoopt niet
  *  de korting maar het product, met een voorbeelddag als bewijs. De servicestrook staat hier wel
@@ -641,6 +750,7 @@ export const n2Props = {
   },
   dealSection: {
     title: "Onze tips voor deze winter",
+    bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Warme winteracties, door Klaviyo ingeladen.]",
     deals: winterTips,
   },
   service: SERVICE,
@@ -693,51 +803,65 @@ export const b1Props = {
 /** Waar je een nieuwe code aanvraagt als je hem kwijt bent. TIJDELIJK: de echte pagina volgt. */
 const CODE_KWIJT = "https://vialuxury.com/nl-NL/service-center/faqs";
 
-/** De auto- en fietsroutes van de site, met de gegevens van het overzicht zelf (15-12-2026). Een
- *  route heeft geen sterren: op de plek van de hotelnaam staan de plaatsen van de route. */
-const parijsRoute: AutomationDeal = {
-  hotelName: "Valenciennes · Parijs",
-  packageTitle: "5-Daagse rondreis door Noord-Frankrijk & Parijs",
-  url: "https://vialuxury.com/nl-NL/vakanties/5-daagse-luxe-rondreis-noord-frankrijk-en-parijs?nights=4",
-  image: "https://asset.vialuxury.com/assets/4c2f2ee1-c963-4d1d-ad11-d4bca7749971?key=card",
-  includes: ["4x overnachting in 2 bijzondere hotels", "Dagelijks ontbijt", "De route ligt klaar", "Met de auto, in je eigen tempo"],
+/** De eerste vier arrangementen van de themapagina "auto- en fietsvakanties" (16-12-2026).
+ *  Klaviyo laadt ze in de verzonden mail uit de feed, dus de volgorde en de prijzen kunnen dan
+ *  anders zijn. Een route heeft geen sterren: op de plek van de hotelnaam staan de plaatsen. */
+const sallandTwente7: AutomationDeal = {
+  hotelName: "Salland hotels",
+  place: "Delden · Raalte · Markelo",
+  packageTitle: "7-Daagse fietsvakantie Twente & Salland, vanaf mei 2027",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/7-daagse-fietsvakantie-twente-and-salland-delden-raalte-markelo-incl-dagelijks-3-gangendiner?nights=6&rooms=1",
+  image: "https://asset.vialuxury.com/assets/de37ddd8-3265-455d-b733-b4b123879a08?key=card",
+  includes: ["6x overnachting in Delden, Raalte en Markelo", "Dagelijks ontbijtbuffet", "Dagelijks 3-gangendiner", "Gratis parkeren"],
+  discount: "-33%",
+  price: "€1.099",
+  original: "€1.635",
+  priceFor: "2 personen, 6 nachten",
+};
+
+const churchillZeeland5: AutomationDeal = {
+  hotelName: "Churchill hotel Terneuzen",
+  stars: 4,
+  place: "Terneuzen",
+  packageTitle: "5-Daagse fietsvakantie door Zeeuws-Vlaanderen, ca. 48 km per dag",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/churchill-hotel-terneuzen-exclusieve-5-daagse-fietsvakantie-door-zeeuws-vlaanderen-in-zeeland-incl-3-gangendiner-2-avonden-?nights=4&rooms=1",
+  image: "https://asset.vialuxury.com/assets/99506f9f-b80d-45d5-994f-8170c509c09f?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "3-Gangendiner op de 1e en 3e avond", "Exclusieve fietsroutes", "Gratis parkeren"],
   discount: "-39%",
-  price: "€899",
-  original: "€1.478",
+  price: "€599",
+  original: "€978",
+  priceFor: "2 personen, 4 nachten",
 };
 
-const veluweRoute: AutomationDeal = {
-  hotelName: "Elspeet · Bronkhorst · Enschede",
-  packageTitle: "7-Daagse rondreis door de Veluwe, Achterhoek & Twente",
-  url: "https://vialuxury.com/nl-NL/vakanties/7-daagse-rondreis-door-de-veluwe-achterhoek-en-twente?nights=6",
-  image: "https://asset.vialuxury.com/assets/6ead64f6-6894-4b4f-94c1-45be6efc0354?key=card",
-  includes: ["6x overnachting in 3 hotels", "Dagelijks ontbijt", "Elke avond ergens anders aan tafel", "Dicht bij huis, zonder grens"],
-  discount: "-47%",
-  price: "€799",
-  original: "€1.513",
+const wanderVeluwe4: AutomationDeal = {
+  hotelName: "Hotel Wander",
+  stars: 4,
+  place: "Wageningen",
+  packageTitle: "4-Daagse fietsvakantie van de Veluwse bossen tot de Rijn, ca. 49 km per dag",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-wander-4-daagse-fietsvakantie?nights=3&rooms=1",
+  image: "https://asset.vialuxury.com/assets/0d40afde-c57c-4766-bc2b-2f20dd118733?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "3-Gangendiner op de 1e en 3e avond", "Exclusieve fietsroutes", "Late check-out"],
+  discount: "-38%",
+  price: "€569",
+  original: "€917",
+  priceFor: "2 personen, 3 nachten",
 };
 
-const brabantFietsroute: AutomationDeal = {
-  hotelName: "Asten · Nederweert · Helmond",
-  packageTitle: "7-Daagse fietsvakantie door Brabant & Limburg, ca. 56 km per dag",
-  url: "https://vialuxury.com/nl-NL/vakanties/7-daagse-fietsvakantie-door-brabant-en-limburg?nights=6",
-  image: "https://asset.vialuxury.com/assets/7a41bef7-2e3f-41c0-89a3-3ee1da35527f?key=card",
-  includes: ["6x overnachting in 3 hotels", "Dagelijks ontbijt", "Uitgestippelde fietsroutes", "Bagage gaat met je mee"],
-  discount: "-36%",
-  price: "€1.199",
-  original: "€1.870",
-};
-
-const ardennenRoute: AutomationDeal = {
-  hotelName: "Marcourt-en-Ardenne · Ribeauvillé",
-  packageTitle: "Verken de Ardennen & wijnstreek Elzas in 6 dagen",
-  url: "https://vialuxury.com/nl-NL/vakanties/6-daagse-rondreis-ardennen-elzas?nights=5",
-  image: "https://asset.vialuxury.com/assets/3cbd06ba-051b-48fe-b2ad-460df5569671?key=card",
-  includes: ["5x overnachting in 2 hotels", "Dagelijks ontbijt", "Door de Ardennen en de Elzas", "De route ligt klaar"],
-  discount: "-40%",
+const wanderVeluwe5: AutomationDeal = {
+  hotelName: "Hotel Wander",
+  stars: 4,
+  place: "Wageningen",
+  packageTitle: "5-Daagse fietsvakantie door de Veluwse bossen, langs de Rijn en het Binnenveld",
+  url: "https://vialuxury.com/nl-NL/hotelarrangementen/hotel-wander-5-daagse-fietsvakantie?nights=4&rooms=1",
+  image: "https://asset.vialuxury.com/assets/54ad264f-2bdd-4e45-96af-3983822ae6cd?key=card",
+  includes: ["Dagelijks ontbijtbuffet", "3-Gangendiner op de 1e en 3e avond", "Exclusieve fietsroutes", "Late check-out"],
+  discount: "-38%",
   price: "€669",
-  original: "€1.120",
+  original: "€1.080",
+  priceFor: "2 personen, 4 nachten",
 };
+
+const autoEnFiets: AutomationDeal[] = [sallandTwente7, churchillZeeland5, wanderVeluwe4, wanderVeluwe5];
 
 /** De twee André Rieu-arrangementen van juli 2027 (briefing 16-12-2026): het concert op het
  *  Vrijthof met een overnachting en een diner erbij. */
@@ -778,6 +902,7 @@ export const n3Props = {
   blokken: [
     {
       title: "Cadeautip: André Rieu",
+      bron: "[Vast blok: deze twee arrangementen, worden als beeld aangeleverd.]",
       deals: [rieuKommel, rieuMaison],
       dealCta: { label: "Verras met André Rieu", href: "https://vialuxury.com/nl-NL/zoeken?theme=andre-rieu&rooms=1" },
     },
@@ -801,7 +926,7 @@ export const n3bProps = {
   intro: "Rond de kerst zit je met familie of vrienden bij elkaar. Het moment om samen iets te plannen. Met een auto- of fietsroute trek je van hotel naar hotel: de route en de overnachtingen zijn voor je geregeld, en elke avond schuif je ergens anders aan tafel. Boek uiterlijk 10 januari met je code, de datum kies je zelf.",
   blokken: [
     // Auto en fiets door elkaar, zoals op de pagina auto- en fietsvakanties zelf.
-    { title: "Van hotel naar hotel", deals: [parijsRoute, brabantFietsroute, veluweRoute, ardennenRoute] },
+    { title: "Van hotel naar hotel", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Auto- en fietsvakanties, door Klaviyo ingeladen.]", deals: autoEnFiets },
   ],
   knoppen: "onder",
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
@@ -822,11 +947,12 @@ export const n4Props = {
   blokken: [
     {
       title: "Dubbel voordeel bij Hotel Ter Zand",
+      bron: "[Vast blok: deze deal bij Ter Zand, wordt als beeld aangeleverd.]",
       body: "Geniet nog van onze exclusieve deal bij Hotel Ter Zand: een scherpe prijs én je €40 korting. 2 nachten voor 2 personen, inclusief diner en wellness, vanaf €289. Met jouw code betaal je vanaf €249. Geldig voor een verblijf in januari en februari.",
       deals: [terZand],
       dealCta: { label: "Bekijk de deals bij Ter Zand", href: "https://vialuxury.com/nl-NL/zoeken?hotel=hotel-ter-zand&rooms=1" },
     },
-    { title: "Populair deze week", deals: [lauswolt, voco, carltonBeach, steenenburg] },
+    { title: "Populair deze week", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, door Klaviyo ingeladen.]", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
@@ -842,7 +968,7 @@ export const n5Props = {
   heading: "Je code staat nog even in de app",
   intro: "Tot en met morgen vind je je €40 code in de MijnKPN app: open de Attentkalender en tik op dag 2. Daarna staat hij alleen nog in de mail die je kreeg toen je hem ophaalde. Boeken kan tot en met 10 januari, je verblijf mag later in 2027. Alvast een fijne jaarwisseling.",
   blokken: [
-    { title: "Onze tips voor je volgende uitje", deals: [villaRuimzichtKpn, carltonBeach, lauswolt] },
+    { title: "Onze tips voor je volgende uitje", bron: "[Dynamisch blok: 3 arrangementen uit de themapagina Best geboekte hotels, door Klaviyo ingeladen.]", deals: bestGeboekt.slice(0, 3) },
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
@@ -859,7 +985,7 @@ export const n6Props = {
   heading: "Nieuw jaar, iets om naar uit te kijken",
   intro: "Het nieuwe jaar is begonnen, en wat is er fijner dan iets leuks in het vooruitzicht? Boek nu met je €40 korting en kies zelf wanneer je gaat, ook later in 2027. Alles is voor je geregeld, jij hoeft alleen nog te genieten.",
   blokken: [
-    { title: "Meest geboekt voor 2027", deals: [lauswolt, steenenburg, voco, carltonBeach] },
+    { title: "Meest geboekt voor 2027", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, door Klaviyo ingeladen.]", deals: bestGeboekt },
     {
       title: "Zonder risico vooruit boeken",
       body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
@@ -871,62 +997,6 @@ export const n6Props = {
   gecentreerd: true,
 } satisfies Props;
 
-/** De vier best geboekte arrangementen van de themapagina "best geboekte hotels" (16-12-2026).
- *  Zodra de boekingsdata van deze actie er zijn, komen daar de echte toppers van KPN-klanten. */
-const bestGeboekt: AutomationDeal[] = [
-  {
-    hotelName: "Carlton Beach",
-    stars: 4,
-    place: "Scheveningen",
-    packageTitle: "Ervaar het ultieme kustgevoel in Scheveningen",
-    url: "https://vialuxury.com/nl-NL/hotelarrangementen/carlton-beach-uitwaaien-aan-de-kust-vanuit-een-sfeervol-4-hotel?nights=2&rooms=1",
-    image: "https://asset.vialuxury.com/assets/4556da77-0dd5-48b3-895c-b24662691264?key=card",
-    includes: ["Dagelijks ontbijtbuffet", "Welkomstdrankje", "Gebruik zwembad en wellness", "Direct aan zee"],
-    discount: "-48%",
-    price: "€229",
-    original: "€441",
-    priceFor: "2 personen, 2 nachten",
-  },
-  {
-    hotelName: "Château St. Gerlach",
-    stars: 5,
-    place: "Valkenburg",
-    packageTitle: "Luxueus genieten in een 5-sterren superior hotel in Limburg",
-    url: "https://vialuxury.com/nl-NL/hotelarrangementen/chateau-st-gerlach-bijzonder-culinair-verblijf-in-12e-eeuws-landhuis-in-zuid-limburg-incl-4-gangendiner?nights=2&rooms=1",
-    image: "https://asset.vialuxury.com/assets/0b2ac1da-ba80-44ca-a67b-a34231c989a6?key=card",
-    includes: ["Dagelijks ontbijtbuffet", "4-Gangendiner in Les Salons (MICHELIN Gids)", "Gebruik van wellness", "Nabij Maastricht"],
-    discount: "-39%",
-    price: "€649",
-    original: "€1.063",
-    priceFor: "2 personen, 2 nachten",
-  },
-  {
-    hotelName: "Grand Hotel Amrâth Kurhaus",
-    stars: 5,
-    place: "Scheveningen",
-    packageTitle: "Luxe overnachten aan het strand van Scheveningen",
-    url: "https://vialuxury.com/nl-NL/hotelarrangementen/grand-hotel-amrath-kurhaus-luxe-overnachting-aan-het-strand-van-scheveningen?nights=2&rooms=1",
-    image: "https://asset.vialuxury.com/assets/ab212e0e-1a2a-4c92-9890-a4b2ca09b3d5?key=card",
-    includes: ["Dagelijks ontbijtbuffet", "3-Gangen Chef's menu", "Aan het strand", "Late check-out"],
-    discount: "-53%",
-    price: "€299",
-    original: "€635",
-    priceFor: "2 personen, 2 nachten",
-  },
-  {
-    hotelName: "WestCord Hotel Eindhoven",
-    stars: 4,
-    place: "Eindhoven",
-    packageTitle: "Overnachting in een kamer met XL bubbelbad",
-    url: "https://vialuxury.com/nl-NL/hotelarrangementen/west-cord-hotel-eindhoven-overnachting-in-een-kamer-met-xl-bubbelbad?nights=1&rooms=1",
-    image: "https://asset.vialuxury.com/assets/a659bbf7-bbce-4f23-9357-9cd5fcbc0809?key=card",
-    includes: ["Uitgebreid ontbijtbuffet", "XL bubbelbad op de kamer", "3-Gangen verrassingsdiner", "Gebruik wellness"],
-    discount: "-36%",
-    price: "€229",
-    original: "€356",
-    priceFor: "2 personen, 1 nacht",
-  },
-];
 
 /** N7, donderdag 7 januari: zondag verloopt de korting. Wat andere KPN-klanten boekten doet hier
  *  het werk, want het merk is nog nieuw voor deze ontvanger. */
@@ -942,7 +1012,7 @@ export const n7Props = {
   intro: "Op zondag 10 januari vervalt je code. Zonde van €40. We zetten de arrangementen die andere KPN-klanten het vaakst boekten voor je op een rij.",
   blokken: [
     // De vier hotels komen later uit de echte boekingsdata van deze actie.
-    { title: "Meest geboekt door KPN-klanten", deals: bestGeboekt },
+    { title: "Meest geboekt door KPN-klanten", bron: "[Dynamisch blok: 4 arrangementen uit de themapagina Best geboekte hotels, later op basis van wat KPN-klanten boekten.]", deals: bestGeboekt },
   ],
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
@@ -960,7 +1030,7 @@ export const n8Props = {
   intro: "Je keek al rond, dus misschien heb je al een favoriet. Vandaag is de laatste dag om je code te gebruiken.",
   blokken: [
     // Staat het laatst bekeken arrangement klaar, dan komt dat hier; anders deze drie uit N7.
-    { deals: [villaRuimzichtKpn, inntelMarinaBeach, terZand] },
+    { bron: "[Dynamisch blok: de arrangementen die deze ontvanger bekeek, anders de 3 best geboekte.]", deals: bestGeboekt.slice(0, 3) },
     {
       title: "Zonder risico vooruit boeken",
       body: "Kies bij het boeken voor flexibel boeken. Voor een kleine meerprijs annuleer je gratis en boek je iets anders, op een andere dag of een ander arrangement. Zo boek je nu met korting, zonder risico.",
