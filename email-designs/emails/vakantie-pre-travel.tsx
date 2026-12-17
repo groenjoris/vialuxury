@@ -90,8 +90,12 @@ const responsiveCss = `
   .m-btn { display: block !important; text-align: center !important; }
   .m-logo { width: 143px !important; }
   .m-trustpilot { width: 80px !important; height: auto !important; }
-  .m-hotelimg { width: 100% !important; height: auto !important; margin-bottom: 12px !important; }
+  .m-bleed { padding: 0 !important; }
+  .m-cardpad { padding: 14px 18px 0 !important; }
+  .m-hotelimg { width: 100% !important; height: auto !important; border-radius: 7px 7px 0 0 !important; }
   .m-thumb { width: 100% !important; height: auto !important; }
+  .m-body { font-size: 16px !important; line-height: 1.5 !important; }
+  .m-cta { font-size: 16px !important; }
 }
 `;
 
@@ -168,8 +172,8 @@ export default function VakantiePreTravel({
             <Heading as="h1" className="m-h1" style={h1}>
               Ben je klaar voor je vakantie?
             </Heading>
-            <Text style={{ ...body14, margin: "16px 0 0" }}>Beste {recipientName},</Text>
-            <Text style={body14}>
+            <Text className="m-body" style={{ ...body14, margin: "16px 0 0" }}>Beste {recipientName},</Text>
+            <Text className="m-body" style={body14}>
               Het is bijna zover: op {arrivalDate} begint je {tripType.toLowerCase()} <strong>{tripName}</strong>. Hieronder
               staat alles wat je vooraf wilt weten, zodat je ontspannen kunt vertrekken. Je boeking zelf is helemaal rond.
             </Text>
@@ -184,8 +188,8 @@ export default function VakantiePreTravel({
                   <Img src={check} alt="" width="22" height="22" />
                 </Column>
                 <Column style={{ verticalAlign: "top" }}>
-                  <Text style={{ ...body14, margin: 0, fontWeight: 700 }}>Geldig identiteitsbewijs</Text>
-                  <Text style={{ ...small, margin: "2px 0 0" }}>Paspoort, rijbewijs of ID-kaart; de hotels vragen ernaar bij het inchecken.</Text>
+                  <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700 }}>Geldig identiteitsbewijs</Text>
+                  <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>Paspoort, rijbewijs of ID-kaart; de hotels vragen ernaar bij het inchecken.</Text>
                 </Column>
               </Row>
               <Row style={{ marginTop: "12px" }}>
@@ -193,8 +197,8 @@ export default function VakantiePreTravel({
                   <Img src={check} alt="" width="22" height="22" />
                 </Column>
                 <Column style={{ verticalAlign: "top" }}>
-                  <Text style={{ ...body14, margin: 0, fontWeight: 700 }}>Je ViaLuxury Ordernummer: {bookingNumber}</Text>
-                  <Text style={{ ...small, margin: "2px 0 0" }}>
+                  <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700 }}>Je ViaLuxury Ordernummer: {bookingNumber}</Text>
+                  <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>
                     Het is hetzelfde ViaLuxury Ordernummer voor alle hotels; het staat ook in je account.
                   </Text>
                 </Column>
@@ -205,8 +209,8 @@ export default function VakantiePreTravel({
                   <Img src={check} alt="" width="22" height="22" />
                 </Column>
                 <Column style={{ verticalAlign: "top" }}>
-                  <Text style={{ ...body14, margin: 0, fontWeight: 700 }}>Je hotelboekingsnummers</Text>
-                  <Text style={{ ...small, margin: "2px 0 0" }}>
+                  <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700 }}>Je hotelboekingsnummers</Text>
+                  <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>
                     Elk hotel heeft daarnaast zijn eigen boekingsnummer; noem dat bij het inchecken.
                   </Text>
                   {hotelBookingRefs.map((h) => (
@@ -222,8 +226,8 @@ export default function VakantiePreTravel({
                     <Img src={check} alt="" width="22" height="22" />
                   </Column>
                   <Column style={{ verticalAlign: "top" }}>
-                    <Text style={{ ...body14, margin: 0, fontWeight: 700 }}>Je fiets</Text>
-                    <Text style={{ ...small, margin: "2px 0 0" }}>
+                    <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700 }}>Je fiets</Text>
+                    <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>
                       Zorg dat je een goed onderhouden fiets bij je hebt; fietshuur is niet bij de boeking inbegrepen. Bij elk hotel is een afgesloten stalling.
                     </Text>
                   </Column>
@@ -235,45 +239,49 @@ export default function VakantiePreTravel({
           {/* Inchecken bij het eerste hotel */}
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Text className="m-kop" style={kop}>Inchecken bij je eerste hotel</Text>
-            <Section style={{ border: `1px solid ${line}`, borderRadius: "8px", padding: "18px", marginTop: "12px" }}>
+            {/* De kaart heeft geen eigen padding: op mobiel staat de foto van rand tot rand bovenin (m-bleed) en de tekst
+                eronder met de marge van de kaart; op desktop staat de foto links naast de tekst, met de padding op de cellen. */}
+            <Section style={{ border: `1px solid ${line}`, borderRadius: "8px", marginTop: "12px" }}>
               <Row>
-                <Column className="stack" style={{ width: "140px", verticalAlign: "top" }}>
+                <Column className="stack m-bleed" style={{ width: "140px", padding: "18px 0 0 18px", verticalAlign: "top" }}>
                   <Img src={firstHotel.image} alt={firstHotel.name} width="140" height="100" className="m-hotelimg" style={{ borderRadius: "4px", objectFit: "cover", display: "block" }} />
                 </Column>
-                <Column className="stack m-nopad" style={{ paddingLeft: "18px", verticalAlign: "top" }}>
+                <Column className="stack m-cardpad" style={{ padding: "18px 18px 0", verticalAlign: "top" }}>
                   {/* Naast de foto alleen naam en adres (niet hoger dan de foto); de rest als subkopjes eronder. */}
-                  <Text style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>{firstHotel.name}</Text>
-                  <Text style={{ ...small, margin: "2px 0 0" }}>{firstHotel.address}</Text>
+                  <Text className="m-body" style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>{firstHotel.name}</Text>
+                  <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>{firstHotel.address}</Text>
                   {/* Route vlak onder het adres (hoort erbij); de telefoon met wat lucht erboven. */}
-                  <Text style={{ ...small, margin: "2px 0 0" }}>
+                  <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>
                     <Link href={firstHotel.mapsUrl} style={plainLink}>Routebeschrijving in Google Maps</Link>
                   </Text>
-                  <Text style={{ ...small, margin: "10px 0 0" }}>
+                  <Text className="m-body" style={{ ...small, margin: "10px 0 0" }}>
                     <Link href={`tel:${firstHotel.phone.replace(/\s/g, "")}`} style={plainLink}>{firstHotel.phone}</Link>
                   </Text>
                 </Column>
               </Row>
+              <Section style={{ padding: "0 18px 18px" }}>
               <Text style={subkop}>Inchecken</Text>
-              <Text style={{ ...body14, margin: "4px 0 0" }}>{cap(arrivalDate)} vanaf {firstHotel.checkInTime} uur.</Text>
+              <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>{cap(arrivalDate)} vanaf {firstHotel.checkInTime} uur.</Text>
               <Text style={subkop}>Parkeren bij het hotel</Text>
-              <Text style={{ ...body14, margin: "4px 0 0" }}>{firstHotel.parking}</Text>
+              <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>{firstHotel.parking}</Text>
               {/* Opladen: niet in de MVP (die gegevens zitten nog niet in de data). */}
               {!mvp && firstHotel.charging && (
                 <>
                   <Text style={subkop}>Opladen van de elektrische auto</Text>
-                  <Text style={{ ...body14, margin: "4px 0 0" }}>{firstHotel.charging}</Text>
+                  <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>{firstHotel.charging}</Text>
                 </>
               )}
               {firstHotel.bikeStorage && (
                 <>
                   <Text style={subkop}>Fietsenstalling</Text>
-                  <Text style={{ ...body14, margin: "4px 0 0" }}>{firstHotel.bikeStorage}</Text>
+                  <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>{firstHotel.bikeStorage}</Text>
                 </>
               )}
               <Text style={subkop}>Wat moet ik nog betalen?</Text>
-              <Text style={{ ...body14, margin: "4px 0 0" }}>
+              <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>
                 Bij aankomst betaal je nog wel de lokale toeristenbelasting.
               </Text>
+              </Section>
             </Section>
           </Section>
 
@@ -281,21 +289,22 @@ export default function VakantiePreTravel({
           {!mvp && (
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Section style={{ backgroundColor: beige, borderRadius: "8px", padding: "20px" }}>
+              {/* Ook op mobiel drie thumbs naast elkaar (gestapeld werden het drie grote foto's boven de titel en oogde de routekaart misvormd). */}
               <Row>
                 {thumbs.map((th, i) => (
-                  <Column key={th.alt} className="stack m-nopad" style={{ width: "33.33%", paddingLeft: i === 0 ? 0 : i === thumbs.length - 1 ? "8px" : "4px", paddingRight: i === thumbs.length - 1 ? 0 : i === 0 ? "8px" : "4px", verticalAlign: "top" }}>
+                  <Column key={th.alt} style={{ width: "33.33%", paddingLeft: i === 0 ? 0 : i === thumbs.length - 1 ? "8px" : "4px", paddingRight: i === thumbs.length - 1 ? 0 : i === 0 ? "8px" : "4px", verticalAlign: "top" }}>
                     <Img src={th.image} alt={th.alt} width="178" height="119" className="m-thumb" style={{ display: "block", width: "100%", height: "auto", borderRadius: "6px", objectFit: "cover", marginBottom: "8px" }} />
                   </Column>
                 ))}
               </Row>
               <Text className="m-kop" style={{ ...kop, marginTop: "8px" }}>Praktische informatie en tips</Text>
-              <Text style={body14}>
+              <Text className="m-body" style={body14}>
                 We hebben een pagina speciaal voor jouw reis gemaakt: per hotel de praktische informatie (inchecken, adres,
                 parkeren en telefoon), het voorbeeld reisschema met de kaart, de weersverwachting en onze tips voor in de buurt.
               </Text>
               <Button
                 href={routesUrl}
-                className="m-btn"
+                className="m-btn m-cta"
                 style={{
                   backgroundColor: c.cta,
                   borderRadius: "6px",
@@ -319,12 +328,12 @@ export default function VakantiePreTravel({
           <Section className="m-pad" style={{ padding: "24px 32px 0" }}>
             <Section style={{ backgroundColor: beige, borderRadius: "8px", padding: "20px" }}>
               <Text className="m-kop" style={kop}>Bekijk je boeking online</Text>
-              <Text style={body14}>
+              <Text className="m-body" style={body14}>
                 Log in bij je account met het e-mailadres waarmee je hebt geboekt. Je ontvangt dan een inlogcode per mail; een
                 wachtwoord heb je niet nodig.
               </Text>
               <Text style={{ margin: "12px 0 0" }}>
-                <Link href={bookingUrl} style={ctaLink}>Bekijk je boeking online</Link>
+                <Link href={bookingUrl} className="m-cta" style={ctaLink}>Bekijk je boeking online</Link>
               </Text>
             </Section>
           </Section>
@@ -336,11 +345,11 @@ export default function VakantiePreTravel({
             <Text className="m-kop" style={kop}>Veelgestelde vragen</Text>
             {faq.map((f) => (
               <Section key={f.q} style={{ borderTop: `1px solid ${line}`, marginTop: "12px", paddingTop: "12px" }}>
-                <Text style={{ ...body14, margin: 0, fontWeight: 700, fontSize: "16px" }}>{f.q}</Text>
-                <Text style={{ ...body14, margin: "4px 0 0", color: c.muted }}>{f.a}</Text>
+                <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700, fontSize: "16px" }}>{f.q}</Text>
+                <Text className="m-body" style={{ ...body14, margin: "4px 0 0", color: c.muted }}>{f.a}</Text>
                 {f.link && (
                   <Text style={{ margin: "8px 0 0" }}>
-                    <Link href={f.link.href} style={ctaLink}>{f.link.label}</Link>
+                    <Link href={f.link.href} className="m-cta" style={ctaLink}>{f.link.label}</Link>
                   </Text>
                 )}
               </Section>

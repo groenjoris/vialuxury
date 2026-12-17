@@ -87,6 +87,8 @@ const responsiveCss = `
   .m-logo { width: 143px !important; }
   .m-trustpilot { width: 80px !important; height: auto !important; }
   .m-hotelimg { width: 100% !important; height: auto !important; margin-bottom: 12px !important; }
+  .m-body { font-size: 16px !important; line-height: 1.5 !important; }
+  .m-cta { font-size: 16px !important; }
 }
 `;
 
@@ -189,10 +191,10 @@ export default function VakantieBevestiging({
   const priceRow = (label: string, value: string, bold = false, top = false) => (
     <Row style={top ? { borderTop: `1px solid ${line}` } : undefined}>
       <Column style={{ paddingTop: top ? "10px" : "3px", paddingBottom: "3px" }}>
-        <Text style={{ ...body14, margin: 0, fontWeight: bold ? 700 : 400 }}>{label}</Text>
+        <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: bold ? 700 : 400 }}>{label}</Text>
       </Column>
       <Column align="right" style={{ paddingTop: top ? "10px" : "3px", paddingBottom: "3px", whiteSpace: "nowrap" as const }}>
-        <Text style={{ ...body14, margin: 0, fontWeight: bold ? 700 : 400, textAlign: "right" as const }}>{value}</Text>
+        <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: bold ? 700 : 400, textAlign: "right" as const }}>{value}</Text>
       </Column>
     </Row>
   );
@@ -249,18 +251,18 @@ export default function VakantieBevestiging({
             <Heading as="h1" className="m-h1" style={h1}>
               Je boeking is bevestigd
             </Heading>
-            <Text style={{ ...body14, margin: "16px 0 0" }}>Beste {recipientName},</Text>
-            <Text style={body14}>
+            <Text className="m-body" style={{ ...body14, margin: "16px 0 0" }}>Beste {recipientName},</Text>
+            <Text className="m-body" style={body14}>
               Gefeliciteerd! Hierbij de bevestiging van je boeking op {bookingDate} voor{" "}
               <strong>{tripName}</strong>.
             </Text>
             <Section style={{ backgroundColor: beige, borderRadius: "8px", padding: "12px 16px", marginTop: "16px" }}>
               <Row>
                 <Column>
-                  <Text style={{ ...body14, margin: 0 }}>ViaLuxury Ordernummer</Text>
+                  <Text className="m-body" style={{ ...body14, margin: 0 }}>ViaLuxury Ordernummer</Text>
                 </Column>
                 <Column align="right">
-                  <Text style={{ ...body14, margin: 0, fontWeight: 700, fontSize: "16px", letterSpacing: "0.04em", textAlign: "right" as const }}>
+                  <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700, fontSize: "16px", letterSpacing: "0.04em", textAlign: "right" as const }}>
                     {bookingNumber}
                   </Text>
                 </Column>
@@ -276,7 +278,7 @@ export default function VakantieBevestiging({
                   {tripType} met {hotels.length} hotels
                 </Text>
                 <Text className="m-kop" style={{ ...kop, margin: "4px 0 0" }}>{tripName}</Text>
-                <Text style={{ ...small, color: c.text, margin: "6px 0 0" }}>
+                <Text className="m-body" style={{ ...small, color: c.text, margin: "6px 0 0" }}>
                   {dateRange} · {nights} nachten · {persons} personen · {roomsPerHotel} {roomsPerHotel === 1 ? "kamer" : "kamers"} per hotel
                 </Text>
 
@@ -298,15 +300,15 @@ export default function VakantieBevestiging({
                         />
                       </Column>
                       <Column className="stack m-nopad" style={{ paddingLeft: "16px", verticalAlign: "top" }}>
-                        <Text style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>
+                        <Text className="m-body" style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>
                           {h.name}{" "}
                           <span style={{ fontSize: "12px", letterSpacing: "1px", color: c.heading, fontWeight: 400 }}>
                             {"★".repeat(h.stars)}
                           </span>
                         </Text>
-                        <Text style={{ ...small, margin: "2px 0 0" }}>{h.address}</Text>
+                        <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>{h.address}</Text>
                         {/* Check-in en check-out boven de inclusies */}
-                        <Text style={{ ...small, margin: "6px 0 0" }}>
+                        <Text className="m-body" style={{ ...small, margin: "6px 0 0" }}>
                           <strong style={{ color: c.text }}>Check-in</strong> {h.checkIn}
                           <br />
                           <strong style={{ color: c.text }}>Check-out</strong> {h.checkOut}
@@ -319,7 +321,7 @@ export default function VakantieBevestiging({
                                 <td style={{ width: "20px", padding: "0 0 3px", verticalAlign: "top" }}>
                                   <Img src={check} alt="" width="14" height="14" style={{ display: "block", marginTop: "3px" }} />
                                 </td>
-                                <td style={{ ...body14, margin: 0, padding: "0 0 3px", verticalAlign: "top" }}>{item}</td>
+                                <td className="m-body" style={{ ...body14, margin: 0, padding: "0 0 3px", verticalAlign: "top" }}>{item}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -347,8 +349,8 @@ export default function VakantieBevestiging({
                       <Img src={img(rate === "flex" ? "icon-shield-green.png" : "icon-shield-grey.png")} alt="" width="26" height="26" />
                     </Column>
                     <Column style={{ verticalAlign: "top" }}>
-                      <Text style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>{rate === "flex" ? "Flexibel annuleren" : "Niet terugbetaalbaar"}</Text>
-                      <Text style={{ ...small, margin: "2px 0 0" }}>
+                      <Text className="m-body" style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>{rate === "flex" ? "Flexibel annuleren" : "Niet terugbetaalbaar"}</Text>
+                      <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>
                         {rate === "flex" ? `Tot ${cancelUntil} 23:59 uur (31 dagen voor aankomst) kosteloos annuleren van de gehele vakantie.` : "Bij zowel wijzigen als annuleren ontvang je geen bedrag retour."}
                       </Text>
                     </Column>
@@ -359,8 +361,8 @@ export default function VakantieBevestiging({
                         <Img src={img("icon-suitcase-green.png")} alt="" width="26" height="26" />
                       </Column>
                       <Column style={{ verticalAlign: "top" }}>
-                        <Text style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>Bagagetransfer</Text>
-                        <Text style={{ ...small, margin: "2px 0 0" }}>
+                        <Text className="m-body" style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>Bagagetransfer</Text>
+                        <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>
                           Je bagage reist elke etappe vooruit naar het volgende hotel; jij fietst met alleen een dagtas.
                         </Text>
                       </Column>
@@ -377,7 +379,7 @@ export default function VakantieBevestiging({
                   {priceRow("Betaald", total)}
                   {priceRow("Te betalen", "€0", true)}
                   {/* Wat ter plekke nog komt, direct onder het nulbedrag (zelfde regel als op de bevestigingspagina). */}
-                  <Text style={{ ...small, textAlign: "right" as const, margin: "4px 0 0" }}>
+                  <Text className="m-body" style={{ ...small, textAlign: "right" as const, margin: "4px 0 0" }}>
                     Bij aankomst betaal je nog wel
                     <br />
                     de lokale toeristenbelasting.
@@ -390,12 +392,12 @@ export default function VakantieBevestiging({
           {/* Tips voor je reis: de persoonlijke reispagina (zelfde tekst als op de bevestigingspagina) */}
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Text className="m-kop" style={kop}>Tips voor je reis</Text>
-            <Text style={body14}>
+            <Text className="m-body" style={body14}>
               We hebben de tips en routes voor je vakantie op een speciale pagina voor je klaargezet: per hotel de praktische
               informatie, het reisschema met de kaart en onze tips voor in de buurt. De link sturen we je ook nog per mail.
             </Text>
             <Text style={{ margin: "8px 0 0" }}>
-              <Link href={routesUrl} style={ctaLink}>
+              <Link href={routesUrl} className="m-cta" style={ctaLink}>
                 Bekijk de tips
               </Link>
             </Text>
@@ -405,12 +407,12 @@ export default function VakantieBevestiging({
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Section style={{ backgroundColor: beige, borderRadius: "8px", padding: "20px" }}>
               <Text className="m-kop" style={kop}>Bekijk je boeking online</Text>
-              <Text style={body14}>
+              <Text className="m-body" style={body14}>
                 Je boeking staat in je ViaLuxury-account op <strong>{recipientEmail}</strong>. Log in met dat e-mailadres: je
                 ontvangt dan een inlogcode per mail; een wachtwoord heb je niet nodig.
               </Text>
               <Text style={{ margin: "12px 0 0" }}>
-                <Link href={bookingUrl} style={ctaLink}>Bekijk je boeking online</Link>
+                <Link href={bookingUrl} className="m-cta" style={ctaLink}>Bekijk je boeking online</Link>
               </Text>
             </Section>
           </Section>
@@ -420,8 +422,8 @@ export default function VakantieBevestiging({
             <Text className="m-kop" style={kop}>Veelgestelde vragen</Text>
             {faq.map((f) => (
               <Section key={f.q} style={{ borderTop: `1px solid ${line}`, marginTop: "12px", paddingTop: "12px" }}>
-                <Text style={{ ...body14, margin: 0, fontWeight: 700, fontSize: "16px" }}>{f.q}</Text>
-                <Text style={{ ...body14, margin: "4px 0 0", color: c.muted }}>{f.a}</Text>
+                <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700, fontSize: "16px" }}>{f.q}</Text>
+                <Text className="m-body" style={{ ...body14, margin: "4px 0 0", color: c.muted }}>{f.a}</Text>
               </Section>
             ))}
           </Section>
@@ -432,20 +434,20 @@ export default function VakantieBevestiging({
           <Section className="m-pad" style={{ padding: "0 32px 32px" }}>
             <Section style={{ borderTop: `1px solid ${line}`, paddingTop: "28px" }}>
               <Text className="m-kop" style={kop}>Annuleren of wijzigen van een boeking</Text>
-              <Text style={{ ...body14, margin: "16px 0 0", fontWeight: 700, fontSize: "16px" }}>Wijzigen van je verblijf</Text>
+              <Text className="m-body" style={{ ...body14, margin: "16px 0 0", fontWeight: 700, fontSize: "16px" }}>Wijzigen van je verblijf</Text>
               {rate === "nonflex" ? (
                 <>
-                  <Text style={body14}>
+                  <Text className="m-body" style={body14}>
                     Er is een niet-terugbetaalbaar tarief geboekt. Bij zowel wijzigen als annuleren ontvang je geen bedrag retour.
                   </Text>
-                  <Text style={{ ...body14, margin: "16px 0 0", fontWeight: 700, fontSize: "16px" }}>Annuleren van je verblijf</Text>
-                  <Text style={body14}>
+                  <Text className="m-body" style={{ ...body14, margin: "16px 0 0", fontWeight: 700, fontSize: "16px" }}>Annuleren van je verblijf</Text>
+                  <Text className="m-body" style={body14}>
                     Bij annuleren ontvang je geen bedrag retour, omdat je bij het boeken gekozen hebt voor de laagste prijs. Wil je toch
                     annuleren, ondanks het feit dat je geen geld terugkrijgt, neem dan eerst contact op met de klantenservice via telefoon{" "}
                     <Link href="tel:+31207052222" style={textLink}>+31 20 705 2222</Link> of WhatsApp{" "}
                     <Link href="https://wa.me/31208088809" style={textLink}>+31 20 808 8809</Link>. Dan kijken we samen wat er wel mogelijk is.
                   </Text>
-                  <Text style={body14}>
+                  <Text className="m-body" style={body14}>
                     Klik je toch op de link “Mijn boeking annuleren”, dan is dat niet terug te draaien of achteraf aan te passen. Klik
                     alleen op de link “Mijn boeking annuleren” als je de annuleringsbevestiging nodig hebt voor een beroep op je
                     reisverzekering.
@@ -453,12 +455,12 @@ export default function VakantieBevestiging({
                 </>
               ) : (
                 <>
-                  <Text style={body14}>
+                  <Text className="m-body" style={body14}>
                     Er is een flexibel tarief geboekt. Als je deze boeking wilt wijzigen, annuleer dan de boeking en boek het gewenste
                     arrangement opnieuw. Let op: je ontvangt het bedrag alleen terug als je annuleert voor 23:59 uur op {cancelUntil}.
                   </Text>
-                  <Text style={{ ...body14, margin: "16px 0 0", fontWeight: 700, fontSize: "16px" }}>Annuleren van je verblijf</Text>
-                  <Text style={body14}>
+                  <Text className="m-body" style={{ ...body14, margin: "16px 0 0", fontWeight: 700, fontSize: "16px" }}>Annuleren van je verblijf</Text>
+                  <Text className="m-body" style={body14}>
                     Ook wanneer je niets wilt wijzigen maar simpelweg je verblijf wilt annuleren, volg je de onderstaande stappen:
                   </Text>
                   {cancelSteps.map((step, i) => (
@@ -468,8 +470,8 @@ export default function VakantieBevestiging({
                           <span style={num}>{i + 1}</span>
                         </Column>
                         <Column style={{ verticalAlign: "top" }}>
-                          <Text style={{ ...body14, margin: "4px 0 0", fontWeight: 700 }}>{step.title}</Text>
-                          <Text style={{ ...body14, margin: "2px 0 0" }}>{step.text}</Text>
+                          <Text className="m-body" style={{ ...body14, margin: "4px 0 0", fontWeight: 700 }}>{step.title}</Text>
+                          <Text className="m-body" style={{ ...body14, margin: "2px 0 0" }}>{step.text}</Text>
                         </Column>
                       </Row>
                     </Section>
@@ -478,11 +480,11 @@ export default function VakantieBevestiging({
               )}
               {/* Oranje tekstlink (geen knop) naar het annuleringsformulier; daaronder de afsluiting met de servicecentrumpagina. */}
               <Text style={{ margin: "16px 0 0" }}>
-                <Link href={cancelUrl(bookingNumber)} style={ctaLink}>Mijn boeking annuleren</Link>
+                <Link href={cancelUrl(bookingNumber)} className="m-cta" style={ctaLink}>Mijn boeking annuleren</Link>
               </Text>
               {/* Afsluiting, met een lijn tussen het annuleerverhaal en deze tekst. */}
               <Section style={{ borderTop: `1px solid ${line}`, marginTop: "18px", paddingTop: "16px" }}>
-                <Text style={{ ...body14, margin: 0 }}>
+                <Text className="m-body" style={{ ...body14, margin: 0 }}>
                   Wij vinden het fijn dat je bij ons geboekt hebt en helpen je graag als je nog informatie mist. Op onze{" "}
                   <Link href={SERVICE_URL} style={textLink}>servicecentrumpagina</Link> vind je direct antwoord op de meest gestelde vragen.
                 </Text>

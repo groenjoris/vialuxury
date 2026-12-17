@@ -97,8 +97,12 @@ const responsiveCss = `
   .m-btn { display: block !important; text-align: center !important; }
   .m-logo { width: 143px !important; }
   .m-trustpilot { width: 80px !important; height: auto !important; }
-  .m-hotelimg { width: 100% !important; height: auto !important; margin-bottom: 12px !important; }
+  .m-bleed { padding: 0 !important; }
+  .m-cardpad { padding: 14px 18px 0 !important; }
+  .m-hotelimg { width: 100% !important; height: auto !important; border-radius: 7px 7px 0 0 !important; }
   .m-thumb { width: 100% !important; height: auto !important; }
+  .m-body { font-size: 16px !important; line-height: 1.5 !important; }
+  .m-cta { font-size: 16px !important; }
 }
 `;
 
@@ -213,21 +217,21 @@ export default function VakantieIncheckHotel({
             <Heading as="h1" className="m-h1" style={h1}>
               {first ? "Morgen is het zover!" : `Morgen naar ${hotel.city}`}
             </Heading>
-            <Text style={{ ...body14, margin: "16px 0 0" }}>Beste {recipientName},</Text>
+            <Text className="m-body" style={{ ...body14, margin: "16px 0 0" }}>Beste {recipientName},</Text>
             {first ? (
-              <Text style={body14}>
+              <Text className="m-body" style={body14}>
                 Morgen begint je {typeWord} <strong>{tripName}</strong>. Hieronder nogmaals de gegevens van je eerste hotel.
                 Vergeet je identiteitsbewijs niet!
               </Text>
             ) : (
               <>
-                <Text style={body14}>
+                <Text className="m-body" style={body14}>
                   Hopelijk heb je genoten van {previousHotel?.name} in {previousHotel?.city}, deel {hotelIndex - 1} van je {typeWord}.
                   Morgen {isBike ? "fiets" : "rijd"} je door naar <strong>{hotel.name}</strong> in {hotel.city}
                   {last ? ", het laatste hotel van je reis" : ""}. Hieronder nogmaals de gegevens.
                 </Text>
                 {isBike && (
-                  <Text style={{ ...body14, fontWeight: 700 }}>
+                  <Text className="m-body" style={{ ...body14, fontWeight: 700 }}>
                     Zorg dat morgen je bagage vóór 9:00 uur bij de receptie staat voor de bagagetransfer.
                   </Text>
                 )}
@@ -245,8 +249,8 @@ export default function VakantieIncheckHotel({
                     <Img src={check} alt="" width="22" height="22" />
                   </Column>
                   <Column style={{ verticalAlign: "top" }}>
-                    <Text style={{ ...body14, margin: 0, fontWeight: 700 }}>{b.title}</Text>
-                    {b.text && <Text style={{ ...small, margin: "2px 0 0" }}>{b.text}</Text>}
+                    <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700 }}>{b.title}</Text>
+                    {b.text && <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>{b.text}</Text>}
                   </Column>
                 </Row>
               ))}
@@ -256,36 +260,39 @@ export default function VakantieIncheckHotel({
           {/* Het komende hotel */}
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Text className="m-kop" style={kop}>{first ? "Je eerste hotel" : last ? "Je laatste hotel" : "Je volgende hotel"}</Text>
-            <Section style={{ border: `1px solid ${line}`, borderRadius: "8px", padding: "18px", marginTop: "12px" }}>
+            {/* De kaart heeft geen eigen padding: op mobiel staat de foto van rand tot rand bovenin (m-bleed) en de tekst
+                eronder met de marge van de kaart; op desktop staat de foto links naast de tekst, met de padding op de cellen. */}
+            <Section style={{ border: `1px solid ${line}`, borderRadius: "8px", marginTop: "12px" }}>
               <Row>
-                <Column className="stack" style={{ width: "140px", verticalAlign: "top" }}>
+                <Column className="stack m-bleed" style={{ width: "140px", padding: "18px 0 0 18px", verticalAlign: "top" }}>
                   <Img src={hotel.image} alt={hotel.name} width="140" height="100" className="m-hotelimg" style={{ borderRadius: "4px", objectFit: "cover", display: "block" }} />
                 </Column>
-                <Column className="stack m-nopad" style={{ paddingLeft: "18px", verticalAlign: "top" }}>
+                <Column className="stack m-cardpad" style={{ padding: "18px 18px 0", verticalAlign: "top" }}>
                   {/* Naast de foto alleen naam en adres (niet hoger dan de foto); de rest als subkopjes eronder. */}
-                  <Text style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>{hotel.name}</Text>
-                  <Text style={{ ...small, margin: "2px 0 0" }}>{hotel.address}</Text>
+                  <Text className="m-body" style={{ ...body14, margin: 0, fontSize: "16px", fontWeight: 700 }}>{hotel.name}</Text>
+                  <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>{hotel.address}</Text>
                   {/* Route vlak onder het adres (hoort erbij); de telefoon met wat lucht erboven. */}
-                  <Text style={{ ...small, margin: "2px 0 0" }}>
+                  <Text className="m-body" style={{ ...small, margin: "2px 0 0" }}>
                     <Link href={hotel.mapsUrl} style={plainLink}>Routebeschrijving in Google Maps</Link>
                   </Text>
-                  <Text style={{ ...small, margin: "10px 0 0" }}>
+                  <Text className="m-body" style={{ ...small, margin: "10px 0 0" }}>
                     <Link href={`tel:${hotel.phone.replace(/\s/g, "")}`} style={plainLink}>{hotel.phone}</Link>
                   </Text>
                 </Column>
               </Row>
+              <Section style={{ padding: "0 18px 18px" }}>
               <Text style={subkop}>Inchecken</Text>
-              <Text style={{ ...body14, margin: "4px 0 0" }}>Morgen, {arrivalDate}, vanaf {hotel.checkInTime} uur. Neem je identiteitsbewijs mee.</Text>
+              <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>Morgen, {arrivalDate}, vanaf {hotel.checkInTime} uur. Neem je identiteitsbewijs mee.</Text>
               {isBike ? (
                 <>
                   {hotel.bikeStorage && (
                     <>
                       <Text style={subkop}>Fietsenstalling</Text>
-                      <Text style={{ ...body14, margin: "4px 0 0" }}>{hotel.bikeStorage}</Text>
+                      <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>{hotel.bikeStorage}</Text>
                     </>
                   )}
                   <Text style={subkop}>Bagagetransfer</Text>
-                  <Text style={{ ...body14, margin: "4px 0 0" }}>
+                  <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>
                     {first
                       ? "Op elke wisseldag zet je per persoon één koffer of tas vóór 9:00 uur bij de receptie; die reist vooruit naar je volgende hotel. Bij het hotel krijg je er meer informatie over."
                       : `Je koffer wordt morgen vóór 9:00 uur opgehaald bij de receptie van ${previousHotel?.name} en staat 's middags klaar in ${hotel.name}. Jij fietst met alleen een dagtas.`}
@@ -296,14 +303,14 @@ export default function VakantieIncheckHotel({
                   {hotel.parking && (
                     <>
                       <Text style={subkop}>Parkeren bij het hotel</Text>
-                      <Text style={{ ...body14, margin: "4px 0 0" }}>{hotel.parking}</Text>
+                      <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>{hotel.parking}</Text>
                     </>
                   )}
                   {/* Opladen: niet in de MVP (die gegevens zitten nog niet in de data). */}
                   {!mvp && hotel.charging && (
                     <>
                       <Text style={subkop}>Opladen van de elektrische auto</Text>
-                      <Text style={{ ...body14, margin: "4px 0 0" }}>{hotel.charging}</Text>
+                      <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>{hotel.charging}</Text>
                     </>
                   )}
                 </>
@@ -311,7 +318,7 @@ export default function VakantieIncheckHotel({
               {/* Wat bij het arrangement van dit hotel zit (zonder overnachting en parkeren): zodat je bij het inchecken
                   vanuit de mail nog even kunt nakijken wat je allemaal krijgt. */}
               <Text style={subkop}>Wat is er inbegrepen?</Text>
-              <Text style={{ ...body14, margin: "4px 0 0" }}>Bij {hotel.name} zit dit bij je arrangement:</Text>
+              <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>Bij {hotel.name} zit dit bij je arrangement:</Text>
               {/* Vinkjes in de tekstkleur, zoals in de bevestigingsmail */}
               <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ marginTop: "4px", borderCollapse: "collapse" }}>
                 <tbody>
@@ -320,7 +327,7 @@ export default function VakantieIncheckHotel({
                       <td style={{ width: "20px", padding: "0 0 3px", verticalAlign: "top" }}>
                         <Img src={check} alt="" width="14" height="14" style={{ display: "block", marginTop: "3px" }} />
                       </td>
-                      <td style={{ ...body14, margin: 0, padding: "0 0 3px", verticalAlign: "top" }}>{item}</td>
+                      <td className="m-body" style={{ ...body14, margin: 0, padding: "0 0 3px", verticalAlign: "top" }}>{item}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -328,11 +335,12 @@ export default function VakantieIncheckHotel({
               {first && (
                 <>
                   <Text style={subkop}>Wat moet ik nog betalen?</Text>
-                  <Text style={{ ...body14, margin: "4px 0 0" }}>
+                  <Text className="m-body" style={{ ...body14, margin: "4px 0 0" }}>
                     Bij aankomst betaal je nog wel de lokale toeristenbelasting.
                   </Text>
                 </>
               )}
+              </Section>
             </Section>
           </Section>
 
@@ -340,22 +348,23 @@ export default function VakantieIncheckHotel({
           {!mvp && (
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Section style={{ backgroundColor: beige, borderRadius: "8px", padding: "20px" }}>
+              {/* Ook op mobiel drie thumbs naast elkaar (gestapeld werden het drie grote foto's boven de titel en oogde de routekaart misvormd). */}
               <Row>
                 {thumbs.map((th, i) => (
-                  <Column key={th.alt} className="stack m-nopad" style={{ width: "33.33%", paddingLeft: i === 0 ? 0 : i === thumbs.length - 1 ? "8px" : "4px", paddingRight: i === thumbs.length - 1 ? 0 : i === 0 ? "8px" : "4px", verticalAlign: "top" }}>
+                  <Column key={th.alt} style={{ width: "33.33%", paddingLeft: i === 0 ? 0 : i === thumbs.length - 1 ? "8px" : "4px", paddingRight: i === thumbs.length - 1 ? 0 : i === 0 ? "8px" : "4px", verticalAlign: "top" }}>
                     <Img src={th.image} alt={th.alt} width="178" height="119" className="m-thumb" style={{ display: "block", width: "100%", height: "auto", borderRadius: "6px", objectFit: "cover", marginBottom: "8px" }} />
                   </Column>
                 ))}
               </Row>
               <Text className="m-kop" style={{ ...kop, marginTop: "8px" }}>Praktische informatie en tips</Text>
-              <Text style={body14}>
+              <Text className="m-body" style={body14}>
                 Op jouw persoonlijke reispagina staat alles bij elkaar: per hotel de praktische informatie (inchecken, adres,
                 {isBike ? " stalling" : " parkeren"} en telefoon), de {isBike ? "fietsroutes" : "routes"}, het reisschema met de kaart, het weer en onze tips voor in de buurt
                 {first ? "" : ` van ${hotel.city}`}.
               </Text>
               <Button
                 href={routesUrl}
-                className="m-btn"
+                className="m-btn m-cta"
                 style={{
                   backgroundColor: c.cta,
                   borderRadius: "6px",
@@ -379,12 +388,12 @@ export default function VakantieIncheckHotel({
           <Section className="m-pad" style={{ padding: "24px 32px 0" }}>
             <Section style={{ backgroundColor: beige, borderRadius: "8px", padding: "20px" }}>
               <Text className="m-kop" style={kop}>Bekijk je boeking online</Text>
-              <Text style={body14}>
+              <Text className="m-body" style={body14}>
                 Log in bij je account met het e-mailadres waarmee je hebt geboekt. Je ontvangt dan een inlogcode per mail; een
                 wachtwoord heb je niet nodig.
               </Text>
               <Text style={{ margin: "12px 0 0" }}>
-                <Link href={bookingUrl} style={ctaLink}>Bekijk je boeking online</Link>
+                <Link href={bookingUrl} className="m-cta" style={ctaLink}>Bekijk je boeking online</Link>
               </Text>
             </Section>
           </Section>
@@ -396,11 +405,11 @@ export default function VakantieIncheckHotel({
             <Text className="m-kop" style={kop}>Veelgestelde vragen</Text>
             {faq.map((f) => (
               <Section key={f.q} style={{ borderTop: `1px solid ${line}`, marginTop: "12px", paddingTop: "12px" }}>
-                <Text style={{ ...body14, margin: 0, fontWeight: 700, fontSize: "16px" }}>{f.q}</Text>
-                <Text style={{ ...body14, margin: "4px 0 0", color: c.muted }}>{f.a}</Text>
+                <Text className="m-body" style={{ ...body14, margin: 0, fontWeight: 700, fontSize: "16px" }}>{f.q}</Text>
+                <Text className="m-body" style={{ ...body14, margin: "4px 0 0", color: c.muted }}>{f.a}</Text>
                 {f.link && (
                   <Text style={{ margin: "8px 0 0" }}>
-                    <Link href={f.link.href} style={ctaLink}>{f.link.label}</Link>
+                    <Link href={f.link.href} className="m-cta" style={ctaLink}>{f.link.label}</Link>
                   </Text>
                 )}
               </Section>
