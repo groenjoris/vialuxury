@@ -44,8 +44,7 @@ const kpnCss = `
   .m-weg { display: none !important; }
   .m-toon { display: block !important; }
   .m-pil { padding: 18px 24px !important; }
-  /* Onder het beeld loopt de tekst weer met de rest van de mail mee (feedback 16-12-2026). */
-  .m-tekstlinks { padding-top: 18px !important; text-align: center !important; }
+  .m-tekstlinks { padding-top: 18px !important; }
   .m-footgap { padding-top: 24px !important; }
   .m-hero td { height: 0 !important; line-height: 0 !important; padding-top: 44.7% !important; }
 }
@@ -689,7 +688,6 @@ const arrangementen: AutomationDeal[] = [villaRuimzichtKpn, inntelMarinaBeach, t
 
 export const n1Props = {
   // Feedback 15-12-2026: de tekst staat gecentreerd, net als in B1.
-  gecentreerd: true,
   recipientEmail: "sanne.dejong@gmail.com",
   preheader: "Kies je arrangement en boek met je code. Geldig t/m 10 januari.",
   hero: `${baseUrl}/images/mail/kpn/n1-hero.jpg`,
@@ -839,7 +837,8 @@ export const n2Props = {
   lockup: true,
   heading: "Alles geregeld, jij hoeft alleen te genieten",
   intro: "Een arrangement is alles wat een paar dagen weg fijn maakt, al voor je geregeld. Je checkt in, geniet van de wellness of maakt een frisse wandeling, schuift aan voor het diner en wordt de volgende ochtend wakker zonder wekker. Wat er precies bij zit, hangt af van het arrangement dat je kiest.",
-  cta: { label: "Ontdek alle arrangementen", href: `${site}/first-release/search` },
+  // Deze knop gaat naar de homepage, niet naar het zoekscherm (feedback 17-12-2026).
+  cta: { label: "Ontdek alle arrangementen", href: "https://vialuxury.com/nl-NL" },
   dagenAlsBeeld: true,
   dagen: {
     title: "Zo kan jouw verblijf eruitzien",
@@ -868,7 +867,6 @@ export const n2Props = {
     deals: winterTips,
   },
   service: SERVICE,
-  gecentreerd: true,
 } satisfies Props;
 
 /** B1, zeven dagen na de boeking: welkom bij ViaLuxury, met het account, de klantenservice en een
@@ -912,7 +910,6 @@ export const b1Props = {
   tekstlink: { label: "[Bekijk alle arrangementen]", href: `${site}/first-release/search` },
   eigenCode: true,
   // Feedback 15-12-2026: in deze welkomstmail staat de tekst gecentreerd, zoals het codeblok.
-  gecentreerd: true,
 } satisfies Props;
 
 // ── Mails N3 t/m N8 (briefing Anoeska 15-12-2026) ──────────────────────────────────────────
@@ -1027,7 +1024,6 @@ export const n3Props = {
   knoppen: "naService",
   ctaTweede: { label: "Bekijk al onze arrangementen", href: "https://vialuxury.com/nl-NL/zoeken" },
   service: SERVICE,
-  gecentreerd: true,
 } satisfies Props;
 
 /** N3b, tweede kerstdag om 10:00: samen op de bank, samen iets plannen. Kort en mobiel. */
@@ -1048,7 +1044,6 @@ export const n3bProps = {
   cta: { label: "Bekijk alle routes", href: "https://vialuxury.com/nl-NL/zoeken?theme=auto-en-fietsvakanties" },
   tekstlink: { label: "Liever een weekendje weg? [Bekijk hier ons aanbod]", href: "https://vialuxury.com/nl-NL/zoeken?theme=weekendje-weg" },
   service: SERVICE,
-  gecentreerd: true,
 } satisfies Props;
 
 /** N4, maandag 28 december: nog twee weken, met Ter Zand als dubbel voordeel. */
@@ -1072,7 +1067,6 @@ export const n4Props = {
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
-  gecentreerd: true,
 } satisfies Props;
 
 /** N5, woensdag 30 december: de code staat morgen voor het laatst in de app. Korte mail, dus
@@ -1088,7 +1082,6 @@ export const n5Props = {
   ],
   knoppen: "onder",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
-  gecentreerd: true,
 } satisfies Props;
 
 /** N6, maandag 4 januari: het eerste uitje van het nieuwe jaar. */
@@ -1111,7 +1104,6 @@ export const n6Props = {
   ctaBoven: { label: "Plan je uitje van 2027", href: `${site}/first-release/search` },
   cta: { label: "Bekijk volledige aanbod", href: `${site}/first-release/search` },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail", href: CODE_KWIJT },
-  gecentreerd: true,
 } satisfies Props;
 
 
@@ -1134,7 +1126,6 @@ export const n7Props = {
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: `${site}/first-release/search` },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
-  gecentreerd: true,
 } satisfies Props;
 
 /** N8, zondag 10 januari: de laatste dag. */
@@ -1156,7 +1147,6 @@ export const n8Props = {
   ctaBoven: { label: "Boek vandaag met korting", href: `${site}/first-release/search` },
   cta: { label: "Bekijk volledige aanbod", href: `${site}/first-release/search` },
   tekstlink: { label: "Code kwijt? [Klik hier] en ontvang een nieuwe kortingscode per mail. Dit kan eenmalig: alleen als je nog niet eerder een nieuwe code hebt opgevraagd.", href: CODE_KWIJT },
-  gecentreerd: true,
 } satisfies Props;
 
 // ── Servicemail C1 en de vervolgmails voor boekers (briefing Anoeska 16-12-2026) ───────────
@@ -1183,7 +1173,6 @@ export const c1Props = {
   // De knop staat tussen de code en de voorwaarden, zoals in B1.
   knoppen: "tussen",
   cta: { label: "Kies je arrangement", href: `${site}/first-release/search` },
-  gecentreerd: true,
 } satisfies Props;
 
 /** B2, een paar dagen na B1: de extra code van ViaLuxury ligt er nog. De code is van ons, dus de
@@ -1217,7 +1206,6 @@ export const b2Props = {
   knoppen: "onder",
   cta: { label: "Boek je tweede uitje", href: "https://vialuxury.com/nl-NL/zoeken" },
   eigenCode: true,
-  gecentreerd: true,
 } satisfies Props;
 
 /** B3, zaterdag 16 januari: morgen vervalt de extra code. De aftelklok wordt een dynamische
@@ -1246,7 +1234,6 @@ export const b3Props = {
   knoppen: "onder",
   cta: { label: "Gebruik mijn korting", href: "https://vialuxury.com/nl-NL/zoeken" },
   eigenCode: true,
-  gecentreerd: true,
 } satisfies Props;
 
 /** B1b, twee dagen na een boeking vanaf 11 januari: welkom, maar zonder extra code. Die zou te
@@ -1275,7 +1262,6 @@ export const b1bProps = {
   knoppen: "tussen",
   cta: { label: "Log in en bekijk je boeking", href: "https://vialuxury.com/nl-nl/inloggen" },
   eigenCode: true,
-  gecentreerd: true,
 } satisfies Props;
 
 KpnAdvent.PreviewProps = n1Props;
