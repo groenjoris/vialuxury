@@ -70,14 +70,14 @@
     "title": "Precies een jaar geleden",
     "description": "On this day-herinnering op de aankomstdatum +1 jaar: grote foto, datum en hotel, één knop naar het arrangement met dezelfde periode en personen vooringevuld. Kortingsregel alleen bij een actieve code; drie deals met frame-titel.",
     "subject": "Vandaag een jaar geleden 🎉",
-    "preheader": "Je verblijf in Hotel Des Indes, en een code voor €25 korting."
+    "preheader": "Je verblijf in [Hotelnaam], en een code voor €25 korting."
   },
   {
     "slug": "crm-jaar-geleden-persoonlijk",
     "title": "Precies een jaar geleden",
     "description": "Variant: onder de titel een brief met het verblijf van vorig jaar en een link naar de beschikbare datums, de coupon, en de suggesties onder 'Geselecteerd voor Sanne'.",
     "subject": "Vandaag een jaar geleden 🎉",
-    "preheader": "Je verblijf in Hotel Des Indes, en een code voor €25 korting.",
+    "preheader": "Je verblijf in [Hotelnaam], en een code voor €25 korting.",
     "variantOf": "crm-jaar-geleden"
   },
   {
@@ -99,14 +99,14 @@
     "slug": "crm-winkelmandje-2-dagen",
     "title": "Winkelmandje (2 dagen na verlaten)",
     "description": "Na de mail van 2 uur nu alternatieven: titel 'Anderen boekten ook', korte persoonlijke intro met ondertekening, drie vergelijkbare deals en daaronder de bekeken deal.",
-    "subject": "Anderen die Hotel Des Indes bekeken, boekten vaak deze deals",
+    "subject": "Anderen die [Hotelnaam] bekeken, boekten vaak deze deals",
     "preheader": "Misschien zit jouw volgende verblijf erbij."
   },
   {
     "slug": "crm-winkelmandje-2-dagen-naam-onbekend",
     "title": "Winkelmandje (2 dagen na verlaten)",
     "description": "Variant voor als de voornaam niet bekend is: de intro begint met 'Beste gast,'.",
-    "subject": "Anderen die Hotel Des Indes bekeken, boekten vaak deze deals",
+    "subject": "Anderen die [Hotelnaam] bekeken, boekten vaak deze deals",
     "preheader": "Misschien zit jouw volgende verblijf erbij.",
     "variantOf": "crm-winkelmandje-2-dagen"
   },
@@ -122,7 +122,7 @@
     "title": "Dit moeten we vaker doen (quote en footer)",
     "description": "Voorbeeldmail voor de gastquote en de footer: footervariant 0.",
     "subject": "Vandaag een jaar geleden 🎉",
-    "preheader": "Je verblijf in Hotel Des Indes, en een code voor €25 korting.",
+    "preheader": "Je verblijf in [Hotelnaam], en een code voor €25 korting.",
     "variantOf": "crm-vaker-doen",
     "variantLabel": "Footer 0"
   },
@@ -131,7 +131,7 @@
     "title": "Dit moeten we vaker doen (quote en footer)",
     "description": "Voorbeeldmail voor de gastquote en de footer: footervariant 1.",
     "subject": "Vandaag een jaar geleden 🎉",
-    "preheader": "Je verblijf in Hotel Des Indes, en een code voor €25 korting.",
+    "preheader": "Je verblijf in [Hotelnaam], en een code voor €25 korting.",
     "variantLabel": "Footer 1"
   },
   {
@@ -139,7 +139,7 @@
     "title": "Dit moeten we vaker doen (quote en footer)",
     "description": "Voorbeeldmail voor de gastquote en de footer: footervariant 2.",
     "subject": "Vandaag een jaar geleden 🎉",
-    "preheader": "Je verblijf in Hotel Des Indes, en een code voor €25 korting.",
+    "preheader": "Je verblijf in [Hotelnaam], en een code voor €25 korting.",
     "variantOf": "crm-vaker-doen",
     "variantLabel": "Footer 2"
   },
@@ -148,7 +148,7 @@
     "title": "Dit moeten we vaker doen (quote en footer)",
     "description": "Voorbeeldmail voor de gastquote en de footer: footervariant 3.",
     "subject": "Vandaag een jaar geleden 🎉",
-    "preheader": "Je verblijf in Hotel Des Indes, en een code voor €25 korting.",
+    "preheader": "Je verblijf in [Hotelnaam], en een code voor €25 korting.",
     "variantOf": "crm-vaker-doen",
     "variantLabel": "Footer 3"
   },
