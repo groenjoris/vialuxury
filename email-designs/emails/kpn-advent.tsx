@@ -839,7 +839,8 @@ export const n2Props = {
   lockup: true,
   heading: "Alles geregeld, jij hoeft alleen te genieten",
   intro: "Een arrangement is alles wat een paar dagen weg fijn maakt, al voor je geregeld. Je checkt in, geniet van de wellness of maakt een frisse wandeling, schuift aan voor het diner en wordt de volgende ochtend wakker zonder wekker. Wat er precies bij zit, hangt af van het arrangement dat je kiest.",
-  cta: { label: "Ontdek alle arrangementen", href: `${site}/first-release/search` },
+  // Deze knop gaat naar de homepage, niet naar het zoekscherm (feedback 17-12-2026).
+  cta: { label: "Ontdek alle arrangementen", href: "https://vialuxury.com/nl-NL" },
   dagenAlsBeeld: true,
   dagen: {
     title: "Zo kan jouw verblijf eruitzien",
