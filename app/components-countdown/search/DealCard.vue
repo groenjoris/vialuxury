@@ -171,7 +171,7 @@
               </div>
 
               <!-- Countdown-prototype: tijdelijke actie, de klok staat boven de prijs. -->
-              <p v-if="countdown" class="deal-card-v2__timer">
+              <p v-if="toonCountdown" class="deal-card-v2__timer">
                 <CountdownDealTimer variant="card" />
               </p>
 
@@ -217,7 +217,7 @@
             <p class="deal-card-v2__meta-line deal-card-v2__meta-line--small deal-card-v2__meta-line--right">
               {{ PRICED_PERSONS }} {{ PRICED_PERSONS === 1 ? 'persoon' : 'personen' }}, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}
             </p>
-            <p v-if="countdown" class="deal-card-v2__timer deal-card-v2__timer--right">
+            <p v-if="toonCountdown" class="deal-card-v2__timer deal-card-v2__timer--right">
               <CountdownDealTimer variant="card" />
             </p>
             <p class="deal-card-v2__price-line deal-card-v2__price-line--right">
@@ -256,6 +256,7 @@
 <script setup lang="ts">
 import type { SearchHotel, SearchHotelDeal } from '~/types/searchHotel'
 import { formatPrice } from '~/utils-countdown/formatPrice'
+import { isCountdownDeal } from '~/composables-countdown/useCountdownDeal'
 import { formatDateShort } from '~/utils-countdown/formatDate'
 import dayjs from 'dayjs'
 import { pickSmartInclusions } from '~/utils-countdown/smartInclusions'
@@ -282,6 +283,10 @@ const { persons, rooms, arrivalDate } = useCountdownSearchState()
 // present, else the deal slug.
 const { isFavorite: isFav, toggle: toggleFav } = useCountdownFavorites()
 const favKey = computed(() => props.hotel?.slug || props.deal.slug)
+
+/** Countdown-prototype: het arrangement met de tijdelijke actie krijgt de klok overal waar
+ *  zijn kaart staat (homepage, zoekresultaten, hotelpagina), net als bij de grote webshops. */
+const toonCountdown = computed(() => props.countdown || isCountdownDeal(props.deal.slug))
 const isFavorite = computed(() => isFav(favKey.value))
 
 const props = defineProps<{
