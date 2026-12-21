@@ -96,6 +96,7 @@
               :deal="featuredDesIndesDeal"
               :grid-mode="true"
               :hide-bar="true"
+              :countdown="true"
               :cta-label="isMobile ? 'Bekijk' : 'Bekijk arrangement'"
             />
           </div>

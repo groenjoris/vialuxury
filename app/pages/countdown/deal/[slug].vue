@@ -85,6 +85,11 @@
              "Bekijk details" actually scrolls past this block). -->
         <section class="deal-page__sidebar-mobile container">
           <div class="deal-page__col-right deal-page__col-right--mobile">
+            <!-- Countdown-prototype: de tijdelijke actie op dit arrangement. -->
+            <p v-if="toonCountdown" class="sidebar__timer">
+              <CountdownDealTimer variant="deal" />
+            </p>
+
             <!-- Inclusions -->
             <h3 class="sidebar__title">{{ t('sidebar.arrangementFullTitle') }}</h3>
             <ul class="sidebar__inc-list">
@@ -502,6 +507,11 @@
         <!-- Right column wrapper: sidebar card + Yvette banner stacked -->
         <div v-if="!isMobile" class="deal-page__col-right-stack">
         <div class="deal-page__col-right">
+          <!-- Countdown-prototype: de tijdelijke actie op dit arrangement. -->
+          <p v-if="toonCountdown" class="sidebar__timer">
+            <CountdownDealTimer variant="deal" />
+          </p>
+
           <!-- Inclusions -->
           <h3 class="sidebar__title">
             {{ t('sidebar.arrangementFullTitle') }}
@@ -954,6 +964,7 @@ import { generateDealAvailability } from '~/data/mock/deal-pricing'
 import { PRICED_PERSONS, minRoomsFor } from '~/utils-countdown/priceFormula'
 import { matchIcon } from '~/utils-countdown/iconMatcher'
 import { roomsLeftForDeal } from '~/utils-countdown/scarcity'
+import { isCountdownDeal } from '~/composables-countdown/useCountdownDeal'
 import { nightsLabel, nightsWord, personsLabel, roomsLabel } from '~/utils-countdown/plural'
 import {
   mappedPackagesByPermalink,
@@ -1254,6 +1265,9 @@ const showPartnerLogo = computed(() => {
 
 const hotel = ref(initialHotel)
 const currentDeal = computed(() => store.currentDeal)
+
+/** Countdown-prototype: alleen het uitgelichte arrangement van de homepage heeft de actieklok. */
+const toonCountdown = computed(() => isCountdownDeal(routeSlug.value))
 // Gallery = hotel photos + the two example cycling-route maps (with captions)
 // on cycling deals — see ~/data/fietskaarten.ts.
 const galleryImages = computed(() => withFietskaarten(hotel.value.images, currentDeal.value))
@@ -1797,6 +1811,8 @@ onMounted(() => {
    set here; the row's order / sizing / alignment all live in the
    component. */
 .sidebar__price-row { margin-bottom: 2px; }
+/* Countdown-prototype: de actieklok staat boven de prijs. */
+.sidebar__timer { margin: 0 0 10px; }
 .sidebar__price-meta { font-size: 13px; color: var(--color-text-secondary); margin-bottom: var(--space-md); }
 .sidebar__disclaimer { font-size: 12px; line-height: 1.5; color: var(--color-text-muted); margin-bottom: var(--space-md); }
 /* German "Zusätzliche Kosten" block — replaces the long NL/EN

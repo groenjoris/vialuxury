@@ -170,6 +170,11 @@
                 <p v-for="msg in mismatchMessages" :key="msg" class="deal-card-v2__mismatch-msg">{{ msg }}</p>
               </div>
 
+              <!-- Countdown-prototype: tijdelijke actie, de klok staat boven de prijs. -->
+              <p v-if="countdown" class="deal-card-v2__timer">
+                <CountdownDealTimer variant="card" />
+              </p>
+
               <div class="deal-card-v2__grid-price-row">
                 <p
                   class="deal-card-v2__meta-line"
@@ -211,6 +216,9 @@
           <template v-else>
             <p class="deal-card-v2__meta-line deal-card-v2__meta-line--small deal-card-v2__meta-line--right">
               {{ PRICED_PERSONS }} {{ PRICED_PERSONS === 1 ? 'persoon' : 'personen' }}, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}
+            </p>
+            <p v-if="countdown" class="deal-card-v2__timer deal-card-v2__timer--right">
+              <CountdownDealTimer variant="card" />
             </p>
             <p class="deal-card-v2__price-line deal-card-v2__price-line--right">
               <span class="deal-card-v2__price-prefix">Vanaf</span>
@@ -325,6 +333,8 @@ const props = defineProps<{
   ctaLabel?: string
   /** Red mismatch messages stacked above the meta line (hotel page). */
   mismatchMessages?: string[]
+  /** Countdown-prototype: toon de aflopende klok van de tijdelijke actie. */
+  countdown?: boolean
 }>()
 
 defineEmits<{ 'view-siblings': [] }>()
@@ -613,6 +623,15 @@ const includesBullets = computed<string[]>(() => {
 </script>
 
 <style scoped>
+/* Countdown-prototype: de klok staat als losse regel boven de prijs. */
+.deal-card-v2__timer {
+  margin: 0 0 8px;
+}
+
+.deal-card-v2__timer--right {
+  text-align: right;
+}
+
 .deal-card-v2 {
   display: flex;
   width: 100%;
