@@ -11,6 +11,7 @@ prefix, localStorage-keys, CSS-bestanden) zodat ze elkaar nooit raken:
 | Multi Hotel Trip (MHT) | `*-multi-hotel-trip` | `MultiHotelTrip*` / `useMultiHotelTrip*` | `/multi-hotel-trip/...` | `mht-*.css` |
 | MVP 12-11-2026 (MVP) | `*-mvp-trip` | `MvpTrip*` / `useMvpTrip*` | `/mvp-trip/...` | `mvp-*.css` |
 | Prijscommunicatie (PC) | `*-prijscommunicatie` | `Prijscommunicatie*` / `usePrijscommunicatie*` | `/prijscommunicatie/...` | `pc-*.css` |
+| Countdown (feature) | `*-countdown` | `Countdown*` / `useCountdown*` | `/countdown/...` | `cd-*.css` |
 | Huisstijl / Northstar | bevroren oude prototypes | `Huisstijl*` / `Northstar*` | | |
 
 Startscherm: `app/pages/index.vue`. Gedeeld: `app/data`, `app/types`,
@@ -22,6 +23,20 @@ mobiele site `app/pages/first-release/m/checkout/*`, `components-first-release/c
 `fr-mobile.global.ts`). Het is een poort van de MHT-checkout zónder vakantielogica; de
 MHT-checkout wijkt daardoor sterk af, dus R1-checkoutwijzigingen leveren bij de automatische
 sync (zie hieronder) vaak conflicten op — die in de MHT-bestanden oplossen.
+
+## Features: losstaande kopieën van R1 per feature
+
+Onder het kopje "Features" op het startscherm staan versies van de website waarin we één feature
+uitproberen. "Countdown" (2026-12-21) is de eerste: een volledige kopie van R1 gemaakt met
+`scripts/copy-r1-to-countdown.sh` (inclusief checkout, `app/data/cd-checkout/`, `cd-checkout.css`,
+middleware `cd-mobile.global.ts`, localStorage `vl_cd_*`). Volgt R1 niet; werk alleen in de
+`*-countdown`-bestanden.
+
+De feature zelf: een aflopende klok op het uitgelichte arrangement (Des Indes, culinair verblijf),
+tot het einde van de dag. `useCountdownDeal` (klok + `isCountdownDeal`) en `CountdownDealTimer`
+(varianten `card`, `deal`, `plat`). Op de dealkaarten en de arrangementpagina een rood vlak met
+klokje, in de favorieten en de checkout rode tekst met het kortingspercentage ervoor, zoals de
+tijdelijke acties van grote webshops. `/countdown/favorieten` toont de bewaarde arrangementen.
 
 ## Prijscommunicatie = losstaande kopie van R1 (sinds 2026-12-02, niet gesynchroniseerd)
 

@@ -25,6 +25,13 @@ export default defineNuxtConfig({
       prefix: 'FirstRelease',
       pathPrefix: false,
     },
+    // Countdown — losstaande kopie van Release 1 waarin de features worden
+    // uitgeprobeerd. Niet automatisch gesynchroniseerd met R1.
+    {
+      path: '~/components-countdown',
+      prefix: 'Countdown',
+      pathPrefix: false,
+    },
     // Second Release prototype — full independent copy of First Release.
     // All components auto-imported with a `SecondRelease` prefix.
     {
@@ -80,6 +87,7 @@ export default defineNuxtConfig({
   imports: {
     dirs: [
       'composables-first-release/**',
+      'composables-countdown/**',
       'composables-second-release/**',
       'composables-multi-hotel-trip/**',
       'composables-mvp-trip/**',
@@ -87,6 +95,7 @@ export default defineNuxtConfig({
       'composables-huisstijl/**',
       'composables-northstar/**',
       'stores-first-release/**',
+      'stores-countdown/**',
       'stores-second-release/**',
       'stores-multi-hotel-trip/**',
       'stores-mvp-trip/**',
@@ -125,6 +134,8 @@ export default defineNuxtConfig({
     '~/assets/css/variant-2.css',
     '~/assets/css/fr-variant-6.css',
     '~/assets/css/fr-home-variants.css',
+    '~/assets/css/cd-variant-6.css',
+    '~/assets/css/cd-home-variants.css',
     '~/assets/css/sr-variant-6.css',
     '~/assets/css/sr-home-variants.css',
     '~/assets/css/mht-variant-6.css',
@@ -135,6 +146,7 @@ export default defineNuxtConfig({
     '~/assets/css/pc-home-variants.css',
     // Checkout (room table) design system, scoped under .mht-checkout.
     '~/assets/css/fr-checkout.css',
+    '~/assets/css/cd-checkout.css',
     '~/assets/css/mht-checkout.css',
     '~/assets/css/mvp-checkout.css',
     '~/assets/css/pc-checkout.css',
