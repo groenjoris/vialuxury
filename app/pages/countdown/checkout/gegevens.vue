@@ -6,7 +6,7 @@
 // (flexibel) of als upsell (niet-terugbetaalbaar). De kamer-selectie komt via
 // gedeelde state uit de room table ('cd-checkout-selection').
 import { hotel, rooms as roomsData, dealName, pricing } from '~/data/cd-checkout/deal'
-import { CHECKOUT_BOOKING_FEE } from '~/data/cd-checkout/pricing'
+import { CHECKOUT_BOOKING_FEE, CHECKOUT_DISCOUNT_PCT } from '~/data/cd-checkout/pricing'
 import { useCountdownStickyFit } from '~/composables-countdown/useCountdownStickyFit'
 import { useCountdownMobileUa } from '~/composables-countdown/useCountdownMobileUa'
 
@@ -115,7 +115,7 @@ useHead({ title: 'Gegevens en betaalwijze — ViaLuxury' })
           <aside ref="sideEl" class="card side" :style="{ top: `${sideTop}px` }">
             <!-- Countdown-prototype: de actieprijs blijft aftellen tot in de checkout. -->
             <p class="side__timer">
-              <CountdownDealTimer variant="card" />
+              <CountdownDealTimer variant="plat" :korting="CHECKOUT_DISCOUNT_PCT" />
             </p>
 
             <div class="side__hotel">

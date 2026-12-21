@@ -5,7 +5,7 @@
 // horizontale rij tariefkaarten (Booking.com-patroon, in de ViaLuxury-stijl).
 // Boven de kamers een samenvatting van de boeking.
 import { hotel, rooms as roomsData, dealName, pricing } from '~/data/cd-checkout/deal'
-import { CHECKOUT_WAS_FACTOR, CHECKOUT_BOOKING_FEE } from '~/data/cd-checkout/pricing'
+import { CHECKOUT_WAS_FACTOR, CHECKOUT_BOOKING_FEE, CHECKOUT_DISCOUNT_PCT } from '~/data/cd-checkout/pricing'
 
 // Kalenderkoppeling: zelfde state + delta-patroon als de desktop-tabel.
 const checkoutDay = useState<{ price: number; checkIn?: string; checkOut?: string } | null>(
@@ -184,7 +184,7 @@ useHead({ title: 'Kies je kamer — ViaLuxury' })
       <main class="mpage__main">
         <!-- Countdown-prototype: de actieprijs blijft aftellen tot in de checkout. -->
         <p class="mtimer">
-          <CountdownDealTimer variant="card" />
+          <CountdownDealTimer variant="plat" :korting="CHECKOUT_DISCOUNT_PCT" />
         </p>
 
         <h1 class="mtitle">Controleer je boeking</h1>

@@ -172,7 +172,7 @@
 
               <!-- Countdown-prototype: tijdelijke actie, de klok staat boven de prijs. -->
               <p v-if="toonCountdown" class="deal-card-v2__timer">
-                <CountdownDealTimer variant="card" />
+                <CountdownDealTimer :variant="timerStijl === 'plat' ? 'plat' : 'card'" />
               </p>
 
               <div class="deal-card-v2__grid-price-row">
@@ -218,7 +218,7 @@
               {{ PRICED_PERSONS }} {{ PRICED_PERSONS === 1 ? 'persoon' : 'personen' }}, {{ deal.nights }} {{ deal.nights === 1 ? 'nacht' : 'nachten' }}
             </p>
             <p v-if="toonCountdown" class="deal-card-v2__timer deal-card-v2__timer--right">
-              <CountdownDealTimer variant="card" />
+              <CountdownDealTimer :variant="timerStijl === 'plat' ? 'plat' : 'card'" />
             </p>
             <p class="deal-card-v2__price-line deal-card-v2__price-line--right">
               <span class="deal-card-v2__price-prefix">Vanaf</span>
@@ -340,6 +340,9 @@ const props = defineProps<{
   mismatchMessages?: string[]
   /** Countdown-prototype: toon de aflopende klok van de tijdelijke actie. */
   countdown?: boolean
+  /** Countdown-prototype: `plat` toont de klok als rode tekst (winkelwagen),
+   *  standaard is het rode blokje zoals op de homepage. */
+  timerStijl?: 'badge' | 'plat'
 }>()
 
 defineEmits<{ 'view-siblings': [] }>()

@@ -3,7 +3,7 @@
 // site (niet responsive), overgenomen uit het flexibel-annuleren prototype:
 // alleen de kalender, geen samenvatting. Een datumkeuze scrollt naar de CTA.
 // Op een telefoon stuurt de fr-mobile middleware hier automatisch naartoe.
-import { CHECKOUT_NIGHTS } from '~/data/cd-checkout/pricing'
+import { CHECKOUT_NIGHTS, CHECKOUT_DISCOUNT_PCT } from '~/data/cd-checkout/pricing'
 
 const MONTH_NAMES = [
   'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
@@ -137,7 +137,7 @@ useHead({ title: 'Selecteer aankomstdatum — ViaLuxury' })
       <main class="mpage__main">
         <!-- Countdown-prototype: de actieprijs blijft aftellen tot in de checkout. -->
         <p class="mtimer">
-          <CountdownDealTimer variant="card" />
+          <CountdownDealTimer variant="plat" :korting="CHECKOUT_DISCOUNT_PCT" />
         </p>
 
         <header class="mhead">

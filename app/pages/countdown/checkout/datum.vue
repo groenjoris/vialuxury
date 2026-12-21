@@ -5,7 +5,7 @@
 // kamerkeuze). Vanaf de dealpagina kom je hier als er nog geen datum gekozen
 // is; "Opslaan en doorgaan" leidt naar de kamerkeuze (room table).
 import { hotel, dealName } from '~/data/cd-checkout/deal'
-import { CHECKOUT_NIGHTS } from '~/data/cd-checkout/pricing'
+import { CHECKOUT_NIGHTS, CHECKOUT_DISCOUNT_PCT } from '~/data/cd-checkout/pricing'
 import { useCountdownStickyFit } from '~/composables-countdown/useCountdownStickyFit'
 
 const MONTH_NAMES = [
@@ -235,7 +235,7 @@ useHead({ title: 'Kies datum — ViaLuxury' })
           <aside ref="sideEl" class="card side" :style="{ top: `${sideTop}px` }">
             <!-- Countdown-prototype: de actieprijs blijft aftellen tot in de checkout. -->
             <p class="side__timer">
-              <CountdownDealTimer variant="card" />
+              <CountdownDealTimer variant="plat" :korting="CHECKOUT_DISCOUNT_PCT" />
             </p>
 
             <div class="side__hotel">

@@ -21,6 +21,7 @@
           :deal="item.deal"
           :grid-mode="true"
           :hide-bar="true"
+          timer-stijl="plat"
         />
       </div>
 

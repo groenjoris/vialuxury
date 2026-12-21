@@ -12,3 +12,7 @@ export const CHECKOUT_BOOKING_FEE = 27.5
 
 // Vast verblijf van 2 nachten (aankomstdag "in", tussendag, vertrekdag "uit").
 export const CHECKOUT_NIGHTS = 2
+
+/** Kortingspercentage van het arrangement, afgeleid van de kortingsfactor hierboven.
+ *  Gebruikt naast de aflopende klok in de checkout (47%). */
+export const CHECKOUT_DISCOUNT_PCT = Math.round((1 - CHECKOUT_WAS_FACTOR) * 100)

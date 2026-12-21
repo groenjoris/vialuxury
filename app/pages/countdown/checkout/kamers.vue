@@ -5,7 +5,7 @@
 // Bereikt via "Ik ga boeken" op de dealpagina (met datum) of via de
 // kalenderstap; "Opslaan en doorgaan" leidt naar de gegevenspagina.
 import { hotel, rooms as roomsData, dealName } from '~/data/cd-checkout/deal'
-import { CHECKOUT_BOOKING_FEE } from '~/data/cd-checkout/pricing'
+import { CHECKOUT_BOOKING_FEE, CHECKOUT_DISCOUNT_PCT } from '~/data/cd-checkout/pricing'
 import { useCountdownStickyFit } from '~/composables-countdown/useCountdownStickyFit'
 
 const nights = computed(() => 2)
@@ -96,7 +96,7 @@ useHead({ title: 'Kies je kamertype — ViaLuxury' })
           <aside ref="sideEl" class="card side" :style="{ top: `${sideTop}px` }">
             <!-- Countdown-prototype: de actieprijs blijft aftellen tot in de checkout. -->
             <p class="side__timer">
-              <CountdownDealTimer variant="card" />
+              <CountdownDealTimer variant="plat" :korting="CHECKOUT_DISCOUNT_PCT" />
             </p>
 
             <div class="side__hotel">
