@@ -233,6 +233,11 @@ useHead({ title: 'Kies datum — ViaLuxury' })
         <!-- Sidebar -->
         <div class="col-summary">
           <aside ref="sideEl" class="card side" :style="{ top: `${sideTop}px` }">
+            <!-- Countdown-prototype: de actieprijs blijft aftellen tot in de checkout. -->
+            <p class="side__timer">
+              <CountdownDealTimer variant="card" />
+            </p>
+
             <div class="side__hotel">
               <img class="side__thumb" :src="hotel.thumb" :alt="hotel.name" />
               <div>
@@ -481,6 +486,10 @@ useHead({ title: 'Kies datum — ViaLuxury' })
   top: 16px;
   box-shadow: none;
 }
+.side__timer {
+  margin: 0 0 12px;
+}
+
 .side__hotel {
   display: flex;
   gap: 12px;

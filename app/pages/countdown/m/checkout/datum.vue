@@ -135,6 +135,11 @@ useHead({ title: 'Selecteer aankomstdatum — ViaLuxury' })
       <CountdownCheckoutMobileHeader :step="1" />
 
       <main class="mpage__main">
+        <!-- Countdown-prototype: de actieprijs blijft aftellen tot in de checkout. -->
+        <p class="mtimer">
+          <CountdownDealTimer variant="card" />
+        </p>
+
         <header class="mhead">
           <h1 class="mtitle">Selecteer aankomstdatum</h1>
           <!-- Subtitel: toelichting op de prijzen in de kalender, links uitgelijnd met de titel -->
@@ -238,6 +243,10 @@ useHead({ title: 'Selecteer aankomstdatum — ViaLuxury' })
   flex-direction: column;
   gap: 24px;
 }
+.mtimer {
+  margin: 0 0 12px;
+}
+
 .mtitle {
   font-size: 34px;
   line-height: 42px;

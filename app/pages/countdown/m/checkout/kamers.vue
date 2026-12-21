@@ -182,6 +182,11 @@ useHead({ title: 'Kies je kamer — ViaLuxury' })
       <CountdownCheckoutMobileHeader :step="2" />
 
       <main class="mpage__main">
+        <!-- Countdown-prototype: de actieprijs blijft aftellen tot in de checkout. -->
+        <p class="mtimer">
+          <CountdownDealTimer variant="card" />
+        </p>
+
         <h1 class="mtitle">Controleer je boeking</h1>
 
         <!-- Samenvatting van de boeking -->
@@ -414,6 +419,10 @@ useHead({ title: 'Kies je kamer — ViaLuxury' })
   flex-direction: column;
   gap: 24px;
 }
+.mtimer {
+  margin: 0 0 12px;
+}
+
 .mtitle {
   font-size: 34px;
   line-height: 42px;
