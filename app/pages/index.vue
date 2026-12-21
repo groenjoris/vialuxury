@@ -28,6 +28,23 @@
         </div>
       </section>
 
+      <!-- Features — losstaande kopieën van het Redesign waarin we een losse feature
+           uitproberen. Elke versie heeft een eigen naam en een eigen namespace, en loopt
+           niet mee met R1. -->
+      <section class="start-section">
+        <h2 class="start-section__title">Features</h2>
+        <p class="start-section__lead">
+          Versies van de website waarin we één feature uitproberen
+        </p>
+        <div class="start-section__buttons">
+          <button
+            type="button"
+            class="start-btn start-btn--primary"
+            @click="startCountdownFromHome"
+          >Countdown</button>
+        </div>
+      </section>
+
       <!-- Multi Hotel Trip — namespaced copy of First Release (kept in sync
            via scripts/sync-r1-to-mht.sh) plus the room-table checkout merged
            in from the flexibel-annuleren prototype. New concept: vakanties
@@ -214,6 +231,19 @@ const {
   clearDestinations: clearDestinationsSr,
 } = useSecondReleaseSearchState()
 
+// Countdown — losstaande kopie van R1 met eigen composables.
+const { setHeroPhotoIndex: setHeroPhotoIndexCd } = useCountdownHomeVariant()
+const { clear: clearCd } = useCountdownPartner()
+const {
+  clearArrivalDate: clearArrivalDateCd,
+  setSearchGroup: setSearchGroupCd,
+  clearDuration: clearDurationCd,
+  setFlexibility: setFlexibilityCd,
+  resetBudget: resetBudgetCd,
+  clearFilterTags: clearFilterTagsCd,
+  clearDestinations: clearDestinationsCd,
+} = useCountdownSearchState()
+
 // Multi Hotel Trip mirror — namespaced copy of First Release with its own composables.
 const { setHeroPhotoIndex: setHeroPhotoIndexMht } = useMultiHotelTripHomeVariant()
 const { clear: clearMht } = useMultiHotelTripPartner()
@@ -246,6 +276,7 @@ onMounted(() => {
   clearNs()
   clearSr()
   clearMht()
+  clearCd()
 })
 
 const fakeDoor = useFirstReleaseFakeDoor()
@@ -293,6 +324,23 @@ function startHotelFirstFromHome() {
   setHomeVariant('hf')
   setHeroPhotoIndex(0)   // always open on picture 1 (the default hero)
   navigateTo('/first-release/home')
+}
+
+/** Countdown — de featureversie van de website. Eigen zoek- en partnerstatus, dus hij start
+ *  net zo schoon als het Redesign zelf. */
+function startCountdownFromHome() {
+  resetAll()
+  clearCd()
+  clearArrivalDateCd()
+  setSearchGroupCd(2, 1)
+  clearDurationCd()
+  setFlexibilityCd(0)
+  resetBudgetCd()
+  clearFilterTagsCd()
+  clearDestinationsCd()
+  setHomeVariant('hf')
+  setHeroPhotoIndexCd(0)
+  navigateTo('/countdown/home')
 }
 
 /** Fake door-test "variabel reisgezelschap" (vak Variable Travel Group): het Redesign (R1)

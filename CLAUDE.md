@@ -10,6 +10,7 @@ prefix, localStorage-keys, CSS-bestanden) zodat ze elkaar nooit raken:
 | Release 2 (R2, "Variable Travel Group") | `*-second-release` | `SecondRelease*` / `useSecondRelease*` | `/second-release/...` | `sr-*.css` |
 | Multi Hotel Trip (MHT) | `*-multi-hotel-trip` | `MultiHotelTrip*` / `useMultiHotelTrip*` | `/multi-hotel-trip/...` | `mht-*.css` |
 | MVP 12-11-2026 (MVP) | `*-mvp-trip` | `MvpTrip*` / `useMvpTrip*` | `/mvp-trip/...` | `mvp-*.css` |
+| Countdown (feature) | `*-countdown` | `Countdown*` / `useCountdown*` | `/countdown/...` | `cd-*.css` |
 | Huisstijl / Northstar | bevroren oude prototypes | `Huisstijl*` / `Northstar*` | | |
 
 Startscherm: `app/pages/index.vue`. Gedeeld: `app/data`, `app/types`,
@@ -867,3 +868,11 @@ hotels en foto's komen nog uit het bestaande aanbod, net als de Klaviyo-namen vo
 
 - Verifieer wijzigingen in de browser (dev server `npm run dev`, poort 3000,
   wachtwoordpagina: `dealfirst`), commit en push daarna direct naar `main`.
+
+## Features: losstaande kopieën van R1 per feature
+
+Onder het kopje "Features" op het startscherm staan versies van de website
+waarin we één feature uitproberen. "Countdown" (21-12-2026) is de eerste: een
+volledige kopie van R1 in een eigen namespace, gemaakt met
+`scripts/copy-r1-to-countdown.sh`. Zo'n kopie synct niet mee met R1; werk er
+alleen in de `*-countdown`-bestanden.
