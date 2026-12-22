@@ -106,6 +106,9 @@
         <div class="start-section__buttons">
           <NuxtLink class="start-btn" to="/crm/crm-winkelmandje">CRM-mails (concept)</NuxtLink>
           <NuxtLink class="start-btn" to="/commercieel">Commerciële mails (concept)</NuxtLink>
+          <!-- Kopie van de commerciële mails voor MHR (rondreizen met de auto), eigen omgeving
+               /mhr-commercieel. -->
+          <NuxtLink class="start-btn" to="/mhr-commercieel">MHR commerciële mails</NuxtLink>
           <!-- De uitgewerkte automationmails voor Klaviyo (slug = de Klaviyo-naam). -->
           <NuxtLink class="start-btn" to="/automation/v01_tf021_fl011_nl-NL_1_abandoned_cart">Automations</NuxtLink>
           <!-- De herhaalboekingflow (fl010) heeft een eigen omgeving. -->

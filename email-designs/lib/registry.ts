@@ -19,6 +19,9 @@ import CommercieelActie from "../emails/commercieel-actie";
 import CommercieelTekst from "../emails/commercieel-tekst";
 import CommercieelCadeaukaart from "../emails/commercieel-cadeaukaart";
 import CommercieelDedicatedHotel from "../emails/commercieel-dedicated-hotel";
+import MhrCommercieelContentMultiDeal from "../emails/mhr-commercieel-content-multi-deal";
+import MhrCommercieelActie from "../emails/mhr-commercieel-actie";
+import MhrCommercieelDedicatedRondreis from "../emails/mhr-commercieel-dedicated-rondreis";
 import { incheckMails } from "./incheckMails";
 import AutomationRepeat, { repeat1Props, repeat2Props, repeat3Props, repeat4Props, repeat5Props, repeat6Props, repeat7Props, repeat8Props, repeat9Props, repeat10Props, repeat11Props } from "../emails/automation-repeat";
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
@@ -32,6 +35,8 @@ const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
 // "crm": concept-mails voor het CRM-project (alleen light, eigen lijst app/data/crm-emails.json).
 // "commercieel": commerciële mails (nieuwsbrieven en acties; alleen light, eigen lijst
 // app/data/commercieel-emails.json, preview /commercieel/<slug>).
+// "mhr-commercieel": kopie van de commerciële mails voor MHR, eigen lijst
+// app/data/mhr-commercieel-emails.json, preview /mhr-commercieel/<slug>.
 // "repeat": de mails van de herhaalboekingflow fl010 (eigen omgeving /repeat-booking, lijst
 // app/data/repeat-emails.json).
 // "kpn": de opvolgflow na de KPN Attentkalender (alleen light, eigen lijst
@@ -39,7 +44,7 @@ const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
 // "automation": de uitgewerkte automationmails voor Klaviyo (alleen light, eigen lijst
 // app/data/automation-emails.json). De slug is exact de Klaviyo-naam uit de briefing, zodat de
 // geëxporteerde HTML (public/emails/<slug>.html) net zo heet als de template in Klaviyo.
-export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel" | "kpn";
+export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel" | "mhr-commercieel" | "kpn";
 
 export type EmailEntry = {
   slug: string;
@@ -489,6 +494,45 @@ export const emails: EmailEntry[] = [
         subject: "Geef een cadeaukaart, krijg zelf tot €120 korting",
         preheader: "Het cadeau waar ze nog jaren over vertellen.",
         Component: CommercieelCadeaukaart,
+      },
+  ]),
+  // ── MHR commerciële mails (kopie van de commerciële mails, eigen omgeving /mhr-commercieel) ──
+    // Elke commerciële mail bestaat ook als mobiele versie (schakelaar "Desktop | Mobiel" in de preview,
+  // slug <slug>-mobiel, prop `mobile`: de deals als gridview-kaart). Content en Dedicated hebben
+  // daarnaast vier varianten van de opening (zie CampaignOpening).
+  ...withMobile([
+    ...openingVariants.map(([variant, suffix, label]): EmailEntry => ({
+      slug: `mhr-commercieel-content-multi-deal${suffix}`,
+      title: "Content (Multi-reis)",
+      description: "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als route card van de website (collage met routekaartje, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij.",
+      section: "mhr-commercieel",
+      subject: "Onze mooiste rondreizen met de auto",
+      preheader: "Drie hotels, één route, alles geregeld.",
+      ...(suffix ? { variantOf: "mhr-commercieel-content-multi-deal" } : {}),
+      variantLabel: label,
+      Component: MhrCommercieelContentMultiDeal,
+      props: { ...MhrCommercieelContentMultiDeal.PreviewProps, variant },
+    })),
+    ...openingVariants.map(([variant, suffix, label]): EmailEntry => ({
+      slug: `mhr-commercieel-dedicated-rondreis${suffix}`,
+      title: "Dedicated rondreis (MHR)",
+      description: "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de route card van de website (collage met routekaartje, autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
+      section: "mhr-commercieel",
+      subject: "7 dagen Noord-Frankrijk & de Opaalkust, vanaf €799",
+      preheader: "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.",
+      ...(suffix ? { variantOf: "mhr-commercieel-dedicated-rondreis" } : {}),
+      variantLabel: label,
+      Component: MhrCommercieelDedicatedRondreis,
+      props: { ...MhrCommercieelDedicatedRondreis.PreviewProps, variant },
+    })),
+    {
+        slug: "mhr-commercieel-actie",
+        title: "Actie (Goodiebox)",
+        description: "Een cadeau of extra bij een boeking: actiefoto, titel met de deadline, korte brief, de actiecode als coupon, vier geselecteerde rondreizen als route card en een knop naar alle rondreizen.",
+        section: "mhr-commercieel",
+        subject: "Sanne, je Goodiebox t.w.v. €150 staat klaar",
+        preheader: "Boek voor 7 december en hij is van jou.",
+        Component: MhrCommercieelActie,
       },
   ]),
   // ── Automationmails (fase 1) ─────────────────────────────────────────────────────────────

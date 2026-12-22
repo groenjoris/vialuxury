@@ -1,0 +1,558 @@
+{
+  "7-daagse-rondreis-noord-frankrijk-opaalkust-2": {
+    "slug": "7-daagse-rondreis-noord-frankrijk-opaalkust-2",
+    "title": "7-Daagse rondreis door Noord-Frankrijk & de Opaalkust",
+    "tripType": "Autovakantie met 3 hotels",
+    "places": "Toerkonje · Lumbres · Hardelot-Plage",
+    "nights": 6,
+    "priceFor": "2 personen, 6 nachten",
+    "price": "€799",
+    "original": "€1.305",
+    "discount": "-39%",
+    "includes": [
+      "Dagelijks ontbijtbuffet",
+      "3 x 3-Gangendiner",
+      "Toegang tot de wellness",
+      "Gebruik van buitenzwembad"
+    ],
+    "allIncludes": [
+      "Dagelijks ontbijtbuffet",
+      "3 x 3-Gangendiner",
+      "Toegang tot de wellness",
+      "Gebruik van buitenzwembad",
+      "Gebruik van sauna",
+      "3 x Late check-out",
+      "Gratis parkeren bij 2 hotels"
+    ],
+    "image": "https://asset.vialuxury.com/assets/a65df545-180e-46e4-ac2d-a50ba2cc6282?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/a65df545-180e-46e4-ac2d-a50ba2cc6282?key=card",
+      "https://asset.vialuxury.com/assets/b2bf0af8-102e-4550-a850-252a87788c70?key=card",
+      "https://asset.vialuxury.com/assets/b0b57a4e-5969-4b97-be9d-645ab9f789ab?key=card",
+      "https://asset.vialuxury.com/assets/221e6740-9ed9-4ea2-a3eb-6421395c60ee?key=card",
+      "https://asset.vialuxury.com/assets/f63f90a0-ac57-47ed-894e-bc06c5a68c45?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Quai Central",
+        "place": "Toerkonje",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/eb1069d2-402b-4e97-91f2-5e6895cb25bb?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Hôtel du Golf",
+        "place": "Lumbres",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/43c46fb5-520f-45fb-bcf0-648fc20cba0e?key=card",
+        "driveMinutes": 79
+      },
+      {
+        "nr": 3,
+        "name": "Hôtel du Parc",
+        "place": "Hardelot-Plage",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/21ef0bdf-1cc4-4e72-a2b4-59e2bf0c6f6b?key=card",
+        "driveMinutes": 47
+      }
+    ],
+    "itinerary": [
+      "Reis van huis naar Quai Central & 3-gangendiner",
+      "Ontdek historisch Arras, Lille of Louvre-Lens",
+      "Reis van Quai Central naar Hôtel du Golf & 3-gangendiner",
+      "Ontdek Saint-Omer & de Audomarois",
+      "Reis van Hôtel du Golf naar Hôtel du Parc & 3-gangendiner",
+      "Ontdek de krijtrotsen & stranden van de Opaalkust",
+      "Uitgebreid ontbijt & reis terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/7-daagse-rondreis-noord-frankrijk-opaalkust-2"
+  },
+  "7-daagse-rondreis-door-bourgondisch-zuid-limburg": {
+    "slug": "7-daagse-rondreis-door-bourgondisch-zuid-limburg",
+    "title": "7-Daagse culinaire rondreis door bourgondisch Zuid-Limburg",
+    "tripType": "Autovakantie met 3 hotels",
+    "places": "Sittard · Lanaken · ‘s Gravenvoeren",
+    "nights": 6,
+    "priceFor": "2 personen, 6 nachten",
+    "price": "€1.199",
+    "original": "€2.081",
+    "discount": "-42%",
+    "includes": [
+      "Dagelijks uitgebreid ontbijtbuffet",
+      "2 x 3-gangendiner & 1 x 4-gangendiner",
+      "Kamerupgrade naar een luxer kamertype bij Hotel Merici",
+      "Kamerupgrade naar een Estate Suite met bad bij Landgoed Altenbroek"
+    ],
+    "allIncludes": [
+      "Dagelijks uitgebreid ontbijtbuffet",
+      "2 x 3-gangendiner & 1 x 4-gangendiner",
+      "Kamerupgrade naar een luxer kamertype bij Hotel Merici",
+      "Kamerupgrade naar een Estate Suite met bad bij Landgoed Altenbroek",
+      "Welkomstdrankje bij 2 hotels",
+      "Early check-in bij 2 hotels",
+      "Late check-out in alle 3 hotels",
+      "Gratis parkeren bij 2 hotels"
+    ],
+    "image": "https://asset.vialuxury.com/assets/719b80d0-f75e-4202-b5c2-3558d437a7ba?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/719b80d0-f75e-4202-b5c2-3558d437a7ba?key=card",
+      "https://asset.vialuxury.com/assets/e3c2dc3e-5bd2-4665-813a-38bf8770e82c?key=card",
+      "https://asset.vialuxury.com/assets/1b9f35eb-a2bc-4aff-9cc5-daa9a5c5ea0c?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Hotel Merici",
+        "place": "Sittard",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/c6184a5b-36d6-490f-afd2-40d151f977d7?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Boutique Hotel Annamaes",
+        "place": "Lanaken",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/b4219d7a-1bfd-41bc-bbf8-c6090a38d657?key=card",
+        "driveMinutes": 35
+      },
+      {
+        "nr": 3,
+        "name": "Landgoed Altenbroek",
+        "place": "‘s Gravenvoeren",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/d26d6fb8-0cef-418b-9dd3-a2a53baa59b3?key=card",
+        "driveMinutes": 30
+      }
+    ],
+    "itinerary": [
+      "Reis van huis naar Hotel Merici & 3-gangendiner",
+      "Wandel tussen de wijnranken & ontdek historisch Sittard",
+      "Van Hotel Merici naar Boutique Hotel Annamaes & 4-gangendiner",
+      "Ontdek de Apostelhoeve, Maastricht & de Maasvallei",
+      "Van Boutique Hotel Annamaes naar Landgoed Altenbroek & 3-gangendiner",
+      "Ontdek het Limburgse Heuvelland, wijngaarden & vakwerkdorpjes",
+      "Uitgebreid ontbijt & ontspannen terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/7-daagse-rondreis-door-bourgondisch-zuid-limburg"
+  },
+  "7-daagse-rondreis-door-de-veluwe-achterhoek-en-twente": {
+    "slug": "7-daagse-rondreis-door-de-veluwe-achterhoek-en-twente",
+    "title": "7-Daagse rondreis door de Veluwe, Achterhoek & Twente",
+    "tripType": "Autovakantie met 3 hotels",
+    "places": "Elspeet · Bronkhorst · Enschede",
+    "nights": 6,
+    "priceFor": "2 personen, 6 nachten",
+    "price": "€799",
+    "original": "€1.513",
+    "discount": "-47%",
+    "includes": [
+      "Dagelijks uitgebreid ontbijt",
+      "3 x 3-gangendiner",
+      "Koffie met appeltaart bij Veluwe Hotel Stakenberg",
+      "Gebruik van de sauna bij Veluwe Hotel Stakenberg"
+    ],
+    "allIncludes": [
+      "Dagelijks uitgebreid ontbijt",
+      "3 x 3-gangendiner",
+      "Koffie met appeltaart bij Veluwe Hotel Stakenberg",
+      "Gebruik van de sauna bij Veluwe Hotel Stakenberg",
+      "Wandel- en fietsroutes bij Veluwe Hotel Stakenberg",
+      "1 dag gebruik van fietsen bij Herberg de Gouden Leeuw",
+      "Lunchpakket bij Herberg de Gouden Leeuw",
+      "Welkomstdrankje bij Resort Bad Boekelo",
+      "Hapje van de chef bij Resort Bad Boekelo",
+      "Gebruik van zwembad & wellness bij Resort Bad Boekelo",
+      "2 × late check-out",
+      "Gratis parkeren bij alle 3 hotels"
+    ],
+    "image": "https://asset.vialuxury.com/assets/6ead64f6-6894-4b4f-94c1-45be6efc0354?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/6ead64f6-6894-4b4f-94c1-45be6efc0354?key=card",
+      "https://asset.vialuxury.com/assets/a24a7e6f-dade-4eae-904d-7319622215bb?key=card",
+      "https://asset.vialuxury.com/assets/2a4f2edb-a47a-4bff-aa14-85e3ebd5a07e?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Veluwe Hotel Stakenberg",
+        "place": "Elspeet",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/e7f45d06-11e3-490a-b95d-3026522bbef9?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Herberg De Gouden Leeuw",
+        "place": "Bronkhorst",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/bc63555f-4c57-4ba6-a172-7340b964a737?key=card",
+        "driveMinutes": 65
+      },
+      {
+        "nr": 3,
+        "name": "Resort Bad Boekelo",
+        "place": "Enschede",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/454b4ee4-e61a-400c-b2d8-de53e9537b4a?key=card",
+        "driveMinutes": 60
+      }
+    ],
+    "itinerary": [
+      "Reis van huis naar Veluwe Hotel Stakenberg",
+      "Ontdek de prachtige natuur van de Veluwe en sfeervolle dorpjes & 3-gangendiner",
+      "Van Veluwe Hotel Stakenberg naar Herberg de Gouden Leeuw in Bronkhorst",
+      "Fiets door de Achterhoek, ontdek kastelen en landgoederen & 3-gangendiner",
+      "Van Herberg de Gouden Leeuw naar Resort Bad Boekelo & 3-gangendiner",
+      "Ontdek het Twentse coulisselandschap, landgoederen en gezellige dorpjes",
+      "Ontbijt, late check-out & ontspannen terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/7-daagse-rondreis-door-de-veluwe-achterhoek-en-twente"
+  },
+  "ontdek-de-hollandse-kustroute-in-7-dagen": {
+    "slug": "ontdek-de-hollandse-kustroute-in-7-dagen",
+    "title": "Ontdek de Hollandse Kustroute in 7 dagen",
+    "tripType": "Autovakantie met 3 hotels",
+    "places": "Den Haag · Bergen · De Koog - Texel",
+    "nights": 6,
+    "priceFor": "2 personen, 6 nachten",
+    "price": "€1.096",
+    "original": "€1.849",
+    "discount": "-41%",
+    "includes": [
+      "Dagelijks uitgebreid ontbijtbuffet",
+      "3 x 3-gangendiner",
+      "Kamerupgrade in 2 hotels",
+      "Shoppingbag met rosé bij De Plesman"
+    ],
+    "allIncludes": [
+      "Dagelijks uitgebreid ontbijtbuffet",
+      "3 x 3-gangendiner",
+      "Kamerupgrade in 2 hotels",
+      "Shoppingbag met rosé bij De Plesman",
+      "Welkomstdrankje bij Hotel Blooming",
+      "1 dag gebruik van stadsfietsen",
+      "Koffie met gebak bij Grand Hotel Opduin",
+      "Gebruik van zwembaden in 2 hotels",
+      "Gebruik van sauna bij Hotel Blooming",
+      "Late check-out in alle 3 hotels",
+      "Gratis parkeren bij ten minste 2 hotels"
+    ],
+    "image": "https://asset.vialuxury.com/assets/2d9df6a1-f814-4ab5-834f-7110804c9004?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/2d9df6a1-f814-4ab5-834f-7110804c9004?key=card",
+      "https://asset.vialuxury.com/assets/4cd587e0-4b01-4b1b-861e-9ae10830b767?key=card",
+      "https://asset.vialuxury.com/assets/806faca0-b60a-4311-b8be-9b5012a9e0ca?key=card",
+      "https://asset.vialuxury.com/assets/55a7a6b7-d461-4896-bc60-b24a6e8b15a8?key=card",
+      "https://asset.vialuxury.com/assets/3550bf48-9748-4bcd-a168-89e51d5e37d2?key=card",
+      "https://asset.vialuxury.com/assets/37300500-8aad-411a-9fa8-5c1ce3d57602?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Hotel De Plesman",
+        "place": "Den Haag",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/1dfdfc8a-2097-482f-b9ac-7809f3e27562?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Hotel Blooming",
+        "place": "Bergen",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/6372c53b-1ef1-49ef-bb67-7c8369c926c3?key=card",
+        "driveMinutes": 80
+      },
+      {
+        "nr": 3,
+        "name": "Grand Hotel Opduin",
+        "place": "De Koog - Texel",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/a0ea89e3-8dfc-419b-966e-7ce89d6c8719?key=card",
+        "driveMinutes": 120
+      }
+    ],
+    "itinerary": [
+      "Reis van huis naar De Plesman & 3-gangendiner",
+      "Ontdek bruisend Den Haag en het strand van Scheveningen",
+      "Van De Plesman naar Hotel Blooming in Bergen & 3-gangendiner",
+      "Ontdek kunstenaarsdorp Bergen, de Schoorlse Duinen en Bergen aan Zee",
+      "Van Hotel Blooming naar Grand Hotel Opduin & 3-gangendiner",
+      "Ontdek Texel, natuurgebied De Slufter of Den Burg",
+      "Ontbijt, late check-out & ontspannen terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/ontdek-de-hollandse-kustroute-in-7-dagen"
+  },
+  "6-daagse-rondreis-ardennen-elzas": {
+    "slug": "6-daagse-rondreis-ardennen-elzas",
+    "title": "Verken de Ardennen & wijnstreek Elzas in 6 dagen",
+    "tripType": "Autovakantie met 2 hotels",
+    "places": "Marcourt-en-Ardenne · Ribeauvillé",
+    "nights": 5,
+    "priceFor": "2 personen, 5 nachten",
+    "price": "€669",
+    "original": "€1.120",
+    "discount": "-40%",
+    "includes": [
+      "Dagelijks ontbijt",
+      "3-Gangendiner & Pizza",
+      "Bezoek aan lokale chocolatier & proeverij",
+      "Wijnproeverij bij een lokaal wijnhuis"
+    ],
+    "allIncludes": [
+      "Dagelijks ontbijt",
+      "3-Gangendiner & Pizza",
+      "Bezoek aan lokale chocolatier & proeverij",
+      "Wijnproeverij bij een lokaal wijnhuis",
+      "Kamerupgrade naar Tweepersoonskamer",
+      "Fles bubbels op de kamer",
+      "Gebruik van wellnessfaciliteiten, badjassen & slippers",
+      "Toeristische kaart van de Ardennen",
+      "Gratis parkeren bij Hotel La Grande Cure"
+    ],
+    "image": "https://asset.vialuxury.com/assets/3cbd06ba-051b-48fe-b2ad-460df5569671?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/3cbd06ba-051b-48fe-b2ad-460df5569671?key=card",
+      "https://asset.vialuxury.com/assets/ee26901a-5768-496d-9146-50332dc068d5?key=card",
+      "https://asset.vialuxury.com/assets/e8f4f108-55c3-4d99-84f1-5c8742c482da?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Hotel La Grande Cure",
+        "place": "Marcourt-en-Ardenne",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/c5946e26-28b9-4c60-82bd-f543cca85aef?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Hotel & Spa Ribeauville",
+        "place": "Ribeauvillé",
+        "nights": "3 nachten",
+        "image": "https://asset.vialuxury.com/assets/b0bc0e51-a9e8-479f-b455-64d8f859c2d4?key=card",
+        "driveMinutes": 270
+      }
+    ],
+    "itinerary": [
+      "Reis van huis naar Hotel La Grande Cure & 3-gangendiner",
+      "Ontdek Durbuy & de Ardennen",
+      "Reis naar L’Hôtel & Spa Ribeauvillé & pizza",
+      "Ontdek de prachtige wijnroute 'Route des Vins d’Alsace'",
+      "Ontdek de historische stad Colmar",
+      "Uitgebreid ontbijt & reis terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/6-daagse-rondreis-ardennen-elzas"
+  },
+  "10-daagse-rondreis-opaalkust-franse-kastelen": {
+    "slug": "10-daagse-rondreis-opaalkust-franse-kastelen",
+    "title": "10-Daagse rondreis langs de Opaalkust & Franse kastelen",
+    "tripType": "Autovakantie met 3 hotels",
+    "places": "Hesdin-l’Abbé · Tilques · Béthune",
+    "nights": 9,
+    "priceFor": "2 personen, 9 nachten",
+    "price": "€1.395",
+    "original": "€1.902",
+    "discount": "-27%",
+    "includes": [
+      "Dagelijks ontbijtbuffet",
+      "3 x 3-Gangendiner",
+      "Gebruik van sauna",
+      "Gebruik van binnenzwembad"
+    ],
+    "allIncludes": [
+      "Dagelijks ontbijtbuffet",
+      "3 x 3-Gangendiner",
+      "Gebruik van sauna",
+      "Gebruik van binnenzwembad",
+      "Gebruik van tennisbaan & jeu de boules",
+      "Welkomstbubbels",
+      "3 x Late check-out",
+      "Gratis parkeren bij 2 hotels"
+    ],
+    "image": "https://asset.vialuxury.com/assets/42df5ba9-4565-45d5-8383-12f4fa8b1951?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/42df5ba9-4565-45d5-8383-12f4fa8b1951?key=card",
+      "https://asset.vialuxury.com/assets/17fb4ce9-3e50-4854-b56f-1bf4310e3fec?key=card",
+      "https://asset.vialuxury.com/assets/d632f684-379d-4984-a8cf-fabebdda502c?key=card",
+      "https://asset.vialuxury.com/assets/8d57fd96-deb4-4c02-85ef-0487c6a4439e?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Hôtel Château Clery",
+        "place": "Hesdin-l’Abbé",
+        "nights": "3 nachten",
+        "image": "https://asset.vialuxury.com/assets/df99b94d-4c7d-453d-8035-4b508e53a436?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Hôtel Château Tilques",
+        "place": "Tilques",
+        "nights": "3 nachten",
+        "image": "https://asset.vialuxury.com/assets/5e3ee326-ab2a-4f5e-b4ec-7dc3b1758f07?key=card",
+        "driveMinutes": 50
+      },
+      {
+        "nr": 3,
+        "name": "Hotel Royal Beaulaincourt",
+        "place": "Béthune",
+        "nights": "3 nachten",
+        "image": "https://asset.vialuxury.com/assets/058f1ea1-f9c2-4266-8ac9-b8e937e87c71?key=card",
+        "driveMinutes": 45
+      }
+    ],
+    "itinerary": [
+      "Reis van huis naar Château Cléry & 3-gangendiner",
+      "Ontdek de krijtrotsen van de Opaalkust",
+      "Ontdek Boulogne-sur-Mer & de stranden van Hardelot",
+      "Reis van Château Cléry naar Château Tilques & 3-gangendiner",
+      "Ontdek Saint-Omer & de Audomarois",
+      "Bezoek het schilderachtige heuvelstadje Cassel",
+      "Reis van Château Tilques naar Royal Beaulaincourt & 3-gangendiner",
+      "Ontdek historisch Arras",
+      "Ontdek Lille of bezoek museum Louvre-Lens",
+      "Uitgebreid ontbijt & reis terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/10-daagse-rondreis-opaalkust-franse-kastelen"
+  },
+  "5-daagse-luxe-rondreis-noord-frankrijk-en-parijs": {
+    "slug": "5-daagse-luxe-rondreis-noord-frankrijk-en-parijs",
+    "title": "5-Daagse rondreis door Noord-Frankrijk & Parijs",
+    "tripType": "Autovakantie met 2 hotels",
+    "places": "Valenciennes · Parijs",
+    "nights": 4,
+    "priceFor": "2 personen, 4 nachten",
+    "price": "€899",
+    "original": "€1.478",
+    "discount": "-39%",
+    "includes": [
+      "Dagelijks ontbijtbuffet",
+      "3-gangendiner in restaurant La Galerie",
+      "Kamerupgrade naar Prestige Room",
+      "2 × welkomstbubbels"
+    ],
+    "allIncludes": [
+      "Dagelijks ontbijtbuffet",
+      "3-gangendiner in restaurant La Galerie",
+      "Kamerupgrade naar Prestige Room",
+      "2 × welkomstbubbels",
+      "Gebruik van wellnessfaciliteiten bij Royal Hainaut",
+      "Wellnessvoucher t.w.v. €50",
+      "Late check-out tot 13:00 uur",
+      "Gratis parkeren bij Royal Hainaut (o.b.v.b.)",
+      "Macaron box bij Hotel Mademoiselle",
+      "Franse kaasplank bij Hotel Mademoiselle"
+    ],
+    "image": "https://asset.vialuxury.com/assets/4c2f2ee1-c963-4d1d-ad11-d4bca7749971?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/4c2f2ee1-c963-4d1d-ad11-d4bca7749971?key=card",
+      "https://asset.vialuxury.com/assets/7c79c78e-1415-4be5-a747-f1232e70a30c?key=card",
+      "https://asset.vialuxury.com/assets/067ef11f-8cf1-4ce9-81f2-072950a4653d?key=card",
+      "https://asset.vialuxury.com/assets/f8755b6d-b4d2-46be-b3e2-d2c006cc43f4?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Royal Hainaut Spa & Resort Hotel",
+        "place": "Valenciennes",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/8b1784a2-8735-477c-a5bf-05deeced1438?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Hotel Mademoiselle",
+        "place": "Parijs",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/8b56b66e-8948-4731-b8a5-600b37337c16?key=card",
+        "driveMinutes": 170
+      }
+    ],
+    "itinerary": [
+      "Reis van huis naar Royal Hainaut & 3-gangendiner",
+      "Ontdek Valenciennes & geniet van de wellness",
+      "Van Royal Hainaut naar Hotel Mademoiselle in Parijs",
+      "Ontdek het mooie Parijs",
+      "Heerlijk ontbijt & terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/5-daagse-luxe-rondreis-noord-frankrijk-en-parijs"
+  },
+  "ontdek-3-historische-hanzesteden-in-7-dagen": {
+    "slug": "ontdek-3-historische-hanzesteden-in-7-dagen",
+    "title": "Ontdek 3 historische Hanzesteden in 7 dagen",
+    "tripType": "Autovakantie met 3 hotels",
+    "places": "Dalfsen · Deventer · Zutphen",
+    "nights": 6,
+    "priceFor": "2 personen, 6 nachten",
+    "price": "€1.149",
+    "original": "€1.604",
+    "discount": "-28%",
+    "includes": [
+      "Dagelijks uitgebreid ontbijtbuffet",
+      "3 x 3-gangendiner",
+      "Gebruik van de wellness bij Hotel Mooirivier",
+      "Koffie- en theefaciliteiten bij Hotel Mooirivier"
+    ],
+    "allIncludes": [
+      "Dagelijks uitgebreid ontbijtbuffet",
+      "3 x 3-gangendiner",
+      "Gebruik van de wellness bij Hotel Mooirivier",
+      "Koffie- en theefaciliteiten bij Hotel Mooirivier",
+      "Wandel- en fietsroutes bij Hotel Mooirivier",
+      "Kamerupgrade naar een Comfort Kamer bij Postillion Hotel Deventer",
+      "Welkomstdrankje bij Postillion Hotel Deventer",
+      "Musea entreekaart bij Hotel ’s Gravenhof",
+      "Early check-in bij Hotel ’s Gravenhof",
+      "3 × late check-out",
+      "Gratis parkeren bij 2 hotels"
+    ],
+    "image": "https://asset.vialuxury.com/assets/3f251a25-333d-4469-a136-029b186a6e41?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/3f251a25-333d-4469-a136-029b186a6e41?key=card",
+      "https://asset.vialuxury.com/assets/0fd373ab-733b-4227-af3d-11238349eeec?key=card",
+      "https://asset.vialuxury.com/assets/c2c92ce2-4814-47b0-90de-38789ba9ba75?key=card",
+      "https://asset.vialuxury.com/assets/f5f975c2-dfe9-4836-a296-eaf23dc3300d?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Hotel Mooirivier",
+        "place": "Dalfsen",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/71058013-1cd2-415a-a88e-728290de8047?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Postillion Hotel Deventer",
+        "place": "Deventer",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/598e468d-a776-4c34-8ed8-a84cbe8d4be5?key=card",
+        "driveMinutes": 40
+      },
+      {
+        "nr": 3,
+        "name": "Hotel ‘s Gravenhof",
+        "place": "Zutphen",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/d8cd25df-2d59-47b2-acf7-391b9410355f?key=card",
+        "driveMinutes": 25
+      }
+    ],
+    "itinerary": [
+      "Reis van huis naar Hotel Mooirivier & 3-gangendiner",
+      "Ontdek Hanzestad Zwolle en het prachtige Vechtdal",
+      "Van Hotel Mooirivier naar Postillion Hotel Deventer & 3-gangendiner",
+      "Ontdek historisch Deventer, de Brink en de IJssel",
+      "Van Postillion Hotel Deventer naar Hotel ’s Gravenhof in Zutphen & 3-gangendiner",
+      "Ontdek middeleeuws Zutphen, de musea en de IJsselstreek",
+      "Ontbijt, late check-out & ontspannen terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/ontdek-3-historische-hanzesteden-in-7-dagen"
+  }
+}

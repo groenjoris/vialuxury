@@ -1,7 +1,7 @@
 // Exporteert alle e-mails uit de registry als statische HTML naar de hoofdapp:
 //   public/emails/<slug>.html en <slug>.dark.html  (gehost onder /emails/…)
 //   app/data/mht-emails.json                         (lijst voor /multi-hotel-trip/emails)
-//   app/data/crm-emails.json, commercieel-emails.json (lijsten voor /crm en /commercieel)
+//   app/data/crm-emails.json, commercieel-emails.json, mhr-commercieel-emails.json
 // Draaien: `npm run export` in email-designs/ (na elke wijziging aan een e-mail).
 // Met EMAIL_BASE_URL=https://vialuxury.vercel.app krijgen afbeeldingen absolute URL's.
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -24,7 +24,10 @@ async function main() {
   const kpnFile = resolve(here, "../../app/data/kpn-emails.json");
   // Commerciële mails (nieuwsbrieven en acties): alleen light, eigen lijst voor /commercieel/<slug>.
   const commercieelFile = resolve(here, "../../app/data/commercieel-emails.json");
+  // MHR commerciële mails: kopie van de commerciële mails, eigen lijst voor /mhr-commercieel/<slug>.
+  const mhrCommercieelFile = resolve(here, "../../app/data/mhr-commercieel-emails.json");
   const commercieel: { slug: string; title: string; description: string; subject?: string; preheader?: string; variantOf?: string; variantLabel?: string }[] = [];
+  const mhrCommercieel: typeof commercieel = [];
   mkdirSync(outDir, { recursive: true });
   const index: { slug: string; title: string; description: string; section: string; subject?: string; preheader?: string; variantOf?: string }[] = [];
   const crm: { slug: string; title: string; description: string; subject?: string; preheader?: string; variantOf?: string; variantLabel?: string; dark?: boolean }[] = [];
@@ -47,9 +50,10 @@ async function main() {
       console.log("✓", e.slug);
       continue;
     }
-    if (e.section === "commercieel") {
+    if (e.section === "commercieel" || e.section === "mhr-commercieel") {
+      const lijst = e.section === "commercieel" ? commercieel : mhrCommercieel;
       writeFileSync(resolve(outDir, `${e.slug}.html`), await renderEmail(e, "light"));
-      commercieel.push({ slug: e.slug, title: e.title, description: e.description, subject: e.subject, preheader: e.preheader, variantOf: e.variantOf, variantLabel: e.variantLabel });
+      lijst.push({ slug: e.slug, title: e.title, description: e.description, subject: e.subject, preheader: e.preheader, variantOf: e.variantOf, variantLabel: e.variantLabel });
       console.log("✓", e.slug);
       continue;
     }
@@ -64,6 +68,7 @@ async function main() {
   writeFileSync(repeatFile, JSON.stringify(repeat, null, 2) + "\n");
   writeFileSync(kpnFile, JSON.stringify(kpn, null, 2) + "\n");
   writeFileSync(commercieelFile, JSON.stringify(commercieel, null, 2) + "\n");
+  writeFileSync(mhrCommercieelFile, JSON.stringify(mhrCommercieel, null, 2) + "\n");
   console.log(`${index.length} e-mails → ${outDir}`);
 }
 main().catch((err) => { console.error(err); process.exit(1); });

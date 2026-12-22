@@ -1,0 +1,125 @@
+[
+  {
+    "slug": "mhr-commercieel-content-multi-deal",
+    "title": "Content (Multi-reis)",
+    "description": "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als route card van de website (collage met routekaartje, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij.",
+    "subject": "Onze mooiste rondreizen met de auto",
+    "preheader": "Drie hotels, één route, alles geregeld.",
+    "variantLabel": "Native / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-content-multi-deal-mobiel",
+    "title": "Content (Multi-reis)",
+    "description": "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als route card van de website (collage met routekaartje, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij.",
+    "subject": "Onze mooiste rondreizen met de auto",
+    "preheader": "Drie hotels, één route, alles geregeld.",
+    "variantOf": "mhr-commercieel-content-multi-deal",
+    "variantLabel": "Native / Mobiel"
+  },
+  {
+    "slug": "mhr-commercieel-content-multi-deal-header-titel",
+    "title": "Content (Multi-reis)",
+    "description": "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als route card van de website (collage met routekaartje, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij.",
+    "subject": "Onze mooiste rondreizen met de auto",
+    "preheader": "Drie hotels, één route, alles geregeld.",
+    "variantOf": "mhr-commercieel-content-multi-deal",
+    "variantLabel": "Header-titel / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-content-multi-deal-header-titel-mobiel",
+    "title": "Content (Multi-reis)",
+    "description": "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als route card van de website (collage met routekaartje, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij.",
+    "subject": "Onze mooiste rondreizen met de auto",
+    "preheader": "Drie hotels, één route, alles geregeld.",
+    "variantOf": "mhr-commercieel-content-multi-deal",
+    "variantLabel": "Header-titel / Mobiel"
+  },
+  {
+    "slug": "mhr-commercieel-content-multi-deal-foto-titel",
+    "title": "Content (Multi-reis)",
+    "description": "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als route card van de website (collage met routekaartje, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij.",
+    "subject": "Onze mooiste rondreizen met de auto",
+    "preheader": "Drie hotels, één route, alles geregeld.",
+    "variantOf": "mhr-commercieel-content-multi-deal",
+    "variantLabel": "Titel op foto / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-content-multi-deal-foto-titel-mobiel",
+    "title": "Content (Multi-reis)",
+    "description": "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als route card van de website (collage met routekaartje, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij.",
+    "subject": "Onze mooiste rondreizen met de auto",
+    "preheader": "Drie hotels, één route, alles geregeld.",
+    "variantOf": "mhr-commercieel-content-multi-deal",
+    "variantLabel": "Titel op foto / Mobiel"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis",
+    "title": "Dedicated rondreis (MHR)",
+    "description": "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de route card van de website (collage met routekaartje, autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
+    "subject": "7 dagen Noord-Frankrijk & de Opaalkust, vanaf €799",
+    "preheader": "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.",
+    "variantLabel": "Native / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-mobiel",
+    "title": "Dedicated rondreis (MHR)",
+    "description": "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de route card van de website (collage met routekaartje, autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
+    "subject": "7 dagen Noord-Frankrijk & de Opaalkust, vanaf €799",
+    "preheader": "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis",
+    "variantLabel": "Native / Mobiel"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-header-titel",
+    "title": "Dedicated rondreis (MHR)",
+    "description": "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de route card van de website (collage met routekaartje, autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
+    "subject": "7 dagen Noord-Frankrijk & de Opaalkust, vanaf €799",
+    "preheader": "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis",
+    "variantLabel": "Header-titel / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-header-titel-mobiel",
+    "title": "Dedicated rondreis (MHR)",
+    "description": "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de route card van de website (collage met routekaartje, autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
+    "subject": "7 dagen Noord-Frankrijk & de Opaalkust, vanaf €799",
+    "preheader": "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis",
+    "variantLabel": "Header-titel / Mobiel"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-foto-titel",
+    "title": "Dedicated rondreis (MHR)",
+    "description": "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de route card van de website (collage met routekaartje, autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
+    "subject": "7 dagen Noord-Frankrijk & de Opaalkust, vanaf €799",
+    "preheader": "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis",
+    "variantLabel": "Titel op foto / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-foto-titel-mobiel",
+    "title": "Dedicated rondreis (MHR)",
+    "description": "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de route card van de website (collage met routekaartje, autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
+    "subject": "7 dagen Noord-Frankrijk & de Opaalkust, vanaf €799",
+    "preheader": "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis",
+    "variantLabel": "Titel op foto / Mobiel"
+  },
+  {
+    "slug": "mhr-commercieel-actie",
+    "title": "Actie (Goodiebox)",
+    "description": "Een cadeau of extra bij een boeking: actiefoto, titel met de deadline, korte brief, de actiecode als coupon, vier geselecteerde rondreizen als route card en een knop naar alle rondreizen.",
+    "subject": "Sanne, je Goodiebox t.w.v. €150 staat klaar",
+    "preheader": "Boek voor 7 december en hij is van jou.",
+    "variantLabel": "Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-actie-mobiel",
+    "title": "Actie (Goodiebox)",
+    "description": "Een cadeau of extra bij een boeking: actiefoto, titel met de deadline, korte brief, de actiecode als coupon, vier geselecteerde rondreizen als route card en een knop naar alle rondreizen.",
+    "subject": "Sanne, je Goodiebox t.w.v. €150 staat klaar",
+    "preheader": "Boek voor 7 december en hij is van jou.",
+    "variantOf": "mhr-commercieel-actie",
+    "variantLabel": "Mobiel"
+  }
+]
