@@ -184,18 +184,17 @@ export function TripRow({ deal: d, cta = "Bekijk vakantie", top = "12px" }: { de
   return (
     <Section style={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "8px", marginTop: top, overflow: "hidden" }}>
       <Row>
-        <Column style={{ width: "190px", verticalAlign: "top", fontSize: 0, lineHeight: 0, padding: 0 }}>
-          {/* Drie beelden onder elkaar, zoals de collage van de route card op de website: de foto
-              van de reis, het routekaartje en een hotelfoto. */}
+        {/* Drie beelden onder elkaar, zoals de collage van de route card: de foto van de reis, het
+            routekaartje en een hotelfoto. Die derde is de achtergrond van de cel, niet nog een
+            <img>: zo vult hij precies de ruimte die overblijft en staat er nooit een witte strook
+            onder de beelden, hoe hoog de tekst ernaast ook wordt. */}
+        <Column style={{ width: "190px", verticalAlign: "top", fontSize: 0, lineHeight: 0, padding: 0, backgroundImage: `url(${d.tiles[0]})`, backgroundSize: "cover", backgroundPosition: "center" }}>
           <FotoVlak src={d.image} alt={d.title} href={d.url} hoogte="160px" korting={d.discount} />
-          <div style={{ height: "6px", lineHeight: "6px", fontSize: "1px" }}>&nbsp;</div>
+          <div style={{ height: "2px", lineHeight: "2px", fontSize: "1px", backgroundColor: "#FFFFFF" }}>&nbsp;</div>
           <Link href={d.url}>
             <Img src={d.mapImage} alt="Routekaart" width="190" height="96" style={{ display: "block", width: "190px", height: "96px", objectFit: "cover" }} />
           </Link>
-          <div style={{ height: "6px", lineHeight: "6px", fontSize: "1px" }}>&nbsp;</div>
-          <Link href={d.url}>
-            <Img src={d.tiles[0]} alt="" width="190" height="96" style={{ display: "block", width: "190px", height: "96px", objectFit: "cover" }} />
-          </Link>
+          <div style={{ height: "2px", lineHeight: "2px", fontSize: "1px", backgroundColor: "#FFFFFF" }}>&nbsp;</div>
         </Column>
         <Column style={{ verticalAlign: "top", padding: "16px 18px 18px" }}>
           <TripBody d={d} cta={cta} />
