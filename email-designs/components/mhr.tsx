@@ -185,18 +185,18 @@ export function TripRow({ deal: d, cta = "Bekijk vakantie", top = "12px" }: { de
     <Section style={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "8px", marginTop: top, overflow: "hidden" }}>
       <Row>
         {/* Drie beelden onder elkaar: de foto van de reis, een hotelfoto (even groot) en onderaan
-            het routekaartje. Vaste hoogtes, samen 404 px, zodat de beelden altijd even hoog zijn
-            en de kaart onderaan sluit; is de tekst ernaast korter, dan valt de extra ruimte onder
-            de tekst en niet onder de beelden. */}
+            het routekaartje. Alle drie even hoog (134 px, samen met de naden 406), zodat de
+            beelden altijd gelijk aflopen; is de tekst ernaast korter, dan valt de extra ruimte
+            onder de tekst en niet onder de beelden. */}
         <Column style={{ width: "190px", verticalAlign: "top", fontSize: 0, lineHeight: 0, padding: 0 }}>
-          <FotoVlak src={d.image} alt={d.title} href={d.url} hoogte="152px" korting={d.discount} />
+          <FotoVlak src={d.image} alt={d.title} href={d.url} hoogte="134px" korting={d.discount} />
           <div style={{ height: "2px", lineHeight: "2px", fontSize: "1px" }}>&nbsp;</div>
           <Link href={d.url}>
-            <Img src={d.tiles[0]} alt="" width="190" height="152" style={{ display: "block", width: "190px", height: "152px", objectFit: "cover" }} />
+            <Img src={d.tiles[0]} alt="" width="190" height="134" style={{ display: "block", width: "190px", height: "134px", objectFit: "cover" }} />
           </Link>
           <div style={{ height: "2px", lineHeight: "2px", fontSize: "1px" }}>&nbsp;</div>
           <Link href={d.url}>
-            <Img src={d.mapImage} alt="Routekaart" width="190" height="96" style={{ display: "block", width: "190px", height: "96px", objectFit: "cover" }} />
+            <Img src={d.mapImage} alt="Routekaart" width="190" height="134" style={{ display: "block", width: "190px", height: "134px", objectFit: "cover" }} />
           </Link>
         </Column>
         <Column style={{ verticalAlign: "top", padding: "16px 18px 18px" }}>
