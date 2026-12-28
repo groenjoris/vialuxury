@@ -3,7 +3,7 @@ import * as React from "react";
 import CrmFooter from "../components/CrmFooter";
 import CrmHeader from "../components/CrmHeader";
 import { BeigeBand, CampaignOpening, commercieelCss, crmCss, Letter, TextLink, type OpeningVariant, type Pill, s } from "../components/crm";
-import { Itinerary, mhrCss, RouteBlock, TravelPeriod, TripCard, type TripDeal, type TripHotel } from "../components/mhr";
+import { Itinerary, mhrCss, RouteBlock, TripCard, type TripDeal, type TripHotel } from "../components/mhr";
 import { reis, routeMap, tripDeal, tripHotels } from "../lib/mhrReizen";
 import { font, newsletter } from "../components/theme";
 
@@ -11,8 +11,8 @@ import { font, newsletter } from "../components/theme";
 // de gast niet één hotel boekt maar een rondreis met eigen auto langs drie hotels. Opbouw en
 // opening zijn die van de dedicated hotelmail (sfeerbeeld van de streek, knop boven de vouw, brief
 // met het aanbod vet, dan de kaart), met drie verschillen die bij een rondreis horen:
-//   1. de kaart is de route card van de website (collage met het routekaartje, "Autovakantie met
-//      3 hotels", "Autovakantie inclusief", prijsrij met korting), niet de hotelkaart;
+//   1. de kaart heeft de regels van een rondreis ("Autovakantie met 3 hotels", de plaatsen op de
+//      route, "Autovakantie inclusief"), maar verder de bestaande dealtemplate: één hoofdbeeld;
 //   2. daaronder de route in beeld: de kaart uit het prototype met de drie hotels eronder, in de
 //      volgorde waarin je ze aandoet;
 //   3. daarna het reisschema per dag, want dat is wat een rondreis verkoopt.
@@ -46,15 +46,13 @@ type Props = {
   hotels: TripHotel[];
   /** Het reisschema: één regel per dag. */
   days: string[];
-  /** De maanden waarin de rondreis vertrekt, als blokjes onder de kaart. */
-  months: string[];
-  /** Eén regel over wanneer je kunt gaan. */
+  /** Eén regel over wanneer je kunt gaan; de data zelf staan in de kalender op de reispagina. */
   periodNote: string;
   /** Andere rondreizen, als knoppen onder in de mail. */
   others: Pill[];
 };
 
-export default function MhrCommercieelDedicatedRondreis({ variant = "native", mobile, recipientEmail, firstName, hero, heroAlt, title, lead, offer, pitch, deal, routeMap, routeMapAlt, hotels, days, months, periodNote, others }: Props) {
+export default function MhrCommercieelDedicatedRondreis({ variant = "native", mobile, recipientEmail, firstName, hero, heroAlt, title, lead, offer, pitch, deal, routeMap, routeMapAlt, hotels, days, periodNote, others }: Props) {
   const c = newsletter.light;
   return (
     <Html lang="nl">
@@ -85,11 +83,12 @@ export default function MhrCommercieelDedicatedRondreis({ variant = "native", mo
             <TripCard deal={deal} mobile={mobile} cta={mobile ? "Bekijk" : "Bekijk vakantie"} />
           </Section>
 
-          {/* Wanneer je kunt gaan: de maanden waarin deze rondreis vertrekt */}
+          {/* Wanneer je kunt gaan: één regel over het seizoen. Geen knoppen per maand: die landen
+              allemaal op dezelfde pagina en kunnen de kalender daar niet op die maand zetten, dus
+              ze beloven iets wat ze niet doen. */}
           <Section className="m-pad" style={{ padding: "28px 32px 0" }}>
             <Text style={s.kop}>Wanneer wil je gaan?</Text>
             <Text style={{ ...s.body, margin: "2px 0 0" }}>{periodNote}</Text>
-            <TravelPeriod months={months} url={deal.url} />
           </Section>
 
           {/* De route in beeld: de kaart en de hotels op volgorde */}
@@ -159,8 +158,7 @@ MhrCommercieelDedicatedRondreis.PreviewProps = {
     "De krijtrotsen en stranden van de Opaalkust",
     "Uitgebreid ontbijt en terug naar huis",
   ],
-  months: ["Maart", "April", "Mei", "Juni"],
-  periodNote: "Deze rondreis vertrekt van maart tot en met juni 2027. Je kiest zelf je vertrekdag.",
+  periodNote: "Deze rondreis vertrekt van maart tot en met juni 2027. Je kiest zelf je vertrekdag; in de kalender op de reispagina zie je de prijs per dag.",
   others: [
     { label: "5 dagen Noord-Frankrijk & Parijs", href: reis("5-daagse-luxe-rondreis-noord-frankrijk-en-parijs").url },
     { label: "10 dagen Opaalkust & Franse kastelen", href: reis("10-daagse-rondreis-opaalkust-franse-kastelen").url },

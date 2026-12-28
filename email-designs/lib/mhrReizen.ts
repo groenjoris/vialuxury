@@ -17,9 +17,9 @@ export function reis(slug: string): Reis {
   return r;
 }
 
-/** De routekaart van een reis. Zonder maat het brede kaartje (de rij-kaart), "tegel" het kaartje
- *  als eerste tegel in de collage, "groot" de kaart op volle breedte in de mail. */
-export function routeMap(slug: string, maat?: "groot" | "tegel"): string {
+/** De routekaart van een reis. Zonder maat het brede kaartje, "groot" de kaart op volle breedte
+ *  in de mail (de route in beeld). */
+export function routeMap(slug: string, maat?: "groot"): string {
   return `${baseUrl}/images/mail/mhr/routekaart-${slug}${maat ? `-${maat}` : ""}.png`;
 }
 
@@ -36,18 +36,15 @@ export function tripDeal(slug: string, opties?: { includes?: string[] }): TripDe
   const r = reis(slug);
   const fotos = r.photos.filter((p): p is string => !!p);
   const hotelFotos = r.hotels.map((h) => h.image).filter((p): p is string => !!p);
-  // De twee tegels onder het kaartje: de foto's van het tweede en derde hotel, anders de
-  // volgende sfeerfoto's van de reis.
-  const tegels = [...hotelFotos.slice(1), ...fotos.slice(1)];
   return {
     tripType: r.tripType,
     places: r.places,
     title: r.title,
     includes: opties?.includes ?? kaartInclusies(r),
     image: fotos[0] ?? hotelFotos[0] ?? "",
+    // Beeld 2 van het arrangement; heeft een reis er maar één, dan de foto van het tweede hotel.
+    image2: fotos[1] ?? hotelFotos[1] ?? fotos[0] ?? "",
     mapImage: routeMap(slug),
-    mapTile: routeMap(slug),
-    tiles: [tegels[0] ?? fotos[0] ?? "", tegels[1] ?? fotos[0] ?? ""],
     url: r.url,
     discount: r.discount ?? undefined,
     price: r.price ?? "",

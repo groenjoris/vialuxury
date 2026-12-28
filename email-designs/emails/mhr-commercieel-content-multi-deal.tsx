@@ -10,9 +10,10 @@ import { font, newsletter } from "../components/theme";
 // MHR-mail 1: Content (Multi-reis). Meerdere MHR-pakketten rond één thema, hier de rondreizen met
 // eigen auto. Zelfde opzet als de commerciële contentmail van Joris (sfeerfoto met campagnetitel en
 // knop in drie varianten, korte brief, lijst, knop naar alles), maar elke deal is hier een route
-// card van de website: collage met het routekaartje, "Autovakantie met 3 hotels", de plaatsen,
-// "Autovakantie inclusief" en de prijsrij. De bovenste staat als grote kaart, de drie eronder als
-// rij met de foto en het routekaartje links.
+// dealkaart met de regels van een rondreis: "Autovakantie met 3 hotels", de plaatsen,
+// "Autovakantie inclusief" en de prijsrij. De beelden komen uit het arrangement zelf: de bovenste
+// staat als grote kaart met het hoofdbeeld, de drie eronder als rij met hoofdbeeld en beeld 2
+// links.
 // Onderwerp: "Onze mooiste rondreizen met de auto"
 
 type Props = {
@@ -75,11 +76,11 @@ export default function MhrCommercieelContentMultiDeal({ variant = "native", rec
           {/* De titel van de lijst staat er direct boven; vier rondreizen onder elkaar */}
           <Section className="m-pad" style={{ padding: "40px 32px 0" }}>
             <Heading as="h2" style={{ ...s.h1, fontSize: "24px" }}>{listTitle}</Heading>
-            {/* De bovenste als grote kaart met de collage, de rest als rij met de foto en het
-                routekaartje links. Op mobiel valt elke rij terug op de grote kaart. */}
+            {/* De bovenste als grote kaart, de rest als rij met twee beelden links. Op mobiel
+                valt elke rij terug op de grote kaart met één beeld. */}
             {deals.map((d, i) =>
               i === 0 || mobile ? (
-                <Section key={d.url + i} style={{ marginTop: i ? "12px" : 0 }}><TripCard deal={d} mobile={mobile} cta={mobile ? "Bekijk" : "Bekijk vakantie"} /></Section>
+                <Section key={d.url + i} style={{ marginTop: "12px" }}><TripCard deal={d} mobile={mobile} cta={mobile ? "Bekijk" : "Bekijk vakantie"} /></Section>
               ) : (
                 <React.Fragment key={d.url + i}>
                   <Section className="c-row" style={{ marginTop: "24px" }}><TripRow deal={d} top="0" /></Section>

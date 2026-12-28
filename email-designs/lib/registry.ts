@@ -504,7 +504,7 @@ export const emails: EmailEntry[] = [
     ...openingVariants.map(([variant, suffix, label]): EmailEntry => ({
       slug: `mhr-commercieel-content-multi-deal${suffix}`,
       title: "Content (Multi-reis)",
-      description: "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als route card van de website (collage met routekaartje, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij.",
+      description: "Meerdere MHR-pakketten rond één thema: sfeerfoto met campagnetitel en knop, korte brief en vier rondreizen als dealkaart (hoofdbeeld, autovakantie-inclusies en prijsrij); de bovenste groot, de rest als rij met twee beelden.",
       section: "mhr-commercieel",
       subject: "Onze mooiste rondreizen met de auto",
       preheader: "Drie hotels, één route, alles geregeld.",
@@ -516,7 +516,7 @@ export const emails: EmailEntry[] = [
     ...openingVariants.map(([variant, suffix, label]): EmailEntry => ({
       slug: `mhr-commercieel-dedicated-rondreis${suffix}`,
       title: "Dedicated rondreis (MHR)",
-      description: "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de route card van de website (collage met routekaartje, autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
+      description: "Eén MHR-pakket: de dedicated hotelmail omgezet naar een rondreis met eigen auto. Headerbeeld van de streek met de actie en een knop, korte brief met het aanbod, de dealkaart met de regels van een rondreis (autovakantie-inclusies, prijsrij), daaronder de routekaart met de drie hotels, het reisschema dag voor dag en knoppen naar andere rondreizen.",
       section: "mhr-commercieel",
       subject: "7 dagen Noord-Frankrijk & de Opaalkust, vanaf €799",
       preheader: "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.",
@@ -528,10 +528,10 @@ export const emails: EmailEntry[] = [
     {
         slug: "mhr-commercieel-actie",
         title: "Actie (Goodiebox)",
-        description: "Een cadeau of extra bij een boeking: actiefoto, titel met de deadline, korte brief, de actiecode als coupon, vier geselecteerde rondreizen als route card en een knop naar alle rondreizen.",
+        description: "Een cadeau of extra bij een boeking: actiefoto, titel met de deadline, korte brief, de actiecode als coupon, vier geselecteerde rondreizen als dealkaart en een knop naar alle rondreizen.",
         section: "mhr-commercieel",
         subject: "Sanne, je Goodiebox t.w.v. €150 staat klaar",
-        preheader: "Boek voor 7 december en hij is van jou.",
+        preheader: "Boek voor 30 januari en hij is van jou.",
         Component: MhrCommercieelActie,
       },
   ]),

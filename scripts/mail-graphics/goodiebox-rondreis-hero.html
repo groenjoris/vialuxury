@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Actiegraphic van de MHR-goodieboxmail (public/images/mail/mhr/goodiebox-rondreis-hero.jpg):
+     dezelfde opzet als de goodiebox-hero van de CRM-mails, maar met een rondreisbeeld (de
+     Opaalkust) in plaats van de champagne. Renderen: open dit bestand op 1252 x 740 en maak er een
+     schermafbeelding van (bijv. met playwright), en sla die op als .jpg. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Recoleta'; src: url('../../public/fonts/recoleta/Recoleta-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Recoleta'; src: url('../../public/fonts/recoleta/Recoleta-SemiBold.ttf') format('truetype'); font-weight: 600; }
+@font-face { font-family: 'Recoleta'; src: url('../../public/fonts/recoleta/Recoleta-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Basis'; src: url('../../public/fonts/basis-grotesque/basisgrotesque-medium.ttf') format('truetype'); font-weight: 500; }
+@font-face { font-family: 'Basis'; src: url('../../public/fonts/basis-grotesque/basisgrotesque-bold.ttf') format('truetype'); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1252px; height: 740px; overflow: hidden; }
+.canvas { position: relative; width: 1252px; height: 740px; background: #0E1720; overflow: hidden; }
+/* De foto rechts, met een zachte overgang naar het donkere vlak links */
+.foto { position: absolute; inset: 0 0 0 330px; background-image: url('https://asset.vialuxury.com/assets/a65df545-180e-46e4-ac2d-a50ba2cc6282?key=card');
+  background-size: cover; background-position: 60% 50%;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0px, rgba(0,0,0,.35) 180px, rgba(0,0,0,.85) 400px, rgba(0,0,0,1) 560px);
+}
+/* Donkere sluier linksonder, zodat de code leesbaar blijft */
+.sluier { position: absolute; inset: 0; background: radial-gradient(130% 110% at 2% 45%, rgba(14,23,32,.98) 28%, rgba(14,23,32,.75) 48%, rgba(14,23,32,.25) 66%, rgba(14,23,32,0) 80%); }
+.rand { position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,23,32,.55), rgba(14,23,32,0) 38%); }
+
+.cirkel { position: absolute; left: 56px; top: 34px; width: 318px; height: 318px; border-radius: 50%; background: #EACB6C;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  font-family: 'Recoleta'; color: #121212; transform: rotate(-4deg); }
+.cirkel .r1 { font-weight: 700; font-size: 46px; line-height: 1.02; }
+.cirkel .r2 { font-weight: 700; font-size: 40px; line-height: 1.05; }
+.cirkel .r3 { font-weight: 400; font-size: 26px; margin-top: 4px; }
+.cirkel .r4 { font-weight: 700; font-size: 62px; line-height: 1; margin-top: -2px; }
+
+.plus { position: absolute; left: 392px; top: 262px; font-family: 'Basis'; font-weight: 700; font-size: 54px; color: #FFFFFF; }
+
+.kaart { position: absolute; left: 246px; top: 338px; width: 372px; height: 212px; border-radius: 16px;
+  background: linear-gradient(135deg, #15624B 0%, #0E4937 55%, #0B3B2D 100%); transform: rotate(-5deg);
+  box-shadow: 0 18px 40px rgba(0,0,0,.45); overflow: hidden; }
+.kaart .logo { position: absolute; left: 26px; top: 22px; width: 92px; opacity: .95; }
+.kaart .bedrag { position: absolute; left: 26px; top: 96px; font-family: 'Recoleta'; font-weight: 700; font-size: 60px; color: #E7C977; }
+.kaart .label { position: absolute; left: 28px; bottom: 22px; font-family: 'Basis'; font-weight: 500; font-size: 17px; letter-spacing: .14em; color: #D9C08A; }
+/* Gouden lint met strik, zoals op de cadeaukaart */
+.lint { position: absolute; right: 74px; top: -8px; width: 16px; height: 230px; background: linear-gradient(to bottom, #E7C977, #C9A24F); }
+.strik { position: absolute; right: 42px; top: 26px; width: 80px; height: 40px; }
+.strik span { position: absolute; top: 4px; width: 38px; height: 32px; border: 7px solid #E7C977; border-radius: 50% 50% 50% 50%; }
+.strik span.l { left: 0; transform: rotate(-18deg); }
+.strik span.r { right: 0; transform: rotate(18deg); }
+
+.codeblok { position: absolute; left: 468px; top: 574px; }
+.codeblok .kop { font-family: 'Recoleta'; font-weight: 700; font-size: 34px; color: #FFFFFF; margin-bottom: 12px; }
+.codeblok .pil { display: inline-block; background: #EACB6C; color: #121212; font-family: 'Basis'; font-weight: 700; font-size: 34px; letter-spacing: .02em; padding: 12px 26px; border-radius: 6px; }
+</style></head>
+<body>
+  <div class="canvas">
+    <div class="foto"></div>
+    <div class="sluier"></div>
+    <div class="rand"></div>
+
+    <div class="cirkel">
+      <div class="r1">Nieuwe</div>
+      <div class="r2">Goodiebox</div>
+      <div class="r3">t.w.v.</div>
+      <div class="r4">€150,-</div>
+    </div>
+
+    <div class="plus">+</div>
+
+    <div class="kaart">
+      <div class="lint"></div>
+      <div class="strik"><span class="l"></span><span class="r"></span></div>
+      <img class="logo" src="../../public/images/mail/logo-vialuxury-square.png">
+      <div class="bedrag">€25,-</div>
+      <div class="label">VIALUXURY BONUS</div>
+    </div>
+
+    <div class="codeblok">
+      <div class="kop">Gebruik code</div>
+      <div class="pil">RONDREISGB150</div>
+    </div>
+  </div>
+</body></html>
