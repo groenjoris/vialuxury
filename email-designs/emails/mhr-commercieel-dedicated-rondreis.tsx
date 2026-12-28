@@ -48,11 +48,19 @@ type Props = {
   days: string[];
   /** Eén regel over wanneer je kunt gaan; de data zelf staan in de kalender op de reispagina. */
   periodNote: string;
+  /** De regel in de inbox naast het onderwerp. */
+  preview?: string;
+  /** De regel onder "Dag voor dag". */
+  daysNote?: string;
+  /** De regel onder "Je route langs 3 hotels". */
+  routeNote?: string;
+  /** De kop boven de andere rondreizen onderaan. */
+  othersTitle?: string;
   /** Andere rondreizen, als knoppen onder in de mail. */
   others: Pill[];
 };
 
-export default function MhrCommercieelDedicatedRondreis({ variant = "native", mobile, recipientEmail, firstName, hero, heroAlt, title, lead, offer, pitch, deal, routeMap, routeMapAlt, hotels, days, periodNote, others }: Props) {
+export default function MhrCommercieelDedicatedRondreis({ variant = "native", mobile, recipientEmail, firstName, hero, heroAlt, title, lead, offer, pitch, deal, routeMap, routeMapAlt, hotels, days, periodNote, preview = "7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.", daysNote = "Een voorstel; je bepaalt zelf wat je onderweg doet.", routeNote = "Elke twee nachten een ander hotel, met korte ritten ertussen.", othersTitle = "Meer rondreizen in Noord-Frankrijk", others }: Props) {
   const c = newsletter.light;
   return (
     <Html lang="nl">
@@ -60,7 +68,7 @@ export default function MhrCommercieelDedicatedRondreis({ variant = "native", mo
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <style>{crmCss + commercieelCss + mhrCss}</style>
       </Head>
-      <Preview>7 dagen met de auto langs 3 hotels, inclusief ontbijt en diner.</Preview>
+      <Preview>{preview}</Preview>
       <Body style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
         <CrmHeader pad={32} title={variant === "header-titel" ? title : undefined} />
         {/* Opening over de hele breedte van de mail, buiten de <Container> */}
@@ -94,21 +102,21 @@ export default function MhrCommercieelDedicatedRondreis({ variant = "native", mo
           {/* De route in beeld: de kaart en de hotels op volgorde */}
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Text style={s.kop}>Je route langs 3 hotels</Text>
-            <Text style={{ ...s.body, margin: "2px 0 14px" }}>Elke twee nachten een ander hotel, met korte ritten ertussen.</Text>
+            <Text style={{ ...s.body, margin: "2px 0 14px" }}>{routeNote}</Text>
             <RouteBlock mapImage={routeMap} mapAlt={routeMapAlt} hotels={hotels} url={deal.url} />
           </Section>
 
           {/* Het reisschema per dag */}
           <Section className="m-pad" style={{ padding: "32px 32px 0" }}>
             <Text style={s.kop}>Dag voor dag</Text>
-            <Text style={{ ...s.body, margin: "2px 0 0" }}>Een voorstel; je bepaalt zelf wat je onderweg doet.</Text>
+            <Text style={{ ...s.body, margin: "2px 0 0" }}>{daysNote}</Text>
             <Itinerary days={days} />
           </Section>
         </Container>
 
         {/* Andere rondreizen in dezelfde streek: witte knoppen op een beige band */}
         <BeigeBand top="40px">
-          <Text style={s.kop}>Meer rondreizen in Noord-Frankrijk</Text>
+          <Text style={s.kop}>{othersTitle}</Text>
           <Text style={{ ...s.body, margin: "2px 0 0" }}>Liever korter of juist langer weg?</Text>
           <div style={{ marginTop: "8px" }}>
             {others.map((o) => (
@@ -163,5 +171,48 @@ MhrCommercieelDedicatedRondreis.PreviewProps = {
     { label: "5 dagen Noord-Frankrijk & Parijs", href: reis("5-daagse-luxe-rondreis-noord-frankrijk-en-parijs").url },
     { label: "10 dagen Opaalkust & Franse kastelen", href: reis("10-daagse-rondreis-opaalkust-franse-kastelen").url },
     { label: "6 dagen Ardennen & Elzas", href: reis("6-daagse-rondreis-ardennen-elzas").url },
+  ],
+} satisfies Props;
+
+// Tweede voorbeeld in dezelfde mail: de nieuwe 7-daagse autorondreis door de Ardennen, de Elzas en
+// de Bodensee, met de tekst van Yvette (januari 2027). Zelfde opbouw, alleen andere inhoud: haar
+// brief is ingekort tot de ene alinea die de mail heeft, de inclusies staan al op de kaart, de
+// urgentie staat onder "Wanneer wil je gaan?" en het persoonlijke reisschema onder "Dag voor dag".
+const BODENSEE = "7-daagse-autovakantie-ardennen-elzas-bodensee";
+
+export const bodenseeProps = {
+  recipientEmail: "sanne.devries@example.com",
+  firstName: "Sanne",
+  // Het headerbeeld toont de Elzas; de kaart eronder heeft al het hoofdbeeld van de Bodensee,
+  // en twee keer dezelfde foto in één mail voegt niets toe.
+  hero: reis(BODENSEE).photos[4]!,
+  heroAlt: "Vakwerkhuisjes aan het water in de Elzas",
+  title: "7 dagen Ardennen, Elzas & Bodensee",
+  // Alleen wat nergens anders in de mail staat: haar nieuwjaarswens, januari als plannenmaand en
+  // dat zij de reis zelf heeft samengesteld. De duur, de drie landen, de prijs en de beschikbaarheid
+  // staan op de kaart, bij "Wanneer wil je gaan?" en in het reisschema.
+  lead: "Allereerst wens ik je een prachtig 2027, met veel mooie vakanties en bijzondere momenten. Januari is dé maand om je plannen te maken, en ik heb een bijzondere reistip voor je:",
+  offer: "een nieuwe rondreis die ik zelf voor je heb samengesteld.",
+  pitch: "Drie totaal verschillende bestemmingen die elkaar wat mij betreft perfect aanvullen.",
+  deal: tripDeal(BODENSEE),
+  routeMap: routeMap(BODENSEE, "groot"),
+  routeMapAlt: "Routekaart van Han-sur-Lesse via Ribeauvillé naar Reichenau",
+  // De regel per hotel gaat over de rit naar het volgende hotel; de streken staan in de brief en
+  // wat je er doet in het reisschema, dus hier staat wat daar nog niet staat.
+  hotels: tripHotels(BODENSEE, [
+    "Vanaf hier rijd je in bijna vier uur naar de Elzas.",
+    "Vanaf hier is het ruim twee uur naar de Bodensee.",
+    "Het eindpunt van de route; parkeren is hier gratis.",
+  ]),
+  days: reis(BODENSEE).itinerary.filter((d): d is string => !!d),
+  periodNote: "Zorg dat je er op tijd bij bent: er is nu nog volop beschikbaarheid tot en met juni. Je kiest zelf je vertrekdag; in de kalender op de reispagina zie je de prijs per dag.",
+  preview: "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
+  routeNote: "Elke twee nachten een ander hotel, met de rit ernaartoe erbij.",
+  daysNote: "Ik heb er een persoonlijk reisschema bij gemaakt, met mijn tips voor de mooiste plekken en de leukste tussenstops.",
+  othersTitle: "Meer autorondreizen",
+  others: [
+    { label: "6 dagen Ardennen & Elzas", href: reis("6-daagse-rondreis-ardennen-elzas").url },
+    { label: "7 dagen Noord-Frankrijk & de Opaalkust", href: reis("7-daagse-rondreis-noord-frankrijk-opaalkust-2").url },
+    { label: "10 dagen Opaalkust & Franse kastelen", href: reis("10-daagse-rondreis-opaalkust-franse-kastelen").url },
   ],
 } satisfies Props;

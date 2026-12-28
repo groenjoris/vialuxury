@@ -21,7 +21,7 @@ import CommercieelCadeaukaart from "../emails/commercieel-cadeaukaart";
 import CommercieelDedicatedHotel from "../emails/commercieel-dedicated-hotel";
 import MhrCommercieelContentMultiDeal from "../emails/mhr-commercieel-content-multi-deal";
 import MhrCommercieelActie from "../emails/mhr-commercieel-actie";
-import MhrCommercieelDedicatedRondreis from "../emails/mhr-commercieel-dedicated-rondreis";
+import MhrCommercieelDedicatedRondreis, { bodenseeProps } from "../emails/mhr-commercieel-dedicated-rondreis";
 import { incheckMails } from "./incheckMails";
 import AutomationRepeat, { repeat1Props, repeat2Props, repeat3Props, repeat4Props, repeat5Props, repeat6Props, repeat7Props, repeat8Props, repeat9Props, repeat10Props, repeat11Props } from "../emails/automation-repeat";
 import AutomationCart, { cart1Props, cart1ZonderNaamProps, cart2Props, cart3Props, cart4Props } from "../emails/automation-cart";
@@ -524,6 +524,18 @@ export const emails: EmailEntry[] = [
       variantLabel: label,
       Component: MhrCommercieelDedicatedRondreis,
       props: { ...MhrCommercieelDedicatedRondreis.PreviewProps, variant },
+    })),
+    ...openingVariants.map(([variant, suffix, label]): EmailEntry => ({
+      slug: `mhr-commercieel-dedicated-rondreis-bodensee${suffix}`,
+      title: "Dedicated rondreis (Ardennen, Elzas & Bodensee)",
+      description: "Dezelfde mail als hierboven, met de tekst van Yvette voor de nieuwe 7-daagse autorondreis langs de Ardennen, de Elzas en de Bodensee (januari 2027): nieuwjaarsgroet en reistip in de brief, de inclusies op de kaart, de beschikbaarheid onder \"Wanneer wil je gaan?\" en haar persoonlijke reisschema dag voor dag.",
+      section: "mhr-commercieel",
+      subject: "7 dagen Ardennen, Elzas & Bodensee, vanaf €1.199",
+      preheader: "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
+      ...(suffix ? { variantOf: "mhr-commercieel-dedicated-rondreis-bodensee" } : {}),
+      variantLabel: label,
+      Component: MhrCommercieelDedicatedRondreis,
+      props: { ...bodenseeProps, variant },
     })),
     {
         slug: "mhr-commercieel-actie",

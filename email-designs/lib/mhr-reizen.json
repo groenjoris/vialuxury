@@ -554,5 +554,79 @@
       "Ontbijt, late check-out & ontspannen terug naar huis"
     ],
     "url": "https://vialuxury.com/nl-NL/vakanties/ontdek-3-historische-hanzesteden-in-7-dagen"
+  },
+  "7-daagse-autovakantie-ardennen-elzas-bodensee": {
+    "slug": "7-daagse-autovakantie-ardennen-elzas-bodensee",
+    "title": "7-daagse autovakantie Ardennen, Elzas & Bodensee",
+    "tripType": "Autovakantie met 3 hotels",
+    "places": "Rochefort · Ribeauvillé · Reichenau",
+    "nights": 6,
+    "priceFor": "2 personen, 6 nachten",
+    "price": "€1.199",
+    "original": "€2.012",
+    "discount": "-40%",
+    "includes": [
+      "Dagelijks ontbijt",
+      "3 x (3-Gangen)diner",
+      "Wijnproeverij in de Elzas",
+      "2 x Kamerupgrade"
+    ],
+    "allIncludes": [
+      "Dagelijks ontbijt",
+      "3 x (3-Gangen)diner",
+      "Wijnproeverij in de Elzas",
+      "2 x Kamerupgrade",
+      "2 x Welkomstdrankje",
+      "Fles bubbels op de kamer",
+      "Zwembad en wellness",
+      "2 x Late check-out",
+      "Gratis parkeren bij mein inselglück"
+    ],
+    "image": "https://asset.vialuxury.com/assets/71109b62-5984-4ae4-8aa7-9c3742bca508?key=card",
+    "photos": [
+      "https://asset.vialuxury.com/assets/71109b62-5984-4ae4-8aa7-9c3742bca508?key=card",
+      "https://asset.vialuxury.com/assets/6801b4e7-05cd-49bd-a969-eea6acaefaf9?key=card",
+      "https://asset.vialuxury.com/assets/14e10299-3e7c-4418-86f1-6cb9d71c1e7f?key=card",
+      "https://asset.vialuxury.com/assets/9f5c46d5-22db-4185-bf84-8593fa69027a?key=card",
+      "https://asset.vialuxury.com/assets/7d585f87-c49a-4433-9abe-a547b9f4a181?key=card",
+      "https://asset.vialuxury.com/assets/39d6a738-3d7f-4616-a1a6-19ddc8871529?key=card",
+      "https://asset.vialuxury.com/assets/b4051d18-b499-4979-bdd2-59db56644224?key=card"
+    ],
+    "hotels": [
+      {
+        "nr": 1,
+        "name": "Mercure Han-Sur-Lesse",
+        "place": "Rochefort",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/833cdefd-6ed8-4d0a-b698-756555d7d807?key=card",
+        "driveMinutes": null
+      },
+      {
+        "nr": 2,
+        "name": "Hotel & Spa Ribeauville",
+        "place": "Ribeauvillé",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/c7f0b732-391f-4d7b-b71c-237cb6961f1d?key=card",
+        "driveMinutes": 230
+      },
+      {
+        "nr": 3,
+        "name": "Hotel mein inselglück",
+        "place": "Reichenau",
+        "nights": "2 nachten",
+        "image": "https://asset.vialuxury.com/assets/8c03f0cc-5d84-4d02-b4ed-4ee327fa82fb?key=card",
+        "driveMinutes": 146
+      }
+    ],
+    "itinerary": [
+      "Reis naar de Belgische Ardennen & 3-gangendiner",
+      "Ontdek de Ardennen en Belgische wijndomeinen",
+      "Van Han-sur-Lesse naar Ribeauvillé & pizza",
+      "Ontdek de Route des Vins d’Alsace",
+      "Van de Elzas naar het wijneiland Reichenau & 3-gangendiner",
+      "UNESCO-werelderfgoed, wijngaarden en bloemeneilanden",
+      "Ontbijt & terug naar huis"
+    ],
+    "url": "https://vialuxury.com/nl-NL/vakanties/7-daagse-autovakantie-ardennen-elzas-bodensee"
   }
 }

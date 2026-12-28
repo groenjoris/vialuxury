@@ -106,6 +106,59 @@
     "variantLabel": "Titel op foto / Mobiel"
   },
   {
+    "slug": "mhr-commercieel-dedicated-rondreis-bodensee",
+    "title": "Dedicated rondreis (Ardennen, Elzas & Bodensee)",
+    "description": "Dezelfde mail als hierboven, met de tekst van Yvette voor de nieuwe 7-daagse autorondreis langs de Ardennen, de Elzas en de Bodensee (januari 2027): nieuwjaarsgroet en reistip in de brief, de inclusies op de kaart, de beschikbaarheid onder \"Wanneer wil je gaan?\" en haar persoonlijke reisschema dag voor dag.",
+    "subject": "7 dagen Ardennen, Elzas & Bodensee, vanaf €1.199",
+    "preheader": "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
+    "variantLabel": "Native / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-bodensee-mobiel",
+    "title": "Dedicated rondreis (Ardennen, Elzas & Bodensee)",
+    "description": "Dezelfde mail als hierboven, met de tekst van Yvette voor de nieuwe 7-daagse autorondreis langs de Ardennen, de Elzas en de Bodensee (januari 2027): nieuwjaarsgroet en reistip in de brief, de inclusies op de kaart, de beschikbaarheid onder \"Wanneer wil je gaan?\" en haar persoonlijke reisschema dag voor dag.",
+    "subject": "7 dagen Ardennen, Elzas & Bodensee, vanaf €1.199",
+    "preheader": "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis-bodensee",
+    "variantLabel": "Native / Mobiel"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-bodensee-header-titel",
+    "title": "Dedicated rondreis (Ardennen, Elzas & Bodensee)",
+    "description": "Dezelfde mail als hierboven, met de tekst van Yvette voor de nieuwe 7-daagse autorondreis langs de Ardennen, de Elzas en de Bodensee (januari 2027): nieuwjaarsgroet en reistip in de brief, de inclusies op de kaart, de beschikbaarheid onder \"Wanneer wil je gaan?\" en haar persoonlijke reisschema dag voor dag.",
+    "subject": "7 dagen Ardennen, Elzas & Bodensee, vanaf €1.199",
+    "preheader": "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis-bodensee",
+    "variantLabel": "Header-titel / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-bodensee-header-titel-mobiel",
+    "title": "Dedicated rondreis (Ardennen, Elzas & Bodensee)",
+    "description": "Dezelfde mail als hierboven, met de tekst van Yvette voor de nieuwe 7-daagse autorondreis langs de Ardennen, de Elzas en de Bodensee (januari 2027): nieuwjaarsgroet en reistip in de brief, de inclusies op de kaart, de beschikbaarheid onder \"Wanneer wil je gaan?\" en haar persoonlijke reisschema dag voor dag.",
+    "subject": "7 dagen Ardennen, Elzas & Bodensee, vanaf €1.199",
+    "preheader": "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis-bodensee",
+    "variantLabel": "Header-titel / Mobiel"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-bodensee-foto-titel",
+    "title": "Dedicated rondreis (Ardennen, Elzas & Bodensee)",
+    "description": "Dezelfde mail als hierboven, met de tekst van Yvette voor de nieuwe 7-daagse autorondreis langs de Ardennen, de Elzas en de Bodensee (januari 2027): nieuwjaarsgroet en reistip in de brief, de inclusies op de kaart, de beschikbaarheid onder \"Wanneer wil je gaan?\" en haar persoonlijke reisschema dag voor dag.",
+    "subject": "7 dagen Ardennen, Elzas & Bodensee, vanaf €1.199",
+    "preheader": "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis-bodensee",
+    "variantLabel": "Titel op foto / Desktop"
+  },
+  {
+    "slug": "mhr-commercieel-dedicated-rondreis-bodensee-foto-titel-mobiel",
+    "title": "Dedicated rondreis (Ardennen, Elzas & Bodensee)",
+    "description": "Dezelfde mail als hierboven, met de tekst van Yvette voor de nieuwe 7-daagse autorondreis langs de Ardennen, de Elzas en de Bodensee (januari 2027): nieuwjaarsgroet en reistip in de brief, de inclusies op de kaart, de beschikbaarheid onder \"Wanneer wil je gaan?\" en haar persoonlijke reisschema dag voor dag.",
+    "subject": "7 dagen Ardennen, Elzas & Bodensee, vanaf €1.199",
+    "preheader": "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
+    "variantOf": "mhr-commercieel-dedicated-rondreis-bodensee",
+    "variantLabel": "Titel op foto / Mobiel"
+  },
+  {
     "slug": "mhr-commercieel-actie",
     "title": "Actie (Goodiebox)",
     "description": "Een cadeau of extra bij een boeking: actiefoto, titel met de deadline, korte brief, de actiecode als coupon, vier geselecteerde rondreizen als dealkaart en een knop naar alle rondreizen.",

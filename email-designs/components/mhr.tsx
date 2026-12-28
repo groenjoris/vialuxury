@@ -16,7 +16,8 @@ import { baseUrl, font, newsletter } from "./theme";
 //   de titel van de rondreis, "Autovakantie inclusief" in oranje met groene vinkjes
 //   onderaan één rij: kortingsblokje, "Vanaf €799 €1.305" en de knop "Bekijk vakantie"
 // Wat op de website over de foto heen staat (hartje, POPULAIR) laten we weg: tekst op een foto
-// werkt niet in elke mailclient. De korting staat daarom, net als in de CRM-kaart, naast de prijs.
+// werkt niet in elke mailclient. De korting staat daarom, net als in de CRM-kaart en op de route
+// card van de website, in de prijsregel: het blokje links van "Vanaf €799 €1.305".
 
 const c = newsletter.light;
 const checkIcon = `${baseUrl}/images/mail/crm/check-groen.png`;
@@ -112,10 +113,14 @@ function TripBody({ d, cta }: { d: TripDeal; cta: string }) {
           </Text>
         ))}
         <Text style={{ ...s.name, margin: "14px 0 0" }}>{d.priceFor}</Text>
-        {/* Prijs en knop op één regel, zoals op de website. De korting staat op de foto, niet in
-            deze regel: anders past hij op een telefoon niet naast de knop zodra de bedragen vier
-            cijfers hebben. De knop krijgt daar het korte label. */}
+        {/* Kortingsblokje, prijs en knop op één regel, zoals op de website. Op een telefoon
+            krijgt de knop het korte label, anders past de regel daar niet. */}
         <Row style={{ marginTop: "8px" }}>
+          {d.discount && (
+            <Column style={{ verticalAlign: "middle", width: "1%", paddingRight: "10px" }}>
+              <span style={{ display: "inline-block", backgroundColor: c.text, color: "#FFFFFF", fontFamily: font.body, fontSize: "16px", fontWeight: 700, lineHeight: "20px", padding: "11px 13px", borderRadius: "6px", whiteSpace: "nowrap" }}>{d.discount}</span>
+            </Column>
+          )}
           <Column style={{ verticalAlign: "middle" }}>
             <Text style={{ fontFamily: font.body, fontSize: "16px", lineHeight: "24px", color: c.muted, margin: 0, whiteSpace: "nowrap" }}>
               Vanaf <span style={{ fontSize: "20px", fontWeight: 700, color: c.text }}>{d.price}</span>
@@ -138,7 +143,7 @@ function TripBody({ d, cta }: { d: TripDeal; cta: string }) {
 export function TripCard({ deal: d, cta = "Bekijk vakantie", mobile }: { deal: TripDeal; cta?: string; /** Mobiele versie: lager beeld en de korte knop. */ mobile?: boolean }) {
   return (
     <Section style={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "8px", overflow: "hidden" }}>
-      <FotoVlak src={d.image} alt={d.title} href={d.url} hoogte={mobile ? "200px" : "300px"} klasse="mhr-photo" korting={d.discount} />
+      <FotoVlak src={d.image} alt={d.title} href={d.url} hoogte={mobile ? "200px" : "300px"} klasse="mhr-photo" />
       <Section style={{ padding: "16px 20px 20px" }}>
         <TripBody d={d} cta={cta} />
       </Section>
@@ -156,7 +161,7 @@ export function TripRow({ deal: d, cta = "Bekijk vakantie", top = "12px" }: { de
     <Section style={{ backgroundColor: "#FFFFFF", border: "1px solid #E5E5E5", borderRadius: "8px", marginTop: top, overflow: "hidden" }}>
       <Row>
         <Column style={{ width: "190px", verticalAlign: "top", fontSize: 0, lineHeight: 0, padding: 0 }}>
-          <FotoVlak src={d.image} alt={d.title} href={d.url} hoogte="200px" korting={d.discount} />
+          <FotoVlak src={d.image} alt={d.title} href={d.url} hoogte="200px" />
           <div style={{ height: "6px", lineHeight: "6px", fontSize: "1px" }}>&nbsp;</div>
           <Link href={d.url}>
             <Img src={d.image2} alt="" width="190" height="200" style={{ display: "block", width: "190px", height: "200px", objectFit: "cover" }} />
