@@ -53,7 +53,7 @@ type Props = {
   /** De regel onder "Dag voor dag". */
   daysNote?: string;
   /** De regel onder "Je route langs 3 hotels". */
-  routeNote?: string;
+  routeNote?: React.ReactNode;
   /** De kop boven de andere rondreizen onderaan. */
   othersTitle?: string;
   /** Andere rondreizen, als knoppen onder in de mail. */
@@ -205,9 +205,15 @@ export const bodenseeProps = {
     "Het eindpunt van de route; parkeren is hier gratis.",
   ]),
   days: reis(BODENSEE).itinerary.filter((d): d is string => !!d),
-  periodNote: "Zorg dat je er op tijd bij bent: er is nu nog volop beschikbaarheid tot en met juni. Je kiest zelf je vertrekdag; in de kalender op de reispagina zie je de prijs per dag.",
+  periodNote: "Je kiest zelf je vertrekdag; in de kalender op de reispagina zie je de prijs per dag.",
   preview: "Drie landen, drie hotels, inclusief ontbijt en drie diners.",
-  routeNote: "Elke twee nachten een ander hotel, met de rit ernaartoe erbij.",
+  routeNote: (
+    <>
+      Elke twee nachten een ander hotel, met de rit ernaartoe erbij. <strong>Mijn tip: zorg dat je er op tijd bij bent!</strong> Er is nu
+      nog volop beschikbaarheid tot en met juni. Gezien het succes van onze andere autorondreizen verwacht ik dat ook deze reis snel
+      geboekt zal worden.
+    </>
+  ),
   daysNote: "Ik heb er een persoonlijk reisschema bij gemaakt, met mijn tips voor de mooiste plekken en de leukste tussenstops.",
   othersTitle: "Meer autorondreizen",
   others: [
