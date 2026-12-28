@@ -115,6 +115,8 @@
           <NuxtLink class="start-btn" to="/repeat-booking/v01_tf010_fl010_nl-NL_1_repeatbooking_short_review">Repeated booking</NuxtLink>
           <!-- De opvolgmails na de KPN Attentkalender (briefing 14-12-2026). -->
           <NuxtLink class="start-btn" to="/kpn-adventkalender/kpn-advent-n1-cadeau-staat-klaar">KPN adventkalender opvolgflow</NuxtLink>
+          <!-- Gereedschap: link van een vakantie erin, header eruit (desktop en mobiel). -->
+          <NuxtLink class="start-btn" to="/mail-headers">Mailheaders maken</NuxtLink>
         </div>
       </section>
 
