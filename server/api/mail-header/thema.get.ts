@@ -28,13 +28,18 @@ const groot = (url?: string | null) => (url ? String(url).replace(/\?.*$/, '') :
 export default defineEventHandler(async (event) => {
   const { url = '' } = getQuery(event) as { url?: string }
   const schoon = String(url).trim()
-  // Een hele zoeklink of alleen de themanaam
-  const slug = (schoon.match(/[?&]theme=([^&#]+)/)?.[1] ?? schoon).replace(/[?#].*$/, '').replace(/\/$/, '')
+  // Twee soorten links: de zoekpagina met ?theme=..., of een themapagina zoals
+  // /nl-NL/arrangementen/wellness-overnachting of /nl-NL/best-geboekte-hotels. Die laatste hebben
+  // dezelfde pakketten in de payload, alleen onder een andere knoop.
+  const eigenPagina = /^https?:\/\/(www\.)?vialuxury\.com\//i.test(schoon) && !/[?&]theme=/.test(schoon)
+  const slug = eigenPagina
+    ? (schoon.replace(/[?#].*$/, '').replace(/\/$/, '').split('/').pop() ?? '')
+    : (schoon.match(/[?&]theme=([^&#]+)/)?.[1] ?? schoon).replace(/[?#].*$/, '').replace(/\/$/, '')
   if (!slug || !/^[a-z0-9-]+$/i.test(slug)) {
-    throw createError({ statusCode: 400, statusMessage: 'Geef de link van een thema op vialuxury.com (zoeken?theme=...)' })
+    throw createError({ statusCode: 400, statusMessage: 'Geef de link van een thema of themapagina op vialuxury.com' })
   }
 
-  const pagina = `https://vialuxury.com/nl-NL/zoeken?theme=${slug}`
+  const pagina = eigenPagina ? schoon : `https://vialuxury.com/nl-NL/zoeken?theme=${slug}`
   let html: string
   try {
     html = await $fetch<string>(pagina, { headers: { 'User-Agent': 'Mozilla/5.0' }, responseType: 'text' })
@@ -45,7 +50,8 @@ export default defineEventHandler(async (event) => {
   if (!payload) throw createError({ statusCode: 502, statusMessage: 'De zoekpagina gaf geen gegevens terug' })
 
   const flat = JSON.parse(payload) as unknown[]
-  const plek = flat.findIndex(v => !!v && typeof v === 'object' && !Array.isArray(v) && 'packages' in (v as object) && 'searchPageContent' in (v as object))
+  const heeft = (v: unknown, veld: string) => !!v && typeof v === 'object' && !Array.isArray(v) && veld in (v as object)
+  const plek = flat.findIndex(v => heeft(v, 'packages') && (heeft(v, 'searchPageContent') || heeft(v, 'theme')))
   const r = plek >= 0 ? deref(flat, plek) : null
   if (!r) throw createError({ statusCode: 404, statusMessage: 'Op deze link staat geen thema. Plak de link van een zoekpagina met een thema.' })
 
@@ -53,7 +59,12 @@ export default defineEventHandler(async (event) => {
     .map((t: any) => ({ slug: t?.publicId ?? '', naam: t?.text ?? '', aantal: t?.count ?? null }))
     .filter(t => t.slug && t.naam)
   const filter = lijst(r.searchFilters).find((f: any) => f?.filterType === 'theme' && f?.publicId === slug)
-  const naam = filter?.text ?? themas.find(t => t.slug === slug)?.naam ?? ''
+  // Op een themapagina staat de naam in de knoop 'theme', op de zoekpagina in het filter
+  const naam = (filter?.text
+    ?? themas.find(t => t.slug === slug)?.naam
+    ?? r.theme?.headline
+    ?? r.theme?.name
+    ?? '').trim()
   if (!naam) {
     throw createError({ statusCode: 404, statusMessage: 'Dit thema bestaat niet (meer) op vialuxury.com' })
   }
@@ -80,15 +91,20 @@ export default defineEventHandler(async (event) => {
     }
   }).filter(a => a.slug && a.photos.length)
 
+  // Zonder priceRange (de themapagina's) rekenen we de laagste prijs zelf uit
+  // Op de themapagina's is de prijs tekst ("€499"), op de zoekpagina een getal
+  const prijzen = arrangementen
+    .map(a => Number(String(a.price ?? '').replace(/[^\d]/g, '')))
+    .filter(n => n > 0)
   return {
     slug,
     naam,
     // De kop en de tekst die op de zoekpagina zelf boven de resultaten staan
-    title: r.searchPageContent?.title ?? naam,
-    promo: r.searchPageContent?.promotionText ?? '',
+    title: r.searchPageContent?.title ?? r.theme?.headline ?? naam,
+    promo: r.searchPageContent?.promotionText ?? r.theme?.lead ?? '',
     aantal: r.pagination?.totalCount ?? arrangementen.length,
-    priceFrom: r.priceRange?.min ?? null,
-    priceTo: r.priceRange?.max ?? null,
+    priceFrom: r.priceRange?.min ?? (prijzen.length ? Math.min(...prijzen) : null),
+    priceTo: r.priceRange?.max ?? (prijzen.length ? Math.max(...prijzen) : null),
     themas,
     arrangementen,
     url: pagina,
