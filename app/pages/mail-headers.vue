@@ -1,8 +1,11 @@
 <script setup lang="ts">
 // Mailheaders — gereedschap om de header van een commerciële mail te maken: plak de link van een
-// vakantie of hotelarrangement, kies welke header erbij past (aan het voorbeeld te zien, niet aan
-// een beschrijving), pas de voorgestelde teksten aan en download het beeld voor desktop en mobiel.
-// De gegevens en de foto komen van /api/mail-header/arrangement; de foto's lopen via
+// vakantie, een hotelarrangement of een thema, kies welke header erbij past (aan het voorbeeld te
+// zien, niet aan een beschrijving), pas de voorgestelde teksten aan en download het beeld voor
+// desktop en mobiel.
+// Bij een thema (zoeken?theme=...) komen de foto's en de prijs van de zoekpagina: je kiest een
+// foto uit de arrangementen die in dat thema zitten. Verder zijn de stappen hetzelfde.
+// De gegevens komen van /api/mail-header/arrangement en /api/mail-header/thema; de foto's lopen via
 // /api/mail-header/image, anders mag de browser het canvas niet downloaden.
 // Maten, letters en kleuren zijn die van de mails zelf (email-designs/components/crm.tsx).
 // De variant met de kop in de zwarte balk ("Header-titel") gaat niet door en staat er dus niet.
@@ -22,6 +25,37 @@ type Reis = {
   url: string
 }
 
+/** Eén arrangement uit een thema, zoals het op de zoekpagina staat. */
+type Arrangement = {
+  slug: string
+  title: string
+  subtitle: string
+  place: string
+  country: string
+  nights: number | null
+  stars: number | null
+  rondreis: boolean
+  price: string | null
+  original: string | null
+  discount: string | null
+  includes: string[]
+  photos: string[]
+  url: string
+}
+
+type Thema = {
+  slug: string
+  naam: string
+  title: string
+  promo: string
+  aantal: number
+  priceFrom: number | null
+  priceTo: number | null
+  themas: { slug: string; naam: string; aantal: number | null }[]
+  arrangementen: Arrangement[]
+  url: string
+}
+
 type Soort = { id: string; naam: string; opFoto: boolean; sub: boolean }
 
 const soorten: Soort[] = [
@@ -31,9 +65,13 @@ const soorten: Soort[] = [
 ]
 
 const link = ref('https://vialuxury.com/nl-NL/vakanties/7-daagse-autovakantie-ardennen-elzas-bodensee')
-const bezig = ref(false)
+const themaLink = ref('https://vialuxury.com/nl-NL/zoeken?theme=arrangementen-wellness-overnachting')
+/** '' = niets, 'reis' of 'thema' = dat vak is aan het ophalen. */
+const bezig = ref('')
 const fout = ref('')
+const foutThema = ref('')
 const reis = ref<Reis | null>(null)
+const thema = ref<Thema | null>(null)
 
 const soort = ref('fototitelsub')
 const foto = ref('')
@@ -46,14 +84,22 @@ const bolGroot = ref('')
 
 const huidig = computed(() => soorten.find(s => s.id === soort.value)!)
 
-/** Eén stap per scherm. 1 = de reis kiezen, 2 = de header kiezen, 3 = tekst en download. */
-const stappen = [
-  { n: 1, naam: 'Reis' },
+/** Eén stap per scherm: 1 = de reis of het thema, 2 = de header, 3 = tekst en download. */
+const stappen = computed(() => [
+  { n: 1, naam: thema.value ? 'Thema' : 'Reis' },
   { n: 2, naam: 'Header' },
   { n: 3, naam: 'Tekst' },
-]
+])
+const laatste = 3
 const stap = ref(1)
-const verst = computed(() => (reis.value ? 3 : 1))
+const verst = computed(() => (reis.value || thema.value ? laatste : 1))
+/** De foto's waaruit je kiest: van het arrangement, of het hoofdbeeld van elk arrangement in
+ *  het thema. */
+const fotos = computed(() => (thema.value
+  ? thema.value.arrangementen.map(a => a.photos[0]!).filter(Boolean)
+  : reis.value?.photos ?? []))
+/** Kleine versie van een foto voor de keuzeraster; het canvas gebruikt de grote. */
+const klein = (f: string) => `/api/mail-header/image?src=${encodeURIComponent(/\?/.test(f) ? f : `${f}?key=card`)}`
 function naar(n: number) {
   if (n < 1 || n > verst.value) return
   stap.value = n
@@ -62,6 +108,18 @@ function naar(n: number) {
 
 /** Voorstellen voor de kop, gemaakt uit de titel van het arrangement. */
 const kopIdeeen = computed(() => {
+  const t = thema.value
+  if (t) {
+    const vanaf = t.priceFrom ? `€${t.priceFrom}` : ''
+    // "Onze 30 mooiste wellnesshotels" werkt alleen als de themanaam een meervoud is
+    const meervoud = /(hotels|arrangementen|vakanties|overnachtingen|hotelarrangementen)$/i.test(t.naam)
+    return [...new Set([
+      t.title,
+      t.naam,
+      vanaf ? `${t.naam} vanaf ${vanaf}` : '',
+      meervoud ? `Onze ${t.aantal} mooiste ${t.naam.toLowerCase()}` : '',
+    ].filter(Boolean))] as string[]
+  }
   const r = reis.value
   if (!r) return [] as string[]
   // Hotelarrangementen hebben een titel met streepjes: "Hotel X | Culinair verblijf | incl. diner"
@@ -84,6 +142,15 @@ const kopIdeeen = computed(() => {
 /** Voorstellen voor de subtekst: altijd urgentie of social proof, nooit een opsomming van wat
  *  er inzit. Die staat verderop in de mail al, en hier moet de lezer juist in beweging komen. */
 const subIdeeen = computed(() => {
+  const t = thema.value
+  if (t) {
+    return [...new Set([
+      `${t.aantal} arrangementen om uit te kiezen`,
+      t.priceFrom ? `Vanaf €${t.priceFrom} voor twee personen` : '',
+      'Beperkt aantal kamers beschikbaar',
+      'Favoriet bij onze reizigers',
+    ].filter(Boolean))] as string[]
+  }
   const r = reis.value
   if (!r) return [] as string[]
   const rondreis = !r.title.includes('|')
@@ -98,24 +165,47 @@ const subIdeeen = computed(() => {
 
 /** De vanafprijs is de laagste prijs uit de hele kalender; hier staat op welke dag die geldt. */
 const prijsUitleg = computed(() => {
+  const t = thema.value
+  if (t) return t.priceFrom ? `Laagste totaalprijs in dit thema, voor twee personen.` : ''
   const r = reis.value
   if (!r?.price) return ''
   const d = r.priceDate ? new Date(r.priceDate) : null
   const dag = d && !isNaN(+d) ? d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : ''
-  return `${r.price} is de laagste prijs uit de hele kalender${dag ? ` (${dag})` : ''}.`
+  return `Laagste prijs uit de kalender${dag ? ` (${dag})` : ''}.`
 })
 
 const knopIdeeen = computed(() => {
+  const t = thema.value
+  if (t) return [`Bekijk alle ${t.naam.toLowerCase()}`, 'Bekijk de arrangementen', 'Kies jouw arrangement']
   const r = reis.value
   if (!r) return [] as string[]
   return r.title.includes('|') ? ['Bekijk dit arrangement', 'Bekijk het hotel', 'Boek deze deal'] : ['Bekijk de vakantie', 'Bekijk de rondreis', 'Boek deze reis']
 })
 
+/** De prijs en de korting voor de actiebol: van het arrangement, of van het thema. */
+const chipPrijs = computed(() => (thema.value ? (thema.value.priceFrom ? `€${thema.value.priceFrom}` : null) : reis.value?.price ?? null))
+const chipKorting = computed(() => {
+  if (!thema.value) return reis.value?.discount ?? null
+  // De hoogste korting binnen het thema
+  const kortingen = thema.value.arrangementen
+    .map(a => Number(String(a.discount ?? '').replace(/[^\d]/g, '')))
+    .filter(n => n > 0)
+  return kortingen.length ? `-${Math.max(...kortingen)}%` : null
+})
+
+/** Overschakelen naar een ander thema vanuit de lijst van de zoekpagina zelf. */
+function kiesThema(slug: string) {
+  themaLink.value = `https://vialuxury.com/nl-NL/zoeken?theme=${slug}`
+  ophalenThema(false)
+}
+
+/** Het vak met de vakantie of het hotelarrangement: een dedicated mail, drie stappen. */
 async function ophalen(zelf = true) {
   fout.value = ''
-  bezig.value = true
+  bezig.value = 'reis'
   try {
     const r = await $fetch<Reis>('/api/mail-header/arrangement', { query: { url: link.value } })
+    thema.value = null
     reis.value = r
     // Alles wordt voorgesteld; daarna pas je het zelf aan
     foto.value = r.photos[0] ?? ''
@@ -130,7 +220,31 @@ async function ophalen(zelf = true) {
     reis.value = null
     fout.value = e?.statusMessage || 'Ophalen is niet gelukt. Klopt de link?'
   } finally {
-    bezig.value = false
+    bezig.value = ''
+  }
+}
+
+/** Het vak met het thema: een themamail, met de stap erbij waarin je arrangementen uitlicht. */
+async function ophalenThema(zelf = true) {
+  foutThema.value = ''
+  bezig.value = 'thema'
+  try {
+    const t = await $fetch<Thema>('/api/mail-header/thema', { query: { url: themaLink.value } })
+    reis.value = null
+    thema.value = t
+    foto.value = t.arrangementen[0]?.photos[0] ?? ''
+    kop.value = kopIdeeen.value[0] ?? t.title
+    sub.value = subIdeeen.value[0] ?? ''
+    knop.value = knopIdeeen.value[0] ?? 'Bekijk de arrangementen'
+    bolAan.value = !!t.priceFrom
+    bolKlein.value = 'vanaf'
+    bolGroot.value = t.priceFrom ? `€${t.priceFrom}` : ''
+    if (zelf) naar(2)
+  } catch (e: any) {
+    thema.value = null
+    foutThema.value = e?.statusMessage || 'Ophalen is niet gelukt. Klopt de themalink?'
+  } finally {
+    bezig.value = ''
   }
 }
 
@@ -163,6 +277,20 @@ function regels(ctx: CanvasRenderingContext2D, tekst: string, breedte: number): 
   }
   if (regel) uit.push(regel)
   return uit
+}
+
+/** Hoe licht de foto is in een stuk van het canvas (0 = zwart, 255 = wit). Elke zestiende pixel
+ *  is genoeg; het gaat om de indruk, niet om de precieze waarde. */
+function helderheid(ctx: CanvasRenderingContext2D, x: number, y: number, b: number, h: number) {
+  if (b < 1 || h < 1) return 128
+  const d = ctx.getImageData(x, y, b, h).data
+  let som = 0
+  let n = 0
+  for (let i = 0; i < d.length; i += 4 * 16) {
+    som += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!
+    n++
+  }
+  return n ? som / n : 128
 }
 
 function rondeHoek(ctx: CanvasRenderingContext2D, x: number, y: number, b: number, h: number, r: number) {
@@ -198,19 +326,24 @@ async function teken(canvas: HTMLCanvasElement | null, variant: Soort, mobiel: b
 
   if (!variant.opFoto) return // Native: alleen de foto
 
-  // Donker waas; met een subtekst loopt het verder door, anders valt die regel weg
+  // Het waas past zich aan de foto aan: op een donkere foto (bos, avondlucht) is een zwaar waas
+  // modderig, op een lichte foto (lucht, zee) is het juist nodig om de kop leesbaar te houden.
+  const boven = helderheid(ctx, 0, 0, canvas.width, Math.round(canvas.height * 0.45))
+  const onder = helderheid(ctx, 0, Math.round(canvas.height * 0.62), canvas.width, Math.round(canvas.height * 0.38))
+  const mate = (l: number) => Math.min(Math.max((l - 70) / 110, 0), 1)
+  const mb = mate(boven)
+  const mo = mate(onder)
+
+  // Het waas blijft bij de tekst in de top en is daaronder meteen weg; de foto hoort te zien te
+  // zijn. Met een subtekst loopt het iets verder door dan zonder.
+  const top = 0.26 + 0.34 * mb
+  const eind = variant.sub ? (mobiel ? 0.46 : 0.38) : 0.30
   const v = ctx.createLinearGradient(0, 0, 0, h)
-  if (variant.sub) {
-    v.addColorStop(0, 'rgba(0,0,0,.70)')
-    v.addColorStop(mobiel ? 0.55 : 0.48, 'rgba(0,0,0,.30)')
-    v.addColorStop(0.72, 'rgba(0,0,0,.05)')
-    v.addColorStop(1, 'rgba(0,0,0,.42)')
-  } else {
-    v.addColorStop(0, 'rgba(0,0,0,.6)')
-    v.addColorStop(0.45, 'rgba(0,0,0,0)')
-    v.addColorStop(0.62, 'rgba(0,0,0,0)')
-    v.addColorStop(1, 'rgba(0,0,0,.45)')
-  }
+  v.addColorStop(0, `rgba(0,0,0,${top.toFixed(3)})`)
+  v.addColorStop(eind * 0.55, `rgba(0,0,0,${(top * 0.45).toFixed(3)})`)
+  v.addColorStop(eind, 'rgba(0,0,0,0)')
+  v.addColorStop(0.78, 'rgba(0,0,0,0)')
+  v.addColorStop(1, `rgba(0,0,0,${(0.14 + 0.26 * mo).toFixed(3)})`)
   ctx.fillStyle = v
   ctx.fillRect(0, 0, w, h)
 
@@ -219,8 +352,8 @@ async function teken(canvas: HTMLCanvasElement | null, variant: Soort, mobiel: b
   ctx.font = `600 ${kopGrootte}px Recoleta, Georgia, serif`
   ctx.fillStyle = '#FFFFFF'
   ctx.textBaseline = 'top'
-  ctx.shadowColor = 'rgba(0,0,0,.45)'
-  ctx.shadowBlur = 12
+  ctx.shadowColor = `rgba(0,0,0,${(0.38 + 0.22 * (1 - mb)).toFixed(3)})`
+  ctx.shadowBlur = 14
   ctx.shadowOffsetY = 1
   const lijnen = regels(ctx, kop.value, w - marge * 2 - (mobiel ? 90 : 0))
   if (meten) {
@@ -345,7 +478,7 @@ async function tekenAlles() {
   ])
 }
 
-watch([reis, soort, foto, kop, sub, knop, bolAan, bolKlein, bolGroot], () => { tekenAlles() })
+watch([reis, thema, soort, foto, kop, sub, knop, bolAan, bolKlein, bolGroot], () => { tekenAlles() }, { deep: true })
 
 onMounted(async () => {
   // De letters moeten geladen zijn voordat het canvas ze kan gebruiken
@@ -374,9 +507,9 @@ function bewaar(blob: Blob, naam: string) {
 
 /** Desktop en mobiel samen in één zip. */
 async function download() {
-  const r = reis.value
-  if (!r) return
-  const basis = `${r.slug}_${soort.value}`
+  const naam = thema.value ? `thema-${thema.value.slug}` : reis.value?.slug
+  if (!naam) return
+  const basis = `${naam}_${soort.value}`
   const [d, m] = await Promise.all([jpg(canvasD.value), jpg(canvasM.value)])
   if (!d || !m) return
   const zip = maakZip([
@@ -403,10 +536,6 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
     <div class="mh__in">
     <header class="mh__top">
       <h1 class="mh__title">Mailheaders</h1>
-      <p class="mh__lead">
-        Plak de link van een vakantie of een hotelarrangement. De foto, de teksten en de prijs komen
-        er zelf uit; jij kiest de header, past de tekst aan en downloadt het beeld.
-      </p>
     </header>
 
     <!-- Waar je bent; terug mag altijd, vooruit pas als de reis binnen is -->
@@ -420,25 +549,48 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
       </button>
     </nav>
 
-    <!-- Stap 1: de link -->
+    <!-- Stap 1: twee vakken, een voor een losse reis en een voor een thema -->
     <section v-show="stap === 1" class="mh__block">
-      <h2 class="mh__h2">Welke reis?</h2>
+      <h2 class="mh__h2">Welke mail?</h2>
+
       <label class="mh__label" for="link">Link van de vakantie of het hotelarrangement</label>
       <div class="mh__zoek">
-        <input id="link" v-model="link" class="mh__input" type="url" placeholder="https://vialuxury.com/nl-NL/vakanties/..." @keyup.enter="ophalen">
-        <button class="mh__knop" :disabled="bezig" @click="ophalen">{{ bezig ? 'Bezig…' : 'Haal op' }}</button>
+        <input id="link" v-model="link" class="mh__input" type="url" placeholder="https://vialuxury.com/nl-NL/vakanties/…" @keyup.enter="ophalen()">
+        <button class="mh__knop" :disabled="!!bezig" @click="ophalen()">{{ bezig === 'reis' ? 'Bezig…' : 'Haal op' }}</button>
       </div>
       <p v-if="fout" class="mh__fout">{{ fout }}</p>
       <p v-else-if="reis" class="mh__gevonden">
         {{ reis.title }} · {{ reis.tripType }}<span v-if="reis.price"> · vanaf {{ reis.price }}</span><span v-if="reis.discount"> · {{ reis.discount }}</span>
       </p>
+
+      <div class="mh__of"><span>of</span></div>
+
+      <label class="mh__label" for="themalink">Link van een thema</label>
+      <div class="mh__zoek">
+        <input id="themalink" v-model="themaLink" class="mh__input" type="url" placeholder="https://vialuxury.com/nl-NL/zoeken?theme=…" @keyup.enter="ophalenThema()">
+        <button class="mh__knop" :disabled="!!bezig" @click="ophalenThema()">{{ bezig === 'thema' ? 'Bezig…' : 'Haal op' }}</button>
+      </div>
+      <p v-if="foutThema" class="mh__fout">{{ foutThema }}</p>
+      <p v-else-if="thema" class="mh__gevonden">
+        {{ thema.title }} · {{ thema.aantal }} arrangementen<span v-if="thema.priceFrom"> · vanaf €{{ thema.priceFrom }}</span>
+      </p>
+
+      <!-- De thema's van de zoekpagina zelf, zodat je niet steeds een link hoeft te plakken -->
+      <div v-if="thema" class="mh__veld">
+        <span class="mh__label">Ander thema</span>
+        <div class="mh__chips">
+          <button
+            v-for="t in thema.themas" :key="t.slug" class="mh__chip"
+            :class="{ 'mh__chip--aan': t.slug === thema.slug }" @click="kiesThema(t.slug)"
+          >{{ t.naam }}<span v-if="t.aantal"> ({{ t.aantal }})</span></button>
+        </div>
+      </div>
     </section>
 
-    <template v-if="reis">
-      <!-- Stap 2: welke header, te zien aan het voorbeeld -->
+    <template v-if="reis || thema">
+      <!-- Welke header, te zien aan het voorbeeld -->
       <section v-show="stap === 2" class="mh__block">
         <h2 class="mh__h2">Welke header?</h2>
-        <p class="mh__p">Klik de header aan die bij deze mail past. Je ziet meteen hoe hij wordt.</p>
         <div class="mh__keuzes">
           <button v-for="s in soorten" :key="s.id" class="mh__keuze" :class="{ 'mh__keuze--aan': soort === s.id }" @click="soort = s.id">
             <span class="mh__mini">
@@ -453,18 +605,16 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
         </div>
       </section>
 
-      <!-- Stap 3: de teksten links, het voorbeeld en de download rechts -->
+      <!-- De teksten links, het voorbeeld en de download rechts -->
       <div v-show="stap === 3" class="mh__werk">
       <section class="mh__block">
         <h2 class="mh__h2">Tekst</h2>
-        <p class="mh__p">Alles is alvast ingevuld op basis van de link. Pas aan wat je anders wilt, of kies een ander voorstel.</p>
 
         <div class="mh__veld">
           <span class="mh__label">Foto</span>
-          <p class="mh__hint mh__hint--boven">Alle foto's van de arrangementspagina. De eerste is het hoofdbeeld.</p>
           <div class="mh__fotos">
-            <button v-for="f in reis.photos" :key="f" class="mh__foto" :class="{ 'mh__foto--aan': foto === f }" :title="foto === f ? 'Deze foto staat in de header' : 'Gebruik deze foto'" @click="foto = f">
-              <img :src="`/api/mail-header/image?src=${encodeURIComponent(f)}`" alt="" loading="lazy">
+            <button v-for="f in fotos" :key="f" class="mh__foto" :class="{ 'mh__foto--aan': foto === f }" :title="foto === f ? 'Deze foto staat in de header' : 'Gebruik deze foto'" @click="foto = f">
+              <img :src="klein(f)" alt="" loading="lazy">
             </button>
           </div>
         </div>
@@ -472,7 +622,7 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
         <div class="mh__veld">
           <label class="mh__label" for="kop">Kop</label>
           <input id="kop" v-model="kop" class="mh__input" type="text">
-          <p v-if="telang" class="mh__waarschuwing">Deze kop is te lang; op mobiel duwt hij de subtekst tegen de actiebol aan. Maak hem korter.</p>
+          <p v-if="telang" class="mh__waarschuwing">Te lang voor mobiel.</p>
           <div class="mh__chips">
             <button v-for="i in kopIdeeen" :key="i" class="mh__chip" @click="kop = i">{{ i }}</button>
           </div>
@@ -481,7 +631,7 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
         <div v-if="huidig.sub" class="mh__veld">
           <label class="mh__label" for="sub">Subtekst</label>
           <input id="sub" v-model="sub" class="mh__input" type="text">
-          <p class="mh__hint">Zet hier urgentie of social proof neer, geen opsomming van wat er inzit. Een getal alleen als je het kunt hardmaken.</p>
+          <p class="mh__hint">Urgentie of social proof, geen opsomming.</p>
           <div class="mh__chips">
             <button v-for="i in subIdeeen" :key="i" class="mh__chip" @click="sub = i">{{ i }}</button>
           </div>
@@ -504,9 +654,10 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
           </div>
           <p v-if="prijsUitleg" class="mh__hint">{{ prijsUitleg }}</p>
           <div class="mh__chips">
-            <button v-if="reis.price" class="mh__chip" @click="bolAan = true; bolKlein = 'vanaf'; bolGroot = reis.price!">vanaf {{ reis.price }}</button>
-            <button v-if="reis.discount" class="mh__chip" @click="bolAan = true; bolKlein = ''; bolGroot = reis.discount!">{{ reis.discount }}</button>
-            <button class="mh__chip" @click="bolAan = true; bolKlein = 'nog'; bolGroot = '3 kamers'">nog 3 kamers</button>
+            <button v-if="chipPrijs" class="mh__chip" @click="bolAan = true; bolKlein = 'vanaf'; bolGroot = chipPrijs!">vanaf {{ chipPrijs }}</button>
+            <button v-if="chipKorting" class="mh__chip" @click="bolAan = true; bolKlein = thema ? 'tot' : ''; bolGroot = chipKorting!">{{ thema ? 'tot ' : '' }}{{ chipKorting }}</button>
+            <button v-if="thema" class="mh__chip" @click="bolAan = true; bolKlein = '', bolGroot = `${thema!.aantal} hotels`">{{ thema.aantal }} hotels</button>
+            <button v-else class="mh__chip" @click="bolAan = true; bolKlein = 'nog'; bolGroot = '3 kamers'">nog 3 kamers</button>
           </div>
         </div>
       </section>
@@ -514,10 +665,6 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
       <!-- Het voorbeeld schuift mee terwijl je typt -->
       <section class="mh__block mh__block--voor">
         <h2 class="mh__h2">Zo wordt hij</h2>
-        <p class="mh__p">
-          <template v-if="huidig.opFoto">De kop, de knop en de actiebol zitten in het beeld. Op mobiel staat de knop in de mail onder de foto.</template>
-          <template v-else>Bij deze header download je alleen de foto; de kop en de knop staan als tekst in de mail.</template>
-        </p>
         <div class="mh__refs">
           <figure class="mh__ref">
             <div class="mock mock--d">
@@ -553,8 +700,7 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
         </div>
 
         <div class="mh__down-rij">
-          <button class="mh__knop" @click="download">Download beide (zip)</button>
-          <span class="mh__down-uitleg">Twee JPG's in één bestand: desktop en mobiel.</span>
+          <button class="mh__knop" @click="download">Download (zip)</button>
         </div>
       </section>
       </div>
@@ -563,7 +709,8 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
     <!-- Vorige en volgende -->
     <nav class="mh__door">
       <button v-if="stap > 1" class="mh__knop mh__knop--stil" @click="naar(stap - 1)">← Vorige</button>
-      <button v-if="stap < 3" class="mh__knop" :disabled="stap + 1 > verst" @click="naar(stap + 1)">Volgende →</button>
+      <!-- Op stap 1 breng "Haal op" je zelf naar de volgende stap -->
+      <button v-if="stap > 1 && stap < 3" class="mh__knop" @click="naar(stap + 1)">Volgende →</button>
     </nav>
 
     </div>
@@ -662,13 +809,6 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
   line-height: 1.15;
   margin: 0;
 }
-.mh__lead {
-  max-width: 58ch;
-  margin: 12px 0 0;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--mh-grijs);
-}
 
 /* Blokken als witte kaarten, zoals de secties op de reispagina */
 .mh__block {
@@ -692,13 +832,6 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
   font-size: 24px;
   line-height: 1.25;
   margin: 0 0 12px;
-}
-.mh__p {
-  max-width: 64ch;
-  margin: 0 0 16px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--mh-grijs);
 }
 
 .mh__label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
@@ -799,6 +932,20 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 .mh__chip:hover { border-color: var(--mh-oranje); color: #141414; }
+.mh__chip--aan { border-color: var(--mh-oranje); background: #FFF4EC; color: #141414; }
+
+/* Streep met "of" tussen het vak voor een reis en het vak voor een thema */
+.mh__of {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 18px;
+  color: var(--mh-stil);
+  font-size: 13px;
+}
+.mh__of::before,
+.mh__of::after { content: ''; flex: 1; height: 1px; background: var(--mh-rand); }
+
 .mh__waarschuwing { margin: 8px 0 0; font-size: 14px; color: #D32F2F; }
 .mh__hint { margin: 8px 0 0; font-size: 13px; color: var(--mh-stil); }
 
@@ -864,9 +1011,7 @@ useHead({ title: 'Mailheaders — ViaLuxury' })
 
 .mh__cap { margin-top: 8px; font-size: 13px; color: var(--mh-stil); }
 .mh__down-rij { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
-.mh__down-uitleg { font-size: 13px; color: var(--mh-stil); }
 
-.mh__hint--boven { margin: 0 0 10px; }
 .mh__fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .mh__foto {
   width: 100%;
