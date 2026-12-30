@@ -3,7 +3,7 @@ import * as React from "react";
 import { PrimaryButton, s } from "../components/crm";
 import { AutomationBand, AutomationCodeBlock, AutomationDealList, AutomationFooter, AutomationHeader, AutomationLetter, automationCss, h2Style, ThemeSection, type ThemeTile } from "../components/automation";
 import { type AutomationDeal } from "../lib/automationDeals";
-import { kurhaus, lauswolt, steenenburg, vanOys, villaRuimzicht, voco } from "../lib/automationDeals";
+import { desIndes, kurhaus, lauswolt, steenenburg, vanOys, villaRuimzicht, voco } from "../lib/automationDeals";
 import { baseUrl, font, newsletter } from "../components/theme";
 
 // Accountflow fl014 "verjaardagscadeau" — vier mails uit één component.
@@ -175,14 +175,16 @@ const WAAROM_ACCOUNT = "omdat je een account hebt bij ViaLuxury";
 const VERJAARDAG = "14 juni";
 /** Drie arrangementen om de code aan te besteden; de bovenste staat groot. */
 const deals = [lauswolt, vanOys, villaRuimzicht];
-/** Vier themategels om alvast rond te kijken: dezelfde thema's en landingspagina's als in de
- *  zoekopdrachtmails, met een sfeerbeeld uit het aanbod erbij. */
+/** De vier themategels van de site, met de thema's en landingspagina's zoals ze op
+ *  vialuxury.com/nl-NL staan (gecontroleerd 30-12-2026).
+ *  TIJDELIJK: de foto's zijn nog hotelbeelden uit het aanbod; de echte themafoto's
+ *  (wellness, Eiffeltoren, strandterras, bloem) moeten nog aangeleverd worden. */
 const thema = (pad: string) => `https://vialuxury.com/nl-NL/zoeken?theme=${pad}`;
 const themaTegels: ThemeTile[] = [
   { label: "Wellness", href: thema("arrangementen-wellness-overnachting"), image: vanOys.image },
-  { label: "Hotels met zwembad", href: thema("hotelkamer-zwembad"), image: kurhaus.image },
-  { label: "Culinaire experiences", href: thema("arrangementen-culinair-genieten"), image: lauswolt.image },
-  { label: "Overnachting met diner", href: thema("arrangementen-overnachting-met-diner"), image: steenenburg.image },
+  { label: "Stedentrips", href: thema("luxe-hotels-stad"), image: desIndes.image },
+  { label: "Aan de kust", href: thema("ligging-hotel-aan-zee"), image: kurhaus.image },
+  { label: "In de natuur", href: thema("ligging-hotel-in-de-natuur"), image: steenenburg.image },
 ];
 
 /** De herinnering toont ander aanbod dan de verjaardagsmail zelf, zodat het geen herhaling is. */
