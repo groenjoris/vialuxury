@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "v01_tf032_fl014_nl-NL_1_birthday_optin",
+    "title": "Uitnodiging (bij het aanmaken van je account)",
+    "description": "Vraagt om je gegevens aan te vullen: kop, korte brief, de knop naar je account en op de beige band in drie stappen hoe het werkt. Wat het cadeau is, blijft nog geheim.",
+    "subject": "Laat je verwennen op je verjaardag",
+    "preheader": "Vul je geboortedatum in, dan ligt er op je verjaardag een cadeautje klaar."
+  },
+  {
+    "slug": "v01_tf033_fl014_nl-NL_2_birthday_confirmed",
+    "title": "Bevestiging (geboortedatum ingevuld)",
+    "description": "Bevestigt de datum: kop, korte brief, de knop naar je gegevens en de verjaardag groot op de beige band. Geen bedrag en geen aanbod, wel vier themategels om alvast rond te kijken.",
+    "subject": "We vieren graag met je mee",
+    "preheader": "Op 14 juni staat er een cadeautje voor je klaar."
+  },
+  {
+    "slug": "v01_tf034_fl014_nl-NL_3_birthday_gift",
+    "title": "Cadeau (op je verjaardag)",
+    "description": "De verrassing: felicitatie, de code van €20 als coupon met de adviesregel eronder en drie arrangementen om jezelf mee te verwennen. De code is een maand geldig.",
+    "subject": "Gefeliciteerd, Sanne! Hier is je cadeau van €20",
+    "preheader": "Verrassing: €20 van ons, en een paar tips om hem aan te besteden."
+  },
+  {
+    "slug": "v01_tf035_fl014_nl-NL_4_birthday_reminder",
+    "title": "Herinnering (2 weken voor het verlopen)",
+    "description": "Laatste mail van de flow, twee weken voordat de code vervalt: dezelfde coupon met de deadline erbij en drie andere arrangementen om hem aan te besteden.",
+    "subject": "Vergeet je verjaardagscadeau van €20 niet",
+    "preheader": "Je verjaardagscode van €20 is nog twee weken geldig."
+  }
+]

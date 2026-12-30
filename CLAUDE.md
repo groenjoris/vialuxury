@@ -982,6 +982,40 @@ basiskaart-tegels via `app/utils/mapTiles.ts`: CARTO Voyager mét API-key
 carto.com/basemaps/api-key), zonder key OpenStreetMap-tegels. CARTO geeft
 sinds sept. 2026 zonder key alleen "API KEY REQUIRED"-tegels terug.
 
+## Accountflow: verjaardagscadeau (sinds 2026-12-28)
+
+De mailkant van het kaartje in de accountomgeving van vialuxury.com ("Ontvang een cadeau op je
+verjaardag" op Mijn gegevens): maak je profiel compleet, dan krijg je op je verjaardag een
+cadeaucode van €20. Vier mails, flow `fl014`, slugs `v01_tf032` t/m `v01_tf035`:
+
+1. `..._1_birthday_optin` — bij het aanmaken van je account: in drie stappen hoe het werkt, knop
+   naar je gegevens.
+2. `..._2_birthday_confirmed` — geboortedatum ingevuld: bevestiging met de datum groot op de band.
+   Hier staat niet wát het cadeau is en geen aanbod: dat blijft tot de verjaardag een verrassing.
+   Wel een blok met vier themategels ("Kijk alvast rond bij onze arrangementen"), zodat je toch
+   op de site komt: twee per rij, op een telefoon onder elkaar, uit `ThemeSection`.
+3. `..._3_birthday_gift` — op je verjaardag: de code van €20 en drie arrangementen.
+4. `..._4_birthday_reminder` — twee weken voordat de code vervalt, met ander aanbod.
+
+Eigen omgeving, los van de automationpreview: registry-sectie `"account"`, lijst
+`app/data/account-emails.json`, preview `/account/<slug>` en de knop "Account verjaardagscadeau" op
+het startscherm. Eén component `email-designs/emails/account-verjaardag.tsx` met de bouwstenen uit
+`components/automation.tsx`, dus de CRM-mails blijven onaangeroerd: kop → brief → knop → beige band
+of coupon → arrangementen met de knop "Bekijk alle arrangementen" eronder → footer. Elke mail heeft
+een knop direct onder de intro, dus boven de vouw. Onder de inhoud staat altijd 44 px lucht, ook als de mail
+met de beige band eindigt, anders plakt die tegen de hulpband aan.
+
+Beeld: de verjaardagsmail en de herinnering openen met de gouden coupon met confetti op
+donkerblauw, dezelfde stijl als de zaterdagkortingsmail (het gaat om hetzelfde cadeau, dus je
+herkent hem); de uitnodiging en de bevestiging met een smalle confettistrook, zodat de vier mails
+als één reeks lezen. Gemaakt met `scripts/mail-graphics/verjaardag-coupon.py <uitvoerpad> [strook]`.
+
+Wat het cadeau is, blijft tot de verjaardag een verrassing: mail 1 en 2 noemen geen bedrag, mail 3
+onthult de code van €20. Die is een maand geldig; mail 4 gaat twee weken voor het vervallen uit.
+
+Nog aan te leveren: de echte link naar de accountomgeving (nu de plaatshouder
+`vialuxury.com/nl-NL/account/gegevens`).
+
 ## Werkwijze
 
 - Verifieer wijzigingen in de browser (dev server `npm run dev`, poort 3000,

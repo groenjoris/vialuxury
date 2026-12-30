@@ -22,6 +22,8 @@ async function main() {
   const repeatFile = resolve(here, "../../app/data/repeat-emails.json");
   // KPN Attentkalender, opvolgflow: eigen omgeving /kpn-adventkalender/<slug>.
   const kpnFile = resolve(here, "../../app/data/kpn-emails.json");
+  // Accountflow (fl014, verjaardagscadeau): eigen omgeving /account/<slug>.
+  const accountFile = resolve(here, "../../app/data/account-emails.json");
   // Commerciële mails (nieuwsbrieven en acties): alleen light, eigen lijst voor /commercieel/<slug>.
   const commercieelFile = resolve(here, "../../app/data/commercieel-emails.json");
   // MHR commerciële mails: kopie van de commerciële mails, eigen lijst voor /mhr-commercieel/<slug>.
@@ -34,9 +36,10 @@ async function main() {
   const automation: typeof crm = [];
   const repeat: typeof crm = [];
   const kpn: typeof crm = [];
+  const account: typeof crm = [];
   for (const e of emails) {
-    if (e.section === "crm" || e.section === "automation" || e.section === "repeat" || e.section === "kpn") {
-      const list = e.section === "crm" ? crm : e.section === "automation" ? automation : e.section === "repeat" ? repeat : kpn;
+    if (e.section === "crm" || e.section === "automation" || e.section === "repeat" || e.section === "kpn" || e.section === "account") {
+      const list = e.section === "crm" ? crm : e.section === "automation" ? automation : e.section === "repeat" ? repeat : e.section === "kpn" ? kpn : account;
       writeFileSync(resolve(outDir, `${e.slug}.html`), await renderEmail(e, "light"));
       // Heeft de mail een donkere versie, dan komen er twee bestanden bij die alleen voor de
       // preview zijn: .light.html zonder de donkere regels en .dark.html met die regels vast aan.
@@ -67,6 +70,7 @@ async function main() {
   writeFileSync(automationFile, JSON.stringify(automation, null, 2) + "\n");
   writeFileSync(repeatFile, JSON.stringify(repeat, null, 2) + "\n");
   writeFileSync(kpnFile, JSON.stringify(kpn, null, 2) + "\n");
+  writeFileSync(accountFile, JSON.stringify(account, null, 2) + "\n");
   writeFileSync(commercieelFile, JSON.stringify(commercieel, null, 2) + "\n");
   writeFileSync(mhrCommercieelFile, JSON.stringify(mhrCommercieel, null, 2) + "\n");
   console.log(`${index.length} e-mails → ${outDir}`);

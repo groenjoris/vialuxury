@@ -13,6 +13,7 @@ import CrmTerugkomactie, { herinneringProps } from "../emails/crm-terugkomactie"
 import CrmZoekopdracht from "../emails/crm-zoekopdracht";
 import CrmDealkaartVasteHoogte from "../emails/crm-dealkaart-vaste-hoogte";
 import CrmFavorieten, { tweeCouponsProps } from "../emails/crm-favorieten";
+import AccountVerjaardag, { optinProps, bevestigingProps, cadeauProps, herinneringProps as verjaardagHerinneringProps } from "../emails/account-verjaardag";
 import { openingVariants } from "../components/crm";
 import CommercieelContentMultiDeal from "../emails/commercieel-content-multi-deal";
 import CommercieelActie from "../emails/commercieel-actie";
@@ -41,10 +42,12 @@ const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
 // app/data/repeat-emails.json).
 // "kpn": de opvolgflow na de KPN Attentkalender (alleen light, eigen lijst
 // app/data/kpn-emails.json, preview /kpn-adventkalender/<slug>).
+// "account": de accountflow fl014 rond het verjaardagscadeau (alleen light, eigen lijst
+// app/data/account-emails.json, preview /account/<slug>).
 // "automation": de uitgewerkte automationmails voor Klaviyo (alleen light, eigen lijst
 // app/data/automation-emails.json). De slug is exact de Klaviyo-naam uit de briefing, zodat de
 // geëxporteerde HTML (public/emails/<slug>.html) net zo heet als de template in Klaviyo.
-export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel" | "mhr-commercieel" | "kpn";
+export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel" | "mhr-commercieel" | "kpn" | "account";
 
 export type EmailEntry = {
   slug: string;
@@ -829,6 +832,51 @@ export const emails: EmailEntry[] = [
     preheader: "Kies je favoriete thema en ontdek wat bij je past.",
     Component: AutomationSearch,
     props: search4Props,
+  },
+
+  // ── Accountflow fl014: het verjaardagscadeau ─────────────────────────────────────────────
+  // De haak staat in de accountomgeving van vialuxury.com: op "Mijn gegevens" nodigt een kaartje
+  // je uit om je profiel compleet te maken ("Ontvang een cadeau op je verjaardag"). Vier mails uit
+  // één template, eigen omgeving /account.
+  {
+    slug: "v01_tf032_fl014_nl-NL_1_birthday_optin",
+    title: "Uitnodiging (bij het aanmaken van je account)",
+    description: "Vraagt om je gegevens aan te vullen: kop, korte brief, de knop naar je account en op de beige band in drie stappen hoe het werkt. Wat het cadeau is, blijft nog geheim.",
+    section: "account",
+    subject: "Laat je verwennen op je verjaardag",
+    preheader: "Vul je geboortedatum in, dan ligt er op je verjaardag een cadeautje klaar.",
+    Component: AccountVerjaardag,
+    props: optinProps,
+  },
+  {
+    slug: "v01_tf033_fl014_nl-NL_2_birthday_confirmed",
+    title: "Bevestiging (geboortedatum ingevuld)",
+    description: "Bevestigt de datum: kop, korte brief, de knop naar je gegevens en de verjaardag groot op de beige band. Geen bedrag en geen aanbod, wel vier themategels om alvast rond te kijken.",
+    section: "account",
+    subject: "We vieren graag met je mee",
+    preheader: "Op 14 juni staat er een cadeautje voor je klaar.",
+    Component: AccountVerjaardag,
+    props: bevestigingProps,
+  },
+  {
+    slug: "v01_tf034_fl014_nl-NL_3_birthday_gift",
+    title: "Cadeau (op je verjaardag)",
+    description: "De verrassing: felicitatie, de code van €20 als coupon met de adviesregel eronder en drie arrangementen om jezelf mee te verwennen. De code is een maand geldig.",
+    section: "account",
+    subject: "Gefeliciteerd, Sanne! Hier is je cadeau van €20",
+    preheader: "Verrassing: €20 van ons, en een paar tips om hem aan te besteden.",
+    Component: AccountVerjaardag,
+    props: cadeauProps,
+  },
+  {
+    slug: "v01_tf035_fl014_nl-NL_4_birthday_reminder",
+    title: "Herinnering (2 weken voor het verlopen)",
+    description: "Laatste mail van de flow, twee weken voordat de code vervalt: dezelfde coupon met de deadline erbij en drie andere arrangementen om hem aan te besteden.",
+    section: "account",
+    subject: "Vergeet je verjaardagscadeau van €20 niet",
+    preheader: "Je verjaardagscode van €20 is nog twee weken geldig.",
+    Component: AccountVerjaardag,
+    props: verjaardagHerinneringProps,
   },
 
   // ── KPN Attentkalender, opvolgflow (briefing Anoeska 14-12-2026) ─────────────────────────
