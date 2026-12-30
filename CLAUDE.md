@@ -1027,6 +1027,11 @@ Eigen omgeving: registry-sectie `"abn"`, lijst `app/data/abn-emails.json`, previ
 `/abn-amro/<slug>` en de knop "ABN AMRO Flow" op het startscherm. Eén component
 `email-designs/emails/abn-amro.tsx`, dus de CRM-mails blijven onaangeroerd.
 
+De kopafbeelding volgt de welkomstflow in Klaviyo (`v01_fl001_email_welcome_subscribe_nl-NL`), niet
+het aangeleverde ontwerp: de drie foto's hebben rechte hoeken, staan binnen de tekstkolom (586 van
+de 626) met 8 px wit ertussen en een smal stukje wit onder de zwarte balk. Gemaakt uit de drie
+bronfoto's die Jesse op 30-12-2026 aanleverde (feedback PM: anders wijkt hij af van de rest).
+
 Opbouw: zwarte kopbalk → de drie thema's als beeld → samenwerkingslogo ViaLuxury × ABN AMRO (zelfde
 opzet als bij KPN, `public/images/mail/abn/vialuxury-x-abn-amro.png`) → titel en intro gecentreerd →
 beeld met tekst ("Jouw volgende hotelervaring begint hier") → "Zo gebruik je jouw voordeel" met de

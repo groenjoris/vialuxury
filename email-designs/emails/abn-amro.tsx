@@ -67,12 +67,12 @@ export default function AbnAmro({ recipientEmail, preheader, heading, intro, uit
       <Body className="d-bg" style={{ backgroundColor: c.bg, margin: 0, padding: 0, fontFamily: font.body }}>
         <AutomationHeader />
         <Container style={{ width: "100%", maxWidth: "626px" }}>
-          {/* Witruimte tussen de zwarte kopbalk en het beeld, zoals in het aangeleverde ontwerp */}
-          <Section style={{ height: "24px", lineHeight: "24px", fontSize: 0 }}>&nbsp;</Section>
-
-          {/* De drie thema's naast elkaar (wellness, hotel aan het water en culinair), in de
-              verhouding van het aangeleverde beeld zelf, dus zonder bijsnijden. */}
-          <Img src={`${ABN}/hero-drie-themas.jpg`} alt="" width="626" height="207" style={{ display: "block", width: "100%", height: "auto" }} />
+          {/* De drie thema's naast elkaar (wellness, hotel aan het water en culinair), in dezelfde
+              opzet als de welkomstflow in Klaviyo: rechte hoeken, binnen de tekstkolom en met een
+              klein stukje wit onder de zwarte balk (feedback PM 30-12-2026). */}
+          <Section className="m-pad" style={{ padding: "12px 20px 0" }}>
+            <Img src={`${ABN}/hero-drie-themas.jpg`} alt="" width="586" height="194" style={{ display: "block", width: "100%", height: "auto" }} />
+          </Section>
 
           {/* Samenwerkingslogo, net als in de KPN-mails: ViaLuxury × ABN AMRO. */}
           <Section className="m-pad" style={{ padding: "28px 20px 0", ...midden }}>
