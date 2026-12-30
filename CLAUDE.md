@@ -1016,6 +1016,31 @@ onthult de code van €20. Die is een maand geldig; mail 4 gaat twee weken voor 
 Nog aan te leveren: de echte link naar de accountomgeving (nu de plaatshouder
 `vialuxury.com/nl-NL/account/gegevens`).
 
+## ABN AMRO-flow: €40 voordeel (sinds 2026-12-30)
+
+De mail die nu naar klanten gaat die via ABN AMRO €40 voordeel voor ViaLuxury kregen, overgezet
+van de oude stijl naar de bouwstenen van de automationmails, zodat hij in Klaviyo met dezelfde
+blokken gebouwd wordt als de rest van de e-mailmarketing. Het oorspronkelijke ontwerp (desktop en
+mobiel) en de beelden zijn aangeleverd op 30-12-2026.
+
+Eigen omgeving: registry-sectie `"abn"`, lijst `app/data/abn-emails.json`, preview
+`/abn-amro/<slug>` en de knop "ABN AMRO Flow" op het startscherm. Eén component
+`email-designs/emails/abn-amro.tsx`, dus de CRM-mails blijven onaangeroerd.
+
+Opbouw: zwarte kopbalk → de drie thema's als beeld → samenwerkingslogo ViaLuxury × ABN AMRO (zelfde
+opzet als bij KPN, `public/images/mail/abn/vialuxury-x-abn-amro.png`) → titel en intro gecentreerd →
+beeld met tekst ("Jouw volgende hotelervaring begint hier") → "Zo gebruik je jouw voordeel" met de
+drie stapicoontjes en het beeld ernaast, met de geldigheid als kleine regel → vier arrangementen
+(`AutomationDealList`) → afsluitend blok op de beige band met de knop "Bekijk alle arrangementen" →
+footer.
+
+De twee beelden in de tekstblokken hebben een staande en een liggende versie: `abnCss` zet ze om op
+600 px, zodat op een telefoon de liggende bijsnede staat en het beeld bóven de tekst komt, precies
+zoals in het mobiele ontwerp.
+
+TIJDELIJK: de vier arrangementen zijn een greep uit het bestaande aanbod; welke hotels er echt in
+moeten, horen we nog. Hetzelfde geldt voor de link van de knop (nu de zoekpagina).
+
 ## Werkwijze
 
 - Verifieer wijzigingen in de browser (dev server `npm run dev`, poort 3000,

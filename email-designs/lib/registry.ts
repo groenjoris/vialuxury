@@ -14,6 +14,7 @@ import CrmZoekopdracht from "../emails/crm-zoekopdracht";
 import CrmDealkaartVasteHoogte from "../emails/crm-dealkaart-vaste-hoogte";
 import CrmFavorieten, { tweeCouponsProps } from "../emails/crm-favorieten";
 import AccountVerjaardag, { optinProps, bevestigingProps, cadeauProps, herinneringProps as verjaardagHerinneringProps } from "../emails/account-verjaardag";
+import AbnAmro, { abnVoordeelProps } from "../emails/abn-amro";
 import { openingVariants } from "../components/crm";
 import CommercieelContentMultiDeal from "../emails/commercieel-content-multi-deal";
 import CommercieelActie from "../emails/commercieel-actie";
@@ -44,10 +45,12 @@ const MVP_ACCOUNT = "https://vialuxury.vercel.app/mvp-trip/account/boekingen";
 // app/data/kpn-emails.json, preview /kpn-adventkalender/<slug>).
 // "account": de accountflow fl014 rond het verjaardagscadeau (alleen light, eigen lijst
 // app/data/account-emails.json, preview /account/<slug>).
+// "abn": de ABN AMRO-flow voor klanten met €40 voordeel (alleen light, eigen lijst
+// app/data/abn-emails.json, preview /abn-amro/<slug>).
 // "automation": de uitgewerkte automationmails voor Klaviyo (alleen light, eigen lijst
 // app/data/automation-emails.json). De slug is exact de Klaviyo-naam uit de briefing, zodat de
 // geëxporteerde HTML (public/emails/<slug>.html) net zo heet als de template in Klaviyo.
-export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel" | "mhr-commercieel" | "kpn" | "account";
+export type EmailSection = "designs" | "inspiration" | "crm" | "automation" | "repeat" | "commercieel" | "mhr-commercieel" | "kpn" | "account" | "abn";
 
 export type EmailEntry = {
   slug: string;
@@ -877,6 +880,20 @@ export const emails: EmailEntry[] = [
     preheader: "Je verjaardagscode van €20 is nog twee weken geldig.",
     Component: AccountVerjaardag,
     props: verjaardagHerinneringProps,
+  },
+
+  // ── ABN AMRO-flow: €40 voordeel via de bank ──────────────────────────────────────────────
+  // De mail die nu verstuurd wordt (desktop en mobiel aangeleverd 30-12-2026), overgezet naar de
+  // bouwstenen van de automationmails zodat hij in Klaviyo met dezelfde blokken gebouwd wordt.
+  {
+    slug: "abn-amro-voordeel",
+    title: "€40 voordeel (ABN AMRO)",
+    description: "De drie thema's als beeld, het samenwerkingslogo ViaLuxury × ABN AMRO, titel en intro, een beeld met tekst over de hotelervaring, de drie stappen om de code te gebruiken met het beeld ernaast, vier arrangementen en een afsluitend blok met de knop naar het hele aanbod.",
+    section: "abn",
+    subject: "De mooiste arrangementen voor jou geselecteerd",
+    preheader: "Je €40 voordeel van ABN AMRO staat klaar bij ViaLuxury.",
+    Component: AbnAmro,
+    props: abnVoordeelProps,
   },
 
   // ── KPN Attentkalender, opvolgflow (briefing Anoeska 14-12-2026) ─────────────────────────
